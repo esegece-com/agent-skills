@@ -8,6 +8,30 @@ the library source.
 
 Works with Claude Code, GitHub Copilot, Cursor, Codex CLI and JetBrains Junie.
 
+## How it works
+
+A skill is a folder of Markdown that an AI coding agent reads on demand. Each
+plugin here ships one skill per library: a `SKILL.md` index plus `reference/`,
+`examples/` and `concepts/` pages covering the library's public API.
+
+The agent reads `SKILL.md` first. Its description states what the library
+covers, so the agent pulls in the detail pages only when your question is
+actually about that library. This is documentation only. No code is executed
+and nothing is sent anywhere.
+
+| Agent | Reads from | Discovery | By hand |
+| --- | --- | --- | --- |
+| Claude Code | `.claude/skills/` | automatic | `/` |
+| GitHub Copilot | `.github/skills/` | automatic | `#` |
+| Cursor | `.cursor/skills/` | automatic | |
+| Codex CLI | `.agents/skills/` | automatic in agent mode | |
+| JetBrains Junie | `.junie/skills/` | automatic, by task context | |
+
+The Copilot row covers Visual Studio, VS Code and the Copilot CLI alike.
+
+In Claude Code, a skill installed from a plugin is referenced namespaced as
+`<plugin>:<skill>`, for example `sgcwebsockets-delphi:sgcwebsockets`.
+
 ## Install as a plugin
 
 Plugin install is available in Claude Code, GitHub Copilot CLI and Codex CLI.
