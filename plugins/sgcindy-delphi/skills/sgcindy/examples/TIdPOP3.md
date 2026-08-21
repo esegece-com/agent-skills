@@ -1,24 +1,11 @@
 # TIdPOP3 - Example
 
-Full source of `fPOP3Client.pas` from the **POP3Client** demo, which uses `TIdPOP3`.
+Extracted from `fPOP3Client.pas` in the **POP3Client** demo: the interface `uses` clause, the `TIdPOP3` instance declarations and the routines that use them.
 
 API reference: [TIdPOP3](../reference/api/TIdPOP3.md)
 Source demo: `POP3Client` (file `fPOP3Client.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy POP3 Client Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fPOP3Client;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls, IdIOHandler, IdIOHandlerSocket,
@@ -26,48 +13,7 @@ uses
   IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient,
   IdExplicitTLSClientServerBase, IdMessageClient, IdPOP3, IdMessage;
 
-type
-  TfrmPOP3Client = class(TForm)
-    lblHost: TLabel;
-    txtHost: TEdit;
-    lblPort: TLabel;
-    txtPort: TEdit;
-    lblUsername: TLabel;
-    txtUsername: TEdit;
-    lblPassword: TLabel;
-    txtPassword: TEdit;
-    lblSSL: TLabel;
-    cboOpenSSLAPI: TComboBox;
-    cboTLSVersion: TComboBox;
-    btnConnect: TButton;
-    btnDisconnect: TButton;
-    btnCheckMessages: TButton;
-    lblMsgNum: TLabel;
-    txtMsgNum: TEdit;
-    btnRetrieveMessage: TButton;
-    btnDeleteMessage: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnDisconnectClick(Sender: TObject);
-    procedure btnCheckMessagesClick(Sender: TObject);
-    procedure btnRetrieveMessageClick(Sender: TObject);
-    procedure btnDeleteMessageClick(Sender: TObject);
-  private
     FIdPOP3: TIdPOP3;
-    FIdSSL: TIdSSLIOHandlerSocketOpenSSL;
-    procedure DoLog(const aText: string);
-  public
-    { Public declarations }
-  end;
-
-var
-  frmPOP3Client: TfrmPOP3Client;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmPOP3Client.FormCreate(Sender: TObject);
 begin
@@ -81,15 +27,6 @@ begin
     FIdPOP3.Disconnect;
   FreeAndNil(FIdPOP3);
   FreeAndNil(FIdSSL);
-end;
-
-procedure TfrmPOP3Client.DoLog(const aText: string);
-begin
-  TThread.Queue(nil, procedure
-    begin
-      if Assigned(memoLog) then
-        memoLog.Lines.Add(aText);
-    end);
 end;
 
 procedure TfrmPOP3Client.btnConnectClick(Sender: TObject);
@@ -217,6 +154,5 @@ begin
   end;
 end;
 
-end.
 ```
 

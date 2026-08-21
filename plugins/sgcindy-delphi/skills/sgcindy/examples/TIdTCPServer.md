@@ -1,15 +1,11 @@
 # TIdTCPServer - Example
 
-Full source of `fTcpServer.pas` from the **TcpServer** demo, which uses `TIdTCPServer`.
+Extracted from `fTcpServer.pas` in the **TcpServer** demo: the interface `uses` clause, the `TIdTCPServer` instance declarations and the routines that use them.
 
 API reference: [TIdTCPServer](../reference/api/TIdTCPServer.md)
 Source demo: `TcpServer` (file `fTcpServer.pas`)
 
 ```pascal
-unit fTcpServer;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, IdIOHandler, IdIOHandlerSocket,
@@ -17,50 +13,7 @@ uses
   IdTCPConnection, IdTCPServer, StdCtrls, IdSSLOpenSSLHeaders,
   IdContext, IdServerIOHandler, IdCustomTCPServer;
 
-type
-  TfrmTCPServer = class(TForm)
-    btnStart: TButton;
-    btnStop: TButton;
-    lblPort: TLabel;
-    txtPort: TEdit;
-    memoLog: TMemo;
-    cboOpenSSLAPI: TComboBox;
-    cboTLSVersion: TComboBox;
-    lblSSL: TLabel;
     IdTCPServer1: TIdTCPServer;
-    IdServerIOHandlerSSLOpenSSL1: TIdServerIOHandlerSSLOpenSSL;
-    txtCertificate: TEdit;
-    txtKey: TEdit;
-    Label1: TLabel;
-    Label2: TLabel;
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure IdServerIOHandlerSSLOpenSSL1StatusInfoEx(ASender: TObject; const
-        AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg: string);
-    procedure IdSSLIOHandlerSocketOpenSSL1Status(ASender: TObject; const AStatus:
-        TIdStatus; const AStatusText: string);
-    procedure IdSSLIOHandlerSocketOpenSSL1StatusInfo(const AMsg: string);
-    procedure IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject; const
-        AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg: string);
-    procedure IdTCPServer1Connect(AContext: TIdContext);
-    procedure IdTCPServer1Disconnect(AContext: TIdContext);
-    procedure IdTCPServer1Exception(AContext: TIdContext; AException: Exception);
-    procedure IdTCPServer1Execute(AContext: TIdContext);
-    procedure IdTCPServer1Status(ASender: TObject; const AStatus: TIdStatus; const
-        AStatusText: string);
-  private
-    { Private declarations }
-  public
-    procedure DoLog(const aText: string);
-    { Public declarations }
-  end;
-
-var
-  frmTCPServer: TfrmTCPServer;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmTCPServer.btnStartClick(Sender: TObject);
 begin
@@ -94,41 +47,6 @@ begin
   IdTCPServer1.Active := False;
 
   DoLog('#stopped');
-end;
-
-procedure TfrmTCPServer.DoLog(const aText: string);
-begin
-  TThread.Queue(nil,
-    procedure
-    begin
-	  if Assigned(memoLog) then
-		memoLog.Lines.Add(aText);
-    end);
-end;
-
-procedure TfrmTCPServer.IdServerIOHandlerSSLOpenSSL1StatusInfoEx(ASender:
-    TObject; const AsslSocket: PSSL; const AWhere, Aret: Integer; const AType,
-    AMsg: string);
-begin
-  DoLog('status: ' + AMsg);
-end;
-
-procedure TfrmTCPServer.IdSSLIOHandlerSocketOpenSSL1Status(ASender: TObject; const
-    AStatus: TIdStatus; const AStatusText: string);
-begin
-  DoLog(AStatusText);
-end;
-
-procedure TfrmTCPServer.IdSSLIOHandlerSocketOpenSSL1StatusInfo(const AMsg: string);
-begin
-  DoLog(AMsg);
-end;
-
-procedure TfrmTCPServer.IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject;
-    const AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg:
-    string);
-begin
-  DoLog(AMsg);
 end;
 
 procedure TfrmTCPServer.IdTCPServer1Connect(AContext: TIdContext);
@@ -170,6 +88,5 @@ begin
   DoLog(AStatusText);
 end;
 
-end.
 ```
 

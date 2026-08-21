@@ -1,4 +1,4 @@
-# TIdEmailAddressItem
+# TIdEMailAddressItem
 
 kind: class
 unit: IdEMailAddress

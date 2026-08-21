@@ -1,59 +1,17 @@
 # TIdTelnet - Example
 
-Full source of `fTelnetClient.pas` from the **TelnetClient** demo, which uses `TIdTelnet`.
+Extracted from `fTelnetClient.pas` in the **TelnetClient** demo: the interface `uses` clause, the `TIdTelnet` instance declarations and the routines that use them.
 
 API reference: [TIdTelnet](../reference/api/TIdTelnet.md)
 Source demo: `TelnetClient` (file `fTelnetClient.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy Telnet Client Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fTelnetClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls,
   IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet;
 
-type
-  TfrmTelnetClient = class(TForm)
-    lblHost: TLabel;
-    lblPort: TLabel;
-    lblCommand: TLabel;
-    txtHost: TEdit;
-    txtPort: TEdit;
-    btnConnect: TButton;
-    btnDisconnect: TButton;
-    txtCommand: TEdit;
-    btnSend: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnDisconnectClick(Sender: TObject);
-    procedure btnSendClick(Sender: TObject);
-  private
     FTelnet: TIdTelnet;
-    procedure OnDataAvailable(Sender: TIdTelnet; const Buffer: String);
-    procedure DoLog(const aText: String);
-  public
-  end;
-
-var
-  frmTelnetClient: TfrmTelnetClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmTelnetClient.FormCreate(Sender: TObject);
 begin
@@ -91,14 +49,5 @@ begin
   DoLog(Buffer);
 end;
 
-procedure TfrmTelnetClient.DoLog(const aText: String);
-begin
-  TThread.Queue(nil, procedure
-    begin
-      memoLog.Lines.Add(aText);
-    end);
-end;
-
-end.
 ```
 

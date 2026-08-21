@@ -1,15 +1,11 @@
 # TsgcTURNClient - Example
 
-Full source of `FTURNClient.pas` from the **35.P2P/03.TURN** demo, which uses `TsgcTURNClient`.
+Extracted from `FTURNClient.pas` in the **35.P2P/03.TURN** demo: the interface `uses` clause, the `TsgcTURNClient` instance declarations and the routines that use them.
 
 API reference: [TsgcTURNClient](../reference/api/TsgcTURNClient.md)
 Source demo: `35.P2P/03.TURN` (file `FTURNClient.pas`)
 
 ```pascal
-unit FTURNClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls,
@@ -18,104 +14,7 @@ uses
   sgcP2P_STUN_Classes, sgcP2P_STUN_Client, sgcP2P_TURN_Client,
   sgcP2P_TURN_Classes, sgcSocket_Classes;
 
-type
-  TFRMSTUNClient = class(TForm)
-    pnlServerOptions: TPanel;
-    Label3: TLabel;
-    Label4: TLabel;
-    Label5: TLabel;
-    txtHost: TEdit;
-    txtPort: TEdit;
-    memoLog: TMemo;
-    chkRetransmissions: TCheckBox;
-    Label2: TLabel;
-    txtRTO: TEdit;
-    txtMaxRetries: TEdit;
-    Label6: TLabel;
-    Label7: TLabel;
-    Label8: TLabel;
-    chkLongTermCredentials: TCheckBox;
-    txtUsername: TEdit;
-    Label9: TLabel;
-    txtPassword: TEdit;
-    Label10: TLabel;
-    pnlBottom: TPanel;
-    btnSTUNRequestBinding: TButton;
     turn_client: TsgcTURNClient;
-    pnlSTUNRequests: TPanel;
-    pnlTURNRequests: TPanel;
-    Label1: TLabel;
-    Label11: TLabel;
-    btnTURNAllocate: TButton;
-    btnTURNRefresh: TButton;
-    txtTURNRefreshLifetime: TEdit;
-    Label12: TLabel;
-    btnTURNCreatePermission: TButton;
-    txtTURNCreatePermissionPeer: TEdit;
-    Label13: TLabel;
-    btnTURNSendIndication: TButton;
-    Label14: TLabel;
-    txtTURNSendIndicationPeerAddress: TEdit;
-    Label15: TLabel;
-    txtTURNSendIndicationPeerPort: TEdit;
-    txtTURNSendIndicationData: TEdit;
-    Label16: TLabel;
-    btnTURNChannelBind: TButton;
-    Label17: TLabel;
-    txtTURNChannelBindPeerAddress: TEdit;
-    Label18: TLabel;
-    txtTURNChannelBindPeerPort: TEdit;
-    btnTURNSendChannelData: TButton;
-    Label19: TLabel;
-    txtTURNSendChannelDataChannelId: TEdit;
-    Label20: TLabel;
-    txtTURNSendChannelDataChannelData: TEdit;
-    procedure btnSTUNRequestBindingClick(Sender: TObject);
-    procedure btnTURNAllocateClick(Sender: TObject);
-    procedure btnTURNChannelBindClick(Sender: TObject);
-    procedure btnTURNCreatePermissionClick(Sender: TObject);
-    procedure btnTURNRefreshClick(Sender: TObject);
-    procedure btnTURNSendChannelDataClick(Sender: TObject);
-    procedure btnTURNSendIndicationClick(Sender: TObject);
-    procedure turn_clientSTUNException(Sender: TObject; E: Exception);
-    procedure turn_clientSTUNResponseError(Sender: TObject; const aSocket:
-        TsgcSocketConnection; const aMessage: TsgcSTUN_Message; const aError:
-        TsgcSTUN_ResponseError);
-    procedure turn_clientSTUNResponseSuccess(Sender: TObject; const aSocket:
-        TsgcSocketConnection; const aMessage: TsgcSTUN_Message; const aBinding:
-        TsgcSTUN_ResponseBinding);
-    procedure turn_clientTURNAllocate(Sender: TObject;
-      const aSocket: TsgcSocketConnection; const aMessage: TsgcSTUN_Message;
-      const aAllocation: TsgcTURN_ResponseAllocation);
-    procedure turn_clientTURNChannelBind(Sender: TObject;
-      const aSocket: TsgcSocketConnection; const aMessage: TsgcSTUN_Message;
-      const aChannelBind: TsgcTURN_ResponseChannelBind);
-    procedure turn_clientTURNChannelData(Sender: TObject;
-      const aSocket: TsgcSocketConnection;
-      const aChannelData: TsgcTURNChannelData);
-    procedure turn_clientTURNCreatePermission(Sender: TObject;
-      const aSocket: TsgcSocketConnection; const aMessage: TsgcSTUN_Message;
-      const aCreatePermission: TsgcTURN_ResponseCreatePermission);
-    procedure turn_clientTURNDataIndication(Sender: TObject;
-      const aSocket: TsgcSocketConnection; const aMessage: TsgcSTUN_Message;
-      const aDataIndication: TsgcTURN_ResponseDataIndication);
-    procedure turn_clientTURNRefresh(Sender: TObject;
-      const aSocket: TsgcSocketConnection; const aMessage: TsgcSTUN_Message;
-      const aRefresh: TsgcTURN_ResponseRefresh);
-  private
-    procedure DoInitialize;
-    procedure DoLog(const aText: String);
-  end;
-
-var
-  FRMSTUNClient: TFRMSTUNClient;
-
-implementation
-
-uses
-  sgcP2P_STUN_Helpers;
-
-{$R *.dfm}
 
 procedure TFRMSTUNClient.btnSTUNRequestBindingClick(Sender: TObject);
 begin
@@ -189,11 +88,6 @@ begin
   end;
   turn_client.TURNOptions.Authentication.Username := txtUsername.Text;
   turn_client.TURNOptions.Authentication.Password := txtPassword.Text;
-end;
-
-procedure TFRMSTUNClient.DoLog(const aText: String);
-begin
-  memoLog.Lines.Add(aText);
 end;
 
 procedure TFRMSTUNClient.turn_clientSTUNException(Sender: TObject;
@@ -295,6 +189,5 @@ begin
   DoLog('#Refresh: ' + IntToStr(aRefresh.Lifetime));
 end;
 
-end.
 ```
 

@@ -1,6 +1,11 @@
 ---
 name: sgcbiometrics
 description: Use when writing Delphi code that uses the eSeGeCe sgcBiometrics library (biometric authentication: Windows Hello, fingerprint, and facial recognition). Provides the public component API (properties, methods, events), the unit/uses mapping, and full demo source examples, for developers who do not have the library source.
+compatibility: Requires Delphi 7 to Delphi 13, or C++Builder 2007 to 13. A valid eSeGeCe license is required.
+metadata:
+  author: eSeGeCe
+  version: "2.4.0"
+  product: sgcBiometrics
 ---
 
 # sgcBiometrics

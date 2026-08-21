@@ -18,29 +18,29 @@ Add `IdMessage` to your `uses` clause. Property and event types that link below 
 | `IsMsgSinglePartMime: Boolean` | `Boolean` | `__property bool IsMsgSinglePartMime;` |
 | `AttachmentEncoding: string` | `string` | `__property UnicodeString AttachmentEncoding;` |
 | `Body: TStrings` | `TStrings` | `__property TStrings * Body;` |
-| `BccList: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEmailAddressList.md) | `__property TIdEmailAddressList * BccList;` |
+| `BccList: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEMailAddressList.md) | `__property TIdEmailAddressList * BccList;` |
 | `CharSet: string` | `string` | `__property UnicodeString CharSet;` |
-| `CCList: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEmailAddressList.md) | `__property TIdEmailAddressList * CCList;` |
+| `CCList: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEMailAddressList.md) | `__property TIdEmailAddressList * CCList;` |
 | `ContentType: string` | `string` | `__property UnicodeString ContentType;` |
 | `ContentTransferEncoding: string` | `string` | `__property UnicodeString ContentTransferEncoding;` |
 | `ContentDisposition: string` | `string` | `__property UnicodeString ContentDisposition;` |
 | `Date: TDateTime` | `TDateTime` | `__property System::TDateTime Date;` |
 | `Encoding: TIdMessageEncoding` | [TIdMessageEncoding](../types/TIdMessageEncoding.md) | `__property TIdMessageEncoding * Encoding;` |
 | `ExtraHeaders: TIdHeaderList` | [TIdHeaderList](../types/TIdHeaderList.md) | `__property TIdHeaderList * ExtraHeaders;` |
-| `FromList: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEmailAddressList.md) | `__property TIdEmailAddressList * FromList;` |
-| `From: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEmailAddressItem.md) | `__property TIdEmailAddressItem * From;` |
+| `FromList: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEMailAddressList.md) | `__property TIdEmailAddressList * FromList;` |
+| `From: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEMailAddressItem.md) | `__property TIdEmailAddressItem * From;` |
 | `NewsGroups: TStrings` | `TStrings` | `__property TStrings * NewsGroups;` |
 | `NoEncode: Boolean` | `Boolean` | `__property bool NoEncode;` |
 | `NoDecode: Boolean` | `Boolean` | `__property bool NoDecode;` |
 | `Organization: string` | `string` | `__property UnicodeString Organization;` |
 | `Priority: TIdMessagePriority` | [TIdMessagePriority](../types/TIdMessagePriority.md) | `__property TIdMessagePriority * Priority;` |
-| `ReceiptRecipient: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEmailAddressItem.md) | `__property TIdEmailAddressItem * ReceiptRecipient;` |
-| `Recipients: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEmailAddressList.md) | `__property TIdEmailAddressList * Recipients;` |
+| `ReceiptRecipient: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEMailAddressItem.md) | `__property TIdEmailAddressItem * ReceiptRecipient;` |
+| `Recipients: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEMailAddressList.md) | `__property TIdEmailAddressList * Recipients;` |
 | `References: string` | `string` | `__property UnicodeString References;` |
 | `InReplyTo: String` | `String` | `__property UnicodeString InReplyTo;` |
-| `ReplyTo: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEmailAddressList.md) | `__property TIdEmailAddressList * ReplyTo;` |
+| `ReplyTo: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEMailAddressList.md) | `__property TIdEmailAddressList * ReplyTo;` |
 | `Subject: string` | `string` | `__property UnicodeString Subject;` |
-| `Sender: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEmailAddressItem.md) | `__property TIdEmailAddressItem * Sender;` |
+| `Sender: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEMailAddressItem.md) | `__property TIdEmailAddressItem * Sender;` |
 | `UseNowForDate: Boolean` | `Boolean` | `__property bool UseNowForDate;` |
 | `LastGeneratedHeaders: TIdHeaderList (read-only)` | [TIdHeaderList](../types/TIdHeaderList.md) | `__property TIdHeaderList * LastGeneratedHeaders /* read-only */;` |
 | `ConvertPreamble: Boolean` | `Boolean` | `__property bool ConvertPreamble;` |

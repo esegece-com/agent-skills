@@ -1,54 +1,17 @@
 # TIdWhois - Example
 
-Full source of `fWhoisClient.pas` from the **WhoisClient** demo, which uses `TIdWhois`.
+Extracted from `fWhoisClient.pas` in the **WhoisClient** demo: the interface `uses` clause, the `TIdWhois` instance declarations and the routines that use them.
 
 API reference: [TIdWhois](../reference/api/TIdWhois.md)
 Source demo: `WhoisClient` (file `fWhoisClient.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy Whois Client Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fWhoisClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls,
   IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient, IdWhois;
 
-type
-  TfrmWhoisClient = class(TForm)
-    lblServer: TLabel;
-    lblPort: TLabel;
-    lblDomain: TLabel;
-    txtServer: TEdit;
-    txtPort: TEdit;
-    txtDomain: TEdit;
-    btnLookup: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnLookupClick(Sender: TObject);
-  private
     Whois: TIdWhois;
-    procedure DoLog(const aMessage: string);
-  public
-  end;
-
-var
-  frmWhoisClient: TfrmWhoisClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmWhoisClient.FormCreate(Sender: TObject);
 begin
@@ -75,11 +38,5 @@ begin
   end;
 end;
 
-procedure TfrmWhoisClient.DoLog(const aMessage: string);
-begin
-  memoLog.Lines.Add(aMessage);
-end;
-
-end.
 ```
 

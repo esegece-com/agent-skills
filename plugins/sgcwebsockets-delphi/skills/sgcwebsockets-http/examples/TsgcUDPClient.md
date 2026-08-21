@@ -1,15 +1,11 @@
 # TsgcUDPClient - Example
 
-Full source of `FUDP_Client.pas` from the **35.P2P/01.UDP_Server_Client** demo, which uses `TsgcUDPClient`.
+Extracted from `FUDP_Client.pas` in the **35.P2P/01.UDP_Server_Client** demo: the interface `uses` clause, the `TsgcUDPClient` instance declarations and the routines that use them.
 
-API reference: [TsgcUDPClient](../reference/api/TsgcUDPClient.md)
+API reference: [TsgcUDPClient](../reference/api/TsgcUDPCLient.md)
 Source demo: `35.P2P/01.UDP_Server_Client` (file `FUDP_Client.pas`)
 
 ```pascal
-unit FUDP_Client;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ComCtrls, StdCtrls, ExtCtrls, DateUtils, sgcHTTP_Classes,
@@ -18,46 +14,7 @@ uses
   sgcWebSocket_Client, sgcWebSocket, sgcHTTP_JWT_Types, sgcUDP_Classes,
   sgcUDP_Client, sgcP2P;
 
-type
-  TFRMUDP_Client = class(TForm)
-    Button1: TButton;
-    pnlTop: TPanel;
-    btnSendMessage: TButton;
-    memoLog: TMemo;
-    txtMessage: TEdit;
     client: TsgcUDPCLient;
-    Label2: TLabel;
-    txtHost: TEdit;
-    Default: TLabel;
-    txtPort: TEdit;
-    Label4: TLabel;
-    txtCertFile: TEdit;
-    Label5: TLabel;
-    txtKeyFile: TEdit;
-    txtRootCertFile: TEdit;
-    Label6: TLabel;
-    chkDTLS: TCheckBox;
-    procedure btnSendMessageClick(Sender: TObject);
-    procedure WSClientMessage(Connection: TsgcWSConnection; const Text: string);
-    procedure clientUDPException(Sender: TObject; Socket: TsgcUDPSocket; E:
-        Exception);
-    procedure clientUDPRead(Sender: TObject; Socket: TsgcUDPSocket; Bytes:
-        TsgcBytes);
-  private
-    procedure DoLog(const aText: string);
-  public
-    { Public declarations }
-  end;
-
-var
-  FRMUDP_Client: TFRMUDP_Client;
-
-implementation
-
-{$R *.dfm}
-
-uses
-  sgcBase_Helpers;
 
 procedure TFRMUDP_Client.btnSendMessageClick(Sender: TObject);
 begin
@@ -75,11 +32,6 @@ begin
 
     txtMessage.Text := '';
   end;
-end;
-
-procedure TFRMUDP_Client.DoLog(const aText: string);
-begin
-  memoLog.Lines.Add(aText);
 end;
 
 procedure TFRMUDP_Client.clientUDPException(Sender: TObject; Socket:
@@ -102,13 +54,5 @@ begin
   End;
 end;
 
-procedure TFRMUDP_Client.WSClientMessage(Connection: TsgcWSConnection;
-  const Text: string);
-begin
-  DoLog(Text);
-  Connection.Disconnect;
-end;
-
-end.
 ```
 

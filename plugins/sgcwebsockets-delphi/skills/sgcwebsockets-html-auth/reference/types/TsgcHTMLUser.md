@@ -13,7 +13,7 @@ unit: sgcHTML_Component_UserManagement
 | `Email: string` | `string` |
 | `AvatarURL: string` | `string` |
 | `Roles: string` | `string` |
-| `Status: TsgcHTMLUserStatus` | `TsgcHTMLUserStatus` |
+| `Status: TsgcHTMLUserStatus` | [TsgcHTMLUserStatus](./TsgcHTMLUserStatus.md) |
 | `LastLogin: string` | `string` |
 | `Enabled: Boolean` | `Boolean` |
 

@@ -1,4 +1,4 @@
-# TidNNTPOnCheckMsgId
+# TIdNNTPOnCheckMsgID
 
 kind: event handler type
 unit: IdNNTPServer

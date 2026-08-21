@@ -10,38 +10,38 @@ unit: IdMessage
 | `Flags: TIdMessageFlagsSet` | `TIdMessageFlagsSet` |
 | `IsEncoded: Boolean` | `Boolean` |
 | `MsgId: string` | `string` |
-| `Headers: TIdHeaderList` | `TIdHeaderList` |
-| `MessageParts: TIdMessageParts (read-only)` | `TIdMessageParts` |
-| `MIMEBoundary: TIdMIMEBoundary (read-only)` | `TIdMIMEBoundary` |
+| `Headers: TIdHeaderList` | [TIdHeaderList](./TIdHeaderList.md) |
+| `MessageParts: TIdMessageParts (read-only)` | [TIdMessageParts](./TIdMessageParts.md) |
+| `MIMEBoundary: TIdMIMEBoundary (read-only)` | [TIdMIMEBoundary](./TIdMIMEBoundary.md) |
 | `UID: String` | `String` |
 | `IsMsgSinglePartMime: Boolean` | `Boolean` |
 | `AttachmentEncoding: string` | `string` |
 | `Body: TStrings` | `TStrings` |
-| `BccList: TIdEmailAddressList` | `TIdEmailAddressList` |
+| `BccList: TIdEmailAddressList` | [TIdEmailAddressList](./TIdEMailAddressList.md) |
 | `CharSet: string` | `string` |
-| `CCList: TIdEmailAddressList` | `TIdEmailAddressList` |
+| `CCList: TIdEmailAddressList` | [TIdEmailAddressList](./TIdEMailAddressList.md) |
 | `ContentType: string` | `string` |
 | `ContentTransferEncoding: string` | `string` |
 | `ContentDisposition: string` | `string` |
 | `Date: TDateTime` | `TDateTime` |
-| `Encoding: TIdMessageEncoding` | `TIdMessageEncoding` |
-| `ExtraHeaders: TIdHeaderList` | `TIdHeaderList` |
-| `FromList: TIdEmailAddressList` | `TIdEmailAddressList` |
-| `From: TIdEmailAddressItem` | `TIdEmailAddressItem` |
+| `Encoding: TIdMessageEncoding` | [TIdMessageEncoding](./TIdMessageEncoding.md) |
+| `ExtraHeaders: TIdHeaderList` | [TIdHeaderList](./TIdHeaderList.md) |
+| `FromList: TIdEmailAddressList` | [TIdEmailAddressList](./TIdEMailAddressList.md) |
+| `From: TIdEmailAddressItem` | [TIdEmailAddressItem](./TIdEMailAddressItem.md) |
 | `NewsGroups: TStrings` | `TStrings` |
 | `NoEncode: Boolean` | `Boolean` |
 | `NoDecode: Boolean` | `Boolean` |
 | `Organization: string` | `string` |
-| `Priority: TIdMessagePriority` | `TIdMessagePriority` |
-| `ReceiptRecipient: TIdEmailAddressItem` | `TIdEmailAddressItem` |
-| `Recipients: TIdEmailAddressList` | `TIdEmailAddressList` |
+| `Priority: TIdMessagePriority` | [TIdMessagePriority](./TIdMessagePriority.md) |
+| `ReceiptRecipient: TIdEmailAddressItem` | [TIdEmailAddressItem](./TIdEMailAddressItem.md) |
+| `Recipients: TIdEmailAddressList` | [TIdEmailAddressList](./TIdEMailAddressList.md) |
 | `References: string` | `string` |
 | `InReplyTo: String` | `String` |
-| `ReplyTo: TIdEmailAddressList` | `TIdEmailAddressList` |
+| `ReplyTo: TIdEmailAddressList` | [TIdEmailAddressList](./TIdEMailAddressList.md) |
 | `Subject: string` | `string` |
-| `Sender: TIdEmailAddressItem` | `TIdEmailAddressItem` |
+| `Sender: TIdEmailAddressItem` | [TIdEmailAddressItem](./TIdEMailAddressItem.md) |
 | `UseNowForDate: Boolean` | `Boolean` |
-| `LastGeneratedHeaders: TIdHeaderList (read-only)` | `TIdHeaderList` |
+| `LastGeneratedHeaders: TIdHeaderList (read-only)` | [TIdHeaderList](./TIdHeaderList.md) |
 | `ConvertPreamble: Boolean` | `Boolean` |
 | `ExceptionOnBlockedAttachments: Boolean` | `Boolean` |
 | `AttachmentTempDirectory: string` | `string` |
@@ -51,8 +51,8 @@ unit: IdMessage
 
 | Delphi | Type |
 | --- | --- |
-| `OnInitializeISO: TIdInitializeIsoEvent` | `TIdInitializeIsoEvent` |
-| `OnCreateAttachment: TIdCreateAttachmentEvent` | `TIdCreateAttachmentEvent` |
+| `OnInitializeISO: TIdInitializeIsoEvent` | [TIdInitializeIsoEvent](./TIdInitializeIsoEvent.md) |
+| `OnCreateAttachment: TIdCreateAttachmentEvent` | [TIdCreateAttachmentEvent](./TIdCreateAttachmentEvent.md) |
 
 ## Methods
 

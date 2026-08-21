@@ -1,15 +1,11 @@
 # TsgcWinBioFacial - Example
 
-Full source of `FFacial.pas` from the **Facial** demo, which uses `TsgcWinBioFacial`.
+Extracted from `FFacial.pas` in the **Facial** demo: the interface `uses` clause, the `TsgcWinBioFacial` instance declarations and the routines that use them.
 
 API reference: [TsgcWinBioFacial](../reference/api/TsgcWinBioFacial.md)
 Source demo: `Facial` (file `FFacial.pas`)
 
 ```pascal
-unit FFacial;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ComCtrls, jpeg, ExtCtrls,
@@ -19,76 +15,7 @@ uses
   sgcBiometrics_Client, sgcBiometrics_WinBio_Client,
   sgcBiometrics_WinBio_Client_Facial, Vcl.Imaging.pngimage;
 
-type
-  TFRMFacial = class(TForm)
-    memoLog: TMemo;
-    pnlLog: TPanel;
     Facial: TsgcWinBioFacial;
-    Panel2: TPanel;
-    PageControl1: TPageControl;
-    pnlLeft: TPanel;
-    Image1: TImage;
-    Panel1: TPanel;
-    lblLog: TLabel;
-    Label6: TLabel;
-    tabStart: TTabSheet;
-    Label8: TLabel;
-    Label10: TLabel;
-    Label11: TLabel;
-    btnStartMonitorPresence: TButton;
-    btnStopMonitorPresence: TButton;
-    groupMonitorPresence: TGroupBox;
-    GroupBox1: TGroupBox;
-    Label1: TLabel;
-    btnFacialRecognize: TButton;
-    btnFacialIdentify: TButton;
-    Label2: TLabel;
-    procedure btnFacialIdentifyClick(Sender: TObject);
-    procedure btnFacialRecognizeClick(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
-    procedure btnStartMonitorPresenceClick(Sender: TObject);
-    procedure btnStopMonitorPresenceClick(Sender: TObject);
-    procedure FacialCancel(Sender: TObject; const aSession: Cardinal);
-    procedure FacialEnumBiometricUnit(Sender: TObject;
-      const aUnit: WINBIO_UNIT_SCHEMA; const aNum, aCount: Integer);
-    procedure FacialOpenSession(Sender: TObject; const aSession: Cardinal);
-    procedure FacialCloseSession(Sender: TObject; const aSession: Cardinal);
-    procedure FacialEnumEnrollments(Sender: TObject; const aIdentity:
-        WINBIO_IDENTITY; const aSubFactor: WINBIO_BIOMETRIC_SUBTYPE; const aNum,
-        aCount: Integer);
-    procedure FacialError(Sender: TObject; const aError: string; const aCode:
-        Integer);
-    procedure FacialPresenceArrive(Sender: TObject; const aUnitId: Integer; const
-        aPresence: WINBIO_PRESENCE);
-    procedure FacialPresenceDepart(Sender: TObject; const aUnitId: Integer; const
-        aPresence: WINBIO_PRESENCE);
-    procedure FacialPresenceRecognize(Sender: TObject; const aUnitId: Integer;
-        const aPresence: WINBIO_PRESENCE);
-    procedure FacialPresenceTrack(Sender: TObject; const aUnitId: Integer; const
-        aPresence: WINBIO_PRESENCE);
-    procedure FacialPresenceUnknown(Sender: TObject; const aUnitId: Integer);
-    procedure FacialPresenceUpdateAll(Sender: TObject; const aUnitId: Integer);
-    procedure StorageFileAddUnit(Sender: TObject;
-      const aDatabaseId: WINBIO_GUID; aUnitId: Integer);
-  private
-  protected
-    procedure DoLog(const aText: string);
-    procedure DoMessage(const aText: string; const aColor: TColor = clGreen);
-  end;
-
-var
-  FRMFacial: TFRMFacial;
-
-implementation
-
-uses
-  ShellAPI, INIFiles,
-  // sgc
-  sgcBiometrics_WinBio, sgcBiometrics_Types,
-  sgcBiometrics_Helpers;
-
-{$R *.dfm}
-
 
 procedure TFRMFacial.btnFacialIdentifyClick(Sender: TObject);
 begin
@@ -118,12 +45,6 @@ begin
   end;
 end;
 
-procedure TFRMFacial.FormCreate(Sender: TObject);
-begin
-  pageControl1.TabHeight := 1;
-  pageControl1.TabWidth := 1;
-end;
-
 procedure TFRMFacial.btnStartMonitorPresenceClick(Sender: TObject);
 begin
   btnStopMonitorPresence.Enabled := True;
@@ -147,26 +68,6 @@ begin
     Facial.StopMonitorPresence;
 end;
 
-procedure TFRMFacial.DoMessage(const aText: string; const aColor:
-    TColor = clGreen);
-begin
-  lblLog.Caption := aText;
-  lblLog.Font.Color := aColor;
-  Application.ProcessMessages;
-end;
-
-procedure TFRMFacial.DoLog(const aText: string);
-begin
-  memoLog.Lines.Add(aText);
-end;
-
-
-procedure TFRMFacial.StorageFileAddUnit(Sender: TObject; const aDatabaseId:
-    WINBIO_UUID; aUnitId: Integer);
-begin
-  DoLog('AddUnit: ' + aDatabaseId.Guid + ' ' + IntToStr(aUnitId));
-end;
-
 procedure TFRMFacial.FacialCancel(Sender: TObject; const
     aSession: Cardinal);
 begin
@@ -178,7 +79,6 @@ procedure TFRMFacial.FacialCloseSession(Sender: TObject; const
 begin
   DoLog('Session Closed');
 end;
-
 
 procedure TFRMFacial.FacialEnumBiometricUnit(Sender: TObject; const aUnit:
     WINBIO_UNIT_SCHEMA; const aNum: Integer; const aCount: Integer);
@@ -273,6 +173,5 @@ begin
   DoLog('Monitor Presence: UPDATE ALL');
 end;
 
-end.
 ```
 

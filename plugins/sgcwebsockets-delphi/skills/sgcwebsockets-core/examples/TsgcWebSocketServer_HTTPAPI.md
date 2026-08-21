@@ -1,15 +1,11 @@
 # TsgcWebSocketServer_HTTPAPI - Example
 
-Full source of `uServerChat.pas` from the **03.WebSocket_High_Performance_Server/01.HTTP_SYS_WebSocket_Server** demo, which uses `TsgcWebSocketServer_HTTPAPI`.
+Extracted from `uServerChat.pas` in the **03.WebSocket_High_Performance_Server/01.HTTP_SYS_WebSocket_Server** demo: the interface `uses` clause, the `TsgcWebSocketServer_HTTPAPI` instance declarations and the routines that use them.
 
 API reference: [TsgcWebSocketServer_HTTPAPI](../reference/api/TsgcWebSocketServer_HTTPAPI.md)
 Source demo: `03.WebSocket_High_Performance_Server/01.HTTP_SYS_WebSocket_Server` (file `uServerChat.pas`)
 
 ```pascal
-unit uServerChat;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, sgcWebSocket_Classes, sgcWebSocket, sgcWebSocket_Const,
@@ -18,83 +14,7 @@ uses
   sgcHTTP_Classes, sgcHTTP_OAuth_Server, sgcHTTP_OAuth2_Server, sgcHTTP,
   sgcWebSocket_Classes_HTTPAPI, sgcWebSocket_HTTPAPI, sgcSocket_Classes;
 
-type
-  TfrmHTTPAPIServerChat = class(TForm)
-    pnlServer: TPanel;
-    btnStop: TButton;
-    btnStart: TButton;
-    memoLog: TMemo;
-    pnlServerActive: TPanel;
-    pnlServerOptions: TPanel;
-    Label1: TLabel;
-    txtHost: TEdit;
-    Label2: TLabel;
-    txtDefaultPort: TEdit;
-    Label3: TLabel;
-    Default: TLabel;
-    chkAuthentication: TCheckBox;
-    txtAuthUser: TEdit;
-    txtAuthPassword: TEdit;
-    Label6: TLabel;
     WSServer: TsgcWebSocketServer_HTTPAPI;
-    chkSSL: TCheckBox;
-    txtHash: TEdit;
-    procedure FormCreate(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure chkAuthenticationClick(Sender: TObject);
-    procedure OAuth2OAuth2Authentication(Connection: TsgcWSConnection;
-      OAuth2: TsgcHTTPOAuth2Request; aUser, aPassword: string;
-      var Authenticated: Boolean);
-    procedure OAuth2OAuth2BeforeRequest(Sender: TObject;
-      aConnection: TsgcWSConnection; aHeaders: TStringList;
-      var Cancel: Boolean);
-    procedure WSServerAuthentication(Connection: TsgcWSConnection;
-      aUser, aPassword: string; var Authenticated: Boolean);
-    procedure WSServerConnect(Connection: TsgcWSConnection);
-    procedure WSServerError(Connection: TsgcWSConnection; const Error: string);
-    procedure WSServerMessage(Connection: TsgcWSConnection; const Text: string);
-    procedure WSServerDisconnect(Connection: TsgcWSConnection; Code: Integer);
-    procedure WSServerHTTPRequest(aConnection: TsgcWSConnection_HTTPAPI; const
-        aRequestInfo: THttpServerRequest; var aResponseInfo: THttpServerResponse);
-    procedure WSServerStartup(Sender: TObject);
-  private
-    procedure DoConnect;
-  end;
-
-var
-  frmHTTPAPIServerChat: TfrmHTTPAPIServerChat;
-
-implementation
-
-uses
-  Registry;
-
-{$R *.dfm}
-
-function sgcIsAdmin: Boolean;
-var
-  oRegistry: TRegistry;
-begin
-  oRegistry := TRegistry.Create(KEY_READ);
-  Try
-    oRegistry.RootKey := HKEY_LOCAL_MACHINE;
-    oRegistry.Access := KEY_WRITE;
-    result := oRegistry.OpenKey('Software\eSeGeCe\sgcWebsockets\', True);
-    oRegistry.CloseKey;
-  Finally
-    oRegistry.Free;
-  End;
-end;
-
-procedure TfrmHTTPAPIServerChat.FormCreate(Sender: TObject);
-begin
-  if not sgcIsAdmin then
-    raise Exception.Create
-      ('Your application does NOT have Administrator level privileges!');
-
-  btnStart.Click;
-end;
 
 procedure TfrmHTTPAPIServerChat.btnStartClick(Sender: TObject);
 begin
@@ -130,31 +50,6 @@ end;
 procedure TfrmHTTPAPIServerChat.chkAuthenticationClick(Sender: TObject);
 begin
   WSServer.Authentication.Enabled := chkAuthentication.Checked;
-end;
-
-procedure TfrmHTTPAPIServerChat.DoConnect;
-begin
-  memoLog.Lines.Add('#Server Started: ' + txtHost.Text + ':' +
-    txtDefaultPort.Text);
-  if chkAuthentication.Checked then
-    memoLog.Lines.Add('#Authentication Enabled');
-  if chkSSL.Checked then
-    memoLog.Lines.Add('#SSL Enabled');
-  pnlServerOptions.Enabled := False;
-end;
-
-procedure TfrmHTTPAPIServerChat.OAuth2OAuth2Authentication
-  (Connection: TsgcWSConnection; OAuth2: TsgcHTTPOAuth2Request;
-  aUser, aPassword: string; var Authenticated: Boolean);
-begin
-  if ((aUser = txtAuthUser.Text) and (aPassword = txtAuthPassword.Text)) then
-    Authenticated := True;
-end;
-
-procedure TfrmHTTPAPIServerChat.OAuth2OAuth2BeforeRequest(Sender: TObject;
-  aConnection: TsgcWSConnection; aHeaders: TStringList; var Cancel: Boolean);
-begin
-  ShowMessage(aHeaders.Text);
 end;
 
 procedure TfrmHTTPAPIServerChat.WSServerAuthentication
@@ -222,6 +117,5 @@ begin
   idsync.TIdNotify.NotifyMethod(DoConnect);
 end;
 
-end.
 ```
 

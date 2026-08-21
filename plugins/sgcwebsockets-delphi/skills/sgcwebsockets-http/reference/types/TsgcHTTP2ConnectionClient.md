@@ -38,15 +38,15 @@ unit: sgcHTTP2_Client
 
 | Delphi | Type |
 | --- | --- |
-| `OnCommand: TsgcHTTP2ClientCommandEvent` | `TsgcHTTP2ClientCommandEvent` |
-| `OnConnect: TsgcHTTP2ClientConnectEvent` | `TsgcHTTP2ClientConnectEvent` |
-| `OnGoAway: TsgcHTTP2ClientGoAwayEvent` | `TsgcHTTP2ClientGoAwayEvent` |
-| `OnRSTStream: TsgcHTTP2ClientRSTStreamEvent` | `TsgcHTTP2ClientRSTStreamEvent` |
-| `OnStreamResponse: TsgcHTTP2ClientStreamResponseEvent` | `TsgcHTTP2ClientStreamResponseEvent` |
-| `OnStreamResponseFragment: TsgcHTTP2ClientStreamResponseFragmentEvent` | `TsgcHTTP2ClientStreamResponseFragmentEvent` |
-| `OnPushPromise: TsgcHTTP2ClientPushPromiseEvent` | `TsgcHTTP2ClientPushPromiseEvent` |
-| `OnException: TsgcHTTP2ClientExceptionEvent` | `TsgcHTTP2ClientExceptionEvent` |
-| `OnBeforeRequest: TsgcHTTPClientBeforeRequestEvent` | `TsgcHTTPClientBeforeRequestEvent` |
+| `OnCommand: TsgcHTTP2ClientCommandEvent` | [TsgcHTTP2ClientCommandEvent](./TsgcHTTP2ClientCommandEvent.md) |
+| `OnConnect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](./TsgcHTTP2ClientConnectEvent.md) |
+| `OnGoAway: TsgcHTTP2ClientGoAwayEvent` | [TsgcHTTP2ClientGoAwayEvent](./TsgcHTTP2ClientGoAwayEvent.md) |
+| `OnRSTStream: TsgcHTTP2ClientRSTStreamEvent` | [TsgcHTTP2ClientRSTStreamEvent](./TsgcHTTP2ClientRSTStreamEvent.md) |
+| `OnStreamResponse: TsgcHTTP2ClientStreamResponseEvent` | [TsgcHTTP2ClientStreamResponseEvent](./TsgcHTTP2ClientStreamResponseEvent.md) |
+| `OnStreamResponseFragment: TsgcHTTP2ClientStreamResponseFragmentEvent` | [TsgcHTTP2ClientStreamResponseFragmentEvent](./TsgcHTTP2ClientStreamResponseFragmentEvent.md) |
+| `OnPushPromise: TsgcHTTP2ClientPushPromiseEvent` | [TsgcHTTP2ClientPushPromiseEvent](./TsgcHTTP2ClientPushPromiseEvent.md) |
+| `OnException: TsgcHTTP2ClientExceptionEvent` | [TsgcHTTP2ClientExceptionEvent](./TsgcHTTP2ClientExceptionEvent.md) |
+| `OnBeforeRequest: TsgcHTTPClientBeforeRequestEvent` | [TsgcHTTPClientBeforeRequestEvent](./TsgcHTTPClientBeforeRequestEvent.md) |
 | `OnBinary: TsgcTCPBinaryEvent` | [TsgcTCPBinaryEvent](./TsgcTCPBinaryEvent.md) |
 | `OnBeforeDisconnect: TNotifyEvent` | `TNotifyEvent` |
 

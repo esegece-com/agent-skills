@@ -1,4 +1,4 @@
-# TWSQoS
+# TwsQoS
 
 kind: enum
 unit: sgcWebSocket_Types

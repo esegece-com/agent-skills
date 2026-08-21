@@ -1,24 +1,11 @@
 # TsgcHTTP3Server - Example
 
-Full source of `FHTTP3Server.pas` from the **22.QUIC_Protocol/04.HTTP3_Server** demo, which uses `TsgcHTTP3Server`.
+Extracted from `FHTTP3Server.pas` in the **22.QUIC_Protocol/04.HTTP3_Server** demo: the interface `uses` clause, the `TsgcHTTP3Server` instance declarations and the routines that use them.
 
 API reference: [TsgcHTTP3Server](../reference/api/TsgcHTTP3Server.md)
 Source demo: `22.QUIC_Protocol/04.HTTP3_Server` (file `FHTTP3Server.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcWebSocket component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit FHTTP3Server;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls,
@@ -26,48 +13,7 @@ uses
   sgcQUIC, sgcHTTP3_Classes, sgcHTTP3_Types,
   sgcQUIC_Server;
 
-type
-  TfrmHTTP3Server = class(TForm)
-    pnlTop: TPanel;
-    lblHost: TLabel;
-    edtHost: TEdit;
-    lblPort: TLabel;
-    edtPort: TEdit;
-    btnStart: TButton;
-    btnStop: TButton;
-    lblCert: TLabel;
-    edtCertFile: TEdit;
-    lblKey: TLabel;
-    edtKeyFile: TEdit;
-    lblStatus: TLabel;
-    lblConnCount: TLabel;
-    pnlBottom: TPanel;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-  private
     FServer: TsgcHTTP3Server;
-    procedure DoLog(const aMsg: string);
-    procedure OnH3Request(Sender: TObject;
-      const aConnection: TsgcQUICServerConnection;
-      const aRequest: TsgcHTTP3Request; const aResponse: TsgcHTTP3Response);
-    procedure OnH3Connect(Sender: TObject;
-      const aConnection: TsgcQUICServerConnection);
-    procedure OnH3Disconnect(Sender: TObject;
-      const aConnection: TsgcQUICServerConnection; aCode: Int64;
-      const aReason: string);
-    procedure OnStartup(Sender: TObject);
-    procedure OnShutdown(Sender: TObject);
-  end;
-
-var
-  frmHTTP3Server: TfrmHTTP3Server;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmHTTP3Server.FormCreate(Sender: TObject);
 begin
@@ -117,42 +63,6 @@ begin
   FServer.Stop;
 end;
 
-procedure TfrmHTTP3Server.OnH3Request(Sender: TObject;
-  const aConnection: TsgcQUICServerConnection; const aRequest: TsgcHTTP3Request;
-  const aResponse: TsgcHTTP3Response);
-var
-  vBody: string;
-begin
-  DoLog(CS_H3_METHODS[aRequest.Method] + ' ' + aRequest.Path + ' from ' +
-    aConnection.PeerIP);
-
-  // Simple handler: serve HTML for GET /
-  if aRequest.Method = h3meGet then
-  begin
-    vBody := '<!DOCTYPE html><html><head><title>sgcWebSockets HTTP/3 Server</title></head>'
-      + '<body><h1>Hello from HTTP/3!</h1>' +
-      '<p>Server: sgcWebSockets HTTP/3 Server</p>' + '<p>Path: ' + aRequest.Path
-      + '</p>' + '<p>Host: ' + aRequest.Host + '</p>' + '<p>User-Agent: ' +
-      aRequest.UserAgent + '</p>' + '</body></html>';
-    aResponse.StatusCode := 200;
-    aResponse.ContentType := 'text/html; charset=utf-8';
-    aResponse.Data := TEncoding.UTF8.GetBytes(vBody);
-  end
-  else if aRequest.Method = h3mePost then
-  begin
-    aResponse.StatusCode := 200;
-    aResponse.ContentType := 'application/json';
-    aResponse.Data := TEncoding.UTF8.GetBytes('{"status":"ok","received":' +
-      IntToStr(Length(aRequest.Data)) + '}');
-  end
-  else
-  begin
-    aResponse.StatusCode := 405;
-    aResponse.ContentType := 'text/plain';
-    aResponse.Data := TEncoding.UTF8.GetBytes('Method Not Allowed');
-  end;
-end;
-
 procedure TfrmHTTP3Server.OnH3Connect(Sender: TObject;
   const aConnection: TsgcQUICServerConnection);
 begin
@@ -170,23 +80,5 @@ begin
     IntToStr(FServer.ConnectionCount - 1);
 end;
 
-procedure TfrmHTTP3Server.OnStartup(Sender: TObject);
-begin
-  DoLog('Server started');
-  lblStatus.Caption := 'Status: Running';
-end;
-
-procedure TfrmHTTP3Server.OnShutdown(Sender: TObject);
-begin
-  DoLog('Server stopped');
-  lblStatus.Caption := 'Status: Stopped';
-end;
-
-procedure TfrmHTTP3Server.DoLog(const aMsg: string);
-begin
-  memoLog.Lines.Add(FormatDateTime('hh:nn:ss.zzz', Now) + ' ' + aMsg);
-end;
-
-end.
 ```
 

@@ -1,15 +1,11 @@
 # TsgcWSAPIServer_WebAuthn - Example
 
-Full source of `FWebAuthn_Server.pas` from the **20.HTTP_Protocol/12.WebAuthn** demo, which uses `TsgcWSAPIServer_WebAuthn`.
+Extracted from `FWebAuthn_Server.pas` in the **20.HTTP_Protocol/12.WebAuthn** demo: the interface `uses` clause, the `TsgcWSAPIServer_WebAuthn` instance declarations and the routines that use them.
 
 API reference: [TsgcWSAPIServer_WebAuthn](../reference/api/TsgcWSAPIServer_WebAuthn.md)
 Source demo: `20.HTTP_Protocol/12.WebAuthn` (file `FWebAuthn_Server.pas`)
 
 ```pascal
-unit FWebAuthn_Server;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, StrUtils,
@@ -19,112 +15,7 @@ uses
   sgcWebSocket_Server_API_WebAuthn, sgcWebSocket_Server_APIs,
   sgcWebAuthn_Classes, sgcWebAuthn_Types;
 
-type
-  TFRMWebAuthnServer = class(TForm)
-    btnStart: TButton;
-    btnStop: TButton;
-    Label1: TLabel;
-    Label2: TLabel;
-    txtHost: TEdit;
-    Label3: TLabel;
-    Default: TLabel;
-    txtDefaultPort: TEdit;
-    pnlLeft: TPanel;
-    pnlOptions: TPanel;
-    memoLog: TMemo;
-    Server: TsgcHTTPServer;
     WebAuthnServer: TsgcWSAPIServer_WebAuthn;
-    Label4: TLabel;
-    pnlBrowsers: TPanel;
-    btnChrome: TButton;
-    btnEdge: TButton;
-    btnFirefox: TButton;
-    btnSafari: TButton;
-    txtRelyingParty: TEdit;
-    pnlTop: TPanel;
-    procedure FormCreate(Sender: TObject);
-    procedure btnChromeClick(Sender: TObject);
-    procedure btnEdgeClick(Sender: TObject);
-    procedure btnFirefoxClick(Sender: TObject);
-    procedure btnSafariClick(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure serverShutdown(Sender: TObject);
-    procedure serverStartup(Sender: TObject);
-    procedure WebAuthnServerWebAuthnAuthenticationError(Sender: TObject;
-      const aRequest: TsgcWebAuthn_AuthenticationVerify_Request;
-      const aError: string);
-    procedure WebAuthnServerWebAuthnAuthenticationOptionsRequest
-      (Sender: TObject;
-      const aRequest: TsgcWebAuthn_AuthenticationOptions_Request;
-      var CredentialRecords: TsgcWebAuthn_CredentialRecords;
-      var Accept: Boolean);
-    procedure WebAuthnServerWebAuthnAuthenticationSuccessful(Sender: TObject;
-      const aRequest: TsgcWebAuthn_AuthenticationVerify_Request;
-      const aAuthentication: TsgcWebAuthn_Authentication; var Accept: Boolean);
-    procedure WebAuthnServerWebAuthnException(Sender: TObject; E: Exception;
-      var aResponseCode: Integer);
-    procedure WebAuthnServerWebAuthnHTTPRequest(Sender: TObject;
-      aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest;
-      var Accept: Boolean);
-    procedure WebAuthnServerWebAuthnHTTPResponse(Sender: TObject;
-      aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest;
-      const aResponse: TsgcHTTPResponse);
-    procedure WebAuthnServerWebAuthnRegistrationError(Sender: TObject;
-      const aRequest: TsgcWebAuthn_RegistrationVerify_Request;
-      const aRegistration: TsgcWebAuthn_Registration; const aError: string);
-    procedure WebAuthnServerWebAuthnRegistrationSuccessful(Sender: TObject;
-      const aRegistration: TsgcWebAuthn_Registration;
-      const aCredentialRecord: TsgcWebAuthn_CredentialRecord;
-      var Accept: Boolean);
-  private
-    procedure DoLog(const aText: String);
-    procedure DoOpenBrowser(const aBrowserName: string);
-  public
-    destructor Destroy; override;
-  end;
-
-var
-  FRMWebAuthnServer: TFRMWebAuthnServer;
-
-implementation
-
-uses
-  ShellAPI,
-  sgcBase_Helpers;
-
-{$R *.dfm}
-
-procedure TFRMWebAuthnServer.FormCreate(Sender: TObject);
-begin
-  btnStart.Click;
-end;
-
-destructor TFRMWebAuthnServer.Destroy;
-begin
-
-  inherited;
-end;
-
-procedure TFRMWebAuthnServer.btnChromeClick(Sender: TObject);
-begin
-  DoOpenBrowser('chrome');
-end;
-
-procedure TFRMWebAuthnServer.btnEdgeClick(Sender: TObject);
-begin
-  DoOpenBrowser('msedge');
-end;
-
-procedure TFRMWebAuthnServer.btnFirefoxClick(Sender: TObject);
-begin
-  DoOpenBrowser('firefox');
-end;
-
-procedure TFRMWebAuthnServer.btnSafariClick(Sender: TObject);
-begin
-  DoOpenBrowser('safari');
-end;
 
 procedure TFRMWebAuthnServer.btnStartClick(Sender: TObject);
 begin
@@ -154,20 +45,6 @@ begin
   Server.Active := True;
 end;
 
-procedure TFRMWebAuthnServer.btnStopClick(Sender: TObject);
-begin
-  Server.Active := False;
-end;
-
-procedure TFRMWebAuthnServer.DoLog(const aText: String);
-begin
-  TThread.Queue(nil, procedure
-    begin
-      if Assigned(memoLog) then
-        memoLog.Lines.Add(aText);
-    end);
-end;
-
 procedure TFRMWebAuthnServer.DoOpenBrowser(const aBrowserName: string);
 begin
 {$IFDEF UNICODE}
@@ -179,16 +56,6 @@ begin
     PAnsiChar('https://' + txtRelyingParty.text + ':' + txtDefaultPort.text +
     WebAuthnServer.EndpointsOptions.Test.Endpoint), '', 0);
 {$ENDIF}
-end;
-
-procedure TFRMWebAuthnServer.serverShutdown(Sender: TObject);
-begin
-  DoLog('#Server Stopped: ' + txtHost.text + ':' + txtDefaultPort.text);
-end;
-
-procedure TFRMWebAuthnServer.serverStartup(Sender: TObject);
-begin
-  DoLog('#Server Started: ' + txtHost.text + ':' + txtDefaultPort.text);
 end;
 
 procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnAuthenticationError
@@ -291,6 +158,5 @@ begin
   End;
 end;
 
-end.
 ```
 

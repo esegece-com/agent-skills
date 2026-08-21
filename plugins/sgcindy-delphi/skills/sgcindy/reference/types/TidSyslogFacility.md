@@ -1,4 +1,4 @@
-# TidSyslogFacility
+# TIdSyslogFacility
 
 kind: enum
 unit: IdSysLogMessage

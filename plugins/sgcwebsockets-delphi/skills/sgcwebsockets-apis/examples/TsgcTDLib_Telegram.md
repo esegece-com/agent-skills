@@ -1,165 +1,17 @@
 # TsgcTDLib_Telegram - Example
 
-Full source of `FSGCTelegram.pas` from the **50.Other/01.Telegram_Client** demo, which uses `TsgcTDLib_Telegram`.
+Extracted from `FSGCTelegram.pas` in the **50.Other/01.Telegram_Client** demo: the interface `uses` clause, the `TsgcTDLib_Telegram` instance declarations and the routines that use them.
 
 API reference: [TsgcTDLib_Telegram](../reference/api/TsgcTDLib_Telegram.md)
 Source demo: `50.Other/01.Telegram_Client` (file `FSGCTelegram.pas`)
 
 ```pascal
-unit FSGCTelegram;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, sgcBase_Classes, sgcLib_Telegram_Client,
   ExtCtrls, ComCtrls, Menus, sgcLibs;
 
-type
-  TFRMSGCTelegram = class(TForm)
-    pnlConfiguration: TPanel;
     sgcTelegram: TsgcTDLib_Telegram;
-    txtApiHash: TEdit;
-    txtApiId: TEdit;
-    txtPhoneNumber: TEdit;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label3: TLabel;
-    btnStart: TButton;
-    btnStop: TButton;
-    pnlMessage: TPanel;
-    txtMessage: TEdit;
-    btnSendMessage: TButton;
-    pnlBody: TPanel;
-    PageControl1: TPageControl;
-    tabMessages: TTabSheet;
-    tabLog: TTabSheet;
-    memoLog: TMemo;
-    memoMessages: TMemo;
-    StatusBar1: TStatusBar;
-    listChats: TListBox;
-    MainMenu1: TMainMenu;
-    Menu: TMenuItem;
-    Logout1: TMenuItem;
-    Exit1: TMenuItem;
-    BasicGroups1: TMenuItem;
-    BasicGroupsCreate1: TMenuItem;
-    SuperGroups1: TMenuItem;
-    SuperGroupsCreate1: TMenuItem;
-    SuperGroupDelete1: TMenuItem;
-    Chats1: TMenuItem;
-    GetChats1: TMenuItem;
-    AddChatMember1: TMenuItem;
-    JoinChatByInviteLink1: TMenuItem;
-    Members1: TMenuItem;
-    N1: TMenuItem;
-    N3: TMenuItem;
-    N4: TMenuItem;
-    SecretChat1: TMenuItem;
-    SecretChatCreate1: TMenuItem;
-    PrivateChat1: TMenuItem;
-    PrivateChatCreate1: TMenuItem;
-    btnSendFile: TButton;
-    Label4: TLabel;
-    txtBotToken: TEdit;
-    chkLoginBot: TCheckBox;
-    Proxy1: TMenuItem;
-    Add4: TMenuItem;
-    HTTP1: TMenuItem;
-    MTProto1: TMenuItem;
-    Socks51: TMenuItem;
-    Remove1: TMenuItem;
-    Enable1: TMenuItem;
-    Disable1: TMenuItem;
-    GetProxies1: TMenuItem;
-    N5: TMenuItem;
-    N2: TMenuItem;
-    GetChat1: TMenuItem;
-    GetMembers1: TMenuItem;
-    procedure FormDestroy(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
-    procedure AddChatMember1Click(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure btnSendMessageClick(Sender: TObject);
-    procedure BasicGroupsCreate1Click(Sender: TObject);
-    procedure btnSendFileClick(Sender: TObject);
-    procedure chkLoginBotClick(Sender: TObject);
-    procedure Disable1Click(Sender: TObject);
-    procedure Enable1Click(Sender: TObject);
-    procedure Exit1Click(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
-    procedure GetChat1Click(Sender: TObject);
-    procedure GetChats1Click(Sender: TObject);
-    procedure GetMembers1Click(Sender: TObject);
-    procedure GetProxies1Click(Sender: TObject);
-    procedure HTTP1Click(Sender: TObject);
-    procedure JoinChatByInviteLink1Click(Sender: TObject);
-    procedure listChatsClick(Sender: TObject);
-    procedure Logout1Click(Sender: TObject);
-    procedure MTProto1Click(Sender: TObject);
-    procedure PrivateChatCreate1Click(Sender: TObject);
-    procedure Remove1Click(Sender: TObject);
-    procedure SecretChatCreate1Click(Sender: TObject);
-    procedure sgcTelegramBeforeReadEvent(Sender: TObject; const Text: string;
-      var Handled: Boolean);
-    procedure sgcTelegramConnectionStatus(Sender: TObject;
-      const Status: string);
-    procedure sgcTelegramAuthenticationCode(Sender: TObject; var Code: string);
-    procedure sgcTelegramAuthenticationPassword(Sender: TObject;
-      var Password: string);
-    procedure sgcTelegramAuthorizationStatus(Sender: TObject;
-      const Status: string);
-    procedure sgcTelegramException(Sender: TObject; E: Exception);
-    procedure sgcTelegramMessageDocument(Sender: TObject;
-      MessageDocument: TsgcTelegramMessageDocument);
-    procedure sgcTelegramMessagePhoto(Sender: TObject;
-      MessagePhoto: TsgcTelegramMessagePhoto);
-    procedure sgcTelegramMessageText(Sender: TObject;
-      MessageText: TsgcTelegramMessageText);
-    procedure sgcTelegramMessageVideo(Sender: TObject;
-      MessageVideo: TsgcTelegramMessageVideo);
-    procedure sgcTelegramNewChat(Sender: TObject; Chat: TsgcTelegramChat);
-    procedure Socks51Click(Sender: TObject);
-    procedure SuperGroupDelete1Click(Sender: TObject);
-    procedure SuperGroupsCreate1Click(Sender: TObject);
-    procedure txtMessageKeyPress(Sender: TObject; var Key: Char);
-  private
-    procedure DoLog(const aText: String);
-    procedure DoStatus(const aStatus: String);
-    procedure DoLogMessage(aChatId, aSenderUserId, aMessage: string);
-  private
-    FChatId: string;
-    FChats: TStringList;
-    function GetChats: TStringList;
-    property Chats: TStringList read GetChats write FChats;
-    function GetChatId: string;
-  private
-    procedure DoReadSettings;
-    procedure DoSaveSettings;
-  public
-    { Public declarations }
-  end;
-
-var
-  FRMSGCTelegram: TFRMSGCTelegram;
-
-implementation
-
-{$R *.dfm}
-
-uses
-  INIFiles;
-
-procedure TFRMSGCTelegram.FormDestroy(Sender: TObject);
-begin
-  FreeAndNil(FChats);
-end;
-
-procedure TFRMSGCTelegram.FormCreate(Sender: TObject);
-begin
-  DoReadSettings;
-end;
 
 procedure TFRMSGCTelegram.AddChatMember1Click(Sender: TObject);
 begin
@@ -220,64 +72,9 @@ begin
   End;
 end;
 
-procedure TFRMSGCTelegram.chkLoginBotClick(Sender: TObject);
-begin
-  txtPhoneNumber.Enabled := not chkLoginBot.Checked;
-  txtBotToken.Enabled := chkLoginBot.Checked;
-end;
-
 procedure TFRMSGCTelegram.Disable1Click(Sender: TObject);
 begin
   sgcTelegram.DisableProxy;
-end;
-
-procedure TFRMSGCTelegram.DoLog(const aText: String);
-begin
-  memoLog.Lines.Add(aText);
-  StatusBar1.Panels[2].Text := aText;
-end;
-
-procedure TFRMSGCTelegram.DoLogMessage(aChatId, aSenderUserId,
-  aMessage: string);
-begin
-  memoMessages.Lines.Add('Sender[' + aSenderUserId + '] ' + aMessage);
-end;
-
-procedure TFRMSGCTelegram.DoReadSettings;
-var
-  oINI: TINIFile;
-begin
-  oINI := TINIFile.Create(ChangeFileExt(Application.ExeName, '.ini'));
-  Try
-    txtApiId.Text := oINI.ReadString('TELEGRAM', 'ApiId', '');
-    txtApiHash.Text := oINI.ReadString('TELEGRAM', 'ApiHash', '');
-    txtPhoneNumber.Text := oINI.ReadString('TELEGRAM', 'PhoneNumber', '');
-    txtBotToken.Text := oINI.ReadString('TELEGRAM', 'BotToken', '');
-    chkLoginBot.Checked := oINI.ReadBool('TELEGRAM', 'LoginBot', False);
-  Finally
-    oINI.Free;
-  End;
-end;
-
-procedure TFRMSGCTelegram.DoSaveSettings;
-var
-  oINI: TINIFile;
-begin
-  oINI := TINIFile.Create(ChangeFileExt(Application.ExeName, '.ini'));
-  Try
-    oINI.WriteString('TELEGRAM', 'ApiId', txtApiId.Text);
-    oINI.WriteString('TELEGRAM', 'ApiHash', txtApiHash.Text);
-    oINI.WriteString('TELEGRAM', 'PhoneNumber', txtPhoneNumber.Text);
-    oINI.WriteString('TELEGRAM', 'BotToken', txtBotToken.Text);
-    oINI.WriteBool('TELEGRAM', 'LoginBot', chkLoginBot.Checked);
-  Finally
-    oINI.Free;
-  End;
-end;
-
-procedure TFRMSGCTelegram.DoStatus(const aStatus: String);
-begin
-  StatusBar1.Panels[0].Text := aStatus;
 end;
 
 procedure TFRMSGCTelegram.Enable1Click(Sender: TObject);
@@ -286,35 +83,11 @@ begin
     'Set Id Proxy to Enable', '')));
 end;
 
-procedure TFRMSGCTelegram.Exit1Click(Sender: TObject);
-begin
-  Close;
-end;
-
-procedure TFRMSGCTelegram.FormClose(Sender: TObject; var Action: TCloseAction);
-begin
-  DoSaveSettings;
-end;
-
 procedure TFRMSGCTelegram.GetChat1Click(Sender: TObject);
 begin
   listChats.Clear;
   Chats.Clear;
   sgcTelegram.GetChat(GetChatId);
-end;
-
-function TFRMSGCTelegram.GetChatId: string;
-begin
-  while FChatId = '' do
-    FChatId := InputBox('Set Chat Id', 'Chat Id', '0');
-  result := FChatId;
-end;
-
-function TFRMSGCTelegram.GetChats: TStringList;
-begin
-  if not Assigned(FChats) then
-    FChats := TStringList.Create;
-  result := FChats;
 end;
 
 procedure TFRMSGCTelegram.GetChats1Click(Sender: TObject);
@@ -347,18 +120,6 @@ procedure TFRMSGCTelegram.JoinChatByInviteLink1Click(Sender: TObject);
 begin
   sgcTelegram.JoinChatByInviteLink(InputBox('Join Chat By Invite Link',
     'Invite Link', ''));
-end;
-
-procedure TFRMSGCTelegram.listChatsClick(Sender: TObject);
-var
-  Selected: string;
-begin
-  Selected := listChats.Items[listChats.ItemIndex];
-  if Selected <> '' then
-  begin
-    FChatId := Chats.Values[Selected];
-    StatusBar1.Panels[1].Text := FChatId;
-  end;
 end;
 
 procedure TFRMSGCTelegram.Logout1Click(Sender: TObject);
@@ -490,12 +251,5 @@ begin
     'Title Group', 'Super Group Telegram'));
 end;
 
-procedure TFRMSGCTelegram.txtMessageKeyPress(Sender: TObject; var Key: Char);
-begin
-  if Key = Char(#$D) then
-    btnSendMessage.Click();
-end;
-
-end.
 ```
 

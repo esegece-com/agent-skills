@@ -1,0 +1,24 @@
+# TIdSASL
+
+kind: class
+unit: IdSASL
+
+## Properties
+
+| Delphi | Type |
+| --- | --- |
+| `SecurityLevel: UInt32 (read-only)` | `UInt32` |
+| `Version: string (read-only)` | `string` |
+
+## Methods
+
+```pascal
+function TryStartAuthenticate(const AHost, AProtocolName : string; var VInitialResponse: string): Boolean;
+function StartAuthenticate(const AChallenge, AHost, AProtocolName : string): string;
+function ContinueAuthenticate(const ALastResponse, AHost, AProtocolName : string): string;
+procedure FinishAuthenticate;
+function IsReadyToStart: Boolean;
+function IsAuthProtocolAvailable(AFeatStrings : TStrings) : Boolean;
+procedure RemoveFreeNotification(AComponent: TComponent);
+```
+

@@ -1,46 +1,18 @@
 # TIdHTTP - Example
 
-Full source of `FHttpClient.pas` from the **HttpClient** demo, which uses `TIdHTTP`.
+Extracted from `FHttpClient.pas` in the **HttpClient** demo: the interface `uses` clause, the `TIdHTTP` instance declarations and the routines that use them.
 
 API reference: [TIdHTTP](../reference/api/TIdHTTP.md)
 Source demo: `HttpClient` (file `FHttpClient.pas`)
 
 ```pascal
-unit FHttpClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient,
   IdHTTP, IdIOHandler, IdIOHandlerSocket, IdIOHandlerStack, IdSSL,
   IdSSLOpenSSL, IdSSLOpenSSLHeaders, StdCtrls;
 
-type
-  TFRMHttpClient = class(TForm)
     IdHTTP1: TIdHTTP;
-    btnGoTo: TButton;
-    txtURL: TEdit;
-    cboOpenSSLAPI: TComboBox;
-    Label1: TLabel;
-    memoLog: TMemo;
-    IdSSLIOHandlerSocketOpenSSL1: TIdSSLIOHandlerSocketOpenSSL;
-    procedure btnGoToClick(Sender: TObject);
-    procedure IdSSLIOHandlerSocketOpenSSL1StatusInfo(const AMsg: String);
-  private
-
-  public
-    { Public declarations }
-  end;
-
-var
-  FRMHttpClient: TFRMHttpClient;
-
-implementation
-
-
-
-{$R *.dfm}
 
 procedure TFRMHttpClient.btnGoToClick(Sender: TObject);
 var
@@ -73,13 +45,5 @@ begin
   End;
 end;
 
-procedure TFRMHttpClient.IdSSLIOHandlerSocketOpenSSL1StatusInfo(
-  const AMsg: String);
-begin
-  if Assigned(memoLog) then
-    memoLog.Lines.Add(AMsg);
-end;
-
-end.
 ```
 

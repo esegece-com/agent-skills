@@ -1,54 +1,17 @@
 # TIdIcmpClient - Example
 
-Full source of `fPingClient.pas` from the **PingClient** demo, which uses `TIdIcmpClient`.
+Extracted from `fPingClient.pas` in the **PingClient** demo: the interface `uses` clause, the `TIdIcmpClient` instance declarations and the routines that use them.
 
 API reference: [TIdIcmpClient](../reference/api/TIdIcmpClient.md)
 Source demo: `PingClient` (file `fPingClient.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy Ping Client Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fPingClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls,
   IdBaseComponent, IdComponent, IdRawBase, IdRawClient, IdIcmpClient;
 
-type
-  TfrmPingClient = class(TForm)
-    lblHost: TLabel;
-    lblCount: TLabel;
-    txtHost: TEdit;
-    txtCount: TEdit;
-    btnPing: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnPingClick(Sender: TObject);
-  private
     FIcmpClient: TIdIcmpClient;
-    procedure DoLog(const aMessage: String);
-    procedure OnIcmpReply(ASender: TComponent;
-      const AReplyStatus: TReplyStatus);
-  public
-  end;
-
-var
-  frmPingClient: TfrmPingClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmPingClient.FormCreate(Sender: TObject);
 begin
@@ -127,17 +90,5 @@ begin
   end;
 end;
 
-procedure TfrmPingClient.DoLog(const aMessage: String);
-begin
-  memoLog.Lines.Add(aMessage);
-end;
-
-procedure TfrmPingClient.OnIcmpReply(ASender: TComponent;
-  const AReplyStatus: TReplyStatus);
-begin
-  // Reply handled in btnPingClick
-end;
-
-end.
 ```
 

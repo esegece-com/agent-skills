@@ -1,15 +1,11 @@
 # TsgcICEClient - Example
 
-Full source of `fICE_Client.pas` from the **35.P2P/04.ICE** demo, which uses `TsgcICEClient`.
+Extracted from `fICE_Client.pas` in the **35.P2P/04.ICE** demo: the interface `uses` clause, the `TsgcICEClient` instance declarations and the routines that use them.
 
 API reference: [TsgcICEClient](../reference/api/TsgcICEClient.md)
 Source demo: `35.P2P/04.ICE` (file `fICE_Client.pas`)
 
 ```pascal
-unit fICE_Client;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, sgcSocket_Classes, sgcTCP_Classes, StrUtils,
@@ -18,44 +14,7 @@ uses
   sgcP2P, sgcBase_Classes, sgcP2P_ICE_Classes, sgcP2P_ICE_Client,
   sgcP2P_ICE_Types, sgcP2P_SDP;
 
-type
-  TFRMICE_Client = class(TForm)
-    pnlTop: TPanel;
-    cboICEClient: TComboBox;
-    Label1: TLabel;
-    btnGatherCandidates: TButton;
-    memoLog: TMemo;
     ice_client: TsgcICEClient;
-    turn_client: TsgcTURNClient;
-    ws_client: TsgcWebSocketClient;
-    txtHost: TEdit;
-    txtPort: TEdit;
-    Label2: TLabel;
-    procedure btnGatherCandidatesClick(Sender: TObject);
-    procedure ice_clientICECandidate(Sender: TObject; const aCandidate:
-        TsgcICE_Candidate);
-    procedure ice_clientICECandidateError(Sender: TObject; const aError:
-        TsgcICE_Candidate_Error);
-    procedure ice_clientICECandidatePairFailed(Sender: TObject; const
-        aCandidatePair: TsgcICE_CandidatePair; const aReason: string);
-    procedure ice_clientICECandidatePairNominated(Sender: TObject; const
-        aCandidatePair: TsgcICE_CandidatePair);
-    procedure ice_clientICEException(Sender: TObject; E: Exception);
-    procedure ice_clientICEReceiveBindingRequest(Sender: TObject; const aBinding:
-        TsgcICE_Binding; const aMessage: TsgcSTUN_Message; var Accept: Boolean);
-    procedure ws_clientConnect(Connection: TsgcWSConnection);
-    procedure ws_clientMessage(Connection: TsgcWSConnection; const Text: string);
-  private
-  public
-    procedure DoLog(const aText: string);
-  end;
-
-var
-  FRMICE_Client: TFRMICE_Client;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFRMICE_Client.btnGatherCandidatesClick(Sender: TObject);
 begin
@@ -74,12 +33,6 @@ begin
   end
   else
     raise Exception.Create('Can not connect to websocket server!!!');
-end;
-
-procedure TFRMICE_Client.DoLog(const aText: string);
-begin
-  if Assigned(memoLog) then
-    memoLog.Lines.Add(aText);
 end;
 
 procedure TFRMICE_Client.ice_clientICECandidate(Sender: TObject; const
@@ -164,6 +117,5 @@ begin
   end;
 end;
 
-end.
 ```
 

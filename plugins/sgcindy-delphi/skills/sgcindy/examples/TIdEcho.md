@@ -1,54 +1,17 @@
 # TIdEcho - Example
 
-Full source of `fEchoClient.pas` from the **EchoClient** demo, which uses `TIdEcho`.
+Extracted from `fEchoClient.pas` in the **EchoClient** demo: the interface `uses` clause, the `TIdEcho` instance declarations and the routines that use them.
 
 API reference: [TIdEcho](../reference/api/TIdEcho.md)
 Source demo: `EchoClient` (file `fEchoClient.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy Echo Client Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fEchoClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls,
   IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient, IdEcho;
 
-type
-  TfrmEchoClient = class(TForm)
-    lblHost: TLabel;
-    txtHost: TEdit;
-    lblPort: TLabel;
-    txtPort: TEdit;
-    lblMessage: TLabel;
-    txtMessage: TEdit;
-    btnEcho: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnEchoClick(Sender: TObject);
-  private
     fEchoClient: TIdEcho;
-    procedure DoLog(const aText: string);
-  public
-  end;
-
-var
-  frmEchoClient: TfrmEchoClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmEchoClient.FormCreate(Sender: TObject);
 begin
@@ -60,11 +23,6 @@ begin
   if fEchoClient.Connected then
     fEchoClient.Disconnect;
   FreeAndNil(fEchoClient);
-end;
-
-procedure TfrmEchoClient.DoLog(const aText: string);
-begin
-  memoLog.Lines.Add(aText);
 end;
 
 procedure TfrmEchoClient.btnEchoClick(Sender: TObject);
@@ -89,6 +47,5 @@ begin
   end;
 end;
 
-end.
 ```
 

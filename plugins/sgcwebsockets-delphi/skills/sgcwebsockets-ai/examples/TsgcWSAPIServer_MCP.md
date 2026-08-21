@@ -1,15 +1,11 @@
 # TsgcWSAPIServer_MCP - Example
 
-Full source of `FMCP_Server.pas` from the **15.AI/03.MCP/01.MCP_Server** demo, which uses `TsgcWSAPIServer_MCP`.
+Extracted from `FMCP_Server.pas` in the **15.AI/03.MCP/01.MCP_Server** demo: the interface `uses` clause, the `TsgcWSAPIServer_MCP` instance declarations and the routines that use them.
 
 API reference: [TsgcWSAPIServer_MCP](../reference/api/TsgcWSAPIServer_MCP.md)
 Source demo: `15.AI/03.MCP/01.MCP_Server` (file `FMCP_Server.pas`)
 
 ```pascal
-unit FMCP_Server;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, StrUtils, Math,
@@ -18,128 +14,7 @@ uses
   sgcAI_MCP_Classes, sgcAI_MCP_Types, sgcAI,
   uMCPServerLogic, sgcAI_MCP_Server;
 
-type
-  TFRMMCPServer = class(TForm)
-    btnStart: TButton;
-    btnStop: TButton;
-    Label1: TLabel;
-    Label2: TLabel;
-    txtHost: TEdit;
-    Label3: TLabel;
-    Default: TLabel;
-    txtDefaultPort: TEdit;
-    pnlLeft: TPanel;
-    pnlOptions: TPanel;
-    memoLog: TMemo;
-    Server: TsgcHTTPServer;
     MCPServer: TsgcWSAPIServer_MCP;
-    Label4: TLabel;
-    txtMCPEndpoint: TEdit;
-    pnlTop: TPanel;
-    Label5: TLabel;
-    chkAuthCustomHeader: TCheckBox;
-    txtCustomHeader: TEdit;
-    txtCustomHeaderValue: TEdit;
-    Label6: TLabel;
-    Label7: TLabel;
-    chkAuthApiKey: TCheckBox;
-    txtApiKeyValue: TEdit;
-    rgTransport: TRadioGroup;
-    procedure FormCreate(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure MCPServerMCPHTTPRequest(Sender: TObject;
-      const aRequest: TsgcHTTPRequest; const aResponse: TsgcHTTPResponse;
-      var Handled: Boolean);
-    procedure MCPServerMCPHTTPResponse(Sender: TObject;
-      const aRequest: TsgcHTTPRequest; const aResponse: TsgcHTTPResponse);
-    procedure MCPServerMCPRequestPrompt(Sender: TObject;
-      const aSession: TsgcAI_MCP_Session;
-      const aRequest: TsgcAI_MCP_Request_PromptsGet;
-      const aResponse: TsgcAI_MCP_Response_PromptsGet);
-    procedure MCPServerMCPRequestResource(Sender: TObject;
-      const aSession: TsgcAI_MCP_Session;
-      const aRequest: TsgcAI_MCP_Request_ResourcesRead;
-      const aResponse: TsgcAI_MCP_Response_ResourcesRead);
-    procedure MCPServerMCPRequestTool(Sender: TObject;
-      const aSession: TsgcAI_MCP_Session;
-      const aRequest: TsgcAI_MCP_Request_ToolsCall;
-      const aResponse: TsgcAI_MCP_Response_ToolsCall);
-    procedure MCPServerMCPSessionEnd(Sender: TObject;
-      const aSession: TsgcAI_MCP_Session);
-    procedure MCPServerMCPSessionNew(Sender: TObject;
-      const aSession: TsgcAI_MCP_Session);
-    procedure serverShutdown(Sender: TObject);
-    procedure serverStartup(Sender: TObject);
-  private
-    FLogic: TMCPServerLogic;
-    FStdioServer: TsgcAI_MCP_Server_Stdio;
-    FStdioThread: TsgcMCPStdioThread;
-    procedure DoLog(const aText: String);
-  public
-    destructor Destroy; override;
-    procedure DoConfigureServer;
-    procedure DoConfigureStdio;
-    procedure DoConfigureMCP;
-  end;
-
-var
-  FRMMCPServer: TFRMMCPServer;
-
-implementation
-
-uses
-  sgcBase_Helpers, sgcAI_MCP_Const;
-
-{$R *.dfm}
-
-procedure TFRMMCPServer.FormCreate(Sender: TObject);
-begin
-  FLogic := TMCPServerLogic.Create;
-  FLogic.OnLog := DoLog;
-  Randomize;
-  btnStart.Click;
-end;
-
-destructor TFRMMCPServer.Destroy;
-begin
-  if Assigned(FStdioThread) then
-  begin
-    FStdioThread.Terminate;
-    FStdioThread := nil;
-  end;
-  if Assigned(FStdioServer) then
-    FStdioServer.Free;
-  if Assigned(FLogic) then
-    FLogic.Free;
-  inherited;
-end;
-
-procedure TFRMMCPServer.btnStartClick(Sender: TObject);
-begin
-  DoConfigureMCP;
-  case rgTransport.ItemIndex of
-    1:
-      DoConfigureStdio; // stdio only
-    2:
-      begin
-        DoConfigureServer;
-        DoConfigureStdio;
-      end; // both
-  else
-    DoConfigureServer; // 0 = HTTP only (default)
-  end;
-end;
-
-procedure TFRMMCPServer.btnStopClick(Sender: TObject);
-begin
-  Server.Active := False;
-  if Assigned(FStdioThread) then
-  begin
-    FStdioThread.Terminate;
-    FStdioThread := nil;
-  end;
-end;
 
 procedure TFRMMCPServer.DoConfigureMCP;
 begin
@@ -196,12 +71,6 @@ begin
   Server.Active := True;
 end;
 
-procedure TFRMMCPServer.DoLog(const aText: String);
-begin
-  if Assigned(memoLog) then
-    memoLog.Lines.Add(aText);
-end;
-
 procedure TFRMMCPServer.MCPServerMCPHTTPRequest(Sender: TObject;
   const aRequest: TsgcHTTPRequest; const aResponse: TsgcHTTPResponse;
   var Handled: Boolean);
@@ -251,16 +120,5 @@ begin
   DoLog('#session_new: ' + aSession.Id);
 end;
 
-procedure TFRMMCPServer.serverShutdown(Sender: TObject);
-begin
-  DoLog('#Server Stopped: ' + txtHost.Text + ':' + txtDefaultPort.Text);
-end;
-
-procedure TFRMMCPServer.serverStartup(Sender: TObject);
-begin
-  DoLog('#Server Started: ' + txtHost.Text + ':' + txtDefaultPort.Text);
-end;
-
-end.
 ```
 

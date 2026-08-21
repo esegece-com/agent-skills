@@ -9,10 +9,10 @@ unit: sgcHTMLDesign_Classes
 | --- | --- |
 | `NodeID: string` | `string` |
 | `ParentID: string` | `string` |
-| `Kind: TsgcHTMLDesignNodeKind` | `TsgcHTMLDesignNodeKind` |
+| `Kind: TsgcHTMLDesignNodeKind` | [TsgcHTMLDesignNodeKind](./TsgcHTMLDesignNodeKind.md) |
 | `Component: TsgcHTMLComponent` | `TsgcHTMLComponent` |
 | `Slot: string` | `string` |
-| `ColumnWidth: TsgcHTMLColWidth` | `TsgcHTMLColWidth` |
+| `ColumnWidth: TsgcHTMLColWidth` | [TsgcHTMLColWidth](./TsgcHTMLColWidth.md) |
 | `ColumnOffset: Integer` | `Integer` |
 | `Order: Integer` | `Integer` |
 | `Visible: Boolean` | `Boolean` |

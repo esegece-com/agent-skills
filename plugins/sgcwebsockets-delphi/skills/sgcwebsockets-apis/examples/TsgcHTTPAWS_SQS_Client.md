@@ -1,128 +1,17 @@
 # TsgcHTTPAWS_SQS_Client - Example
 
-Full source of `FAmazonSQS.pas` from the **20.HTTP_Protocol/04.AWS/01.Amazon_SQS** demo, which uses `TsgcHTTPAWS_SQS_Client`.
+Extracted from `FAmazonSQS.pas` in the **20.HTTP_Protocol/04.AWS/01.Amazon_SQS** demo: the interface `uses` clause, the `TsgcHTTPAWS_SQS_Client` instance declarations and the routines that use them.
 
 API reference: [TsgcHTTPAWS_SQS_Client](../reference/api/TsgcHTTPAWS_SQS_Client.md)
 Source demo: `20.HTTP_Protocol/04.AWS/01.Amazon_SQS` (file `FAmazonSQS.pas`)
 
 ```pascal
-unit FAmazonSQS;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, sgcBase_Classes, sgcHTTP_Amazon_AWS, sgcHTTP_Amazon_SQS, sgcHTTP,
   StdCtrls, ExtCtrls;
 
-type
-  TFRMAmazonSQS = class(TForm)
-    pnlTop: TPanel;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label3: TLabel;
-    txtRegion: TEdit;
-    txtAccessKey: TEdit;
-    txtSecretKey: TEdit;
-    pnlSQS: TPanel;
-    btnCreateQueue: TButton;
-    btnDeleteQueue: TButton;
-    memoLog: TMemo;
     SQS: TsgcHTTPAWS_SQS_Client;
-    txtQueueName: TEdit;
-    Label4: TLabel;
-    btnGetQueueAttributes: TButton;
-    txtVisibilityTimeout: TEdit;
-    Label5: TLabel;
-    btnSetQueueAttributes: TButton;
-    btnListQueues: TButton;
-    Label6: TLabel;
-    txtMessageBody: TEdit;
-    btnSendMessage: TButton;
-    btnReceiveMessage: TButton;
-    txtReceiptHandle: TEdit;
-    Label7: TLabel;
-    btnDeleteMessage: TButton;
-    btnPurgueQueue: TButton;
-    procedure btnCreateQueueClick(Sender: TObject);
-    procedure btnDeleteMessageClick(Sender: TObject);
-    procedure btnDeleteQueueClick(Sender: TObject);
-    procedure btnGetQueueAttributesClick(Sender: TObject);
-    procedure btnListQueuesClick(Sender: TObject);
-    procedure btnPurgueQueueClick(Sender: TObject);
-    procedure btnReceiveMessageClick(Sender: TObject);
-    procedure btnSendMessageClick(Sender: TObject);
-    procedure btnSetQueueAttributesClick(Sender: TObject);
-    procedure SQSSQSError(Sender: TObject; const Error_Code, Error_Description,
-      RawError: string);
-  private
-    procedure DoLog(const aText: String);
-    procedure DoSQSConfig;
-  public
-    procedure ListQueues;
-  public
-    procedure CreateQueue;
-    procedure DeleteQueue;
-    procedure GetQueueAttributes;
-    procedure SetQueueAttributes;
-  public
-    procedure SendMessage;
-    procedure ReceiveMessage;
-    procedure DeleteMessage;
-    procedure PurgueQueue;
-  end;
-
-var
-  FRMAmazonSQS: TFRMAmazonSQS;
-
-implementation
-
-{$R *.dfm}
-
-procedure TFRMAmazonSQS.btnCreateQueueClick(Sender: TObject);
-begin
-  CreateQueue;
-end;
-
-procedure TFRMAmazonSQS.btnDeleteMessageClick(Sender: TObject);
-begin
-  DeleteMessage;
-end;
-
-procedure TFRMAmazonSQS.btnDeleteQueueClick(Sender: TObject);
-begin
-  DeleteQueue;
-end;
-
-procedure TFRMAmazonSQS.btnGetQueueAttributesClick(Sender: TObject);
-begin
-  GetQueueAttributes;
-end;
-
-procedure TFRMAmazonSQS.btnListQueuesClick(Sender: TObject);
-begin
-  ListQueues;
-end;
-
-procedure TFRMAmazonSQS.btnPurgueQueueClick(Sender: TObject);
-begin
-  PurgueQueue;
-end;
-
-procedure TFRMAmazonSQS.btnReceiveMessageClick(Sender: TObject);
-begin
-  ReceiveMessage;
-end;
-
-procedure TFRMAmazonSQS.btnSendMessageClick(Sender: TObject);
-begin
-  SendMessage;
-end;
-
-procedure TFRMAmazonSQS.btnSetQueueAttributesClick(Sender: TObject);
-begin
-  SetQueueAttributes;
-end;
 
 procedure TFRMAmazonSQS.CreateQueue;
 var
@@ -156,11 +45,6 @@ begin
     DoLog('#Delete Queue: ok')
   else
     DoLog('#Delete Queue: error');
-end;
-
-procedure TFRMAmazonSQS.DoLog(const aText: String);
-begin
-  memoLog.Lines.Add(aText);
 end;
 
 procedure TFRMAmazonSQS.DoSQSConfig;
@@ -277,6 +161,5 @@ begin
   DoLog('#Error: ' + Error_Code + ' ' + Error_Description);
 end;
 
-end.
 ```
 

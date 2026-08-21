@@ -1,24 +1,11 @@
 # TIdIMAP4 - Example
 
-Full source of `fIMAP4Client.pas` from the **IMAP4Client** demo, which uses `TIdIMAP4`.
+Extracted from `fIMAP4Client.pas` in the **IMAP4Client** demo: the interface `uses` clause, the `TIdIMAP4` instance declarations and the routines that use them.
 
 API reference: [TIdIMAP4](../reference/api/TIdIMAP4.md)
 Source demo: `IMAP4Client` (file `fIMAP4Client.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy IMAP4 Client Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fIMAP4Client;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls, IdIOHandler, IdIOHandlerSocket,
@@ -26,50 +13,7 @@ uses
   IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient,
   IdExplicitTLSClientServerBase, IdIMAP4, IdMessage;
 
-type
-  TfrmIMAP4Client = class(TForm)
-    lblHost: TLabel;
-    txtHost: TEdit;
-    lblPort: TLabel;
-    txtPort: TEdit;
-    lblUsername: TLabel;
-    txtUsername: TEdit;
-    lblPassword: TLabel;
-    txtPassword: TEdit;
-    lblOpenSSLAPI: TLabel;
-    cboOpenSSLAPI: TComboBox;
-    lblTLSVersion: TLabel;
-    cboTLSVersion: TComboBox;
-    btnConnect: TButton;
-    btnDisconnect: TButton;
-    lblMailbox: TLabel;
-    txtMailbox: TEdit;
-    btnSelectMailbox: TButton;
-    btnListMailboxes: TButton;
-    lblMsgNum: TLabel;
-    txtMsgNum: TEdit;
-    btnFetchMessage: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnDisconnectClick(Sender: TObject);
-    procedure btnListMailboxesClick(Sender: TObject);
-    procedure btnSelectMailboxClick(Sender: TObject);
-    procedure btnFetchMessageClick(Sender: TObject);
-  private
     FIMAP4: TIdIMAP4;
-    FSSLHandler: TIdSSLIOHandlerSocketOpenSSL;
-    procedure DoLog(const aMessage: string);
-  public
-  end;
-
-var
-  frmIMAP4Client: TfrmIMAP4Client;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmIMAP4Client.FormCreate(Sender: TObject);
 begin
@@ -84,14 +28,6 @@ begin
     FIMAP4.Disconnect;
   FreeAndNil(FIMAP4);
   FreeAndNil(FSSLHandler);
-end;
-
-procedure TfrmIMAP4Client.DoLog(const aMessage: string);
-begin
-  TThread.Queue(nil, procedure
-    begin
-      memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMessage);
-    end);
 end;
 
 procedure TfrmIMAP4Client.btnConnectClick(Sender: TObject);
@@ -203,6 +139,5 @@ begin
   end;
 end;
 
-end.
 ```
 

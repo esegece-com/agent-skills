@@ -18,7 +18,7 @@ Add `sgcQUIC` to your `uses` clause. Property and event types that link below ar
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `Proxy: TsgcUDPProxy_Options` | [TsgcUDPProxy_Options](../types/TsgcUDPProxy_Options.md) | `__property TsgcUDPProxy_Options * Proxy;` |
 | `LogFile: TsgcUDPLogFile` | [TsgcUDPLogFile](../types/TsgcUDPLogFile.md) | `__property TsgcUDPLogFile * LogFile;` |
-| `IPVersion: TIdIPVersion` | `TIdIPVersion` | `__property TIdIPVersion * IPVersion;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
 | `DTLS: Boolean` | `Boolean` | `__property bool DTLS;` |
 | `DTLSOptions: TsgcUDPDTLSClient_Options` | [TsgcUDPDTLSClient_Options](../types/TsgcUDPDTLSClient_Options.md) | `__property TsgcUDPDTLSClient_Options * DTLSOptions;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |

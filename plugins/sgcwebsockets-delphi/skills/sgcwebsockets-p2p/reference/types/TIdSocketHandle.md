@@ -19,10 +19,10 @@ unit: sgcIdSocketHandle
 | `ClientPortMin: TIdPort` | `TIdPort` |
 | `ClientPortMax: TIdPort` | `TIdPort` |
 | `IP: string` | `string` |
-| `IPVersion: TIdIPVersion` | `TIdIPVersion` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](./TIdIPVersion.md) |
 | `LingerState: Integer` | `Integer` |
 | `Port: TIdPort` | `TIdPort` |
-| `ReuseSocket: TIdReuseSocket` | `TIdReuseSocket` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](./TIdReuseSocket.md) |
 | `UseNagle: Boolean` | `Boolean` |
 
 ## Methods

@@ -1,15 +1,11 @@
 # TsgcSTUNClient - Example
 
-Full source of `FSTUNClient.pas` from the **35.P2P/02.STUN** demo, which uses `TsgcSTUNClient`.
+Extracted from `FSTUNClient.pas` in the **35.P2P/02.STUN** demo: the interface `uses` clause, the `TsgcSTUNClient` instance declarations and the routines that use them.
 
 API reference: [TsgcSTUNClient](../reference/api/TsgcSTUNClient.md)
 Source demo: `35.P2P/02.STUN` (file `FSTUNClient.pas`)
 
 ```pascal
-unit FSTUNClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls,
@@ -17,50 +13,7 @@ uses
   sgcBase_Classes, sgcP2P_STUN_Classes, sgcP2P_STUN_Client, sgcP2P,
   sgcP2P_STUN_Types, sgcSocket_Classes;
 
-type
-  TFRMSTUNClient = class(TForm)
     stun_client: TsgcSTUNClient;
-    pnlServerOptions: TPanel;
-    Label3: TLabel;
-    Label4: TLabel;
-    Label5: TLabel;
-    txtHost: TEdit;
-    txtPort: TEdit;
-    memoLog: TMemo;
-    cboTransport: TComboBox;
-    Label1: TLabel;
-    chkRetransmissions: TCheckBox;
-    Label2: TLabel;
-    txtRTO: TEdit;
-    txtMaxRetries: TEdit;
-    Label6: TLabel;
-    Label7: TLabel;
-    Label8: TLabel;
-    chkLongTermCredentials: TCheckBox;
-    txtUsername: TEdit;
-    Label9: TLabel;
-    txtPassword: TEdit;
-    Label10: TLabel;
-    pnlBottom: TPanel;
-    btnRequestBinding: TButton;
-    procedure btnRequestBindingClick(Sender: TObject);
-    procedure stun_clientSTUNException(Sender: TObject; E: Exception);
-    procedure stun_clientSTUNResponseError(Sender: TObject; const aSocket:
-        TsgcSocketConnection; const aMessage: TsgcSTUN_Message; const aError:
-        TsgcSTUN_ResponseError);
-    procedure stun_clientSTUNResponseSuccess(Sender: TObject; const aSocket:
-        TsgcSocketConnection; const aMessage: TsgcSTUN_Message; const aBinding:
-        TsgcSTUN_ResponseBinding);
-  private
-    procedure DoLog(const aText: String);
-  end;
-
-var
-  FRMSTUNClient: TFRMSTUNClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFRMSTUNClient.btnRequestBindingClick(Sender: TObject);
 begin
@@ -93,11 +46,6 @@ begin
   // send request binding
   stun_client.SendRequest;
   DoLog('*** ' + txtHost.Text + ':' + txtPort.Text + '***');
-end;
-
-procedure TFRMSTUNClient.DoLog(const aText: String);
-begin
-  memoLog.Lines.Add(aText);
 end;
 
 procedure TFRMSTUNClient.stun_clientSTUNException(Sender: TObject;
@@ -156,6 +104,5 @@ begin
   DoLog('');
 end;
 
-end.
 ```
 

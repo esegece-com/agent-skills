@@ -48,7 +48,7 @@ Add `IdNNTP` to your `uses` clause. Property and event types that link below are
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `OnNewsgroupList: TIdEvenTIdNewsgroupList` | [TIdEvenTIdNewsgroupList](../types/TIdEvenTIdNewsgroupList.md) | `__property TIdEvenTIdNewsgroupList * OnNewsgroupList;` |
-| `OnNewGroupsList: TIdEvenTIdNewsGroupList` | [TIdEvenTIdNewsGroupList](../types/TIdEvenTIdNewsGroupList.md) | `__property TIdEvenTIdNewsGroupList * OnNewGroupsList;` |
+| `OnNewGroupsList: TIdEvenTIdNewsGroupList` | [TIdEvenTIdNewsGroupList](../types/TIdEvenTIdNewsgroupList.md) | `__property TIdEvenTIdNewsGroupList * OnNewGroupsList;` |
 | `OnNewNewsList: TIdEventNewNewsList` | [TIdEventNewNewsList](../types/TIdEventNewNewsList.md) | `__property TIdEventNewNewsList * OnNewNewsList;` |
 | `OnXHDREntry: TIdEventXHDREntry` | [TIdEventXHDREntry](../types/TIdEventXHDREntry.md) | `__property TIdEventXHDREntry * OnXHDREntry;` |
 | `OnXOVER: TIdEventXOVER` | [TIdEventXOVER](../types/TIdEventXOVER.md) | `__property TIdEventXOVER * OnXOVER;` |

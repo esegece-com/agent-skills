@@ -1,17 +1,11 @@
 # TIdSMTP - Example
 
-Full source of `fSmtpClient.pas` from the **SmtpClient** demo, which uses `TIdSMTP`.
+Extracted from `fSmtpClient.pas` in the **SmtpClient** demo: the interface `uses` clause, the `TIdSMTP` instance declarations and the routines that use them.
 
 API reference: [TIdSMTP](../reference/api/TIdSMTP.md)
 Source demo: `SmtpClient` (file `fSmtpClient.pas`)
 
 ```pascal
-unit fsmtpClient;
-
-interface
-
-{.$DEFINE SGC_WEBSOCKETS}
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls, IdIOHandlerSocket,
@@ -25,82 +19,7 @@ uses
   sgcHTTP_OAuth2_Client, sgcHTTP, sgcHTTP_OAuth_Types
   {$ENDIF};
 
-type
-  TfrmsmtpClient = class(TForm)
-    openssl: TIdSSLIOHandlerSocketOpenSSL;
-    btnSendEmail: TButton;
-    txtHost: TEdit;
-    lblHost: TLabel;
-    lblPort: TLabel;
-    txtPort: TEdit;
-    memoLog: TMemo;
-    cboOpenSSLAPI: TComboBox;
-    cboTLSVersion: TComboBox;
-    lblSSL: TLabel;
     smtp: TIdSMTP;
-    Label1: TLabel;
-    txtUsername: TEdit;
-    Label2: TLabel;
-    txtPassword: TEdit;
-    txtEmailTo: TEdit;
-    Label3: TLabel;
-    PageControl1: TPageControl;
-    tabUserPassword: TTabSheet;
-    Panel1: TPanel;
-    Panel2: TPanel;
-    tabXOAUTH2: TTabSheet;
-    xoauth2: TIdSASLXOAUTH2;
-    memoXOAuth2Token: TMemo;
-    Label4: TLabel;
-    txtXOAuth2User: TEdit;
-    Label5: TLabel;
-    Label6: TLabel;
-    txtOAuth2ClientId: TEdit;
-    Label7: TLabel;
-    txtOAuth2ClientSecret: TEdit;
-    procedure FormCreate(Sender: TObject);
-    procedure btnSendEmailClick(Sender: TObject);
-    procedure opensslStatus(ASender: TObject; const AStatus:
-        TIdStatus; const AStatusText: string);
-    procedure opensslStatusInfo(const AMsg: string);
-    procedure IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject; const
-        AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg: string);
-    procedure xoauth2Authenticate(Sender: TObject; var Username, Token: string);
-  {$IFDEF SGC_WEBSOCKETS}
-  private
-    FOAuth2: TsgcHTTP_OAuth2_Client;
-    function GetOAuth2: TsgcHTTP_OAuth2_Client;
-    procedure OnAfterAccessTokenEvent(Sender: TObject; const Access_Token,
-        Token_Type, Expires_In, Refresh_Token, Scope, RawParams: String; var
-        Handled: Boolean);
-    procedure DoGetOAuth2Token;
-  protected
-    property OAuth2: TsgcHTTP_OAuth2_Client read GetOAuth2 write FOAuth2;
-  {$ENDIF}
-
-  private
-    procedure DoSendEmail(const aTo, aSubject, aMessage: string);
-  public
-    procedure DoLog(const aText: string);
-  end;
-
-var
-  frmsmtpClient: TfrmsmtpClient;
-
-implementation
-
-{$R *.dfm}
-
-procedure TfrmsmtpClient.FormCreate(Sender: TObject);
-begin
-  {$IFDEF SGC_WEBSOCKETS}
-  txtOAuth2ClientId.Enabled := True;
-  txtOAuth2ClientSecret.Enabled := True;
-  {$ELSE}
-  txtOAuth2ClientId.Enabled := False;
-  txtOAuth2ClientSecret.Enabled := False;
-  {$ENDIF}
-end;
 
 procedure TfrmsmtpClient.btnSendEmailClick(Sender: TObject);
 begin
@@ -165,35 +84,6 @@ begin
   end;
 end;
 
-
-procedure TfrmsmtpClient.DoLog(const aText: string);
-begin
-  TThread.Queue(nil,
-    procedure
-    begin
-	  if Assigned(memoLog) then
-		  memoLog.Lines.Add(aText);
-    end);
-end;
-
-procedure TfrmsmtpClient.opensslStatus(ASender: TObject; const
-    AStatus: TIdStatus; const AStatusText: string);
-begin
-  DoLog(AStatusText);
-end;
-
-procedure TfrmsmtpClient.opensslStatusInfo(const AMsg: string);
-begin
-  DoLog(AMsg);
-end;
-
-procedure TfrmsmtpClient.IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject;
-    const AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg:
-    string);
-begin
-  DoLog(AMsg);
-end;
-
 procedure TfrmsmtpClient.DoSendEmail(const aTo, aSubject, aMessage: string);
 var
   oMessage: TIdMessage;
@@ -223,51 +113,5 @@ begin
   End;
 end;
 
-{$IFDEF SGC_WEBSOCKETS}
-procedure TfrmsmtpClient.DoGetOAuth2Token;
-begin
-  OAuth2.OAuth2Options.GrantType := auth2CodePKCE;
-  OAuth2.LocalServerOptions.IP := '127.0.0.1';
-  OAuth2.LocalServerOptions.Port := 0;
-
-  OAuth2.AuthorizationServerOptions.AuthURL := 'https://accounts.google.com/o/oauth2/auth';
-  OAuth2.AuthorizationServerOptions.TokenURL := 'https://accounts.google.com/o/oauth2/token';
-  OAuth2.AuthorizationServerOptions.Scope.Text := 'https://mail.google.com/';
-
-  OAuth2.OAuth2Options.ClientId := txtOAuth2ClientId.Text;
-  OAuth2.OAuth2Options.ClientSecret := txtOAuth2ClientSecret.Text;
-
-  OAuth2.Start;
-end;
-
-
-function TfrmsmtpClient.GetOAuth2: TsgcHTTP_OAuth2_Client;
-begin
-  if not Assigned(FOAuth2) then
-  begin
-    FOAuth2 := TsgcHTTP_OAuth2_Client.Create(self);
-    FOAuth2.OnAfterAccessToken := OnAfterAccessTokenEvent;
-  end;
-  Result := FOAuth2;
-end;
-
-procedure TfrmsmtpClient.OnAfterAccessTokenEvent(Sender: TObject; const
-    Access_Token, Token_Type, Expires_In, Refresh_Token, Scope, RawParams:
-    String; var Handled: Boolean);
-begin
-  memoXOAuth2Token.Lines.Text := Access_Token;
-
-  DoSendEmail(txtEmailTo.text, 'sgcIndy SMTP XOAuth2', 'Test Message');
-end;
-{$ENDIF}
-
-procedure TfrmsmtpClient.xoauth2Authenticate(Sender: TObject; var Username,
-    Token: string);
-begin
-  Username := txtXOAuth2User.Text;
-  Token := memoXOAuth2Token.Lines.Text;
-end;
-
-end.
 ```
 

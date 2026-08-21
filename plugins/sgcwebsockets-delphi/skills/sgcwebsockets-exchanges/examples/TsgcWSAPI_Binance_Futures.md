@@ -1,15 +1,11 @@
 # TsgcWSAPI_Binance_Futures - Example
 
-Full source of `FsgcBinanceTradeFutures.pas` from the **02.WebSocket_Protocols/09.Binance_Trade_Futures** demo, which uses `TsgcWSAPI_Binance_Futures`.
+Extracted from `FsgcBinanceTradeFutures.pas` in the **02.WebSocket_Protocols/09.Binance_Trade_Futures** demo: the interface `uses` clause, the `TsgcWSAPI_Binance_Futures` instance declarations and the routines that use them.
 
 API reference: [TsgcWSAPI_Binance_Futures](../reference/api/TsgcWSAPI_Binance_Futures.md)
 Source demo: `02.WebSocket_Protocols/09.Binance_Trade_Futures` (file `FsgcBinanceTradeFutures.pas`)
 
 ```pascal
-unit FsgcBinanceTradeFutures;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants,
   Classes, Graphics,
@@ -18,59 +14,7 @@ uses
   sgcSocket_Classes, sgcTCP_Classes, sgcWebSocket_Classes_Indy,
   sgcWebSocket_Client, sgcWebSocket;
 
-type
-  TFRMSGCBinanceTradeFutures = class(TForm)
-    btnNewOrder: TButton;
-    Memo1: TMemo;
-    txtSymbol: TEdit;
-    wsclient: TsgcWebSocketClient;
     binancefut: TsgcWSAPI_Binance_Futures;
-    txtApiKey: TEdit;
-    txtApiSecret: TEdit;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label3: TLabel;
-    cboSide: TComboBox;
-    cboOrderType: TComboBox;
-    txtQuantity: TEdit;
-    Label4: TLabel;
-    Label5: TLabel;
-    Label6: TLabel;
-    txtPrice: TEdit;
-    Label7: TLabel;
-    btnAllOrders: TButton;
-    btnCancelAllOpenOrders: TButton;
-    btnSubscribeTicker: TButton;
-    btnTickerSnapshot: TButton;
-    procedure FormCreate(Sender: TObject);
-    procedure binancefutBinanceHTTPException(Sender: TObject; E: Exception);
-    procedure btnAllOrdersClick(Sender: TObject);
-    procedure btnCancelAllOpenOrdersClick(Sender: TObject);
-    procedure btnNewOrderClick(Sender: TObject);
-    procedure btnSubscribeTickerClick(Sender: TObject);
-    procedure btnTickerSnapshotClick(Sender: TObject);
-    procedure wsclientConnect(Connection: TsgcWSConnection);
-    procedure wsclientDisconnect(Connection: TsgcWSConnection; Code: Integer);
-    procedure wsclientException(Connection: TsgcWSConnection; E: Exception);
-    procedure wsclientMessage(Connection: TsgcWSConnection; const Text: string);
-  private
-    procedure DoBinanceAPI;
-    procedure DoLog(const aText: string);
-  public
-    { Public declarations }
-  end;
-
-var
-  FRMSGCBinanceTradeFutures: TFRMSGCBinanceTradeFutures;
-
-implementation
-
-{$R *.dfm}
-
-procedure TFRMSGCBinanceTradeFutures.FormCreate(Sender: TObject);
-begin
-  wsclient.Active := False;
-end;
 
 procedure TFRMSGCBinanceTradeFutures.binancefutBinanceHTTPException(Sender: TObject; E: Exception);
 begin
@@ -134,33 +78,5 @@ begin
   binancefut.Binance.ApiSecret := txtApiSecret.Text;
 end;
 
-procedure TFRMSGCBinanceTradeFutures.DoLog(const aText: string);
-begin
-  Memo1.Lines.Add(aText);
-end;
-
-procedure TFRMSGCBinanceTradeFutures.wsclientConnect(Connection: TsgcWSConnection);
-begin
-  DoLog('#connected');
-end;
-
-procedure TFRMSGCBinanceTradeFutures.wsclientDisconnect(Connection: TsgcWSConnection;
-  Code: Integer);
-begin
-  DoLog('#disconnected');
-end;
-
-procedure TFRMSGCBinanceTradeFutures.wsclientException(Connection: TsgcWSConnection; E: Exception);
-begin
-  DoLog('#exception: ' + E.Message);
-end;
-
-procedure TFRMSGCBinanceTradeFutures.wsclientMessage(Connection: TsgcWSConnection;
-  const Text: string);
-begin
-  DoLog(Text);
-end;
-
-end.
 ```
 

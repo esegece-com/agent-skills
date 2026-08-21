@@ -43,19 +43,19 @@ Add `IdNNTPServer` to your `uses` clause. Property and event types that link bel
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnArticleById: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataById.md) | `__property TIdNNTPOnMsgDataById * OnArticleById;` |
+| `OnArticleById: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataByID.md) | `__property TIdNNTPOnMsgDataById * OnArticleById;` |
 | `OnArticleByNo: TIdNNTPOnMsgDataByNo` | [TIdNNTPOnMsgDataByNo](../types/TIdNNTPOnMsgDataByNo.md) | `__property TIdNNTPOnMsgDataByNo * OnArticleByNo;` |
 | `OnAuth: TIdNNTPOnAuth` | [TIdNNTPOnAuth](../types/TIdNNTPOnAuth.md) | `__property TIdNNTPOnAuth * OnAuth;` |
 | `OnAuthRequired: TIdNNTPOnAuthRequired` | [TIdNNTPOnAuthRequired](../types/TIdNNTPOnAuthRequired.md) | `__property TIdNNTPOnAuthRequired * OnAuthRequired;` |
-| `OnBodyById: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataById.md) | `__property TIdNNTPOnMsgDataById * OnBodyById;` |
+| `OnBodyById: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataByID.md) | `__property TIdNNTPOnMsgDataById * OnBodyById;` |
 | `OnBodyByNo: TIdNNTPOnMsgDataByNo` | [TIdNNTPOnMsgDataByNo](../types/TIdNNTPOnMsgDataByNo.md) | `__property TIdNNTPOnMsgDataByNo * OnBodyByNo;` |
 | `OnCheckMsgNo: TIdNNTPOnCheckMsgNo` | [TIdNNTPOnCheckMsgNo](../types/TIdNNTPOnCheckMsgNo.md) | `__property TIdNNTPOnCheckMsgNo * OnCheckMsgNo;` |
-| `OnCheckMsgID: TidNNTPOnCheckMsgId` | [TidNNTPOnCheckMsgId](../types/TidNNTPOnCheckMsgId.md) | `__property TidNNTPOnCheckMsgId * OnCheckMsgID;` |
-| `OnHeadById: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataById.md) | `__property TIdNNTPOnMsgDataById * OnHeadById;` |
+| `OnCheckMsgID: TidNNTPOnCheckMsgId` | [TidNNTPOnCheckMsgId](../types/TIdNNTPOnCheckMsgID.md) | `__property TidNNTPOnCheckMsgId * OnCheckMsgID;` |
+| `OnHeadById: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataByID.md) | `__property TIdNNTPOnMsgDataById * OnHeadById;` |
 | `OnHeadByNo: TIdNNTPOnMsgDataByNo` | [TIdNNTPOnMsgDataByNo](../types/TIdNNTPOnMsgDataByNo.md) | `__property TIdNNTPOnMsgDataByNo * OnHeadByNo;` |
 | `OnIHaveCheck: TIdNNTPOnIHaveCheck` | [TIdNNTPOnIHaveCheck](../types/TIdNNTPOnIHaveCheck.md) | `__property TIdNNTPOnIHaveCheck * OnIHaveCheck;` |
 | `OnIHavePost: TIdNNTPOnPost` | [TIdNNTPOnPost](../types/TIdNNTPOnPost.md) | `__property TIdNNTPOnPost * OnIHavePost;` |
-| `OnStatMsgId: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataById.md) | `__property TIdNNTPOnMsgDataById * OnStatMsgId;` |
+| `OnStatMsgId: TIdNNTPOnMsgDataById` | [TIdNNTPOnMsgDataById](../types/TIdNNTPOnMsgDataByID.md) | `__property TIdNNTPOnMsgDataById * OnStatMsgId;` |
 | `OnStatMsgNo: TIdNNTPOnMsgDataByNo` | [TIdNNTPOnMsgDataByNo](../types/TIdNNTPOnMsgDataByNo.md) | `__property TIdNNTPOnMsgDataByNo * OnStatMsgNo;` |
 | `OnNextArticle: TIdNNTPOnMovePointer` | [TIdNNTPOnMovePointer](../types/TIdNNTPOnMovePointer.md) | `__property TIdNNTPOnMovePointer * OnNextArticle;` |
 | `OnPrevArticle: TIdNNTPOnMovePointer` | [TIdNNTPOnMovePointer](../types/TIdNNTPOnMovePointer.md) | `__property TIdNNTPOnMovePointer * OnPrevArticle;` |

@@ -25,7 +25,7 @@ unit: sgcServer_Indy_Base
 | Delphi | Type |
 | --- | --- |
 | `OnAuthentication: TsgcWSAuthenticationEvent` | [TsgcWSAuthenticationEvent](./TsgcWSAuthenticationEvent.md) |
-| `OnSSECustomizeHeaders: TsgcWSSSECustomizeHeadersEvent` | `TsgcWSSSECustomizeHeadersEvent` |
+| `OnSSECustomizeHeaders: TsgcWSSSECustomizeHeadersEvent` | [TsgcWSSSECustomizeHeadersEvent](./TsgcWSSSECustomizeHeadersEvent.md) |
 
 ## Methods
 

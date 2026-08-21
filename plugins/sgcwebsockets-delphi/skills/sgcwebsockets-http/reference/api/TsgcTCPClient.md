@@ -18,7 +18,7 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
 | `WriteTimeout: Integer` | `Integer` | `__property int WriteTimeout;` |
-| `IPVersion: TIdIPVersion` | `TIdIPVersion` | `__property TIdIPVersion * IPVersion;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |

@@ -11,12 +11,12 @@ unit: sgcP2P_TURN_Client
 | `Allocation: TsgcTURNClient_Allocation` | [TsgcTURNClient_Allocation](./TsgcTURNClient_Allocation.md) |
 | `RetransmissionOptions: TsgcSTUNPRetransmissionClient_Options` | [TsgcSTUNPRetransmissionClient_Options](./TsgcSTUNPRetransmissionClient_Options.md) |
 | `Host: string` | `string` |
-| `IPVersion: TIdIPVersion` | `TIdIPVersion` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](./TIdIPVersion.md) |
 | `LogFile: TsgcSTUNLogFile` | [TsgcSTUNLogFile](./TsgcSTUNLogFile.md) |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](./TwsNotifyEvent.md) |
 | `Port: Integer` | `Integer` |
 | `STUNOptions: TsgcSTUNClient_Options` | [TsgcSTUNClient_Options](./TsgcSTUNClient_Options.md) |
-| `Transport: TsgcStunTransport` | [TsgcStunTransport](./TsgcStunTransport.md) |
+| `Transport: TsgcStunTransport` | [TsgcStunTransport](./TsgcSTUNTransport.md) |
 | `Version: String (read-only)` | `String` |
 
 ## Events

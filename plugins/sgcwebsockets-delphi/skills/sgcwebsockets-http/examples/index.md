@@ -146,7 +146,7 @@ Demo: `22.QUIC_Protocol/04.HTTP3_Server`
 
 Basic UDP communication with optional DTLS encryption, demonstrating the foundation for P2P networking
 
-Components: [TsgcUDPServer](../reference/api/TsgcUDPServer.md), [TsgcUDPClient](../reference/api/TsgcUDPClient.md)
+Components: [TsgcUDPServer](../reference/api/TsgcUDPServer.md), [TsgcUDPClient](../reference/api/TsgcUDPCLient.md)
 
 Demo: `35.P2P/01.UDP_Server_Client`
 

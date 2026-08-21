@@ -1,15 +1,11 @@
 # TsgcTURNServer - Example
 
-Full source of `FTURNServer.pas` from the **35.P2P/03.TURN** demo, which uses `TsgcTURNServer`.
+Extracted from `FTURNServer.pas` in the **35.P2P/03.TURN** demo: the interface `uses` clause, the `TsgcTURNServer` instance declarations and the routines that use them.
 
 API reference: [TsgcTURNServer](../reference/api/TsgcTURNServer.md)
 Source demo: `35.P2P/03.TURN` (file `FTURNServer.pas`)
 
 ```pascal
-unit FTURNServer;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls, ExtCtrls,
@@ -18,57 +14,7 @@ uses
   sgcP2P_STUN_Classes, sgcP2P_TURN_Server, sgcSocket_Classes,
   sgcP2P_STUN_Server, sgcP2P_TURN_Classes;
 
-type
-  TFRMTURNServer = class(TForm)
-    pnlServerActive: TPanel;
-    btnStart: TButton;
-    btnStop: TButton;
-    pnlServerOptions: TPanel;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label3: TLabel;
-    Label6: TLabel;
-    txtHost: TEdit;
-    txtPort: TEdit;
-    chkLongTermCredentials: TCheckBox;
-    txtUsername: TEdit;
-    txtPassword: TEdit;
-    memoLog: TMemo;
     turn_server: TsgcTURNServer;
-    Label4: TLabel;
-    Label5: TLabel;
-    Label7: TLabel;
-    txtRealm: TEdit;
-    procedure FormCreate(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure turn_serverSTUNException(Sender: TObject; E: Exception);
-    procedure turn_serverSTUNRequestAuthorization(Sender: TObject;
-      const aRequest: TsgcSTUN_Message; const aUsername, aRealm: string;
-      var Password: string);
-    procedure turn_serverTURNCreateAllocation(Sender: TObject; const aSocket:
-        TsgcSocketConnection; const Allocation: TsgcTURNAllocationItem);
-  private
-    procedure DoLog(const aText: String);
-    procedure OnMessageEvent(Sender: TObject; const aValue: string);
-  end;
-
-var
-  FRMTURNServer: TFRMTURNServer;
-
-implementation
-
-uses
-  sgcBase_Sync;
-
-{$R *.dfm}
-
-procedure TFRMTURNServer.FormCreate(Sender: TObject);
-begin
-  sgcSyncMessages.OnMessage := OnMessageEvent;
-
-  btnStart.Click;
-end;
 
 procedure TFRMTURNServer.btnStartClick(Sender: TObject);
 begin
@@ -111,16 +57,6 @@ begin
   DoLog('#stop server');
 end;
 
-procedure TFRMTURNServer.DoLog(const aText: String);
-begin
-  sgcSyncMessages.Queue(aText);
-end;
-
-procedure TFRMTURNServer.OnMessageEvent(Sender: TObject; const aValue: string);
-begin
-  memoLog.Lines.Add(aValue);
-end;
-
 procedure TFRMTURNServer.turn_serverSTUNException(Sender: TObject;
   E: Exception);
 begin
@@ -144,6 +80,5 @@ begin
     IntToStr(Allocation.RelayPort));
 end;
 
-end.
 ```
 

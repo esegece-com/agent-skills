@@ -1,79 +1,18 @@
 # TsgcWebSocketClient - Example
 
-Full source of `uClientChat.pas` from the **01.WebSocket_Quick_Start/01.Server_and_Client_Chat** demo, which uses `TsgcWebSocketClient`.
+Extracted from `uClientChat.pas` in the **01.WebSocket_Quick_Start/01.Server_and_Client_Chat** demo: the interface `uses` clause, the `TsgcWebSocketClient` instance declarations and the routines that use them.
 
 API reference: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 Source demo: `01.WebSocket_Quick_Start/01.Server_and_Client_Chat` (file `uClientChat.pas`)
 
 ```pascal
-unit uClientChat;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, sgcWebSocket_Classes, sgcWebSocket_Client, sgcWebSocket, StdCtrls,
   ExtCtrls, sgcWebSocket_Types, sgcBase_Classes, sgcTCP_Classes,
   sgcWebSocket_Classes_Indy, sgcSocket_Classes;
 
-type
-  TfrmClientChat = class(TForm)
-    pnlServer: TPanel;
-    memoLog: TMemo;
     WSClient: TsgcWebSocketClient;
-    txtName: TEdit;
-    txtMessage: TEdit;
-    Label1: TLabel;
-    Label2: TLabel;
-    btnSend: TButton;
-    pnlServerActive: TPanel;
-    btnStart: TButton;
-    btnStop: TButton;
-    pnlServerOptions: TPanel;
-    Label3: TLabel;
-    Label4: TLabel;
-    chkCompressed: TCheckBox;
-    chkTLS: TCheckBox;
-    txtHost: TEdit;
-    Label5: TLabel;
-    Default: TLabel;
-    txtDefaultPort: TEdit;
-    Label6: TLabel;
-    txtSSLPort: TEdit;
-    chkProxy: TCheckBox;
-    Label7: TLabel;
-    txtProxyUsername: TEdit;
-    txtProxyPassword: TEdit;
-    Label8: TLabel;
-    Label9: TLabel;
-    txtProxyHost: TEdit;
-    txtProxyPort: TEdit;
-    Label10: TLabel;
-    chkAuthentication: TCheckBox;
-    txtAuthPassword: TEdit;
-    txtAuthUser: TEdit;
-    cboOpenSSLAPI: TComboBox;
-    cboTLSVersion: TComboBox;
-    procedure btnSendClick(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure WSClientConnect(Connection: TsgcWSConnection);
-    procedure WSClientError(Connection: TsgcWSConnection; const Error: string);
-    procedure WSClientMessage(Connection: TsgcWSConnection; const Text: string);
-    procedure WSClientDisconnect(Connection: TsgcWSConnection; Code: Integer);
-    procedure WSClientException(Connection: TsgcWSConnection; E: Exception);
-  private
-    { Private declarations }
-  public
-    { Public declarations }
-  end;
-
-var
-  frmClientChat: TfrmClientChat;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmClientChat.btnSendClick(Sender: TObject);
 begin
@@ -197,6 +136,5 @@ begin
   memoLog.Lines.Add(Text);
 end;
 
-end.
 ```
 

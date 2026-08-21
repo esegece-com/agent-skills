@@ -1,83 +1,18 @@
 # TsgcRTCPeerConnection - Example
 
-Full source of `fRTCPeerConnection.pas` from the **35.P2P/05.RTCPeerConnection** demo, which uses `TsgcRTCPeerConnection`.
+Extracted from `fRTCPeerConnection.pas` in the **35.P2P/05.RTCPeerConnection** demo: the interface `uses` clause, the `TsgcRTCPeerConnection` instance declarations and the routines that use them.
 
 API reference: [TsgcRTCPeerConnection](../reference/api/TsgcRTCPeerConnection.md)
 Source demo: `35.P2P/05.RTCPeerConnection` (file `fRTCPeerConnection.pas`)
 
 ```pascal
-unit fRTCPeerConnection;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, sgcBase_Classes,
   sgcP2P, sgcWebSocket_Classes, sgcP2P_RTCPeerConnection, sgcP2P_ICE_Classes,
   sgcP2P_ICE_Client;
 
-type
-  TFRMICE_Client = class(TForm)
-    pnlTop: TPanel;
-    Label1: TLabel;
-    btnGatherCandidates: TButton;
-    memoLog: TMemo;
-    txtWebSocketHost: TEdit;
-    txtWebSocketPort: TEdit;
-    Label2: TLabel;
-    Label3: TLabel;
-    txtWebSocketChannel: TEdit;
     sgcRTCPeerConnection: TsgcRTCPeerConnection;
-    chkWebSocketSSL: TCheckBox;
-    Label4: TLabel;
-    txtICEHost: TEdit;
-    txtICEPort: TEdit;
-    txtICEUsername: TEdit;
-    txtICEPassword: TEdit;
-    Label5: TLabel;
-    chkDTLS: TCheckBox;
-    txtCertFile: TEdit;
-    txtKeyFile: TEdit;
-    Label6: TLabel;
-    Label7: TLabel;
-    pnlBottom: TPanel;
-    txtMessage: TEdit;
-    btnSend: TButton;
-    procedure btnGatherCandidatesClick(Sender: TObject);
-    procedure btnSendClick(Sender: TObject);
-    procedure sgcRTCPeerConnectionRTCCandidatePairFailed(Sender: TObject; const
-        aCandidatePair: TsgcICE_CandidatePair; const aReason: string);
-    procedure sgcRTCPeerConnectionRTCCandidatePairNominated(Sender: TObject; const
-        aCandidatePair: TsgcICE_CandidatePair; var Accept: Boolean);
-    procedure sgcRTCPeerConnectionRTCConnect(Sender: TObject; const aCandidatePair:
-        TsgcICE_CandidatePair);
-    procedure sgcRTCPeerConnectionRTCException(Sender: TObject; E: Exception);
-    procedure sgcRTCPeerConnectionRTCLocalCandidate(Sender: TObject; const
-        aCandidate: string; var Accept: Boolean);
-    procedure sgcRTCPeerConnectionRTCLocalDescription(Sender: TObject; var
-        LocalDescription: string);
-    procedure sgcRTCPeerConnectionRTCMessage(Sender: TObject; const aBytes:
-        TArray<System.Byte>);
-    procedure sgcRTCPeerConnectionRTCRemoteCandidate(Sender: TObject; const
-        aCandidate: string; var Accept: Boolean);
-    procedure sgcRTCPeerConnectionRTCRemoteDescription(Sender: TObject; const
-        aRemoteDescription: string);
-    procedure sgcRTCPeerConnectionRTCWebSocketConnect(Sender: TObject; Connection:
-        TsgcWSConnection);
-    procedure sgcRTCPeerConnectionRTCWebSocketDisconnect(Sender: TObject; Connection:
-        TsgcWSConnection; Code: Integer);
-    procedure sgcRTCPeerConnectionRTCWebSocketRemoteDisconnect(Sender: TObject;
-        Connection: TsgcWSConnection; var aDisconnect: Boolean);
-  public
-    procedure DoLog(const aText: string);
-  end;
-
-var
-  FRMICE_Client: TFRMICE_Client;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFRMICE_Client.btnGatherCandidatesClick(Sender: TObject);
 begin
@@ -109,16 +44,6 @@ begin
   end
   else
     raise Exception.Create('Message is empty!');
-end;
-
-procedure TFRMICE_Client.DoLog(const aText: string);
-begin
-  TThread.Queue(nil,
-  procedure
-  begin
-    if Assigned(memoLog) then
-      memoLog.Lines.Add(aText);
-  end);
 end;
 
 procedure TFRMICE_Client.sgcRTCPeerConnectionRTCCandidatePairFailed(Sender:
@@ -197,6 +122,5 @@ begin
   DoLog('#Remote Peer Disconnected');
 end;
 
-end.
 ```
 

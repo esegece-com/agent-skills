@@ -10,7 +10,7 @@ unit: sgcHTML_Component_RolesPermissions
 | `Id: string` | `string` |
 | `Name: string` | `string` |
 | `Description: string` | `string` |
-| `Color: TsgcHTMLColor` | `TsgcHTMLColor` |
+| `Color: TsgcHTMLColor` | [TsgcHTMLColor](./TsgcHTMLColor.md) |
 
 ## Methods
 

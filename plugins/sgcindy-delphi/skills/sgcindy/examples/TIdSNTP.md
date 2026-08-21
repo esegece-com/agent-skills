@@ -1,52 +1,17 @@
 # TIdSNTP - Example
 
-Full source of `fSNTPClient.pas` from the **SNTPClient** demo, which uses `TIdSNTP`.
+Extracted from `fSNTPClient.pas` in the **SNTPClient** demo: the interface `uses` clause, the `TIdSNTP` instance declarations and the routines that use them.
 
 API reference: [TIdSNTP](../reference/api/TIdSNTP.md)
 Source demo: `SNTPClient` (file `fSNTPClient.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy SNTP Client Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fSNTPClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls,
   IdBaseComponent, IdComponent, IdUDPBase, IdUDPClient, IdSNTP;
 
-type
-  TfrmSNTPClient = class(TForm)
-    lblServer: TLabel;
-    edtServer: TEdit;
-    lblPort: TLabel;
-    edtPort: TEdit;
-    btnGetTime: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnGetTimeClick(Sender: TObject);
-  private
     FSNTP: TIdSNTP;
-    procedure DoLog(const aText: string);
-  public
-  end;
-
-var
-  frmSNTPClient: TfrmSNTPClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmSNTPClient.FormCreate(Sender: TObject);
 begin
@@ -77,11 +42,5 @@ begin
   end;
 end;
 
-procedure TfrmSNTPClient.DoLog(const aText: string);
-begin
-  memoLog.Lines.Add(aText);
-end;
-
-end.
 ```
 

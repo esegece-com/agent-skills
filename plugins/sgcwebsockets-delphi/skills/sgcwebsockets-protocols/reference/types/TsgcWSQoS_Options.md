@@ -7,7 +7,7 @@ unit: sgcWebSocket_Protocol_sgc_Message
 
 | Delphi | Type |
 | --- | --- |
-| `Level: TWSQoS` | [TWSQoS](./TWSQoS.md) |
+| `Level: TWSQoS` | [TWSQoS](./TwsQoS.md) |
 | `Interval: Integer` | `Integer` |
 | `Timeout: Integer` | `Integer` |
 

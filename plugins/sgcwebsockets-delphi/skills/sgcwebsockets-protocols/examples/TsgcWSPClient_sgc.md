@@ -1,15 +1,11 @@
 # TsgcWSPClient_sgc - Example
 
-Full source of `uClientPROTOCOL.pas` from the **02.WebSocket_Protocols/01.SGC_Generic_PubSub_Protocol** demo, which uses `TsgcWSPClient_sgc`.
+Extracted from `uClientPROTOCOL.pas` in the **02.WebSocket_Protocols/01.SGC_Generic_PubSub_Protocol** demo: the interface `uses` clause, the `TsgcWSPClient_sgc` instance declarations and the routines that use them.
 
 API reference: [TsgcWSPClient_sgc](../reference/api/TsgcWSPClient_sgc.md)
 Source demo: `02.WebSocket_Protocols/01.SGC_Generic_PubSub_Protocol` (file `uClientPROTOCOL.pas`)
 
 ```pascal
-unit uClientPROTOCOL;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, sgcWebSocket_Classes, sgcWebSocket_Client, sgcWebSocket, StdCtrls,
@@ -18,108 +14,7 @@ uses
   sgcWebSocket_Protocol_sgc_Client, sgcWebSocket_Classes_Indy,
   sgcWebSocket_Types, sgcBase_Classes, sgcSocket_Classes, sgcTCP_Classes;
 
-type
-  TfrmClientPROTOCOL = class(TForm)
-    pnlClient: TPanel;
-    memoLog: TMemo;
-    WSClient: TsgcWebSocketClient;
-    btnSubscribe: TButton;
-    pnlClientActive: TPanel;
-    btnStart: TButton;
-    btnStop: TButton;
-    pnlClientOptions: TPanel;
-    Label3: TLabel;
-    Label4: TLabel;
-    chkCompressed: TCheckBox;
-    chkTLS: TCheckBox;
-    txtHost: TEdit;
-    Label5: TLabel;
-    Default: TLabel;
-    txtDefaultPort: TEdit;
-    chkProxy: TCheckBox;
-    Label7: TLabel;
-    txtProxyUsername: TEdit;
-    txtProxyPassword: TEdit;
-    Label8: TLabel;
-    Label9: TLabel;
-    txtProxyHost: TEdit;
-    txtProxyPort: TEdit;
-    Label10: TLabel;
-    btnUnsubscribe: TButton;
-    txtChannel: TEdit;
-    btnNotify: TButton;
-    txtNotify: TEdit;
-    btnRPC: TButton;
-    txtRPCID: TEdit;
-    txtRPCMethod: TEdit;
-    txtRPCParams: TEdit;
-    btnPublish: TButton;
-    txtPublishChannel: TEdit;
-    txtPublishMessage: TEdit;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label11: TLabel;
-    Label12: TLabel;
     WSPPROTOCOL: TsgcWSPClient_sgc;
-    btnGetSession: TButton;
-    Label13: TLabel;
-    btnStartTransaction: TButton;
-    btnCommit: TButton;
-    btnRollBack: TButton;
-    Label14: TLabel;
-    txtTransactionChannel: TEdit;
-    cboQoSLevel: TComboBox;
-    Label15: TLabel;
-    cboQueueLevel: TComboBox;
-    btnUnSubscribeAll: TButton;
-    procedure btnCommitClick(Sender: TObject);
-    procedure btnGetSessionClick(Sender: TObject);
-    procedure btnNotifyClick(Sender: TObject);
-    procedure btnSubscribeClick(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure btnUnsubscribeClick(Sender: TObject);
-    procedure btnRPCClick(Sender: TObject);
-    procedure btnPublishClick(Sender: TObject);
-    procedure btnRollBackClick(Sender: TObject);
-    procedure btnStartTransactionClick(Sender: TObject);
-    procedure btnUnSubscribeAllClick(Sender: TObject);
-    procedure WSPPROTOCOLConnect(Connection: TsgcWSConnection);
-    procedure WSPPROTOCOLDisconnect(Connection: TsgcWSConnection; Code:
-        Integer);
-    procedure WSPPROTOCOLError(Connection: TsgcWSConnection; const Error:
-        string);
-    procedure WSPPROTOCOLMessage(Connection: TsgcWSConnection; const Text:
-        string);
-    procedure WSClientException(Connection: TsgcWSConnection; E: Exception);
-    procedure WSPPROTOCOLAcknowledgment(Connection: TsgcWSConnection; const Id:
-        string);
-    procedure WSPPROTOCOLEvent(Connection: TsgcWSConnection; const Channel, Text:
-        string);
-    procedure WSPPROTOCOLRPCError(Connection: TsgcWSConnection; Id: string;
-        ErrorCode: Integer; ErrorMessage, ErrorData: string);
-    procedure WSPPROTOCOLRPCResult(Connection: TsgcWSConnection; Id, Result:
-        string);
-    procedure WSPPROTOCOLSession(Connection: TsgcWSConnection; Guid: string);
-    procedure WSPPROTOCOLSubscription(Connection: TsgcWSConnection; const
-        Subscription: string);
-    procedure WSPPROTOCOLUnSubscription(Connection: TsgcWSConnection; const
-        Subscription: string);
-  private
-    { Private declarations }
-  public
-    { Public declarations }
-  end;
-
-var
-  frmClientPROTOCOL: TfrmClientPROTOCOL;
-
-implementation
-
-uses
-  sgcJSON;
-
-{$R *.dfm}
 
 procedure TfrmClientPROTOCOL.btnCommitClick(Sender: TObject);
 begin
@@ -167,14 +62,6 @@ begin
   WSClient.Active := True;
   if WSClient.Active then
     pnlClientOptions.Enabled := False;
-end;
-
-procedure TfrmClientPROTOCOL.btnStopClick(Sender: TObject);
-begin
-  WSClient.Active := False;
-
-  if not WSClient.Active then
-    pnlClientOptions.Enabled := True;
 end;
 
 procedure TfrmClientPROTOCOL.btnUnsubscribeClick(Sender: TObject);
@@ -235,12 +122,6 @@ begin
   memoLog.Lines.Add(Text);
 end;
 
-procedure TfrmClientPROTOCOL.WSClientException(Connection: TsgcWSConnection; E:
-    Exception);
-begin
-  MemoLog.Lines.Add('#exception:' + E.Message);
-end;
-
 procedure TfrmClientPROTOCOL.WSPPROTOCOLAcknowledgment(Connection:
     TsgcWSConnection; const Id: string);
 begin
@@ -283,6 +164,5 @@ begin
   memoLog.Lines.Add('#unsubscribed: ' + Subscription);
 end;
 
-end.
 ```
 

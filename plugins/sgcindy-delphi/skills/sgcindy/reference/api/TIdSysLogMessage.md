@@ -12,7 +12,7 @@ Add `IdSysLogMessage` to your `uses` clause. Property and event types that link 
 | `Peer: string` | `string` | `__property UnicodeString Peer;` |
 | `TimeStamp: TDateTime` | `TDateTime` | `__property System::TDateTime TimeStamp;` |
 | `Pri: TIdSyslogPRI` | `TIdSyslogPRI` | `__property TIdSyslogPRI * Pri;` |
-| `Facility: TidSyslogFacility` | [TidSyslogFacility](../types/TidSyslogFacility.md) | `__property TidSyslogFacility * Facility;` |
+| `Facility: TidSyslogFacility` | [TidSyslogFacility](../types/TIdSyslogFacility.md) | `__property TidSyslogFacility * Facility;` |
 | `Severity: TIdSyslogSeverity` | [TIdSyslogSeverity](../types/TIdSyslogSeverity.md) | `__property TIdSyslogSeverity * Severity;` |
 | `Hostname: string` | `string` | `__property UnicodeString Hostname;` |
 | `Msg: TIdSysLogMsgPart` | [TIdSysLogMsgPart](../types/TIdSysLogMsgPart.md) | `__property TIdSysLogMsgPart * Msg;` |

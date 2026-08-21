@@ -1,16 +1,11 @@
 # TsgcWebSocketHTTPServer - Example
 
-Full source of `uServerChat.pas` from the **01.WebSocket_Quick_Start/01.Server_and_Client_Chat** demo, which uses `TsgcWebSocketHTTPServer`.
+Extracted from `uServerChat.pas` in the **01.WebSocket_Quick_Start/01.Server_and_Client_Chat** demo: the interface `uses` clause, the `TsgcWebSocketHTTPServer` instance declarations and the routines that use them.
 
 API reference: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 Source demo: `01.WebSocket_Quick_Start/01.Server_and_Client_Chat` (file `uServerChat.pas`)
 
 ```pascal
-unit uServerChat;
-{$I ..\..\..\Source\sgcVer.inc}
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, HTTPApp, HTTPProd,
@@ -22,109 +17,12 @@ uses
   sgcWebSocket_Types,
   sgcSocket_Classes;
 
-type
-  TfrmServerChat = class(TForm)
-    pnlServer: TPanel;
-    btnStop: TButton;
-    btnStart: TButton;
-    memoLog: TMemo;
-    btnChrome: TButton;
-    btnFirefox: TButton;
-    btnSafari: TButton;
-    btnEdge: TButton;
-    chkCompressed: TCheckBox;
-    pnlServerActive: TPanel;
-    pnlServerOptions: TPanel;
-    chkSSL: TCheckBox;
-    Label1: TLabel;
-    pnlBrowsers: TPanel;
-    pageChat: TPageProducer;
     WSServer: TsgcWebSocketHTTPServer;
-    txtHost: TEdit;
-    Label2: TLabel;
-    pageJQueryMobileCSS: TPageProducer;
-    pageJQuery: TPageProducer;
-    pageJQueryMobile: TPageProducer;
-    txtDefaultPort: TEdit;
-    Label3: TLabel;
-    Default: TLabel;
-    txtSSLPort: TEdit;
-    Label4: TLabel;
-    chkAuthentication: TCheckBox;
-    txtAuthUser: TEdit;
-    txtAuthPassword: TEdit;
-    chkSSE: TCheckBox;
-    Label5: TLabel;
-    Label6: TLabel;
-    cboOpenSSLAPI: TComboBox;
-    Label7: TLabel;
-    cboTLSVersion: TComboBox;
-    Label8: TLabel;
-    chkECDHE: TCheckBox;
-    chkHTTP2: TCheckBox;
-    chkHTTP3: TCheckBox;
-    procedure FormCreate(Sender: TObject);
-    procedure btnChromeClick(Sender: TObject);
-    procedure btnEdgeClick(Sender: TObject);
-    procedure btnFirefoxClick(Sender: TObject);
-    procedure btnSafariClick(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure chkAuthenticationClick(Sender: TObject);
-    procedure chkCompressedClick(Sender: TObject);
-    procedure chkSSEClick(Sender: TObject);
-    procedure pageChatHTMLTag(Sender: TObject; Tag: TTag;
-      const TagString: string; TagParams: TStrings; var ReplaceText: string);
-    procedure WSServerAuthentication(Connection: TsgcWSConnection;
-      aUser, aPassword: string; var Authenticated: Boolean);
-    procedure WSServerCommandGet(AContext: TIdContext;
-      ARequestInfo: TIdHTTPRequestInfo; AResponseInfo: TIdHTTPResponseInfo);
-    procedure WSServerConnect(Connection: TsgcWSConnection);
-    procedure WSServerError(Connection: TsgcWSConnection; const Error: string);
-    procedure WSServerMessage(Connection: TsgcWSConnection; const Text: string);
-    procedure WSServerDisconnect(Connection: TsgcWSConnection; Code: Integer);
-  private
-    FRequestSSL: Boolean;
-    procedure DoOpenBrowser(const aBrowserName: string);
-    { Private declarations }
-  public
-    { Public declarations }
-  end;
-
-var
-  frmServerChat: TfrmServerChat;
-
-implementation
-
-uses
-  ShellAPI;
-
-{$R *.dfm}
 
 procedure TfrmServerChat.FormCreate(Sender: TObject);
 begin
   btnStart.Click;
   WSServer.DocumentRoot := ExtractFilePath(Application.ExeName);
-end;
-
-procedure TfrmServerChat.btnChromeClick(Sender: TObject);
-begin
-  DoOpenBrowser('chrome');
-end;
-
-procedure TfrmServerChat.btnEdgeClick(Sender: TObject);
-begin
-  DoOpenBrowser('msedge');
-end;
-
-procedure TfrmServerChat.btnFirefoxClick(Sender: TObject);
-begin
-  DoOpenBrowser('firefox');
-end;
-
-procedure TfrmServerChat.btnSafariClick(Sender: TObject);
-begin
-  DoOpenBrowser('safari');
 end;
 
 procedure TfrmServerChat.btnStartClick(Sender: TObject);
@@ -279,50 +177,6 @@ begin
   WSServer.FallBack.ServerSentEvents.Enabled := chkSSE.Checked;
 end;
 
-procedure TfrmServerChat.DoOpenBrowser(const aBrowserName: string);
-var
-  vHTTP, vPort: string;
-begin
-  vHTTP := 'http';
-  vPort := txtDefaultPort.Text;
-  if chkSSL.Checked then
-  begin
-    vHTTP := 'https';
-    vPort := txtSSLPort.Text;
-  end;
-
-{$IFDEF UNICODE}
-  ShellExecute(Application.Handle, 'open', PWideChar(aBrowserName),
-    PWideChar(vHTTP + '://' + txtHost.Text + ':' + vPort), '', 0);
-{$ELSE}
-  ShellExecute(Application.Handle, 'open', PAnsiChar(aBrowserName),
-    PAnsiChar(vHTTP + '://' + txtHost.Text + ':' + vPort), '', 0);
-{$ENDIF}
-end;
-
-procedure TfrmServerChat.pageChatHTMLTag(Sender: TObject; Tag: TTag;
-  const TagString: string; TagParams: TStrings; var ReplaceText: string);
-begin
-  if TagString = 'port' then
-  begin
-    if FRequestSSL then
-      ReplaceText := txtSSLPort.Text
-    else
-      ReplaceText := txtDefaultPort.Text;
-  end
-  else if TagString = 'host' then
-    ReplaceText := txtHost.Text
-  else if TagString = 'ssl' then
-  begin
-    if FRequestSSL then
-      ReplaceText := 's'
-    else
-      ReplaceText := '';
-  end
-  else if TagString = 'authentication' then
-    ReplaceText := CS_AUTH_URL + txtAuthUser.Text + '/' + txtAuthPassword.Text;
-end;
-
 procedure TfrmServerChat.WSServerAuthentication(Connection: TsgcWSConnection;
   aUser, aPassword: string; var Authenticated: Boolean);
 begin
@@ -383,6 +237,5 @@ begin
   WSServer.Broadcast(Text);
 end;
 
-end.
 ```
 

@@ -1,0 +1,21 @@
+# TIdMultiPartFormDataStream
+
+kind: class
+unit: sgcIdMultipartFormData
+
+## Properties
+
+| Delphi | Type |
+| --- | --- |
+| `Boundary: string (read-only)` | `string` |
+| `RequestContentType: string (read-only)` | `string` |
+
+## Methods
+
+```pascal
+function AddFormField(const AFieldName, AFieldValue: string; const ACharset: string = ''; const AContentType: string = ''; const AFileName: string = ''): TIdFormDataField;
+function AddObject(const AFieldName, AContentType, ACharset: string; AFileData: TObject; const AFileName: string = ''): TIdFormDataField;
+function AddFile(const AFieldName, AFileName: String; const AContentType: string = ''): TIdFormDataField;
+procedure Clear;
+```
+

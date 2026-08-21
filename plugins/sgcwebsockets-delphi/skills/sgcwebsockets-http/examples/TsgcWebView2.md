@@ -1,131 +1,18 @@
 # TsgcWebView2 - Example
 
-Full source of `uWebView2Browser.pas` from the **50.Other/06.WebView2_Browser** demo, which uses `TsgcWebView2`.
+Extracted from `uWebView2Browser.pas` in the **50.Other/06.WebView2_Browser** demo: the interface `uses` clause, the `TsgcWebView2` instance declarations and the routines that use them.
 
 API reference: [TsgcWebView2](../reference/api/TsgcWebView2.md)
 Source demo: `50.Other/06.WebView2_Browser` (file `uWebView2Browser.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcWebSocket component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit uWebView2Browser;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls, ExtCtrls,
   // sgc
   sgcWebView2_API, sgcWebView2_Classes, sgcWebView2;
 
-type
-  TfrmWebView2Browser = class(TForm)
-    pnlToolbar: TPanel;
-    lblJavaScript: TLabel;
-    btnBack: TButton;
-    btnForward: TButton;
-    btnReload: TButton;
-    btnStop: TButton;
-    edtURL: TEdit;
-    btnNavigate: TButton;
-    edtJavaScript: TEdit;
-    btnExecuteJS: TButton;
-    btnDevTools: TButton;
-    pnlStatus: TPanel;
-    lblStatus: TLabel;
-    pnlLog: TPanel;
-    pnlLogHeader: TPanel;
-    btnClearLog: TButton;
-    chkLogEvents: TCheckBox;
-    memoLog: TMemo;
-    Splitter1: TSplitter;
     sgcWebView2: TsgcWebView2;
-    btnCookies: TButton;
-    btnPrint: TButton;
-    btnPrintPdf: TButton;
-    btnMute: TButton;
-    btnClearData: TButton;
-    btnTaskMgr: TButton;
-    btnVHost: TButton;
-    procedure FormCreate(Sender: TObject);
-    procedure btnBackClick(Sender: TObject);
-    procedure btnForwardClick(Sender: TObject);
-    procedure btnReloadClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure btnNavigateClick(Sender: TObject);
-    procedure btnExecuteJSClick(Sender: TObject);
-    procedure btnDevToolsClick(Sender: TObject);
-    procedure btnClearLogClick(Sender: TObject);
-    procedure btnCookiesClick(Sender: TObject);
-    procedure btnPrintClick(Sender: TObject);
-    procedure btnPrintPdfClick(Sender: TObject);
-    procedure btnMuteClick(Sender: TObject);
-    procedure btnClearDataClick(Sender: TObject);
-    procedure btnTaskMgrClick(Sender: TObject);
-    procedure btnVHostClick(Sender: TObject);
-    procedure sgcWebView2NavigationStarting(Sender: TObject; const aURI: string;
-      aIsUserInitiated, aIsRedirected: Boolean; var aCancel: Boolean);
-    procedure sgcWebView2NavigationCompleted(Sender: TObject;
-      aIsSuccess: Boolean; aWebErrorStatus: Integer);
-    procedure sgcWebView2SourceChanged(Sender: TObject;
-      aIsNewDocument: Boolean);
-    procedure sgcWebView2WebMessageReceived(Sender: TObject;
-      const aSource, aWebMessageAsJson, aWebMessageAsString: string);
-    procedure sgcWebView2NewWindowRequested(Sender: TObject; const aURI: string;
-      aIsUserInitiated: Boolean; var aHandled: Boolean);
-    procedure sgcWebView2DocumentTitleChanged(Sender: TObject;
-      const aTitle: string);
-    procedure sgcWebView2ScriptExecuted(Sender: TObject; aErrorCode: HRESULT;
-      const aResultAsJson: string);
-    procedure sgcWebView2ContentLoading(Sender: TObject; aIsErrorPage: Boolean);
-    procedure sgcWebView2HistoryChanged(Sender: TObject);
-    procedure sgcWebView2ProcessFailed(Sender: TObject; aKind: Integer);
-    procedure sgcWebView2Initialized(Sender: TObject);
-    procedure sgcWebView2DownloadStarting(Sender: TObject;
-      const aURI, aResultFilePath: string; var aCancel: Boolean;
-      var aHandled: Boolean; var aFilePath: string);
-    procedure sgcWebView2DownloadCompleted(Sender: TObject;
-      const aFilePath: string; aState: Integer);
-    procedure sgcWebView2ContextMenuRequested(Sender: TObject;
-      const aMenuItems: string; aContextKind: Integer; const aLocation: TPoint;
-      var aHandled: Boolean);
-    procedure sgcWebView2FaviconChanged(Sender: TObject;
-      const aFaviconURI: string);
-    procedure sgcWebView2ClientCertificateRequested(Sender: TObject;
-      const aHost: string; aPort: Integer; var aHandled: Boolean);
-    procedure sgcWebView2ServerCertificateError(Sender: TObject;
-      const aRequestURI: string; aErrorStatus: Integer; var aAction: Integer);
-    procedure sgcWebView2StatusBarTextChanged(Sender: TObject;
-      const aText: string);
-    procedure sgcWebView2DOMContentLoaded(Sender: TObject);
-    procedure sgcWebView2BasicAuthRequested(Sender: TObject; const aURI: string;
-      var aUserName, aPassword: string; var aHandled: Boolean);
-  private
-    procedure Log(const aText: string);
-    procedure UpdateStatusBar;
-  public
-    { Public declarations }
-  end;
-
-var
-  frmWebView2Browser: TfrmWebView2Browser;
-
-implementation
-
-{$R *.dfm}
-
-procedure TfrmWebView2Browser.Log(const aText: string);
-begin
-  if chkLogEvents.Checked then
-    memoLog.Lines.Add(FormatDateTime('hh:nn:ss.zzz', Now) + ' ' + aText);
-end;
 
 procedure TfrmWebView2Browser.UpdateStatusBar;
 var
@@ -143,14 +30,6 @@ begin
     vStatus := vStatus + ' | Muted: No';
   lblStatus.Caption := vStatus;
 end;
-
-procedure TfrmWebView2Browser.FormCreate(Sender: TObject);
-begin
-  memoLog.Lines.Clear;
-  Log('Application started. Initializing WebView2...');
-end;
-
-{ --- Navigation buttons --- }
 
 procedure TfrmWebView2Browser.btnBackClick(Sender: TObject);
 begin
@@ -178,8 +57,6 @@ begin
     sgcWebView2.Navigate(edtURL.Text);
 end;
 
-{ --- JavaScript --- }
-
 procedure TfrmWebView2Browser.btnExecuteJSClick(Sender: TObject);
 begin
   if edtJavaScript.Text <> '' then
@@ -193,8 +70,6 @@ procedure TfrmWebView2Browser.btnDevToolsClick(Sender: TObject);
 begin
   sgcWebView2.OpenDevToolsWindow;
 end;
-
-{ --- Feature buttons --- }
 
 procedure TfrmWebView2Browser.btnCookiesClick(Sender: TObject);
 begin
@@ -263,15 +138,6 @@ begin
     end;
   end;
 end;
-
-{ --- Log --- }
-
-procedure TfrmWebView2Browser.btnClearLogClick(Sender: TObject);
-begin
-  memoLog.Lines.Clear;
-end;
-
-{ --- WebView2 Events --- }
 
 procedure TfrmWebView2Browser.sgcWebView2Initialized(Sender: TObject);
 begin
@@ -411,25 +277,6 @@ begin
   Log('StatusBarText: ' + aText);
 end;
 
-procedure TfrmWebView2Browser.sgcWebView2DOMContentLoaded(Sender: TObject);
-begin
-  Log('DOMContentLoaded');
-  UpdateStatusBar;
-end;
-
-procedure TfrmWebView2Browser.sgcWebView2BasicAuthRequested(Sender: TObject;
-  const aURI: string; var aUserName, aPassword: string; var aHandled: Boolean);
-begin
-  Log('BasicAuthRequested: ' + aURI);
-  aUserName := InputBox('Basic Auth - ' + aURI, 'Username:', '');
-  if aUserName <> '' then
-  begin
-    aPassword := InputBox('Basic Auth - ' + aURI, 'Password:', '');
-    aHandled := True;
-    Log('BasicAuth: provided credentials for ' + aUserName);
-  end;
-end;
-
-end.
+{ ... truncated, see the full demo at 50.Other/06.WebView2_Browser/uWebView2Browser.pas }
 ```
 

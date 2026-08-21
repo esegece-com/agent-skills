@@ -1,15 +1,11 @@
 # TsgcWSAPI_Bitget - Example
 
-Full source of `uBitget.pas` from the **05.Crypto/16.Bitget** demo, which uses `TsgcWSAPI_Bitget`.
+Extracted from `uBitget.pas` in the **05.Crypto/16.Bitget** demo: the interface `uses` clause, the `TsgcWSAPI_Bitget` instance declarations and the routines that use them.
 
 API reference: [TsgcWSAPI_Bitget](../reference/api/TsgcWSAPI_Bitget.md)
 Source demo: `05.Crypto/16.Bitget` (file `uBitget.pas`)
 
 ```pascal
-unit uBitget;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ExtCtrls, ComCtrls, StdCtrls, sgcWebSocket_Classes,
@@ -18,117 +14,7 @@ uses
   sgcWebSocket_APIs, sgcBase_Classes, sgcTCP_Classes, sgcHTTP,
   sgcSocket_Classes, sgcWebSocket_API_Bitget, sgcHTTP_API_Bitget;
 
-type
-
-  TfrmWebSocketClient = class(TForm)
-    pnlClient: TPanel;
-    memoLog: TMemo;
-    WSClient: TsgcWebSocketClient;
-    pnlClientActive: TPanel;
-    btnStart: TButton;
-    btnStop: TButton;
-    pnlClientOptions: TPanel;
-    Label3: TLabel;
-    Label4: TLabel;
-    chkTLS: TCheckBox;
-    txtHost: TEdit;
-    Label5: TLabel;
-    txtPort: TEdit;
-    pnlTop: TPanel;
-    PageControl1: TPageControl;
-    pnlMemo: TPanel;
-    Label14: TLabel;
-    txtParameters: TEdit;
-    chkOverWebSocket: TCheckBox;
     Bitget: TsgcWSAPI_Bitget;
-    tabBitget: TTabSheet;
-    Panel1: TPanel;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label6: TLabel;
-    Label7: TLabel;
-    txtBitgetAPIKey: TEdit;
-    txtBitgetSymbol: TEdit;
-    txtBitgetAPISecret: TEdit;
-    txtBitgetPassphrase: TEdit;
-    PageControl2: TPageControl;
-    tabWebSocket: TTabSheet;
-    tabREST: TTabSheet;
-    GroupBox1: TGroupBox;
-    btnSubscribeTicker: TButton;
-    btnUnSubscribeTicker: TButton;
-    btnSubscribeTrade: TButton;
-    btnUnSubscribeTrade: TButton;
-    btnSubscribeCandle: TButton;
-    btnUnSubscribeCandle: TButton;
-    btnSubscribeOrderBook: TButton;
-    btnUnSubscribeOrderBook: TButton;
-    btnSubscribeOrders: TButton;
-    btnUnSubscribeOrders: TButton;
-    btnSubscribePositions: TButton;
-    btnUnSubscribePositions: TButton;
-    btnSubscribeAccount: TButton;
-    btnUnSubscribeAccount: TButton;
-    GroupBox2: TGroupBox;
-    btnBitgetServerTime: TButton;
-    btnBitgetTickers: TButton;
-    btnBitgetOrderBook: TButton;
-    btnBitgetAccountAssets: TButton;
-    procedure FormCreate(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure WSClientConnect(Connection: TsgcWSConnection);
-    procedure WSClientDisconnect(Connection: TsgcWSConnection; Code: Integer);
-    procedure WSClientError(Connection: TsgcWSConnection; const Error: string);
-    procedure WSClientException(Connection: TsgcWSConnection; E: Exception);
-    procedure WSClientMessage(Connection: TsgcWSConnection; const Text: string);
-    procedure btnSubscribeTickerClick(Sender: TObject);
-    procedure btnUnSubscribeTickerClick(Sender: TObject);
-    procedure btnSubscribeTradeClick(Sender: TObject);
-    procedure btnUnSubscribeTradeClick(Sender: TObject);
-    procedure btnSubscribeCandleClick(Sender: TObject);
-    procedure btnUnSubscribeCandleClick(Sender: TObject);
-    procedure btnSubscribeOrderBookClick(Sender: TObject);
-    procedure btnUnSubscribeOrderBookClick(Sender: TObject);
-    procedure btnSubscribeOrdersClick(Sender: TObject);
-    procedure btnUnSubscribeOrdersClick(Sender: TObject);
-    procedure btnSubscribePositionsClick(Sender: TObject);
-    procedure btnUnSubscribePositionsClick(Sender: TObject);
-    procedure btnSubscribeAccountClick(Sender: TObject);
-    procedure btnUnSubscribeAccountClick(Sender: TObject);
-    procedure btnBitgetServerTimeClick(Sender: TObject);
-    procedure btnBitgetTickersClick(Sender: TObject);
-    procedure btnBitgetOrderBookClick(Sender: TObject);
-    procedure btnBitgetAccountAssetsClick(Sender: TObject);
-    procedure BitgetBitgetAuthentication(Sender: TObject; aSuccess: Boolean;
-      const aError, aRawMessage: string);
-    procedure BitgetBitgetData(Sender: TObject; const aData: string);
-    procedure BitgetBitgetError(Sender: TObject; aErrorCode: string;
-      const aErrorMessage, aRawMessage: string);
-    procedure BitgetBitgetSubscribe(Sender: TObject;
-      aSuccess: Boolean; const aError, aRawMessage: string);
-    procedure BitgetBitgetUnSubscribe(Sender: TObject;
-      aSuccess: Boolean; const aError, aRawMessage: string);
-    procedure BitgetConnect(Connection: TsgcWSConnection);
-    procedure BitgetDisconnect(Connection: TsgcWSConnection; Code: Integer);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
-    procedure txtBitgetAPIKeyChange(Sender: TObject);
-    procedure txtBitgetAPISecretChange(Sender: TObject);
-  private
-    procedure DoLog(const aText: String);
-    procedure DoClear;
-  private
-    procedure DoBeforeConnect;
-  end;
-
-var
-  frmWebSocketClient: TfrmWebSocketClient;
-
-implementation
-
-uses
-  sgcWebSocket_Helpers, sgcJSON, StrUtils, sgcBase_Helpers;
-{$R *.dfm}
 
 procedure TfrmWebSocketClient.FormCreate(Sender: TObject);
 begin
@@ -137,27 +23,6 @@ begin
   txtHost.Text := WSClient.Host;
   txtPort.Text := IntToStr(WSClient.Port);
   txtParameters.Text := WSClient.Options.Parameters;
-end;
-
-procedure TfrmWebSocketClient.btnStartClick(Sender: TObject);
-begin
-  WSClient.Host := txtHost.Text;
-  WSClient.Port := StrToInt(txtPort.Text);
-  WSClient.Options.Parameters := txtParameters.Text;
-  WSClient.TLS := chkTLS.Checked;
-  WSClient.Specifications.RFC6455 := chkOverWebSocket.Checked;
-
-  DoBeforeConnect;
-  WSClient.Active := True;
-  if WSClient.Active then
-    pnlClientOptions.Enabled := False;
-end;
-
-procedure TfrmWebSocketClient.btnStopClick(Sender: TObject);
-begin
-  WSClient.Active := False;
-  if not WSClient.Active then
-    pnlClientOptions.Enabled := True;
 end;
 
 procedure TfrmWebSocketClient.btnSubscribeTickerClick(Sender: TObject);
@@ -300,12 +165,6 @@ begin
   DoLog('#disconnected');
 end;
 
-procedure TfrmWebSocketClient.FormClose(Sender: TObject;
-  var Action: TCloseAction);
-begin
-  WSClient.Active := False;
-end;
-
 procedure TfrmWebSocketClient.txtBitgetAPIKeyChange(Sender: TObject);
 begin
   Bitget.Bitget.ApiKey := txtBitgetAPIKey.Text;
@@ -321,44 +180,5 @@ begin
   Bitget.Client := nil;
 end;
 
-procedure TfrmWebSocketClient.DoBeforeConnect;
-begin
-end;
-
-procedure TfrmWebSocketClient.DoLog(const aText: String);
-begin
-  memoLog.Lines.Add(aText);
-end;
-
-procedure TfrmWebSocketClient.WSClientConnect(Connection: TsgcWSConnection);
-begin
-  DoLog('#connected');
-end;
-
-procedure TfrmWebSocketClient.WSClientDisconnect(Connection: TsgcWSConnection;
-  Code: Integer);
-begin
-  DoLog('#disconnected');
-end;
-
-procedure TfrmWebSocketClient.WSClientError(Connection: TsgcWSConnection;
-  const Error: string);
-begin
-  DoLog('#error: ' + Error);
-end;
-
-procedure TfrmWebSocketClient.WSClientException(Connection: TsgcWSConnection;
-  E: Exception);
-begin
-  DoLog('#exception: ' + E.Message);
-end;
-
-procedure TfrmWebSocketClient.WSClientMessage(Connection: TsgcWSConnection;
-  const Text: string);
-begin
-  DoLog(Text);
-end;
-
-end.
 ```
 

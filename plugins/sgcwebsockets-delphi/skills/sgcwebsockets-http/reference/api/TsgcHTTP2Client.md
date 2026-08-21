@@ -16,7 +16,7 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
 | `TLS: Boolean` | `Boolean` | `__property bool TLS;` |
 | `Proxy: TsgcTCPProxy_Options` | [TsgcTCPProxy_Options](../types/TsgcTCPProxy_Options.md) | `__property TsgcTCPProxy_Options * Proxy;` |
-| `IPVersion: TIdIPVersion` | `TIdIPVersion` | `__property TIdIPVersion * IPVersion;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` |
 | `LogFile: TsgcTCPLogFile` | [TsgcTCPLogFile](../types/TsgcTCPLogFile.md) | `__property TsgcTCPLogFile * LogFile;` |
 | `HeartBeat` |  | `__property HeartBeat;` |
@@ -35,7 +35,7 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `Connection: TsgcTCPConnection (read-only)` | [TsgcTCPConnection](../types/TsgcTCPConnection.md) | `__property TsgcTCPConnection * Connection /* read-only */;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
 | `WriteTimeout: Integer` | `Integer` | `__property int WriteTimeout;` |
-| `TCPMode: TsgcTCPMode` | `TsgcTCPMode` | `__property TsgcTCPMode * TCPMode;` |
+| `TCPMode: TsgcTCPMode` | [TsgcTCPMode](../types/TsgcTCPMode.md) | `__property TsgcTCPMode * TCPMode;` |
 | `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
 | `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
@@ -45,19 +45,19 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnHTTP2Connect: TsgcHTTP2ClientConnectEvent` | `TsgcHTTP2ClientConnectEvent` | `__property TsgcHTTP2ClientConnectEvent OnHTTP2Connect;` |
-| `OnHTTP2GoAway: TsgcHTTP2ClientGoAwayEvent` | `TsgcHTTP2ClientGoAwayEvent` | `__property TsgcHTTP2ClientGoAwayEvent OnHTTP2GoAway;` |
-| `OnHTTP2RSTStream: TsgcHTTP2ClientRSTStreamEvent` | `TsgcHTTP2ClientRSTStreamEvent` | `__property TsgcHTTP2ClientRSTStreamEvent OnHTTP2RSTStream;` |
-| `OnHTTP2Response: TsgcHTTP2ClientResponseEvent` | `TsgcHTTP2ClientResponseEvent` | `__property TsgcHTTP2ClientResponseEvent OnHTTP2Response;` |
-| `OnHTTP2ResponseFragment: TsgcHTTP2ClientResponseFragmentEvent` | `TsgcHTTP2ClientResponseFragmentEvent` | `__property TsgcHTTP2ClientResponseFragmentEvent OnHTTP2ResponseFragment;` |
-| `OnHTTP2PushPromise: TsgcHTTP2ClientPushPromiseEvent` | `TsgcHTTP2ClientPushPromiseEvent` | `__property TsgcHTTP2ClientPushPromiseEvent OnHTTP2PushPromise;` |
-| `OnHTTP2Disconnect: TsgcHTTP2ClientDisconnectEvent` | `TsgcHTTP2ClientDisconnectEvent` | `__property TsgcHTTP2ClientDisconnectEvent OnHTTP2Disconnect;` |
-| `OnHTTP2Exception: TsgcHTTP2ClientExceptionEvent` | `TsgcHTTP2ClientExceptionEvent` | `__property TsgcHTTP2ClientExceptionEvent OnHTTP2Exception;` |
-| `OnHTTP2PendingRequests: TsgcHTTP2ClientPendingRequestsEvent` | `TsgcHTTP2ClientPendingRequestsEvent` | `__property TsgcHTTP2ClientPendingRequestsEvent OnHTTP2PendingRequests;` |
-| `OnHTTP2Authorization: TsgcHTTP2ClientAuthorizationEvent` | `TsgcHTTP2ClientAuthorizationEvent` | `__property TsgcHTTP2ClientAuthorizationEvent OnHTTP2Authorization;` |
-| `OnHTTP2BeforeRequest: TsgcHTTPClientBeforeRequestEvent` | `TsgcHTTPClientBeforeRequestEvent` | `__property TsgcHTTPClientBeforeRequestEvent OnHTTP2BeforeRequest;` |
-| `OnSSLGetHandler: TsgcTCPOnSSLGetHandler` | `TsgcTCPOnSSLGetHandler` | `__property TsgcTCPOnSSLGetHandler * OnSSLGetHandler;` |
-| `OnSSLAfterCreateHandler: TsgcTCPOnSSLAfterCreateHandler` | `TsgcTCPOnSSLAfterCreateHandler` | `__property TsgcTCPOnSSLAfterCreateHandler * OnSSLAfterCreateHandler;` |
+| `OnHTTP2Connect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](../types/TsgcHTTP2ClientConnectEvent.md) | `__property TsgcHTTP2ClientConnectEvent OnHTTP2Connect;` |
+| `OnHTTP2GoAway: TsgcHTTP2ClientGoAwayEvent` | [TsgcHTTP2ClientGoAwayEvent](../types/TsgcHTTP2ClientGoAwayEvent.md) | `__property TsgcHTTP2ClientGoAwayEvent OnHTTP2GoAway;` |
+| `OnHTTP2RSTStream: TsgcHTTP2ClientRSTStreamEvent` | [TsgcHTTP2ClientRSTStreamEvent](../types/TsgcHTTP2ClientRSTStreamEvent.md) | `__property TsgcHTTP2ClientRSTStreamEvent OnHTTP2RSTStream;` |
+| `OnHTTP2Response: TsgcHTTP2ClientResponseEvent` | [TsgcHTTP2ClientResponseEvent](../types/TsgcHTTP2ClientResponseEvent.md) | `__property TsgcHTTP2ClientResponseEvent OnHTTP2Response;` |
+| `OnHTTP2ResponseFragment: TsgcHTTP2ClientResponseFragmentEvent` | [TsgcHTTP2ClientResponseFragmentEvent](../types/TsgcHTTP2ClientResponseFragmentEvent.md) | `__property TsgcHTTP2ClientResponseFragmentEvent OnHTTP2ResponseFragment;` |
+| `OnHTTP2PushPromise: TsgcHTTP2ClientPushPromiseEvent` | [TsgcHTTP2ClientPushPromiseEvent](../types/TsgcHTTP2ClientPushPromiseEvent.md) | `__property TsgcHTTP2ClientPushPromiseEvent OnHTTP2PushPromise;` |
+| `OnHTTP2Disconnect: TsgcHTTP2ClientDisconnectEvent` | [TsgcHTTP2ClientDisconnectEvent](../types/TsgcHTTP2ClientDisconnectEvent.md) | `__property TsgcHTTP2ClientDisconnectEvent OnHTTP2Disconnect;` |
+| `OnHTTP2Exception: TsgcHTTP2ClientExceptionEvent` | [TsgcHTTP2ClientExceptionEvent](../types/TsgcHTTP2ClientExceptionEvent.md) | `__property TsgcHTTP2ClientExceptionEvent OnHTTP2Exception;` |
+| `OnHTTP2PendingRequests: TsgcHTTP2ClientPendingRequestsEvent` | [TsgcHTTP2ClientPendingRequestsEvent](../types/TsgcHTTP2ClientPendingRequestsEvent.md) | `__property TsgcHTTP2ClientPendingRequestsEvent OnHTTP2PendingRequests;` |
+| `OnHTTP2Authorization: TsgcHTTP2ClientAuthorizationEvent` | [TsgcHTTP2ClientAuthorizationEvent](../types/TsgcHTTP2ClientAuthorizationEvent.md) | `__property TsgcHTTP2ClientAuthorizationEvent OnHTTP2Authorization;` |
+| `OnHTTP2BeforeRequest: TsgcHTTPClientBeforeRequestEvent` | [TsgcHTTPClientBeforeRequestEvent](../types/TsgcHTTPClientBeforeRequestEvent.md) | `__property TsgcHTTPClientBeforeRequestEvent OnHTTP2BeforeRequest;` |
+| `OnSSLGetHandler: TsgcTCPOnSSLGetHandler` | [TsgcTCPOnSSLGetHandler](../types/TsgcTCPOnSSLGetHandler.md) | `__property TsgcTCPOnSSLGetHandler * OnSSLGetHandler;` |
+| `OnSSLAfterCreateHandler: TsgcTCPOnSSLAfterCreateHandler` | [TsgcTCPOnSSLAfterCreateHandler](../types/TsgcTCPOnSSLAfterCreateHandler.md) | `__property TsgcTCPOnSSLAfterCreateHandler * OnSSLAfterCreateHandler;` |
 | `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | `__property TsgcOnSSLVerifyPeer * OnSSLVerifyPeer;` |
 | `OnSChannelVerifyPeer: TsgcSChannelOnVerifyPeerEvent` | [TsgcSChannelOnVerifyPeerEvent](../types/TsgcSChannelOnVerifyPeerEvent.md) | `__property TsgcSChannelOnVerifyPeerEvent OnSChannelVerifyPeer;` |
 | `OnAndroidTLSVerifyPeer: TsgcAndroidTLSOnVerifyPeerEvent` | [TsgcAndroidTLSOnVerifyPeerEvent](../types/TsgcAndroidTLSOnVerifyPeerEvent.md) | `__property TsgcAndroidTLSOnVerifyPeerEvent OnAndroidTLSVerifyPeer;` |

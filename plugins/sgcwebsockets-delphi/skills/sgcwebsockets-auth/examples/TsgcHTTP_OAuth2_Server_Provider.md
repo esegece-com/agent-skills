@@ -1,15 +1,11 @@
 # TsgcHTTP_OAuth2_Server_Provider - Example
 
-Full source of `FOAuth2_Server.pas` from the **20.HTTP_Protocol/08.OAuth2_ServerProvider** demo, which uses `TsgcHTTP_OAuth2_Server_Provider`.
+Extracted from `FOAuth2_Server.pas` in the **20.HTTP_Protocol/08.OAuth2_ServerProvider** demo: the interface `uses` clause, the `TsgcHTTP_OAuth2_Server_Provider` instance declarations and the routines that use them.
 
 API reference: [TsgcHTTP_OAuth2_Server_Provider](../reference/api/TsgcHTTP_OAuth2_Server_Provider.md)
 Source demo: `20.HTTP_Protocol/08.OAuth2_ServerProvider` (file `FOAuth2_Server.pas`)
 
 ```pascal
-unit FOAuth2_Server;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, sgcHTTP_Classes, sgcHTTP_OAuth_Server, sgcHTTP_OAuth2_Server,
@@ -19,120 +15,7 @@ uses
   // indy
   sgcIdContext, sgcIdCustomHTTPServer, sgcSocket_Classes;
 
-type
-  TFRMOAuth2Server = class(TForm)
-    pnlServerActive: TPanel;
-    btnStart: TButton;
-    btnStop: TButton;
-    pnlServerOptions: TPanel;
-    Label1: TLabel;
-    Label2: TLabel;
-    Label3: TLabel;
-    Default: TLabel;
-    txtHost: TEdit;
-    txtDefaultPort: TEdit;
-    memoLog: TMemo;
-    GroupBox1: TGroupBox;
-    Label4: TLabel;
-    Label6: TLabel;
-    Label7: TLabel;
-    txtClientId: TEdit;
-    txtClientSecret: TEdit;
-    txtTenant: TEdit;
-    chkOAuth2: TCheckBox;
-    WSServer: TsgcHTTPServer;
     OAuth2Provider: TsgcHTTP_OAuth2_Server_Provider;
-    Label5: TLabel;
-    txtScope: TEdit;
-    Label8: TLabel;
-    Label9: TLabel;
-    txtURL: TEdit;
-    txtCallbackURL: TEdit;
-    pnlBrowsers: TPanel;
-    btnPublicPage: TButton;
-    btnPrivatePage: TButton;
-    procedure btnPrivatePageClick(Sender: TObject);
-    procedure btnPublicPageClick(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-    procedure OAuth2ProviderOAuth2IsPrivateEndpoint(Sender: TObject;
-      const aEndpoint: string; var IsPrivate: Boolean);
-    procedure OAuth2ProviderOAuth2ProviderTokenUnknown(Sender: TObject;
-      Connection: TsgcWSConnection; Endpoint: string;
-      Response: TsgcHTTPOAuth2ProviderResponse);
-    procedure OAuth2ProviderOAuth2ProviderTokenValid(Sender: TObject;
-      Connection: TsgcWSConnection; Token: TsgcHTTPOAuth2ProviderToken;
-      Response: TsgcHTTPOAuth2ProviderResponse);
-    procedure WSServerCommandGet(AContext: TIdContext;
-      ARequestInfo: TIdHTTPRequestInfo; AResponseInfo: TIdHTTPResponseInfo);
-    procedure WSServerConnect(Connection: TsgcWSConnection);
-    procedure WSServerDisconnect(Connection: TsgcWSConnection; Code: Integer);
-    procedure WSServerError(Connection: TsgcWSConnection; const Error: string);
-    procedure WSServerMessage(Connection: TsgcWSConnection; const Text: string);
-    procedure WSServerShutdown(Sender: TObject);
-    procedure WSServerStartup(Sender: TObject);
-  private
-    procedure DoLog(const Text: string);
-    procedure DoOpenBrowser(const aEndpoint: string);
-  public
-    procedure DoStart;
-    procedure DoStop;
-  end;
-
-var
-  FRMOAuth2Server: TFRMOAuth2Server;
-
-implementation
-
-uses
-  ShellAPI;
-
-type
-  TsgcWSConnectionOAuth2 = class(TsgcWSConnection_Base_Indy);
-
-{$R *.dfm}
-
-procedure TFRMOAuth2Server.btnPrivatePageClick(Sender: TObject);
-begin
-  DoOpenBrowser('/private');
-end;
-
-procedure TFRMOAuth2Server.btnPublicPageClick(Sender: TObject);
-begin
-  DoOpenBrowser('/public');
-end;
-
-procedure TFRMOAuth2Server.btnStartClick(Sender: TObject);
-begin
-  DoStart;
-end;
-
-procedure TFRMOAuth2Server.btnStopClick(Sender: TObject);
-begin
-  DoStop;
-end;
-
-procedure TFRMOAuth2Server.DoLog(const Text: string);
-begin
-  TThread.Queue(nil, procedure
-    begin
-      if Assigned(memoLog) then
-        memoLog.Lines.Add(Text);
-    end);
-end;
-
-procedure TFRMOAuth2Server.DoOpenBrowser(const aEndpoint: string);
-begin
-{$IFDEF UNICODE}
-  ShellExecute(Application.Handle, 'open', PWideChar('chrome'),
-    PWideChar('https://' + txtHost.Text + ':' + txtDefaultPort.Text +
-    aEndpoint), '', 0);
-{$ELSE}
-  ShellExecute(Application.Handle, 'open', PAnsiChar('chrome'),
-    PAnsiChar('https://' + txtHost.Text + ':' + txtDefaultPort.Text +
-    aEndpoint), '', 0);
-{$ENDIF}
-end;
 
 procedure TFRMOAuth2Server.DoStart;
 begin
@@ -161,11 +44,6 @@ begin
   WSServer.SSLOptions.RootCertFile := 'sgc.pem';
   WSServer.SSL := True;
   WSServer.Active := True;
-end;
-
-procedure TFRMOAuth2Server.DoStop;
-begin
-  WSServer.Active := False;
 end;
 
 procedure TFRMOAuth2Server.OAuth2ProviderOAuth2IsPrivateEndpoint
@@ -218,39 +96,5 @@ begin
     AResponseInfo.ResponseNo := 404;
 end;
 
-procedure TFRMOAuth2Server.WSServerConnect(Connection: TsgcWSConnection);
-begin
-  DoLog('#connected');
-end;
-
-procedure TFRMOAuth2Server.WSServerDisconnect(Connection: TsgcWSConnection;
-Code: Integer);
-begin
-  DoLog('#disconnected');
-end;
-
-procedure TFRMOAuth2Server.WSServerError(Connection: TsgcWSConnection;
-const Error: string);
-begin
-  DoLog('#error: ' + Error);
-end;
-
-procedure TFRMOAuth2Server.WSServerMessage(Connection: TsgcWSConnection;
-const Text: string);
-begin
-  DoLog(Text);
-end;
-
-procedure TFRMOAuth2Server.WSServerShutdown(Sender: TObject);
-begin
-  DoLog('#server shutdown');
-end;
-
-procedure TFRMOAuth2Server.WSServerStartup(Sender: TObject);
-begin
-  DoLog('#server started');
-end;
-
-end.
 ```
 

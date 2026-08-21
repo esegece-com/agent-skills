@@ -1,57 +1,18 @@
 # TIdDNSResolver - Example
 
-Full source of `fDNSResolver.pas` from the **DNSResolver** demo, which uses `TIdDNSResolver`.
+Extracted from `fDNSResolver.pas` in the **DNSResolver** demo: the interface `uses` clause, the `TIdDNSResolver` instance declarations and the routines that use them.
 
 API reference: [TIdDNSResolver](../reference/api/TIdDNSResolver.md)
 Source demo: `DNSResolver` (file `fDNSResolver.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy DNS Resolver Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fDNSResolver;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls,
   IdBaseComponent, IdComponent, IdUDPBase, IdUDPClient,
   IdDNSResolver, IdDNSCommon;
 
-type
-  TfrmDNSResolver = class(TForm)
-    lblDNSServer: TLabel;
-    edDNSServer: TEdit;
-    lblPort: TLabel;
-    edPort: TEdit;
-    lblDomain: TLabel;
-    edDomain: TEdit;
-    lblQueryType: TLabel;
-    cbQueryType: TComboBox;
-    btnResolve: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnResolveClick(Sender: TObject);
-  private
     fDNSResolver: TIdDNSResolver;
-    procedure DoLog(const aMessage: string);
-  public
-  end;
-
-var
-  frmDNSResolver: TfrmDNSResolver;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmDNSResolver.FormCreate(Sender: TObject);
 begin
@@ -61,14 +22,6 @@ end;
 procedure TfrmDNSResolver.FormDestroy(Sender: TObject);
 begin
   fDNSResolver.Free;
-end;
-
-procedure TfrmDNSResolver.DoLog(const aMessage: string);
-begin
-  TThread.Queue(nil, procedure
-    begin
-      memoLog.Lines.Add(aMessage);
-    end);
 end;
 
 procedure TfrmDNSResolver.btnResolveClick(Sender: TObject);
@@ -156,6 +109,5 @@ begin
   end;
 end;
 
-end.
 ```
 

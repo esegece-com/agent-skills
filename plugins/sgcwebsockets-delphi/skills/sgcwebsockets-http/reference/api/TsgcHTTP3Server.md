@@ -23,7 +23,7 @@ Add `sgcQUIC` to your `uses` clause. Property and event types that link below ar
 | `DTLS: Boolean` | `Boolean` | `__property bool DTLS;` |
 | `DTLSOptions: TsgcUDPDTLS_Options` | [TsgcUDPDTLS_Options](../types/TsgcUDPDTLS_Options.md) | `__property TsgcUDPDTLS_Options * DTLSOptions;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
-| `IPVersion: TIdIPVersion` | `TIdIPVersion` | `__property TIdIPVersion * IPVersion;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
 | `WriteTimeout: Integer` | `Integer` | `__property int WriteTimeout;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |

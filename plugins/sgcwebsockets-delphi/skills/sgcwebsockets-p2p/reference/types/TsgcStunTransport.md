@@ -1,4 +1,4 @@
-# TsgcStunTransport
+# TsgcSTUNTransport
 
 kind: enum
 unit: sgcP2P_STUN_Types

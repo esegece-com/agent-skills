@@ -1,15 +1,11 @@
 # TIdTCPClient - Example
 
-Full source of `fTcpClient.pas` from the **TcpClient** demo, which uses `TIdTCPClient`.
+Extracted from `fTcpClient.pas` in the **TcpClient** demo: the interface `uses` clause, the `TIdTCPClient` instance declarations and the routines that use them.
 
 API reference: [TIdTCPClient](../reference/api/TIdTCPClient.md)
 Source demo: `TcpClient` (file `fTcpClient.pas`)
 
 ```pascal
-unit fTcpClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, IdIOHandler, IdIOHandlerSocket,
@@ -17,47 +13,7 @@ uses
   IdTCPConnection, IdTCPClient, StdCtrls, IdSSLOpenSSLHeaders,
   IdThreadComponent, IdCTypes;
 
-type
-  TfrmTCPClient = class(TForm)
     IdTCPClient1: TIdTCPClient;
-    IdSSLIOHandlerSocketOpenSSL1: TIdSSLIOHandlerSocketOpenSSL;
-    btnConnect: TButton;
-    btnDisconnect: TButton;
-    txtHost: TEdit;
-    lblHost: TLabel;
-    lblPort: TLabel;
-    txtPort: TEdit;
-    memoLog: TMemo;
-    btnSend: TButton;
-    txtMessage: TEdit;
-    IdThreadComponent1: TIdThreadComponent;
-    cboOpenSSLAPI: TComboBox;
-    cboTLSVersion: TComboBox;
-    lblSSL: TLabel;
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnDisconnectClick(Sender: TObject);
-    procedure btnSendClick(Sender: TObject);
-    procedure IdSSLIOHandlerSocketOpenSSL1Status(ASender: TObject; const AStatus:
-        TIdStatus; const AStatusText: string);
-    procedure IdSSLIOHandlerSocketOpenSSL1StatusInfo(const AMsg: string);
-    procedure IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject; const
-        AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg: string);
-    procedure IdTCPClient1Connected(Sender: TObject);
-    procedure IdTCPClient1Disconnected(Sender: TObject);
-    procedure IdThreadComponent1Run(Sender: TIdThreadComponent);
-  private
-    { Private declarations }
-  public
-    procedure DoLog(const aText: string);
-    { Public declarations }
-  end;
-
-var
-  frmTCPClient: TfrmTCPClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmTCPClient.btnConnectClick(Sender: TObject);
 begin
@@ -98,34 +54,6 @@ begin
   End;
 end;
 
-procedure TfrmTCPClient.DoLog(const aText: string);
-begin
-  TThread.Queue(nil,
-    procedure
-    begin
-	  if Assigned(memoLog) then
-		memoLog.Lines.Add(aText);
-    end);
-end;
-
-procedure TfrmTCPClient.IdSSLIOHandlerSocketOpenSSL1Status(ASender: TObject; const
-    AStatus: TIdStatus; const AStatusText: string);
-begin
-  DoLog(AStatusText);
-end;
-
-procedure TfrmTCPClient.IdSSLIOHandlerSocketOpenSSL1StatusInfo(const AMsg: string);
-begin
-  DoLog(AMsg);
-end;
-
-procedure TfrmTCPClient.IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject;
-    const AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg:
-    string);
-begin
-  DoLog(AMsg);
-end;
-
 procedure TfrmTCPClient.IdTCPClient1Connected(Sender: TObject);
 begin
   DoLog('#connected');
@@ -154,6 +82,5 @@ begin
   End;
 end;
 
-end.
 ```
 

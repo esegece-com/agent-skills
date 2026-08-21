@@ -1,15 +1,11 @@
 # TIdFTP - Example
 
-Full source of `fFtpClient.pas` from the **FtpClient** demo, which uses `TIdFTP`.
+Extracted from `fFtpClient.pas` in the **FtpClient** demo: the interface `uses` clause, the `TIdFTP` instance declarations and the routines that use them.
 
 API reference: [TIdFTP](../reference/api/TIdFTP.md)
 Source demo: `FtpClient` (file `fFtpClient.pas`)
 
 ```pascal
-unit fFtpClient;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, IdIOHandler, IdIOHandlerSocket,
@@ -17,47 +13,7 @@ uses
   StdCtrls, IdSSLOpenSSLHeaders, IdTCPClient, IdExplicitTLSClientServerBase,
   IdFTP, IdTCPConnection, IdFTPCommon;
 
-type
-  TfrmFtpClient = class(TForm)
     IdFTP1: TIdFTP;
-    IdSSLIOHandlerSocketOpenSSL1: TIdSSLIOHandlerSocketOpenSSL;
-    btnConnect: TButton;
-    btnDisconnect: TButton;
-    txtHost: TEdit;
-    lblHost: TLabel;
-    lblPort: TLabel;
-    txtPort: TEdit;
-    memoLog: TMemo;
-    btnList: TButton;
-    cboOpenSSLAPI: TComboBox;
-    cboTLSVersion: TComboBox;
-    lblSSL: TLabel;
-    txtUser: TEdit;
-    Label1: TLabel;
-    Label2: TLabel;
-    txtPassword: TEdit;
-    btnUpload: TButton;
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnDisconnectClick(Sender: TObject);
-    procedure btnListClick(Sender: TObject);
-    procedure btnUploadClick(Sender: TObject);
-    procedure IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject; const
-        AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg: string);
-    procedure IdFTP1Connected(Sender: TObject);
-    procedure IdFTP1Disconnected(Sender: TObject);
-  private
-    { Private declarations }
-  public
-    procedure DoLog(const aText: string);
-    { Public declarations }
-  end;
-
-var
-  frmftpClient: TfrmftpClient;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmftpClient.btnConnectClick(Sender: TObject);
 begin
@@ -120,23 +76,6 @@ begin
   End;
 end;
 
-procedure TfrmftpClient.DoLog(const aText: string);
-begin
-  TThread.Queue(nil,
-    procedure
-    begin
-	  if Assigned(memoLog) then
-		memoLog.Lines.Add(aText);
-    end);
-end;
-
-procedure TfrmftpClient.IdSSLIOHandlerSocketOpenSSL1StatusInfoEx(ASender: TObject;
-    const AsslSocket: PSSL; const AWhere, Aret: Integer; const AType, AMsg:
-    string);
-begin
-  DoLog(AMsg);
-end;
-
 procedure TfrmftpClient.IdFTP1Connected(Sender: TObject);
 begin
   DoLog('#connected');
@@ -147,6 +86,5 @@ begin
   DoLog('#disconnected');
 end;
 
-end.
 ```
 

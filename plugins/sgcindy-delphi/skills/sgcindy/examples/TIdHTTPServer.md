@@ -1,24 +1,11 @@
 # TIdHTTPServer - Example
 
-Full source of `fHttpServer.pas` from the **HttpServer** demo, which uses `TIdHTTPServer`.
+Extracted from `fHttpServer.pas` in the **HttpServer** demo: the interface `uses` clause, the `TIdHTTPServer` instance declarations and the routines that use them.
 
 API reference: [TIdHTTPServer](../reference/api/TIdHTTPServer.md)
 Source demo: `HttpServer` (file `fHttpServer.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcIndy HTTP Server Demo
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit fHttpServer;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, StdCtrls,
@@ -26,39 +13,7 @@ uses
   IdHTTPServer, IdContext, IdIOHandler, IdIOHandlerSocket, IdIOHandlerStack,
   IdSSL, IdSSLOpenSSL, IdSSLOpenSSLHeaders;
 
-type
-  TfrmHttpServer = class(TForm)
-    lblPort: TLabel;
-    lblOpenSSL: TLabel;
-    lblCertFile: TLabel;
-    lblKeyFile: TLabel;
-    txtPort: TEdit;
-    chkTLS: TCheckBox;
-    cboOpenSSLAPI: TComboBox;
-    txtCertFile: TEdit;
-    txtKeyFile: TEdit;
-    btnStart: TButton;
-    btnStop: TButton;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure btnStartClick(Sender: TObject);
-    procedure btnStopClick(Sender: TObject);
-  private
     fHttpServer: TIdHTTPServer;
-    FSSLHandler: TIdSSLIOHandlerSocketOpenSSL;
-    procedure OnCommandGet(AContext: TIdContext;
-      ARequestInfo: TIdHTTPRequestInfo; AResponseInfo: TIdHTTPResponseInfo);
-    procedure DoLog(const aMsg: string);
-  public
-  end;
-
-var
-  frmHttpServer: TfrmHttpServer;
-
-implementation
-
-{$R *.dfm}
 
 procedure TfrmHttpServer.FormCreate(Sender: TObject);
 begin
@@ -109,32 +64,5 @@ begin
   DoLog('Server stopped');
 end;
 
-procedure TfrmHttpServer.OnCommandGet(AContext: TIdContext;
-  ARequestInfo: TIdHTTPRequestInfo; AResponseInfo: TIdHTTPResponseInfo);
-var
-  vMsg: string;
-begin
-  vMsg := ARequestInfo.Command + ' ' + ARequestInfo.URI;
-  TThread.Queue(nil, procedure
-    begin
-      DoLog(vMsg);
-    end);
-
-  AResponseInfo.ContentType := 'text/html';
-  AResponseInfo.ContentText :=
-    '<html><body><h1>eSeGeCe sgcIndy HTTP Server</h1>' + '<p>Request: ' +
-    ARequestInfo.Document + '</p>' + '<p>Method: ' + ARequestInfo.Command +
-    '</p></body></html>';
-end;
-
-procedure TfrmHttpServer.DoLog(const aMsg: string);
-begin
-  TThread.Queue(nil, procedure
-    begin
-      memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMsg);
-    end);
-end;
-
-end.
 ```
 

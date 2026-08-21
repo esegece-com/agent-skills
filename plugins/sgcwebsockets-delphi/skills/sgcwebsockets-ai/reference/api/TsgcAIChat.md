@@ -9,7 +9,7 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Provider: TsgcAIChatProvider` | `TsgcAIChatProvider` | `__property TsgcAIChatProvider * Provider;` |
+| `Provider: TsgcAIChatProvider` | [TsgcAIChatProvider](../types/TsgcAIChatProvider.md) | `__property TsgcAIChatProvider * Provider;` |
 | `ChatOptions: TsgcAIChatOptions` | [TsgcAIChatOptions](../types/TsgcAIChatOptions.md) | `__property TsgcAIChatOptions * ChatOptions;` |
 | `MaxHistoryMessages: Integer` | `Integer` | `__property int MaxHistoryMessages;` |
 | `SystemMessage: string` | `string` | `__property UnicodeString SystemMessage;` |
@@ -19,9 +19,9 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnChatMessage: TsgcAIChatMessageEvent` | `TsgcAIChatMessageEvent` | `__property TsgcAIChatMessageEvent OnChatMessage;` |
-| `OnChatStream: TsgcAIChatStreamEvent` | `TsgcAIChatStreamEvent` | `__property TsgcAIChatStreamEvent OnChatStream;` |
-| `OnChatError: TsgcAIChatErrorEvent` | `TsgcAIChatErrorEvent` | `__property TsgcAIChatErrorEvent OnChatError;` |
+| `OnChatMessage: TsgcAIChatMessageEvent` | [TsgcAIChatMessageEvent](../types/TsgcAIChatMessageEvent.md) | `__property TsgcAIChatMessageEvent OnChatMessage;` |
+| `OnChatStream: TsgcAIChatStreamEvent` | [TsgcAIChatStreamEvent](../types/TsgcAIChatStreamEvent.md) | `__property TsgcAIChatStreamEvent OnChatStream;` |
+| `OnChatError: TsgcAIChatErrorEvent` | [TsgcAIChatErrorEvent](../types/TsgcAIChatErrorEvent.md) | `__property TsgcAIChatErrorEvent OnChatError;` |
 
 ## Methods
 
