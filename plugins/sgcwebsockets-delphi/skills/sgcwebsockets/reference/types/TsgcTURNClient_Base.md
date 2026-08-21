@@ -48,6 +48,8 @@ procedure ChannelBind(const aPeerIP: string; aPeerPort: Word);
 procedure CreatePermission(const aPeerIP: string);
 procedure Clear;
 function SendRequest: Boolean;
+function SendBindingRequest(const aHost: string; aPort: Integer): Boolean;
+function GetLocalSocketBinding(var aIPAddress: string; var aPort: Word) : Boolean;
 procedure WriteData(const aBytes: TBytes);
 ```
 

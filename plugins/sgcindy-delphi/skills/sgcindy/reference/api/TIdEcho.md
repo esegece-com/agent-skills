@@ -9,7 +9,7 @@ Add `IdEcho` to your `uses` clause. Property and event types that link below are
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `EchoTime: UInt32 (read-only)` | `UInt32` | `__property UInt32 EchoTime /* read-only */;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |

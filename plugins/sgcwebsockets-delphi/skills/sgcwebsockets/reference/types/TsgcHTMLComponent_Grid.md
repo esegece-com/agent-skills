@@ -9,6 +9,8 @@ unit: sgcHTML_Component_Grid
 | --- | --- |
 | `Columns: TsgcHTMLGridColumns` | [TsgcHTMLGridColumns](./TsgcHTMLGridColumns.md) |
 | `Rows: TStringList` | `TStringList` |
+| `EmptyText: string` | `string` |
+| `HeaderClass: string` | `string` |
 | `Striped: Boolean` | `Boolean` |
 | `Bordered: Boolean` | `Boolean` |
 | `Hover: Boolean` | `Boolean` |
@@ -32,6 +34,19 @@ unit: sgcHTML_Component_Grid
 | `AIQueryPlaceholder: string` | `string` |
 | `AIQueryButtonText: string` | `string` |
 | `AIQueryButtonStyle: TsgcHTMLButtonStyle` | [TsgcHTMLButtonStyle](./TsgcHTMLButtonStyle.md) |
+| `ExportXLSX: Boolean` | `Boolean` |
+| `ExportURL: string` | `string` |
+| `ExportXLSXText: string` | `string` |
+| `ExportSheetName: string` | `string` |
+| `TreeMode: Boolean` | `Boolean` |
+| `TreeIdField: string` | `string` |
+| `TreeParentIdField: string` | `string` |
+| `TreeExpandAll: Boolean` | `Boolean` |
+| `MasterDetail: Boolean` | `Boolean` |
+| `SavedViews: Boolean` | `Boolean` |
+| `PersistKey: string` | `string` |
+| `ShowColumnsMenu: Boolean` | `Boolean` |
+| `ColumnsText: string` | `string` |
 | `HTML: string (read-only)` | `string` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](./TsgcHTMLPageBuilder.md) |
 | `Section: string` | `string` |
@@ -43,16 +58,34 @@ unit: sgcHTML_Component_Grid
 | `DataSource: TDataSource` | `TDataSource` |
 | `DataAutoRefresh: Boolean` | `Boolean` |
 | `HTMXEngine: TComponent` | `TComponent` |
+| `ElementID: string` | `string` |
+| `Style: string` | `string` |
+| `Attributes: string` | `string` |
+| `Slot: string` | `string` |
+| `Left` |  |
+| `Top` |  |
+| `Width` |  |
+| `Height` |  |
+| `Align` |  |
+| `Anchors` |  |
+| `Constraints` |  |
+| `Hint` |  |
+| `ShowHint` |  |
+| `PopupMenu` |  |
 | `Version: String (read-only)` | `String` |
 
 ## Events
 
 | Delphi | Type |
 | --- | --- |
+| `OnGetCellHTML: TsgcGridCellHTMLEvent` | [TsgcGridCellHTMLEvent](./TsgcGridCellHTMLEvent.md) |
 | `OnAIQuery: TsgcGridAIQueryEvent` | [TsgcGridAIQueryEvent](./TsgcGridAIQueryEvent.md) |
+| `OnGetDetailHTML: TsgcGridDetailHTMLEvent` | [TsgcGridDetailHTMLEvent](./TsgcGridDetailHTMLEvent.md) |
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` |
+| `OnClick: string` | `string` |
+| `OnDblClick` |  |
 
 ## Methods
 
@@ -60,6 +93,8 @@ unit: sgcHTML_Component_Grid
 procedure Clear;
 procedure AddRow(const aValues: array of string);
 procedure LoadFromDataSet(aDataSet: TDataSet);
+procedure LoadFromDataSetTree(aDataSet: TDataSet; const aIdField, aParentIdField: string);
 procedure ProcessAIQuery(const aQuery: string);
+procedure SaveToXLSXStream(aStream: TStream);
 ```
 

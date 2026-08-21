@@ -6,6 +6,6 @@ unit: sgcHTML_ThemeBuilder
 ## Values
 
 ```pascal
-(tmLight, tmDark)
+(tmLight, tmDark, tmSystem)
 ```
 

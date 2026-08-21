@@ -27,6 +27,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
 | `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -40,7 +41,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` |
 | `OnUnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnUnSubscription;` |
-| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage * OnRawMessage;` |
+| `OnRawMessage` |  | `__property OnRawMessage;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnBeforeNewRecord: TsgcWSBeforeRecordEvent` | [TsgcWSBeforeRecordEvent](../types/TsgcWSBeforeRecordEvent.md) | `__property TsgcWSBeforeRecordEvent OnBeforeNewRecord;` |
 | `OnBeforeUpdateRecord: TsgcWSBeforeRecordEvent` | [TsgcWSBeforeRecordEvent](../types/TsgcWSBeforeRecordEvent.md) | `__property TsgcWSBeforeRecordEvent OnBeforeUpdateRecord;` |
@@ -57,6 +58,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnEvent: TsgcWSCustomEvent` | [TsgcWSCustomEvent](../types/TsgcWSCustomEvent.md) | `__property TsgcWSCustomEvent OnEvent;` |
 | `OnAcknowledgment: TsgcWSAcknowledgment` | [TsgcWSAcknowledgment](../types/TsgcWSAcknowledgment.md) | `__property TsgcWSAcknowledgment * OnAcknowledgment;` |
 | `OnSession: TsgcWSSessionEvent` | [TsgcWSSessionEvent](../types/TsgcWSSessionEvent.md) | `__property TsgcWSSessionEvent OnSession;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -81,6 +83,9 @@ procedure Commit(const aChannel: string = '');
 procedure RollBack(const aChannel: string = '');
 function GetRPCMethodById(const aId: String): string;
 function GetRPCParamsById(const aId: String): string;
+function GetLastOffset(const aChannel: String): Int64;
+procedure SetLastOffset(const aChannel: String; aOffset: Int64);
+procedure ResetOffsets;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -107,6 +112,9 @@ void __fastcall Commit(const UnicodeString aChannel = '');
 void __fastcall RollBack(const UnicodeString aChannel = '');
 UnicodeString __fastcall GetRPCMethodById(const UnicodeString aId);
 UnicodeString __fastcall GetRPCParamsById(const UnicodeString aId);
+long long __fastcall GetLastOffset(const UnicodeString aChannel);
+void __fastcall SetLastOffset(const UnicodeString aChannel, long long aOffset);
+void __fastcall ResetOffsets();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

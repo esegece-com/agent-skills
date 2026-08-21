@@ -17,8 +17,10 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `ListenKey: string (read-only)` | `string` | `__property UnicodeString ListenKey /* read-only */;` |
 | `REST_API: TsgcHTTP_API_MEXC_Spot` | [TsgcHTTP_API_MEXC_Spot](../types/TsgcHTTP_API_MEXC_Spot.md) | `__property TsgcHTTP_API_MEXC_Spot * REST_API;` |
 | `LastPong: TDateTime (read-only)` | `TDateTime` | `__property System::TDateTime LastPong /* read-only */;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -35,6 +37,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

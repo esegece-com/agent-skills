@@ -9,6 +9,7 @@ unit: sgcWebSocket_Server_Base
 | --- | --- |
 | `AllowNonAuth: Boolean` | `Boolean` |
 | `AuthUsers: TStringList` | `TStringList` |
+| `Users: TsgcHTTPServer_Users` | [TsgcHTTPServer_Users](./TsgcHTTPServer_Users.md) |
 | `URL: TsgcWSAuthenticationServer_URL` | [TsgcWSAuthenticationServer_URL](./TsgcWSAuthenticationServer_URL.md) |
 | `Session: TsgcWSAuthenticationServer_Session` | [TsgcWSAuthenticationServer_Session](./TsgcWSAuthenticationServer_Session.md) |
 | `Basic: TsgcWSAuthenticationServer_Basic` | [TsgcWSAuthenticationServer_Basic](./TsgcWSAuthenticationServer_Basic.md) |

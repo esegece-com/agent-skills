@@ -13,7 +13,7 @@ Add `IdIMAP4` to your `uses` clause. Property and event types that link below ar
 | `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
 | `Password: String` | `String` | `__property UnicodeString Password;` |
 | `RetrieveOnSelect: TIdRetrieveOnSelect` | [TIdRetrieveOnSelect](../types/TIdRetrieveOnSelect.md) | `__property TIdRetrieveOnSelect * RetrieveOnSelect;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Username: String` | `String` | `__property UnicodeString Username;` |
 | `MailBoxSeparator: Char` | `Char` | `__property wchar_t MailBoxSeparator;` |
 | `GreetingBanner: string (read-only)` | `string` | `__property UnicodeString GreetingBanner /* read-only */;` |

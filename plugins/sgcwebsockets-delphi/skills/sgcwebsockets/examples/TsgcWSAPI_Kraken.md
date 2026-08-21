@@ -167,6 +167,61 @@ type
     txtKrakenFuturesLimitOrderSize: TEdit;
     cboKrakenFuturesLimitOrderSide: TComboBox;
     chkKrakenFuturesDemo: TCheckBox;
+    tabKrakenV2: TTabSheet;
+    pageKrakenV2: TPageControl;
+    tabKrakenV2WebSocketsPublicAPI: TTabSheet;
+    tabKrakenV2WebSocketsPrivateAPI: TTabSheet;
+    tabKrakenV2WebSocketsTrading: TTabSheet;
+    lblKrakenV2Symbol: TLabel;
+    lblKrakenV2Depth: TLabel;
+    lblKrakenV2Interval: TLabel;
+    txtKrakenV2Symbol: TEdit;
+    cboKrakenV2Depth: TComboBox;
+    cboKrakenV2Interval: TComboBox;
+    chkKrakenV2Beta: TCheckBox;
+    btnKrakenV2SubscribeTicker: TButton;
+    btnKrakenV2UnSubscribeTicker: TButton;
+    btnKrakenV2SubscribeBook: TButton;
+    btnKrakenV2UnSubscribeBook: TButton;
+    btnKrakenV2SubscribeLevel3: TButton;
+    btnKrakenV2UnSubscribeLevel3: TButton;
+    btnKrakenV2SubscribeOHLC: TButton;
+    btnKrakenV2UnSubscribeOHLC: TButton;
+    btnKrakenV2SubscribeTrade: TButton;
+    btnKrakenV2UnSubscribeTrade: TButton;
+    btnKrakenV2SubscribeInstrument: TButton;
+    btnKrakenV2UnSubscribeInstrument: TButton;
+    lblKrakenV2ApiKey: TLabel;
+    lblKrakenV2ApiSecret: TLabel;
+    txtKrakenV2ApiKey: TEdit;
+    txtKrakenV2ApiSecret: TEdit;
+    chkKrakenV2Snapshot: TCheckBox;
+    btnKrakenV2SubscribeExecutions: TButton;
+    btnKrakenV2UnSubscribeExecutions: TButton;
+    btnKrakenV2SubscribeBalances: TButton;
+    btnKrakenV2UnSubscribeBalances: TButton;
+    lblKrakenV2OrderSide: TLabel;
+    lblKrakenV2OrderType: TLabel;
+    lblKrakenV2OrderQty: TLabel;
+    lblKrakenV2LimitPrice: TLabel;
+    lblKrakenV2OrderId: TLabel;
+    lblKrakenV2CancelAfter: TLabel;
+    cboKrakenV2OrderSide: TComboBox;
+    cboKrakenV2OrderType: TComboBox;
+    txtKrakenV2OrderQty: TEdit;
+    txtKrakenV2LimitPrice: TEdit;
+    txtKrakenV2OrderId: TEdit;
+    txtKrakenV2CancelAfter: TEdit;
+    chkKrakenV2Validate: TCheckBox;
+    btnKrakenV2AddOrder: TButton;
+    btnKrakenV2BatchAdd: TButton;
+    btnKrakenV2AmendOrder: TButton;
+    btnKrakenV2EditOrder: TButton;
+    btnKrakenV2CancelOrder: TButton;
+    btnKrakenV2BatchCancel: TButton;
+    btnKrakenV2CancelAll: TButton;
+    btnKrakenV2CancelAllOrdersAfter: TButton;
+    KRAKEN_V2: TsgcWSAPI_Kraken_V2;
     procedure btnStartClick(Sender: TObject);
     procedure btnStopClick(Sender: TObject);
     procedure WSClientConnect(Connection: TsgcWSConnection);
@@ -288,6 +343,51 @@ type
     procedure tabKrakenStocksShow(Sender: TObject);
     procedure txtKrakenApiKeyChange(Sender: TObject);
     procedure txtKrakenApiSecretChange(Sender: TObject);
+    procedure tabKrakenV2Show(Sender: TObject);
+    procedure txtKrakenV2ApiKeyChange(Sender: TObject);
+    procedure txtKrakenV2ApiSecretChange(Sender: TObject);
+    procedure chkKrakenV2BetaClick(Sender: TObject);
+    procedure btnKrakenV2SubscribeTickerClick(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeTickerClick(Sender: TObject);
+    procedure btnKrakenV2SubscribeBookClick(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeBookClick(Sender: TObject);
+    procedure btnKrakenV2SubscribeLevel3Click(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeLevel3Click(Sender: TObject);
+    procedure btnKrakenV2SubscribeOHLCClick(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeOHLCClick(Sender: TObject);
+    procedure btnKrakenV2SubscribeTradeClick(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeTradeClick(Sender: TObject);
+    procedure btnKrakenV2SubscribeInstrumentClick(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeInstrumentClick(Sender: TObject);
+    procedure btnKrakenV2SubscribeExecutionsClick(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeExecutionsClick(Sender: TObject);
+    procedure btnKrakenV2SubscribeBalancesClick(Sender: TObject);
+    procedure btnKrakenV2UnSubscribeBalancesClick(Sender: TObject);
+    procedure btnKrakenV2AddOrderClick(Sender: TObject);
+    procedure btnKrakenV2BatchAddClick(Sender: TObject);
+    procedure btnKrakenV2AmendOrderClick(Sender: TObject);
+    procedure btnKrakenV2EditOrderClick(Sender: TObject);
+    procedure btnKrakenV2CancelOrderClick(Sender: TObject);
+    procedure btnKrakenV2BatchCancelClick(Sender: TObject);
+    procedure btnKrakenV2CancelAllClick(Sender: TObject);
+    procedure btnKrakenV2CancelAllOrdersAfterClick(Sender: TObject);
+    procedure KRAKEN_V2Connect(Connection: TsgcWSConnection);
+    procedure KRAKEN_V2Disconnect(Connection: TsgcWSConnection; Code: Integer);
+    procedure KRAKEN_V2KrakenData(Sender: TObject; aData: string);
+    procedure KRAKEN_V2KrakenHTTPException(Sender: TObject; E: Exception);
+    procedure KRAKEN_V2KrakenV2Connect(Sender: TObject;
+      ConnectionId, Status, ApiVersion, Version: string);
+    procedure KRAKEN_V2KrakenV2Status(Sender: TObject;
+      ConnectionId, Status, ApiVersion, Version: string);
+    procedure KRAKEN_V2KrakenV2Subscribed(Sender: TObject;
+      Channel, Symbol: string; ReqID: Integer);
+    procedure KRAKEN_V2KrakenV2UnSubscribed(Sender: TObject;
+      Channel, Symbol: string; ReqID: Integer);
+    procedure KRAKEN_V2KrakenV2SubscriptionError(Sender: TObject;
+      ErrorMessage, Channel, Symbol: string; ReqID: Integer);
+    procedure KRAKEN_V2KrakenV2Data(Sender: TObject;
+      Channel, MessageType, aData: string);
+    procedure KRAKEN_V2KrakenV2Heartbeat(Sender: TObject);
   private
     procedure DoLog(const aText: String);
     procedure DoClear;
@@ -297,6 +397,10 @@ type
   private
     procedure DoServerKRAKEN;
     procedure DoServerKRAKENFUT;
+    procedure DoServerKRAKENV2;
+  private
+    function GetKrakenV2OrderSide: TsgcWSKrakenOrderSide;
+    function GetKrakenV2OrderType: TsgcWSKrakenOrderType;
   end;
 
 var
@@ -897,6 +1001,24 @@ begin
       WSClient.Host := 'demo-futures.kraken.com'
     else
       WSClient.Host := 'futures.kraken.com';
+  end
+  else if PageControlKraken.ActivePage = tabKrakenV2 then
+  begin
+    if KRAKEN_V2.KRAKEN.Beta then
+    begin
+      if txtKrakenV2ApiKey.Text <> '' then
+        WSClient.Host := 'beta-ws-auth.kraken.com'
+      else
+        WSClient.Host := 'beta-ws.kraken.com';
+    end
+    else
+    begin
+      if txtKrakenV2ApiKey.Text <> '' then
+        WSClient.Host := 'ws-auth.kraken.com'
+      else
+        WSClient.Host := 'ws.kraken.com';
+    end;
+    WSClient.Options.Parameters := '/v2';
   end;
 end;
 
@@ -924,6 +1046,21 @@ begin
   KRAKEN_FUTURES.KRAKEN.ApiSecret := txtKrakenApiSecret.Text;
 
   txtParameters.Text := '/';
+  txtHost.Text := WSClient.Host;
+  txtPort.Text := IntToStr(WSClient.Port);
+  txtParameters.Text := WSClient.Options.Parameters;
+  chkTLS.Checked := WSClient.TLS;
+  chkOverWebSocket.Checked := WSClient.Specifications.RFC6455;
+end;
+
+
+procedure TfrmWebSocketClient.DoServerKRAKENV2;
+begin
+  DoClear;
+  KRAKEN_V2.Client := WSClient;
+  KRAKEN_V2.KRAKEN.ApiKey := txtKrakenV2ApiKey.Text;
+  KRAKEN_V2.KRAKEN.ApiSecret := txtKrakenV2ApiSecret.Text;
+
   txtHost.Text := WSClient.Host;
   txtPort.Text := IntToStr(WSClient.Port);
   txtParameters.Text := WSClient.Options.Parameters;
@@ -1069,6 +1206,8 @@ procedure TfrmWebSocketClient.tabKRAKENShow(Sender: TObject);
 begin
   if PageControlKraken.ActivePage = tabKrakenFutures then
     DoServerKRAKENFUT
+  else if PageControlKraken.ActivePage = tabKrakenV2 then
+    DoServerKRAKENV2
   else
     DoServerKRAKEN;
 end;
@@ -1094,6 +1233,342 @@ procedure TfrmWebSocketClient.txtKrakenApiSecretChange(Sender: TObject);
 begin
   KRAKEN.KRAKEN.ApiSecret := txtKrakenApiSecret.Text;
   KRAKEN_FUTURES.KRAKEN.ApiSecret := txtKrakenApiSecret.Text;
+end;
+
+
+procedure TfrmWebSocketClient.tabKrakenV2Show(Sender: TObject);
+begin
+  DoServerKRAKENV2;
+end;
+
+
+procedure TfrmWebSocketClient.txtKrakenV2ApiKeyChange(Sender: TObject);
+begin
+  KRAKEN_V2.KRAKEN.ApiKey := txtKrakenV2ApiKey.Text;
+end;
+
+
+procedure TfrmWebSocketClient.txtKrakenV2ApiSecretChange(Sender: TObject);
+begin
+  KRAKEN_V2.KRAKEN.ApiSecret := txtKrakenV2ApiSecret.Text;
+end;
+
+
+procedure TfrmWebSocketClient.chkKrakenV2BetaClick(Sender: TObject);
+begin
+  KRAKEN_V2.KRAKEN.Beta := chkKrakenV2Beta.Checked;
+  if chkKrakenV2Beta.Checked then
+    txtHost.Text := 'beta-ws.kraken.com'
+  else
+    txtHost.Text := 'ws.kraken.com';
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeTickerClick(Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeTicker([txtKrakenV2Symbol.Text]);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeTickerClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeTicker([txtKrakenV2Symbol.Text]);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeBookClick(Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeBook([txtKrakenV2Symbol.Text],
+    TsgcWSKrakenDepth(cboKrakenV2Depth.itemIndex));
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeBookClick(Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeBook([txtKrakenV2Symbol.Text],
+    TsgcWSKrakenDepth(cboKrakenV2Depth.itemIndex));
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeLevel3Click(Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeLevel3([txtKrakenV2Symbol.Text],
+    TsgcWSKrakenDepth(cboKrakenV2Depth.itemIndex));
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeLevel3Click
+  (Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeLevel3([txtKrakenV2Symbol.Text],
+    TsgcWSKrakenDepth(cboKrakenV2Depth.itemIndex));
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeOHLCClick(Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeOHLC([txtKrakenV2Symbol.Text],
+    TsgcWSKrakenInterval(cboKrakenV2Interval.itemIndex));
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeOHLCClick(Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeOHLC([txtKrakenV2Symbol.Text],
+    TsgcWSKrakenInterval(cboKrakenV2Interval.itemIndex));
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeTradeClick(Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeTrade([txtKrakenV2Symbol.Text]);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeTradeClick(Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeTrade([txtKrakenV2Symbol.Text]);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeInstrumentClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeInstrument;
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeInstrumentClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeInstrument;
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeExecutionsClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeExecutions(chkKrakenV2Snapshot.Checked);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeExecutionsClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeExecutions;
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2SubscribeBalancesClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.SubscribeBalances(chkKrakenV2Snapshot.Checked);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2UnSubscribeBalancesClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.UnSubscribeBalances;
+end;
+
+
+function TfrmWebSocketClient.GetKrakenV2OrderSide: TsgcWSKrakenOrderSide;
+begin
+  if cboKrakenV2OrderSide.itemIndex = 1 then
+    Result := kosSell
+  else
+    Result := kosBuy;
+end;
+
+
+function TfrmWebSocketClient.GetKrakenV2OrderType: TsgcWSKrakenOrderType;
+begin
+  case cboKrakenV2OrderType.itemIndex of
+    0:
+      Result := kotMarket;
+    1:
+      Result := kotLimit;
+    2:
+      Result := kotStopLoss;
+    3:
+      Result := kotTakeProfit;
+    4:
+      Result := kotStopLossLimit;
+    5:
+      Result := kotTakeProfitLimit;
+    6:
+      Result := kotTrailingStop;
+    7:
+      Result := kotTrailingStopLimit;
+  else
+    Result := kotLimit;
+  end;
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2AddOrderClick(Sender: TObject);
+var
+  oOrder: TsgcWSKrakenV2Order;
+begin
+  oOrder := TsgcWSKrakenV2Order.Create;
+  try
+    oOrder.Symbol := txtKrakenV2Symbol.Text;
+    oOrder.Side := GetKrakenV2OrderSide;
+    oOrder.OrderType := GetKrakenV2OrderType;
+    oOrder.OrderQty := txtKrakenV2OrderQty.Text;
+    oOrder.LimitPrice := txtKrakenV2LimitPrice.Text;
+    oOrder.Validate := chkKrakenV2Validate.Checked;
+
+    KRAKEN_V2.AddOrder(oOrder);
+  finally
+    oOrder.Free;
+  end;
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2BatchAddClick(Sender: TObject);
+var
+  oOrder1: TsgcWSKrakenV2Order;
+  oOrder2: TsgcWSKrakenV2Order;
+begin
+  oOrder1 := TsgcWSKrakenV2Order.Create;
+  oOrder2 := TsgcWSKrakenV2Order.Create;
+  try
+    // ... the symbol is a batch level parameter, it is not set on the orders
+    oOrder1.Side := GetKrakenV2OrderSide;
+    oOrder1.OrderType := GetKrakenV2OrderType;
+    oOrder1.OrderQty := txtKrakenV2OrderQty.Text;
+    oOrder1.LimitPrice := txtKrakenV2LimitPrice.Text;
+    oOrder1.Validate := chkKrakenV2Validate.Checked;
+
+    oOrder2.Side := GetKrakenV2OrderSide;
+    oOrder2.OrderType := GetKrakenV2OrderType;
+    oOrder2.OrderQty := txtKrakenV2OrderQty.Text;
+    oOrder2.LimitPrice := txtKrakenV2LimitPrice.Text;
+    oOrder2.Validate := chkKrakenV2Validate.Checked;
+
+    KRAKEN_V2.BatchAdd(txtKrakenV2Symbol.Text, [oOrder1, oOrder2]);
+  finally
+    oOrder1.Free;
+    oOrder2.Free;
+  end;
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2AmendOrderClick(Sender: TObject);
+begin
+  KRAKEN_V2.AmendOrder(txtKrakenV2OrderId.Text, txtKrakenV2OrderQty.Text,
+    txtKrakenV2LimitPrice.Text);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2EditOrderClick(Sender: TObject);
+begin
+  KRAKEN_V2.EditOrder(txtKrakenV2OrderId.Text, txtKrakenV2Symbol.Text,
+    txtKrakenV2OrderQty.Text, txtKrakenV2LimitPrice.Text);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2CancelOrderClick(Sender: TObject);
+begin
+  KRAKEN_V2.CancelOrder([txtKrakenV2OrderId.Text]);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2BatchCancelClick(Sender: TObject);
+begin
+  KRAKEN_V2.BatchCancel([txtKrakenV2OrderId.Text]);
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2CancelAllClick(Sender: TObject);
+begin
+  KRAKEN_V2.CancelAll;
+end;
+
+
+procedure TfrmWebSocketClient.btnKrakenV2CancelAllOrdersAfterClick
+  (Sender: TObject);
+begin
+  KRAKEN_V2.CancelAllOrdersAfter(StrToInt(txtKrakenV2CancelAfter.Text));
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2Connect(Connection: TsgcWSConnection);
+begin
+  DoLog('#connected');
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2Disconnect(Connection: TsgcWSConnection;
+  Code: Integer);
+begin
+  DoLog('#disconnected');
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenData(Sender: TObject;
+  aData: string);
+begin
+  DoLog(aData);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenHTTPException(Sender: TObject;
+  E: Exception);
+begin
+  DoLog('#HTTP Exception: ' + E.Message);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenV2Connect(Sender: TObject;
+  ConnectionId, Status, ApiVersion, Version: string);
+begin
+  DoLog('#connected to KRAKEN v2 server: ' + Status + ' api ' + ApiVersion +
+    ' version ' + Version);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenV2Status(Sender: TObject;
+  ConnectionId, Status, ApiVersion, Version: string);
+begin
+  DoLog('#status: ' + Status);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenV2Subscribed(Sender: TObject;
+  Channel, Symbol: string; ReqID: Integer);
+begin
+  DoLog('#subscribed: ' + Channel + ' ' + Symbol);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenV2UnSubscribed(Sender: TObject;
+  Channel, Symbol: string; ReqID: Integer);
+begin
+  DoLog('#unsubscribed: ' + Channel + ' ' + Symbol);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenV2SubscriptionError
+  (Sender: TObject; ErrorMessage, Channel, Symbol: string; ReqID: Integer);
+begin
+  DoLog('#subscription error: ' + ErrorMessage);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenV2Data(Sender: TObject;
+  Channel, MessageType, aData: string);
+begin
+  DoLog('[' + Channel + '/' + MessageType + '] ' + aData);
+end;
+
+
+procedure TfrmWebSocketClient.KRAKEN_V2KrakenV2Heartbeat(Sender: TObject);
+begin
+  DoLog('#heartbeat');
 end;
 
 
@@ -1135,6 +1610,7 @@ procedure TfrmWebSocketClient.DoClear;
 begin
   KRAKEN.Client := nil;
   KRAKEN_FUTURES.Client := nil;
+  KRAKEN_V2.Client := nil;
 end;
 
 procedure TfrmWebSocketClient.DoBeforeConnect;

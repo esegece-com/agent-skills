@@ -8,6 +8,7 @@ unit: sgcHTML_Component
 | Delphi | Type |
 | --- | --- |
 | `Title: string` | `string` |
+| `HtmlLang: string` | `string` |
 | `DarkMode: Boolean` | `Boolean` |
 | `IncludeBootstrap: Boolean` | `Boolean` |
 | `CustomCSS: string` | `string` |
@@ -28,6 +29,7 @@ unit: sgcHTML_Component
 | `PWABackgroundColor: string` | `string` |
 | `PWAIcon192: string` | `string` |
 | `PWAIcon512: string` | `string` |
+| `Responsive: Boolean` | `Boolean` |
 | `Version: String (read-only)` | `String` |
 
 ## Methods

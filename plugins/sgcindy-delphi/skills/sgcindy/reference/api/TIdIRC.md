@@ -17,7 +17,7 @@ Add `IdIRC` to your `uses` clause. Property and event types that link below are 
 | `Username: String` | `String` | `__property UnicodeString Username;` |
 | `RealName: String` | `String` | `__property UnicodeString RealName;` |
 | `Password: String` | `String` | `__property UnicodeString Password;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Replies: TIdIRCReplies` | `TIdIRCReplies` | `__property TIdIRCReplies * Replies;` |
 | `UserMode: TIdIRCUserModes` | `TIdIRCUserModes` | `__property TIdIRCUserModes * UserMode;` |
 | `CommandHandlers: TIdCommandHandlers` | [TIdCommandHandlers](../types/TIdCommandHandlers.md) | `__property TIdCommandHandlers * CommandHandlers;` |

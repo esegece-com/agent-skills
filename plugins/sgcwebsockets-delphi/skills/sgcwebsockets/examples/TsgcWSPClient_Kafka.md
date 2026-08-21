@@ -17,7 +17,7 @@ Source demo: `02.WebSocket_Protocols/13.Kafka` (file `fKafka.pas`)
 
 unit fKafka;
 
-{$I sgcVer.inc}
+{$I ..\..\..\Source\sgcVer.inc}
 
 interface
 
@@ -25,7 +25,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics,
   Controls, Forms, Dialogs, ExtCtrls, ComCtrls, StdCtrls,
   // sgc
-  sgcWebSocket, sgcWebSocket_Protocols, sgcKafka_Classes;
+  sgcTCP_Client_WS, sgcWebSocket_Protocols, sgcKafka_Classes;
 
 type
   TfrmKafka = class(TForm)
@@ -101,9 +101,9 @@ type
     procedure btnGetCommittedClick(Sender: TObject);
     procedure btnCommitClick(Sender: TObject);
   private
-    fWSClient: TsgcWebSocketClient;
+    fWSClient: TsgcTCPClient;
     fKafkaProtocol: TsgcWSPClient_Kafka;
-    function GetWSClient: TsgcWebSocketClient;
+    function GetWSClient: TsgcTCPClient;
     function GetKafkaProtocol: TsgcWSPClient_Kafka;
     procedure DoLog(const aText: string);
     procedure DoLoadSettings;
@@ -116,7 +116,7 @@ type
     procedure OnKafkaProduce(Sender: TObject; const aTopic: string;
       aPartition: Integer; aOffset: Int64; aErrorCode: SmallInt);
   public
-    property WSClient: TsgcWebSocketClient read GetWSClient;
+    property WSClient: TsgcTCPClient read GetWSClient;
     property KafkaProtocol: TsgcWSPClient_Kafka read GetKafkaProtocol;
   end;
 
@@ -140,13 +140,10 @@ begin
   DoSaveSettings;
 end;
 
-function TfrmKafka.GetWSClient: TsgcWebSocketClient;
+function TfrmKafka.GetWSClient: TsgcTCPClient;
 begin
   if not Assigned(fWSClient) then
-  begin
-    fWSClient := TsgcWebSocketClient.Create(Self);
-    fWSClient.Specifications.RFC6455 := False;
-  end;
+    fWSClient := TsgcTCPClient.Create(Self);
   Result := fWSClient;
 end;
 

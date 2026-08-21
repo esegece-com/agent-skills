@@ -10,6 +10,7 @@ unit: sgcWebSocket_API_XTB
 | `User: String` | `String` |
 | `Password: String` | `String` |
 | `Demo: Boolean` | `Boolean` |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

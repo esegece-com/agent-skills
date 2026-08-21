@@ -13,8 +13,10 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OKX: TsgcWSOKX_Options` | [TsgcWSOKX_Options](../types/TsgcWSOKX_Options.md) | `__property TsgcWSOKX_Options * OKX;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -32,12 +34,18 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
 Delphi
 
 ```pascal
+procedure BeginBatch;
+procedure EndBatch;
+procedure Ping;
+procedure SubscribeChannels(const aChannels: array of string; const aInstId: string = '');
+procedure UnSubscribeChannels(const aChannels: array of string; const aInstId: string = '');
 procedure SubscribeInstruments(aInstType : TsgcWSOKXInstrumentTypes = okxitSpot);
 procedure UnSubscribeInstruments(aInstType : TsgcWSOKXInstrumentTypes = okxitSpot);
 procedure SubscribeTicker(const aInstId: string);
@@ -105,7 +113,7 @@ procedure UnSubscribeGridSubOrders(const aAlgoId: string);
 procedure SubscribeAllTrades(const aInstId: string);
 procedure UnSubscribeAllTrades(const aInstId: string);
 procedure SubscribeLiquidationOrders(aInstType : TsgcWSOKXInstrumentTypes = okxitAny; const aUnderlying: string = '');
-procedure UnSubscribeLiquidationOrders(aInstType : TsgcWSOKXInstrumentTypes = okxitAny; const aUnderlying: string = '');
+procedure UnSubscribeLiquidationOrders (aInstType: TsgcWSOKXInstrumentTypes = okxitAny; const aUnderlying: string = '');
 procedure SubscribeADLWarning(aInstType : TsgcWSOKXInstrumentTypes = okxitAny; const aUnderlying: string = ''; const aInstId: string = '');
 procedure UnSubscribeADLWarning(aInstType : TsgcWSOKXInstrumentTypes = okxitAny; const aUnderlying: string = ''; const aInstId: string = '');
 procedure SubscribeEconomicCalendar;
@@ -137,6 +145,11 @@ procedure QueueClear;
 C++Builder
 
 ```cpp
+void __fastcall BeginBatch();
+void __fastcall EndBatch();
+void __fastcall Ping();
+void __fastcall SubscribeChannels(const array of string aChannels, const UnicodeString aInstId = '');
+void __fastcall UnSubscribeChannels(const array of string aChannels, const UnicodeString aInstId = '');
 void __fastcall SubscribeInstruments(TsgcWSOKXInstrumentTypes * aInstType = okxitSpot);
 void __fastcall UnSubscribeInstruments(TsgcWSOKXInstrumentTypes * aInstType = okxitSpot);
 void __fastcall SubscribeTicker(const UnicodeString aInstId);

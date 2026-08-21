@@ -20,7 +20,7 @@ Add `sgcBiometrics` to your `uses` clause. Property and event types that link be
 | `OnCancel: TsgcWinBioCancelEvent` | [TsgcWinBioCancelEvent](../types/TsgcWinBioCancelEvent.md) | `__property TsgcWinBioCancelEvent OnCancel;` |
 | `OnEnumBiometricUnit: TsgcWinBioEnumBiometricUnitEvent` | [TsgcWinBioEnumBiometricUnitEvent](../types/TsgcWinBioEnumBiometricUnitEvent.md) | `__property TsgcWinBioEnumBiometricUnitEvent OnEnumBiometricUnit;` |
 | `OnEnumEnrollments: TsgcWinBioEnumEnrollmentsEvent` | [TsgcWinBioEnumEnrollmentsEvent](../types/TsgcWinBioEnumEnrollmentsEvent.md) | `__property TsgcWinBioEnumEnrollmentsEvent OnEnumEnrollments;` |
-| `OnError: TsgcWinBioErrorEvent` | [TsgcWinBioErrorEvent](../types/TsgcWinBioErrorEvent.md) | `__property TsgcWinBioErrorEvent OnError;` |
+| `OnError` |  | `__property OnError;` |
 | `OnPresenceArrive: TsgcWinBioPresenceArrive` | [TsgcWinBioPresenceArrive](../types/TsgcWinBioPresenceArrive.md) | `__property TsgcWinBioPresenceArrive * OnPresenceArrive;` |
 | `OnPresenceDepart: TsgcWinBioPresenceDepart` | [TsgcWinBioPresenceDepart](../types/TsgcWinBioPresenceDepart.md) | `__property TsgcWinBioPresenceDepart * OnPresenceDepart;` |
 | `OnPresenceRecognize: TsgcWinBioPresenceRecognize` | [TsgcWinBioPresenceRecognize](../types/TsgcWinBioPresenceRecognize.md) | `__property TsgcWinBioPresenceRecognize * OnPresenceRecognize;` |

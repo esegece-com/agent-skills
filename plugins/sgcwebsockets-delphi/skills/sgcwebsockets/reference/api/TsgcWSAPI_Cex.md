@@ -13,8 +13,10 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `Cex: TsgcWSCex_Options` | [TsgcWSCex_Options](../types/TsgcWSCex_Options.md) | `__property TsgcWSCex_Options * Cex;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -34,6 +36,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -52,12 +55,12 @@ procedure GetBalance;
 procedure SubscribeOrderBook(const aSymbolPair1, aSymbolPair2: String; aSubscribe: Boolean = True; const aDepth: Integer = -1);
 procedure UnSubscribeOrderBook(const aSymbolPair1, aSymbolPair2: String);
 procedure GetOpenOrders(const aSymbolPair1, aSymbolPair2: String);
-procedure PlaceOrder(const aSymbolPair1, aSymbolPair2: String; aAmount, aPrice: Currency; aType: TsgcWSCexOrderType);
-procedure CancelReplaceOrder(const aOrderId, aSymbolPair1, aSymbolPair2: String; aAmount, aPrice: Currency; aType: TsgcWSCexOrderType);
+procedure PlaceOrder(const aSymbolPair1, aSymbolPair2: String; aAmount, aPrice: Double; aType: TsgcWSCexOrderType);
+procedure CancelReplaceOrder(const aOrderId, aSymbolPair1, aSymbolPair2: String; aAmount, aPrice: Double; aType: TsgcWSCexOrderType);
 procedure GetOrderRequest(const aOrderId: String);
 procedure CancelOrderRequest(const aOrderId: String);
 procedure GetArchivedOrders(const aSymbolPair1, aSymbolPair2: String; const aLimit: Integer = 10);
-procedure OpenPosition(const aSymbolPair1, aSymbolPair2, aSymbol: String; aAmount, aLeverage: Integer; aAnySlippage: Boolean; aEOPrice, aStopLossPrice: Currency);
+procedure OpenPosition(const aSymbolPair1, aSymbolPair2, aSymbol: String; aAmount, aLeverage: Integer; aAnySlippage: Boolean; aEOPrice, aStopLossPrice: Double);
 procedure GetPosition(const aId: String);
 procedure GetOpenPositions(const aSymbolPair1, aSymbolPair2: String);
 procedure ClosePosition(const aId, aSymbolPair1, aSymbolPair2: String);
@@ -79,12 +82,12 @@ void __fastcall GetBalance();
 void __fastcall SubscribeOrderBook(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, bool aSubscribe = True, const int aDepth = -1);
 void __fastcall UnSubscribeOrderBook(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
 void __fastcall GetOpenOrders(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
-void __fastcall PlaceOrder(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, System::Currency aAmount, System::Currency aPrice, TsgcWSCexOrderType * aType);
-void __fastcall CancelReplaceOrder(const UnicodeString aOrderId, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, System::Currency aAmount, System::Currency aPrice, TsgcWSCexOrderType * aType);
+void __fastcall PlaceOrder(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, double aAmount, double aPrice, TsgcWSCexOrderType * aType);
+void __fastcall CancelReplaceOrder(const UnicodeString aOrderId, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, double aAmount, double aPrice, TsgcWSCexOrderType * aType);
 void __fastcall GetOrderRequest(const UnicodeString aOrderId);
 void __fastcall CancelOrderRequest(const UnicodeString aOrderId);
 void __fastcall GetArchivedOrders(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, const int aLimit = 10);
-void __fastcall OpenPosition(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, const UnicodeString aSymbol, int aAmount, int aLeverage, bool aAnySlippage, System::Currency aEOPrice, System::Currency aStopLossPrice);
+void __fastcall OpenPosition(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, const UnicodeString aSymbol, int aAmount, int aLeverage, bool aAnySlippage, double aEOPrice, double aStopLossPrice);
 void __fastcall GetPosition(const UnicodeString aId);
 void __fastcall GetOpenPositions(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
 void __fastcall ClosePosition(const UnicodeString aId, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);

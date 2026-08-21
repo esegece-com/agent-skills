@@ -36,9 +36,10 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `RateLimiter: TsgcWSRateLimiter` | [TsgcWSRateLimiter](../types/TsgcWSRateLimiter.md) | `__property TsgcWSRateLimiter * RateLimiter;` |
 | `APIKeyManager: TsgcWSAPIKeyManager` | [TsgcWSAPIKeyManager](../types/TsgcWSAPIKeyManager.md) | `__property TsgcWSAPIKeyManager * APIKeyManager;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
-| `WriteTimeoutInterval: Integer` | `Integer` | `__property int WriteTimeoutInterval;` |
-| `Bindings: TsgcWSBindings` | [TsgcWSBindings](../types/TsgcWSBindings.md) | `__property TsgcWSBindings * Bindings;` |
 | `Groups: TsgcWSServerGroups` | [TsgcWSServerGroups](../types/TsgcWSServerGroups.md) | `__property TsgcWSServerGroups * Groups;` |
+| `WriteTimeoutInterval: Integer` | `Integer` | `__property int WriteTimeoutInterval;` |
+| `HTTPCompression: TsgcHTTPCompression_Options` | [TsgcHTTPCompression_Options](../types/TsgcHTTPCompression_Options.md) | `__property TsgcHTTPCompression_Options * HTTPCompression;` |
+| `Bindings: TsgcWSBindings` | [TsgcWSBindings](../types/TsgcWSBindings.md) | `__property TsgcWSBindings * Bindings;` |
 | `ConnectionsByGUID[const[const Guid: String]: TsgcWSConnectionServer_Base (read-only)` | [TsgcWSConnectionServer_Base](../types/TsgcWSConnectionServer_Base.md) | `__property TsgcWSConnectionServer_Base * ConnectionsByGUID[const[const Guid: String] /* read-only */;` |
 | `Connections[Index[Index: Integer]: TsgcWSConnectionServer_Base (read-only)` | [TsgcWSConnectionServer_Base](../types/TsgcWSConnectionServer_Base.md) | `__property TsgcWSConnectionServer_Base * Connections[Index[Index: Integer] /* read-only */;` |
 | `Count: Integer (read-only)` | `Integer` | `__property int Count /* read-only */;` |
@@ -47,6 +48,7 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `Optimizations: TsgcWSOptimization_Options` | [TsgcWSOptimization_Options](../types/TsgcWSOptimization_Options.md) | `__property TsgcWSOptimization_Options * Optimizations;` |
 | `TCPKeepAlive: TsgcTCPKeepAlive` | [TsgcTCPKeepAlive](../types/TsgcTCPKeepAlive.md) | `__property TsgcTCPKeepAlive * TCPKeepAlive;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -75,6 +77,7 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `OnHTTPUploadAfterSaveFile: TsgcWSHTTPUploadAfterSaveFileEvent` | [TsgcWSHTTPUploadAfterSaveFileEvent](../types/TsgcWSHTTPUploadAfterSaveFileEvent.md) | `__property TsgcWSHTTPUploadAfterSaveFileEvent OnHTTPUploadAfterSaveFile;` |
 | `OnHTTPUploadReadInput: TsgcWSHTTPUploadReadInputEvent` | [TsgcWSHTTPUploadReadInputEvent](../types/TsgcWSHTTPUploadReadInputEvent.md) | `__property TsgcWSHTTPUploadReadInputEvent OnHTTPUploadReadInput;` |
 | `OnHTTPUploadBeforeCreatePostStream: TsgcWSHTTPBeforeCreatePostStream` | [TsgcWSHTTPBeforeCreatePostStream](../types/TsgcWSHTTPBeforeCreatePostStream.md) | `__property TsgcWSHTTPBeforeCreatePostStream * OnHTTPUploadBeforeCreatePostStream;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

@@ -1,7 +1,7 @@
 # TsgcWSIOHandler_EPOLL_Options
 
 kind: class
-unit: sgcWebSocket_Server
+unit: sgcServer_Indy_Base
 
 ## Properties
 
@@ -12,6 +12,8 @@ unit: sgcWebSocket_Server
 | `AcceptBatchSize: Integer` | `Integer` |
 | `WaitTimeoutMS: Integer` | `Integer` |
 | `WorkOpThreads: Integer` | `Integer` |
+| `WorkOpRoundRobin: Boolean` | `Boolean` |
+| `TCPKeepAlive: TsgcWSTCPKeepAlive_Options` | `TsgcWSTCPKeepAlive_Options` |
 
 ## Methods
 

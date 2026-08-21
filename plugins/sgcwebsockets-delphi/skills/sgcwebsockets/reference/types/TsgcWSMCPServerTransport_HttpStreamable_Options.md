@@ -8,6 +8,7 @@ unit: sgcWebSocket_Server_API_MCP
 | Delphi | Type |
 | --- | --- |
 | `ValidateOrigin: Boolean` | `Boolean` |
+| `AllowedOrigins: TStringList` | `TStringList` |
 
 ## Methods
 

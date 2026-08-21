@@ -14,10 +14,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, StrUtils, Math,
   // sgc
-  sgcBase_Classes, sgcTCP_Classes, sgcWebSocket_Classes, sgcWebSocket_Types,
-  sgcWebSocket_Classes_Indy, sgcWebSocket_Server, sgcWebSocket,
-  sgcIdCustomHTTPServer, sgcSocket_Classes, sgcHTTP_Classes, sgcHTTP,
-  sgcWebSocket_Server_API_MCP, sgcWebSocket_Server_APIs,
+  sgcBase_Classes, sgcWebSocket_Types, sgcHTTP_Classes, sgcHTTP_Server,
   sgcAI_MCP_Classes, sgcAI_MCP_Types, sgcAI,
   uMCPServerLogic, sgcAI_MCP_Server;
 
@@ -34,7 +31,7 @@ type
     pnlLeft: TPanel;
     pnlOptions: TPanel;
     memoLog: TMemo;
-    Server: TsgcWebSocketHTTPServer;
+    Server: TsgcHTTPServer;
     MCPServer: TsgcWSAPIServer_MCP;
     Label4: TLabel;
     txtMCPEndpoint: TEdit;

@@ -1,0 +1,14 @@
+eSeGeCe Agent Skills
+Copyright (c) 2026 eSeGeCe
+
+The MIT License in this repository covers the repository structure, the plugin
+and marketplace manifests, and the packaging tooling.
+
+The documentation content inside plugins/*/skills/ describes the public API of
+commercial eSeGeCe component libraries and remains the copyright of eSeGeCe. It
+is published so AI coding agents can generate correct code against those
+libraries. Use of the libraries themselves is governed by the eSeGeCe license
+agreement at https://www.esegece.com
+
+sgcWebSockets, sgcSign, sgcOpenAPI, sgcBiometrics and sgcIndy are products of
+eSeGeCe.

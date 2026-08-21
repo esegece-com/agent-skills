@@ -14,7 +14,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, sgcHTTP_Classes, sgcHTTP_OAuth_Server, sgcHTTP_OAuth2_Server,
   sgcHTTP, sgcBase_Classes, sgcTCP_Classes, sgcWebSocket_Classes,
-  sgcWebSocket_Classes_Indy, sgcWebSocket_Server, sgcWebSocket, StdCtrls,
+  sgcWebSocket_Classes_Indy, sgcHTTP_Server, StdCtrls,
   ExtCtrls,
   // indy
   sgcIdContext, sgcIdCustomHTTPServer, sgcSocket_Classes;
@@ -40,7 +40,7 @@ type
     txtClientSecret: TEdit;
     txtTenant: TEdit;
     chkOAuth2: TCheckBox;
-    WSServer: TsgcWebSocketHTTPServer;
+    WSServer: TsgcHTTPServer;
     OAuth2Provider: TsgcHTTP_OAuth2_Server_Provider;
     Label5: TLabel;
     txtScope: TEdit;
@@ -55,14 +55,14 @@ type
     procedure btnPublicPageClick(Sender: TObject);
     procedure btnStartClick(Sender: TObject);
     procedure btnStopClick(Sender: TObject);
-    procedure OAuth2ProviderOAuth2IsPrivateEndpoint(Sender: TObject; const
-        aEndpoint: string; var IsPrivate: Boolean);
-    procedure OAuth2ProviderOAuth2ProviderTokenUnknown(Sender: TObject; Connection:
-        TsgcWSConnection; Endpoint: string; Response:
-        TsgcHTTPOAuth2ProviderResponse);
-    procedure OAuth2ProviderOAuth2ProviderTokenValid(Sender: TObject; Connection:
-        TsgcWSConnection; Token: TsgcHTTPOAuth2ProviderToken; Response:
-        TsgcHTTPOAuth2ProviderResponse);
+    procedure OAuth2ProviderOAuth2IsPrivateEndpoint(Sender: TObject;
+      const aEndpoint: string; var IsPrivate: Boolean);
+    procedure OAuth2ProviderOAuth2ProviderTokenUnknown(Sender: TObject;
+      Connection: TsgcWSConnection; Endpoint: string;
+      Response: TsgcHTTPOAuth2ProviderResponse);
+    procedure OAuth2ProviderOAuth2ProviderTokenValid(Sender: TObject;
+      Connection: TsgcWSConnection; Token: TsgcHTTPOAuth2ProviderToken;
+      Response: TsgcHTTPOAuth2ProviderResponse);
     procedure WSServerCommandGet(AContext: TIdContext;
       ARequestInfo: TIdHTTPRequestInfo; AResponseInfo: TIdHTTPResponseInfo);
     procedure WSServerConnect(Connection: TsgcWSConnection);
@@ -114,8 +114,7 @@ end;
 
 procedure TFRMOAuth2Server.DoLog(const Text: string);
 begin
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       if Assigned(memoLog) then
         memoLog.Lines.Add(Text);
@@ -124,13 +123,15 @@ end;
 
 procedure TFRMOAuth2Server.DoOpenBrowser(const aEndpoint: string);
 begin
-  {$IFDEF UNICODE}
-    ShellExecute(Application.Handle, 'open', PWideChar('chrome'),
-      PWideChar('https://' + txtHost.Text + ':' + txtDefaultPort.Text + aEndpoint), '', 0);
-  {$ELSE}
-    ShellExecute(Application.Handle, 'open', PAnsiChar('chrome'),
-      PAnsiChar('https://' + txtHost.Text + ':' + txtDefaultPort.Text + aEndpoint), '', 0);
-  {$ENDIF}
+{$IFDEF UNICODE}
+  ShellExecute(Application.Handle, 'open', PWideChar('chrome'),
+    PWideChar('https://' + txtHost.Text + ':' + txtDefaultPort.Text +
+    aEndpoint), '', 0);
+{$ELSE}
+  ShellExecute(Application.Handle, 'open', PAnsiChar('chrome'),
+    PAnsiChar('https://' + txtHost.Text + ':' + txtDefaultPort.Text +
+    aEndpoint), '', 0);
+{$ENDIF}
 end;
 
 procedure TFRMOAuth2Server.DoStart;
@@ -145,16 +146,12 @@ begin
   // ... oauth2 Azure AD
   WSServer.Authentication.Enabled := True;
   OAuth2Provider.ClearProviders;
-  OAuth2Provider.RegisterProvider(
-    'azure',
-    txtClientId.Text,
+  OAuth2Provider.RegisterProvider('azure', txtClientId.Text,
     txtClientSecret.Text,
-    Format('https://login.microsoftonline.com/%s/oauth2/v2.0/authorize', [txtTenant.Text]),
-    Format('https://login.microsoftonline.com/%s/oauth2/v2.0/token', [txtTenant.Text]),
-    txtScope.Text,
-    txtURL.Text,
-    txtCallbackURL.Text
-    );
+    Format('https://login.microsoftonline.com/%s/oauth2/v2.0/authorize',
+    [txtTenant.Text]),
+    Format('https://login.microsoftonline.com/%s/oauth2/v2.0/token',
+    [txtTenant.Text]), txtScope.Text, txtURL.Text, txtCallbackURL.Text);
 
   // ... start server
   WSServer.Port := StrToInt(txtDefaultPort.Text);
@@ -171,26 +168,27 @@ begin
   WSServer.Active := False;
 end;
 
-procedure TFRMOAuth2Server.OAuth2ProviderOAuth2IsPrivateEndpoint(Sender:
-    TObject; const aEndpoint: string; var IsPrivate: Boolean);
+procedure TFRMOAuth2Server.OAuth2ProviderOAuth2IsPrivateEndpoint
+  (Sender: TObject; const aEndpoint: string; var IsPrivate: Boolean);
 begin
   // ... configure here which endpoints are private
   if aEndpoint = '/private' then
     IsPrivate := True;
 end;
 
-procedure TFRMOAuth2Server.OAuth2ProviderOAuth2ProviderTokenUnknown(Sender:
-    TObject; Connection: TsgcWSConnection; Endpoint: string; Response:
-    TsgcHTTPOAuth2ProviderResponse);
+procedure TFRMOAuth2Server.OAuth2ProviderOAuth2ProviderTokenUnknown
+  (Sender: TObject; Connection: TsgcWSConnection; Endpoint: string;
+Response: TsgcHTTPOAuth2ProviderResponse);
 begin
   // ... if token is unknown, redirect to login
-  if EndPoint = '/private' then
-    Response.RedirectURL := 'https://' + txtHost.Text + ':' + txtDefaultPort.Text + txtURL.Text;
+  if Endpoint = '/private' then
+    Response.RedirectURL := 'https://' + txtHost.Text + ':' +
+      txtDefaultPort.Text + txtURL.Text;
 end;
 
-procedure TFRMOAuth2Server.OAuth2ProviderOAuth2ProviderTokenValid(Sender:
-    TObject; Connection: TsgcWSConnection; Token: TsgcHTTPOAuth2ProviderToken;
-    Response: TsgcHTTPOAuth2ProviderResponse);
+procedure TFRMOAuth2Server.OAuth2ProviderOAuth2ProviderTokenValid
+  (Sender: TObject; Connection: TsgcWSConnection;
+Token: TsgcHTTPOAuth2ProviderToken; Response: TsgcHTTPOAuth2ProviderResponse);
 begin
   DoLog('#Public Token: ' + Token.ID);
   DoLog('#Private Azure OAuth2 Token: ' + Token.AccessToken);
@@ -211,7 +209,8 @@ begin
   else if ARequestInfo.Document = '/private' then
   begin
     // return OAuth2 profile data
-    AResponseInfo.ContentText := OAuth2Provider.Get(ARequestInfo, 'https://graph.microsoft.com/v1.0/me');
+    AResponseInfo.ContentText := OAuth2Provider.Get(ARequestInfo,
+      'https://graph.microsoft.com/v1.0/me');
     AResponseInfo.ContentType := 'application/json';
     AResponseInfo.ResponseNo := 200;
   end

@@ -10,14 +10,14 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `AdapterSet: string` | `string` | `__property UnicodeString AdapterSet;` |
-| `User: string` | `string` | `__property UnicodeString User;` |
-| `Password: string` | `string` | `__property UnicodeString Password;` |
+| `User` |  | `__property User;` |
+| `Password` |  | `__property Password;` |
 | `ClientId: string` | `string` | `__property UnicodeString ClientId;` |
-| `HeartBeat: TsgcAI_MCP_Client_HeartBeatOptions` | [TsgcAI_MCP_Client_HeartBeatOptions](../types/TsgcAI_MCP_Client_HeartBeatOptions.md) | `__property TsgcAI_MCP_Client_HeartBeatOptions * HeartBeat;` |
+| `HeartBeat` |  | `__property HeartBeat;` |
 | `LightstreamerOptions: TsgcLightstreamerOptions` | [TsgcLightstreamerOptions](../types/TsgcLightstreamerOptions.md) | `__property TsgcLightstreamerOptions * LightstreamerOptions;` |
-| `Client: TsgcHTTP_API_Pinecone` | [TsgcHTTP_API_Pinecone](../types/TsgcHTTP_API_Pinecone.md) | `__property TsgcHTTP_API_Pinecone * Client;` |
+| `Client` |  | `__property Client;` |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version: string` | `string` | `__property UnicodeString Version;` |
+| `Version` |  | `__property Version;` |
 
 ## Events
 

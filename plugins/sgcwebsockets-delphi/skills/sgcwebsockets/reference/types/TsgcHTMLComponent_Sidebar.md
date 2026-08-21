@@ -10,13 +10,14 @@ unit: sgcHTML_Component_Sidebar
 | `Items: TsgcHTMLSidebarItems` | [TsgcHTMLSidebarItems](./TsgcHTMLSidebarItems.md) |
 | `Brand: string` | `string` |
 | `BrandHref: string` | `string` |
-| `Width: string` | `string` |
+| `CSSWidth: string` | `string` |
 | `Dark: Boolean` | `Boolean` |
 | `Fixed: Boolean` | `Boolean` |
 | `SidebarID: string` | `string` |
 | `CSSClass: string` | `string` |
 | `FooterHTML: string` | `string` |
 | `FooterText: string` | `string` |
+| `Responsive: Boolean` | `Boolean` |
 | `HTML: string (read-only)` | `string` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](./TsgcHTMLPageBuilder.md) |
 | `Section: string` | `string` |
@@ -28,6 +29,20 @@ unit: sgcHTML_Component_Sidebar
 | `DataSource: TDataSource` | `TDataSource` |
 | `DataAutoRefresh: Boolean` | `Boolean` |
 | `HTMXEngine: TComponent` | `TComponent` |
+| `ElementID: string` | `string` |
+| `Style: string` | `string` |
+| `Attributes: string` | `string` |
+| `Slot: string` | `string` |
+| `Left` |  |
+| `Top` |  |
+| `Width` |  |
+| `Height` |  |
+| `Align` |  |
+| `Anchors` |  |
+| `Constraints` |  |
+| `Hint` |  |
+| `ShowHint` |  |
+| `PopupMenu` |  |
 | `Version: String (read-only)` | `String` |
 
 ## Events
@@ -37,4 +52,12 @@ unit: sgcHTML_Component_Sidebar
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` |
+| `OnClick: string` | `string` |
+| `OnDblClick` |  |
+
+## Methods
+
+```pascal
+function GetToggleButtonHTML: string;
+```
 

@@ -14,6 +14,7 @@ Add `sgcOpenAPI_Parser_Client` to your `uses` clause. Property and event types t
 | `Arrays: TsgcOpenAPI_Arrays` | [TsgcOpenAPI_Arrays](../types/TsgcOpenAPI_Arrays.md) | `__property TsgcOpenAPI_Arrays * Arrays;` |
 | `Enums: TsgcOpenAPI_Enums` | [TsgcOpenAPI_Enums](../types/TsgcOpenAPI_Enums.md) | `__property TsgcOpenAPI_Enums * Enums;` |
 | `Primitives: TsgcOpenAPI_Primitives` | [TsgcOpenAPI_Primitives](../types/TsgcOpenAPI_Primitives.md) | `__property TsgcOpenAPI_Primitives * Primitives;` |
+| `MethodsExcluded: TStringList` | `TStringList` | `__property TStringList * MethodsExcluded;` |
 | `Amazon: Boolean` | `Boolean` | `__property bool Amazon;` |
 | `Google: Boolean` | `Boolean` | `__property bool Google;` |
 | `Microsoft: Boolean` | `Boolean` | `__property bool Microsoft;` |
@@ -29,6 +30,7 @@ Add `sgcOpenAPI_Parser_Client` to your `uses` clause. Property and event types t
 | `OpenAPIClassName: string` | `string` | `__property UnicodeString OpenAPIClassName;` |
 | `MethodsName: TsgcOAPI_MethodsName` | [TsgcOAPI_MethodsName](../types/TsgcOAPI_MethodsName.md) | `__property TsgcOAPI_MethodsName * MethodsName;` |
 | `OpenAPITrial: Boolean` | `Boolean` | `__property bool OpenAPITrial;` |
+| `RemoveUnusedClasses: Boolean` | `Boolean` | `__property bool RemoveUnusedClasses;` |
 | `OpenAPI: string` | `string` | `__property UnicodeString OpenAPI;` |
 | `Info: TsgcOpenAPI_Object_Info` | [TsgcOpenAPI_Object_Info](../types/TsgcOpenAPI_Object_Info.md) | `__property TsgcOpenAPI_Object_Info * Info;` |
 | `Servers: TsgcOpenAPI_Object_Servers` | [TsgcOpenAPI_Object_Servers](../types/TsgcOpenAPI_Object_Servers.md) | `__property TsgcOpenAPI_Object_Servers * Servers;` |
@@ -44,6 +46,7 @@ Delphi
 
 ```pascal
 procedure SaveToFile(const aFileName: string);
+function IsMethodExcluded(const aMethod: TsgcOAPI_HTTP_Methods; const aEndpoint: string): Boolean;
 function GetVersion(aValue: string): string;
 function GetVersionFromFile(const aFileName: string): string;
 procedure Read(const aValue: string);
@@ -54,6 +57,7 @@ C++Builder
 
 ```cpp
 void __fastcall SaveToFile(const UnicodeString aFileName);
+bool __fastcall IsMethodExcluded(const TsgcOAPI_HTTP_Methods * aMethod, const UnicodeString aEndpoint);
 UnicodeString __fastcall GetVersion(UnicodeString aValue);
 UnicodeString __fastcall GetVersionFromFile(const UnicodeString aFileName);
 void __fastcall Read(const UnicodeString aValue);

@@ -21,7 +21,7 @@ Add `IdFSP` to your `uses` clause. Property and event types that link below are 
 | `DirectoryListing: TIdFSPListItems (read-only)` | [TIdFSPListItems](../types/TIdFSPListItems.md) | `__property TIdFSPListItems * DirectoryListing /* read-only */;` |
 | `DirInfo: TIdFSPDirInfo (read-only)` | [TIdFSPDirInfo](../types/TIdFSPDirInfo.md) | `__property TIdFSPDirInfo * DirInfo /* read-only */;` |
 | `StatInfo: TIdFSPStatInfo (read-only)` | [TIdFSPStatInfo](../types/TIdFSPStatInfo.md) | `__property TIdFSPStatInfo * StatInfo /* read-only */;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
 | `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |

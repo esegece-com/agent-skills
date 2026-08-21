@@ -11,7 +11,7 @@ unit: sgcHTML_Component_Pagination
 | `TotalPages: Integer` | `Integer` |
 | `BaseURL: string` | `string` |
 | `Size: TsgcHTMLPaginationSize` | [TsgcHTMLPaginationSize](./TsgcHTMLPaginationSize.md) |
-| `Align: TsgcHTMLPaginationAlign` | [TsgcHTMLPaginationAlign](./TsgcHTMLPaginationAlign.md) |
+| `ContentAlign: TsgcHTMLPaginationAlign` | [TsgcHTMLPaginationAlign](./TsgcHTMLPaginationAlign.md) |
 | `ShowPrevNext: Boolean` | `Boolean` |
 | `ShowFirstLast: Boolean` | `Boolean` |
 | `MaxVisible: Integer` | `Integer` |
@@ -29,6 +29,21 @@ unit: sgcHTML_Component_Pagination
 | `DataSource: TDataSource` | `TDataSource` |
 | `DataAutoRefresh: Boolean` | `Boolean` |
 | `HTMXEngine: TComponent` | `TComponent` |
+| `ElementID: string` | `string` |
+| `CSSClass: string` | `string` |
+| `Style: string` | `string` |
+| `Attributes: string` | `string` |
+| `Slot: string` | `string` |
+| `Left` |  |
+| `Top` |  |
+| `Width` |  |
+| `Height` |  |
+| `Align` |  |
+| `Anchors` |  |
+| `Constraints` |  |
+| `Hint` |  |
+| `ShowHint` |  |
+| `PopupMenu` |  |
 | `Version: String (read-only)` | `String` |
 
 ## Events
@@ -38,4 +53,6 @@ unit: sgcHTML_Component_Pagination
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` |
+| `OnClick: string` | `string` |
+| `OnDblClick` |  |
 

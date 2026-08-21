@@ -12,6 +12,7 @@ unit: sgcWebSocket_API_Kraken
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
 | `HTTPLogOptions: TsgcWSKrakenLog_Options` | [TsgcWSKrakenLog_Options](./TsgcWSKrakenLog_Options.md) |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

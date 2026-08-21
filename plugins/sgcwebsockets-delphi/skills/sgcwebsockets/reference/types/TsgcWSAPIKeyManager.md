@@ -31,6 +31,7 @@ unit: sgcWebSocket_Server_APIKeyManager
 | `OnKeyExpired: TsgcAPIKeyOnKeyExpired` | [TsgcAPIKeyOnKeyExpired](./TsgcAPIKeyOnKeyExpired.md) |
 | `OnValidation: TsgcAPIKeyOnValidation` | [TsgcAPIKeyOnValidation](./TsgcAPIKeyOnValidation.md) |
 | `OnAuditEvent: TsgcAPIKeyOnAuditEvent` | [TsgcAPIKeyOnAuditEvent](./TsgcAPIKeyOnAuditEvent.md) |
+| `OnException: TsgcAPIKeyOnException` | [TsgcAPIKeyOnException](./TsgcAPIKeyOnException.md) |
 
 ## Methods
 

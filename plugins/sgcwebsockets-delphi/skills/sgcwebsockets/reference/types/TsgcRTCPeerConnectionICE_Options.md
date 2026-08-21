@@ -10,6 +10,8 @@ unit: sgcP2P_RTCPeerConnection
 | `Host: string` | `string` |
 | `Password: string` | `string` |
 | `Port: Integer` | `Integer` |
+| `STUN: Boolean` | `Boolean` |
+| `TURN: Boolean` | `Boolean` |
 | `Username: string` | `string` |
 
 ## Methods

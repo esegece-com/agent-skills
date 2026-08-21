@@ -1,7 +1,7 @@
 # TsgcHTTP_JWT_Server
 
 unit: sgcHTTP
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -11,6 +11,7 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | --- | --- | --- |
 | `JWTOptions: TsgcHTTP_JWT_Server_Options` | [TsgcHTTP_JWT_Server_Options](../types/TsgcHTTP_JWT_Server_Options.md) | `__property TsgcHTTP_JWT_Server_Options * JWTOptions;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `Users: TsgcHTTPServer_Users` | [TsgcHTTPServer_Users](../types/TsgcHTTPServer_Users.md) | `__property TsgcHTTPServer_Users * Users;` |
 
 ## Events
 
@@ -29,6 +30,7 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 Delphi
 
 ```pascal
+function ResolveUser(const aPayload: string; var aUsername, aRoles: string): Boolean;
 function Validate(const aJWT: string; var aHeader, aPayload, aError: string): Boolean;
 function IsJWTTokenValid(aConnection: TsgcWSConnection; aHeaders: TStringList): Boolean;
 function IsJWTUnauthorized(aConnection: TsgcWSConnection): Boolean;
@@ -38,6 +40,7 @@ procedure GetJWTResponseError(const aConnection: TsgcWSConnection; var aResponse
 C++Builder
 
 ```cpp
+bool __fastcall ResolveUser(const UnicodeString aPayload, UnicodeString &aUsername, UnicodeString &aRoles);
 bool __fastcall Validate(const UnicodeString aJWT, UnicodeString &aHeader, UnicodeString &aPayload, UnicodeString &aError);
 bool __fastcall IsJWTTokenValid(TsgcWSConnection * aConnection, TStringList * aHeaders);
 bool __fastcall IsJWTUnauthorized(TsgcWSConnection * aConnection);

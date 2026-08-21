@@ -1,7 +1,7 @@
 # TsgcWSAPIServer_WebAuthn
 
 unit: sgcWebSocket_Server_APIs
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcWebSocket_Server_APIs` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -15,6 +15,7 @@ Add `sgcWebSocket_Server_APIs` to your `uses` clause. Property and event types t
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -42,6 +43,7 @@ Add `sgcWebSocket_Server_APIs` to your `uses` clause. Property and event types t
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

@@ -30,15 +30,21 @@ Delphi
 
 ```pascal
 function GetCSS: string;
+function GetScript: string;
+function GetHTML: string;
 procedure SetDarkDefaults;
 procedure SetLightDefaults;
+procedure SetSystemDefaults;
 ```
 
 C++Builder
 
 ```cpp
 UnicodeString __fastcall GetCSS();
+UnicodeString __fastcall GetScript();
+UnicodeString __fastcall GetHTML();
 void __fastcall SetDarkDefaults();
 void __fastcall SetLightDefaults();
+void __fastcall SetSystemDefaults();
 ```
 

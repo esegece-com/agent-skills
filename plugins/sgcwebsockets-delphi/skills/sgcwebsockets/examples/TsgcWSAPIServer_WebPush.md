@@ -16,8 +16,7 @@ uses
   // indy
   IdContext,
   // sgc
-  sgcBase_Classes, sgcTCP_Classes, sgcWebSocket_Classes, sgcWebSocket_Types,
-  sgcWebSocket_Classes_Indy, sgcWebSocket_Server, sgcWebSocket,
+  sgcBase_Classes, sgcTCP_Classes, sgcHTTP_Server,
   sgcIdCustomHTTPServer, sgcSocket_Classes, sgcHTTP_Classes, sgcHTTP,
   sgcWebSocket_Server_API_WebPush, sgcWebSocket_Server_APIs,
   sgcHTTP_API_WebPush;
@@ -43,7 +42,7 @@ type
     pnlLeft: TPanel;
     pnlOptions: TPanel;
     memoLog: TMemo;
-    Server: TsgcWebSocketHTTPServer;
+    Server: TsgcHTTPServer;
     WebPushServer: TsgcWSAPIServer_WebPush;
     Label4: TLabel;
     memoPEMPrivateKey: TMemo;
@@ -209,8 +208,7 @@ end;
 
 procedure TFRMWebPushServer.DoLog(const aText: String);
 begin
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       if Assigned(memoLog) then
         memoLog.Lines.Add(aText);

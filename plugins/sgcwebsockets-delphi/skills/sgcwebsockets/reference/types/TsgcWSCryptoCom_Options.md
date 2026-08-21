@@ -10,6 +10,7 @@ unit: sgcWebSocket_API_CryptoCom
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
 | `HTTPLogOptions: TsgcWSCryptoComLog_Options` | [TsgcWSCryptoComLog_Options](./TsgcWSCryptoComLog_Options.md) |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

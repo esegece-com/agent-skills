@@ -10,12 +10,12 @@ Add `sgcIoT` to your `uses` clause. Property and event types that link below are
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
-| `Certificate: PX509 (read-only)` | `PX509` | `__property PX509 Certificate /* read-only */;` |
+| `Certificate` |  | `__property Certificate;` |
 | `SAS: TsgcIoTComponent_Client_SAS` | [TsgcIoTComponent_Client_SAS](../types/TsgcIoTComponent_Client_SAS.md) | `__property TsgcIoTComponent_Client_SAS * SAS;` |
 | `Azure: TsgcIoT_Azure_MQTT_Client_Options` | [TsgcIoT_Azure_MQTT_Client_Options](../types/TsgcIoT_Azure_MQTT_Client_Options.md) | `__property TsgcIoT_Azure_MQTT_Client_Options * Azure;` |
 | `MQTTHeartBeat: TsgcWSMQTTHeartBeat_Options` | [TsgcWSMQTTHeartBeat_Options](../types/TsgcWSMQTTHeartBeat_Options.md) | `__property TsgcWSMQTTHeartBeat_Options * MQTTHeartBeat;` |
-| `WatchDog: TsgcWSWatchDogClient_Options` | [TsgcWSWatchDogClient_Options](../types/TsgcWSWatchDogClient_Options.md) | `__property TsgcWSWatchDogClient_Options * WatchDog;` |
-| `LogFile: TsgcAWSLogFile` | [TsgcAWSLogFile](../types/TsgcAWSLogFile.md) | `__property TsgcAWSLogFile * LogFile;` |
+| `WatchDog` |  | `__property WatchDog;` |
+| `LogFile` |  | `__property LogFile;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
@@ -26,10 +26,10 @@ Add `sgcIoT` to your `uses` clause. Property and event types that link below are
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnConnect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](../types/TsgcHTTP2ClientConnectEvent.md) | `__property TsgcHTTP2ClientConnectEvent OnConnect;` |
-| `OnDisconnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDisconnect;` |
-| `OnException: TsgcAMQP1OnExceptionEvent` | [TsgcAMQP1OnExceptionEvent](../types/TsgcAMQP1OnExceptionEvent.md) | `__property TsgcAMQP1OnExceptionEvent OnException;` |
-| `OnError: TsgcHTTP3ErrorEvent` | `TsgcHTTP3ErrorEvent` | `__property TsgcHTTP3ErrorEvent OnError;` |
+| `OnConnect` |  | `__property OnConnect;` |
+| `OnDisconnect` |  | `__property OnDisconnect;` |
+| `OnException` |  | `__property OnException;` |
+| `OnError` |  | `__property OnError;` |
 | `OnMQTTBeforeConnect: TsgcIoTMQTTBeforeConnectEvent` | `TsgcIoTMQTTBeforeConnectEvent` | `__property TsgcIoTMQTTBeforeConnectEvent OnMQTTBeforeConnect;` |
 | `OnMQTTConnect: TsgcIoTMQTTConnectEvent` | `TsgcIoTMQTTConnectEvent` | `__property TsgcIoTMQTTConnectEvent OnMQTTConnect;` |
 | `OnMQTTPublish: TsgcIoTMQTTPublishEvent` | `TsgcIoTMQTTPublishEvent` | `__property TsgcIoTMQTTPublishEvent OnMQTTPublish;` |

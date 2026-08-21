@@ -18,6 +18,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
 | `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -29,7 +30,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
-| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage * OnRawMessage;` |
+| `OnRawMessage` |  | `__property OnRawMessage;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnBeforeSubscription: TsgcWSBeforeSubscriptionEvent` | [TsgcWSBeforeSubscriptionEvent](../types/TsgcWSBeforeSubscriptionEvent.md) | `__property TsgcWSBeforeSubscriptionEvent OnBeforeSubscription;` |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` |
@@ -37,6 +38,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnCall: TsgcWSCallEvent` | [TsgcWSCallEvent](../types/TsgcWSCallEvent.md) | `__property TsgcWSCallEvent OnCall;` |
 | `OnBeforeCancelCall: TsgcWSBeforeCancelCallEvent` | [TsgcWSBeforeCancelCallEvent](../types/TsgcWSBeforeCancelCallEvent.md) | `__property TsgcWSBeforeCancelCallEvent OnBeforeCancelCall;` |
 | `OnPrefix: TsgcWSPrefixEvent` | [TsgcWSPrefixEvent](../types/TsgcWSPrefixEvent.md) | `__property TsgcWSPrefixEvent OnPrefix;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

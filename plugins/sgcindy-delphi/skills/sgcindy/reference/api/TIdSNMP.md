@@ -8,7 +8,7 @@ Add `IdSNMP` to your `uses` clause. Property and event types that link below are
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `TrapPort: TIdPort` | `TIdPort` | `__property TIdPort * TrapPort;` |
 | `Community: string` | `string` | `__property UnicodeString Community;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |

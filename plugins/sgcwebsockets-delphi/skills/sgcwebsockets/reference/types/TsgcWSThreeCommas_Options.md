@@ -10,6 +10,7 @@ unit: sgcWebSocket_API_ThreeCommas
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
 | `HTTPLogOptions: TsgcWSThreeCommasLog_Options` | [TsgcWSThreeCommasLog_Options](./TsgcWSThreeCommasLog_Options.md) |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

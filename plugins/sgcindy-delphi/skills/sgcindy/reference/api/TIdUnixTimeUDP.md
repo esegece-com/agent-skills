@@ -8,7 +8,7 @@ Add `IdUnixTimeUDP` to your `uses` clause. Property and event types that link be
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `DateTimeCard: UInt32 (read-only)` | `UInt32` | `__property UInt32 DateTimeCard /* read-only */;` |
 | `DateTime: TDateTime (read-only)` | `TDateTime` | `__property System::TDateTime DateTime /* read-only */;` |
 | `RoundTripDelay: UInt32 (read-only)` | `UInt32` | `__property UInt32 RoundTripDelay /* read-only */;` |

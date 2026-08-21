@@ -12,6 +12,13 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `AWSOptions: TsgcHTTP_Amazon_AWS_Options` | [TsgcHTTP_Amazon_AWS_Options](../types/TsgcHTTP_Amazon_AWS_Options.md) | `__property TsgcHTTP_Amazon_AWS_Options * AWSOptions;` |
 | `LogFile: TsgcAWSLogFile` | [TsgcAWSLogFile](../types/TsgcAWSLogFile.md) | `__property TsgcAWSLogFile * LogFile;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` | `__property bool StripAuthOnCrossHostRedirect;` |
+| `NoInsecureRedirect: Boolean` | `Boolean` | `__property bool NoInsecureRedirect;` |
+| `MaxChunkSize: Integer` | `Integer` | `__property int MaxChunkSize;` |
+| `RejectPublicSuffixCookies: Boolean` | `Boolean` | `__property bool RejectPublicSuffixCookies;` |
+| `UseExpect100Continue: Boolean` | `Boolean` | `__property bool UseExpect100Continue;` |
+| `UseChunkedTransferEncoding: Boolean` | `Boolean` | `__property bool UseChunkedTransferEncoding;` |
+| `MaxResponseSize: Int64` | `Int64` | `__property long long MaxResponseSize;` |
 | `EndPoint: String (read-only)` | `String` | `__property UnicodeString EndPoint /* read-only */;` |
 
 ## Events

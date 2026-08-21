@@ -8,8 +8,18 @@ unit: sgcHTTP_API_Binance
 | Delphi | Type |
 | --- | --- |
 | `BinanceOptions: TsgcHTTPBinance_Options` | [TsgcHTTPBinance_Options](./TsgcHTTPBinance_Options.md) |
+| `ServerTimeOffset: Int64 (read-only)` | `Int64` |
 | `ReadTimeout: Integer` | `Integer` |
+| `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` |
+| `NoInsecureRedirect: Boolean` | `Boolean` |
+| `MaxChunkSize: Integer` | `Integer` |
+| `RejectPublicSuffixCookies: Boolean` | `Boolean` |
+| `UseExpect100Continue: Boolean` | `Boolean` |
+| `UseChunkedTransferEncoding: Boolean` | `Boolean` |
+| `MaxResponseSize: Int64` | `Int64` |
 | `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](./TsgcHTTPTLS_Options.md) |
+| `RetryOptions: TsgcIdHTTPRetry_Options` | [TsgcIdHTTPRetry_Options](./TsgcIdHTTPRetry_Options.md) |
+| `RateLimit: TsgcHTTPRateLimit_Options` | [TsgcHTTPRateLimit_Options](./TsgcHTTPRateLimit_Options.md) |
 | `CircuitBreaker: TsgcWSCircuitBreaker` | [TsgcWSCircuitBreaker](./TsgcWSCircuitBreaker.md) |
 | `Version: String (read-only)` | `String` |
 
@@ -35,7 +45,7 @@ function PlaceStopOrder(aSide: TsgcHTTPBinanceOrderSide; const aSymbol: string; 
 function PlaceStopTrailingOrder(aSide: TsgcHTTPBinanceOrderSide; const aSymbol: string; aQuantity: Double; aTrailingDelta: Int64; aLimitPrice: Double): string;
 function PlaceTakeProfitOrder(aSide: TsgcHTTPBinanceOrderSide; const aSymbol: string; aQuantity, aStopPrice, aLimitPrice: Double): string;
 function PlaceTakeProfitTrailingOrder(aSide: TsgcHTTPBinanceOrderSide; const aSymbol: string; aQuantity: Double; aTrailingDelta: Int64; aLimitPrice: Double): string;
-function PlaceLimitMakerOrder(aSide: TsgcHTTPBinanceOrderSide; const aSymbol: string; aQuantity: Double): string;
+function PlaceLimitMakerOrder(aSide: TsgcHTTPBinanceOrderSide; const aSymbol: string; aQuantity: Double; aPrice: Double): string;
 function TestNewOrder(const aSymbol, aSide, aType: String; aTimeInForce: String = ''; aQuantity: Double = 0; aQuoteOrderQty: Double = 0; aPrice: Double = 0; aNewClientOrderId: String = ''; aStopPrice: Double = 0; aIcebergQty: Double = 0; aTrailingDelta: Int64 = 0; aNewOrderRespType: String = ''; aSelfTradePreventionMode: String = ''; aStrategyId: Int64 = 0; aStrategyType: Integer = 0): String;
 function QueryOrder(const aSymbol: String; aOrderId: Int64 = 0; const aOrigClientOrderId: String = ''): string;
 function CancelOrder(const aSymbol: String; aOrderId: Int64 = 0; const aOrigClientOrderId: String = ''; aCancelRestrictions: String = ''): string;
@@ -44,9 +54,9 @@ function CancelAllOpenOrders(const aSymbol: String): string;
 function GetOpenOrders(const aSymbol: String = ''): string;
 function GetAllOrders(const aSymbol: String; aOrderId: Int64 = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): string;
 function NewOCO(const aSymbol, aSide: String; aQuantity, aPrice, aStopPrice: Double; const aListClientOrderId: String = ''; aLimitClientOrderId: string = ''; aLimitIcebergQty: Double = 0; aStopClientOrderId: string = ''; aStopLimitPrice: Double = 0; aStopIcebergQty: Double = 0; aStopLimitTimeInForce: String = ''; aNewOrderRespType: String = ''): String;
-function CancelOCO(const aSymbol: String; aOrderListId: Integer = 0; const aListClientOrderId: String = ''; aNewClientOrderId: String = ''): string;
-function QueryOCO(const aSymbol: String; aOrderListId: Integer = 0; const aOrigClientOrderId: String = ''): string;
-function GetAllOCO(aFromId: Integer = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): string;
+function CancelOCO(const aSymbol: String; aOrderListId: Int64 = 0; const aListClientOrderId: String = ''; aNewClientOrderId: String = ''): string;
+function QueryOCO(const aSymbol: String; aOrderListId: Int64 = 0; const aOrigClientOrderId: String = ''): string;
+function GetAllOCO(aFromId: Int64 = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): string;
 function GetOpenOCO: string;
 function NewOrderListOCO(const aSymbol, aSide: String; aQuantity: Double; const aAboveType: String; const aBelowType: String; aAboveClientOrderId: String = ''; aAboveIcebergQty: Double = 0; aAbovePrice: Double = 0; aAboveStopPrice: Double = 0; aAboveTrailingDelta: Int64 = 0; aAboveTimeInForce: String = ''; aBelowClientOrderId: String = ''; aBelowIcebergQty: Double = 0; aBelowPrice: Double = 0; aBelowStopPrice: Double = 0; aBelowTrailingDelta: Int64 = 0; aBelowTimeInForce: String = ''; aListClientOrderId: String = ''; aNewOrderRespType: String = ''; aSelfTradePreventionMode: String = ''): String;
 function NewOrderListOTO(const aSymbol: String; const aWorkingType, aWorkingSide: String; aWorkingQuantity: Double; aWorkingPrice: Double; const aPendingType, aPendingSide: String; aPendingQuantity: Double; aWorkingClientOrderId: String = ''; aWorkingTimeInForce: String = ''; aWorkingIcebergQty: Double = 0; aPendingClientOrderId: String = ''; aPendingPrice: Double = 0; aPendingStopPrice: Double = 0; aPendingTrailingDelta: Int64 = 0; aPendingTimeInForce: String = ''; aPendingIcebergQty: Double = 0; aListClientOrderId: String = ''; aNewOrderRespType: String = ''; aSelfTradePreventionMode: String = ''): String;
@@ -54,10 +64,10 @@ function NewOrderListOTOCO(const aSymbol: String; const aWorkingType, aWorkingSi
 function NewSOROrder(const aSymbol, aSide, aType: String; aQuantity: Double; aTimeInForce: String = ''; aPrice: Double = 0; aNewClientOrderId: String = ''; aNewOrderRespType: String = ''; aIcebergQty: Double = 0; aSelfTradePreventionMode: String = ''; aStrategyId: Int64 = 0; aStrategyType: Integer = 0): String;
 function TestSOROrder(const aSymbol, aSide, aType: String; aQuantity: Double; aTimeInForce: String = ''; aPrice: Double = 0; aNewClientOrderId: String = ''; aNewOrderRespType: String = ''; aIcebergQty: Double = 0; aSelfTradePreventionMode: String = ''; aStrategyId: Int64 = 0; aStrategyType: Integer = 0): String;
 function GetAccountInformation(aOmitZeroBalances: Boolean = False): String;
-function GetAccountTradeList(const aSymbol: String; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aFromId: Integer = 0; aLimit: Integer = 500): String;
+function GetAccountTradeList(const aSymbol: String; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aFromId: Int64 = 0; aLimit: Integer = 500): String;
 function GetOrderRateLimitUsage: String;
 function GetPreventedMatches(const aSymbol: String; aPreventedMatchId: Int64 = 0; aOrderId: Int64 = 0; aFromPreventedMatchId: Int64 = 0; aLimit: Integer = 500): String;
-function GetAllocations(const aSymbol: String; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aFromAllocationId: Integer = 0; aLimit: Integer = 500; aOrderId: Int64 = 0): String;
+function GetAllocations(const aSymbol: String; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aFromAllocationId: Int64 = 0; aLimit: Integer = 500; aOrderId: Int64 = 0): String;
 function GetAccountCommission(const aSymbol: String): String;
 function GetAllConvertPairs(const aFromAsset: string; const aToAsset: string): string;
 function GetConvertAssetInfo: string;
@@ -92,20 +102,23 @@ function GetWalletUserAsset(const aAsset: string = ''; aNeetBTCValuation: Boolea
 function GetWalletApiKeyPermission: String;
 function Ping: Boolean;
 function GetServerTime: String;
+function SyncServerTime: Int64;
 function GetExchangeInformation: String;
 function GetOrderBook(const aSymbol: String; aLimit: Integer = 100): string;
 function GetTrades(const aSymbol: String; aLimit: Integer = 500): string;
-function GetHistoricalTrades(const aSymbol: String; aLimit: Integer = 500; aFromId: Integer = 0): string;
-function GetAggregateTrades(const aSymbol: String; aFromId: Integer = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): String;
+function GetHistoricalTrades(const aSymbol: String; aLimit: Integer = 500; aFromId: Int64 = 0): string;
+function GetAggregateTrades(const aSymbol: String; aFromId: Int64 = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): String;
 function GetKLines(const aSymbol: String; aInterval: TsgcHTTPBinanceChartIntervals; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): String;
 function Get24hrTicker(const aSymbol: String): string;
 function GetPriceTicker(const aSymbol: String = ''): string;
 function GetPriceTickers(const aSymbols: String = ''): string;
 function GetBookTicker(const aSymbol: String = ''): string;
+procedure Abort;
 function Get(const aURL: String; const aHeaders: TStrings = nil; aSSE: Boolean = False): String;
 function Post(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 function Delete(const aURL: String; const aHeader: TStrings = nil; const aBody: string = ''): String;
 function Patch(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Put(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
+function Query(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 ```
 

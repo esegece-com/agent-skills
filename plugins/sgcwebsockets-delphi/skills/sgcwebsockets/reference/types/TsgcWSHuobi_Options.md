@@ -9,6 +9,7 @@ unit: sgcWebSocket_API_Huobi
 | --- | --- |
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

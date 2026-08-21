@@ -14,7 +14,7 @@ Add `IdIdent` to your `uses` clause. Property and event types that link below ar
 | `ReplyOther: String (read-only)` | `String` | `__property UnicodeString ReplyOther /* read-only */;` |
 | `ReplyUserName: String (read-only)` | `String` | `__property UnicodeString ReplyUserName /* read-only */;` |
 | `QueryTimeOut: Integer` | `Integer` | `__property int QueryTimeOut;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |

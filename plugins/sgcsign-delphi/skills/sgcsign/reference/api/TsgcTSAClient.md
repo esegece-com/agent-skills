@@ -16,7 +16,17 @@ Add `sgcSign_TSA` to your `uses` clause. Property and event types that link belo
 | `IncludeCertificates: Boolean` | `Boolean` | `__property bool IncludeCertificates;` |
 | `PolicyOID: string` | `string` | `__property UnicodeString PolicyOID;` |
 | `NonceEnabled: Boolean` | `Boolean` | `__property bool NonceEnabled;` |
+| `RequestFormat: TsgcTSARequestFormat` | [TsgcTSARequestFormat](../types/TsgcTSARequestFormat.md) | `__property TsgcTSARequestFormat * RequestFormat;` |
+| `SignOptions: TsgcTSASignOptions` | [TsgcTSASignOptions](../types/TsgcTSASignOptions.md) | `__property TsgcTSASignOptions * SignOptions;` |
+| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property IsgcKeyProvider KeyProvider;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnBeforeSendRequest: TsgcTSARequestEvent` | [TsgcTSARequestEvent](../types/TsgcTSARequestEvent.md) | `__property TsgcTSARequestEvent OnBeforeSendRequest;` |
+| `OnAfterReceiveResponse: TsgcTSAResponseEvent` | [TsgcTSAResponseEvent](../types/TsgcTSAResponseEvent.md) | `__property TsgcTSAResponseEvent OnAfterReceiveResponse;` |
 
 ## Methods
 

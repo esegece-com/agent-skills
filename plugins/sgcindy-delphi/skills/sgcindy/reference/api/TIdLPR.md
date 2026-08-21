@@ -12,7 +12,7 @@ Add `IdLPR` to your `uses` clause. Property and event types that link below are 
 | `Queue: String` | `String` | `__property UnicodeString Queue;` |
 | `ControlFile: TIdLPRControlFile` | [TIdLPRControlFile](../types/TIdLPRControlFile.md) | `__property TIdLPRControlFile * ControlFile;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
 | `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |

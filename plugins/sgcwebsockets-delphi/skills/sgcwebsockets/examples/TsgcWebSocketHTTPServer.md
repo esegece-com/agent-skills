@@ -53,7 +53,6 @@ type
     chkAuthentication: TCheckBox;
     txtAuthUser: TEdit;
     txtAuthPassword: TEdit;
-    chkFlash: TCheckBox;
     chkSSE: TCheckBox;
     Label5: TLabel;
     Label6: TLabel;
@@ -63,6 +62,7 @@ type
     Label8: TLabel;
     chkECDHE: TCheckBox;
     chkHTTP2: TCheckBox;
+    chkHTTP3: TCheckBox;
     procedure FormCreate(Sender: TObject);
     procedure btnChromeClick(Sender: TObject);
     procedure btnEdgeClick(Sender: TObject);
@@ -72,7 +72,6 @@ type
     procedure btnStopClick(Sender: TObject);
     procedure chkAuthenticationClick(Sender: TObject);
     procedure chkCompressedClick(Sender: TObject);
-    procedure chkFlashClick(Sender: TObject);
     procedure chkSSEClick(Sender: TObject);
     procedure pageChatHTMLTag(Sender: TObject; Tag: TTag;
       const TagString: string; TagParams: TStrings; var ReplaceText: string);
@@ -143,11 +142,21 @@ begin
   end;
 
   WSServer.HTTP2Options.Enabled := chkHTTP2.Checked;
-  if WSServer.HTTP2Options.Enabled then
+  WSServer.HTTP3Options.Enabled := chkHTTP3.Checked;
+  if WSServer.HTTP2Options.Enabled or WSServer.HTTP3Options.Enabled then
   begin
+    // HTTP/2 and HTTP/3 require OpenSSL with TLS 1.3 and PEM certificates
     WSServer.SSLOptions.IOHandler := iohOpenSSL;
-    WSServer.SSLOptions.OpenSSL_Options.APIVersion := oslAPI_1_1;
+    if WSServer.HTTP3Options.Enabled then
+      // HTTP/3 (QUIC) needs OpenSSL 3.5
+      WSServer.SSLOptions.OpenSSL_Options.APIVersion := oslAPI_3_0
+    else
+      WSServer.SSLOptions.OpenSSL_Options.APIVersion := oslAPI_1_1;
     WSServer.SSLOptions.Version := tls1_3;
+    WSServer.SSLOptions.CertFile := 'sgc.pem';
+    WSServer.SSLOptions.KeyFile := 'sgc.pem';
+    WSServer.SSLOptions.RootCertFile := 'sgc.pem';
+    WSServer.SSLOptions.Password := '';
   end
   else
   begin
@@ -210,14 +219,6 @@ begin
     end;
     WSServer.SSLOptions.Port := StrToInt(txtSSLPort.Text);
   end;
-  if chkFlash.Checked then
-  begin
-    With WSServer.Bindings.Add do
-    begin
-      Port := 843;
-      IP := txtHost.Text;
-    end;
-  end;
 
   // ... active
   WSServer.Active := True;
@@ -225,8 +226,6 @@ begin
   begin
     memoLog.Lines.Add('#Server Started: ' + txtHost.Text + ':' +
       IntToStr(WSServer.Port));
-    if chkFlash.Checked then
-      memoLog.Lines.Add('#Flash FallBack Enabled');
     if chkSSE.Checked then
       memoLog.Lines.Add('#SSE FallBack Enabled');
     if chkSSL.Checked then
@@ -238,6 +237,8 @@ begin
     end;
     if chkHTTP2.Checked then
       memoLog.Lines.Add('#HTTP/2 Enabled');
+    if chkHTTP3.Checked then
+      memoLog.Lines.Add('#HTTP/3 Enabled');
     if chkCompressed.Checked then
       memoLog.Lines.Add('#Compression Enabled');
     if chkAuthentication.Checked then
@@ -271,11 +272,6 @@ end;
 procedure TfrmServerChat.chkCompressedClick(Sender: TObject);
 begin
   WSServer.Extensions.PerMessage_Deflate.Enabled := chkCompressed.Checked;
-end;
-
-procedure TfrmServerChat.chkFlashClick(Sender: TObject);
-begin
-  WSServer.FallBack.Flash.Enabled := chkFlash.Checked;
 end;
 
 procedure TfrmServerChat.chkSSEClick(Sender: TObject);

@@ -1,7 +1,7 @@
 # TsgcWSAPIClient_MCP
 
 unit: sgcAI
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcAI` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -13,9 +13,11 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `Session: TsgcAI_MCP_Session_Type (read-only)` | [TsgcAI_MCP_Session_Type](../types/TsgcAI_MCP_Session_Type.md) | `__property TsgcAI_MCP_Session_Type * Session /* read-only */;` |
 | `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -45,6 +47,7 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

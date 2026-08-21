@@ -16,6 +16,7 @@ Add `sgcSign_KeyProvider_GCloud` to your `uses` clause. Property and event types
 | `KeyVersion: string` | `string` | `__property UnicodeString KeyVersion;` |
 | `ServiceAccountJSON: string` | `string` | `__property UnicodeString ServiceAccountJSON;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
+| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods
@@ -24,11 +25,15 @@ Delphi
 
 ```pascal
 procedure Connect;
+function GetIssuerCertificate: TBytes;
+function GetCertificateChain: TsgcCertificateChain;
 ```
 
 C++Builder
 
 ```cpp
 void __fastcall Connect();
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+TsgcCertificateChain * __fastcall GetCertificateChain();
 ```
 

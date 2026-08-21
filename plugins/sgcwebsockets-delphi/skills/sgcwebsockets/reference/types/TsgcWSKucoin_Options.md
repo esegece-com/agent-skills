@@ -13,6 +13,7 @@ unit: sgcWebSocket_API_Kucoin
 | `ApiPassphrase: string` | `string` |
 | `HTTPLogOptions: TsgcWSKucoinLog_Options` | [TsgcWSKucoinLog_Options](./TsgcWSKucoinLog_Options.md) |
 | `SandBox: Boolean` | `Boolean` |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

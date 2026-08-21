@@ -21,6 +21,10 @@ Add `sgcHTML_Component_DataTable` to your `uses` clause. Property and event type
 | `TableID: string` | `string` | `__property UnicodeString TableID;` |
 | `SearchAction: string` | `string` | `__property UnicodeString SearchAction;` |
 | `ToolbarClass: string` | `string` | `__property UnicodeString ToolbarClass;` |
+| `ShowExportXLSX: Boolean` | `Boolean` | `__property bool ShowExportXLSX;` |
+| `ExportXLSXURL: string` | `string` | `__property UnicodeString ExportXLSXURL;` |
+| `ExportXLSXText: string` | `string` | `__property UnicodeString ExportXLSXText;` |
+| `ShowColumnsMenu: Boolean` | `Boolean` | `__property bool ShowColumnsMenu;` |
 | `HTML: string (read-only)` | `string` | `__property UnicodeString HTML /* read-only */;` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](../types/TsgcHTMLPageBuilder.md) | `__property TsgcHTMLPageBuilder * PageBuilder;` |
 | `Section: string` | `string` | `__property UnicodeString Section;` |
@@ -32,6 +36,21 @@ Add `sgcHTML_Component_DataTable` to your `uses` clause. Property and event type
 | `DataSource: TDataSource` | `TDataSource` | `__property TDataSource * DataSource;` |
 | `DataAutoRefresh: Boolean` | `Boolean` | `__property bool DataAutoRefresh;` |
 | `HTMXEngine: TComponent` | `TComponent` | `__property TComponent * HTMXEngine;` |
+| `ElementID: string` | `string` | `__property UnicodeString ElementID;` |
+| `CSSClass: string` | `string` | `__property UnicodeString CSSClass;` |
+| `Style: string` | `string` | `__property UnicodeString Style;` |
+| `Attributes: string` | `string` | `__property UnicodeString Attributes;` |
+| `Slot: string` | `string` | `__property UnicodeString Slot;` |
+| `Left` |  | `__property Left;` |
+| `Top` |  | `__property Top;` |
+| `Width` |  | `__property Width;` |
+| `Height` |  | `__property Height;` |
+| `Align` |  | `__property Align;` |
+| `Anchors` |  | `__property Anchors;` |
+| `Constraints` |  | `__property Constraints;` |
+| `Hint` |  | `__property Hint;` |
+| `ShowHint` |  | `__property ShowHint;` |
+| `PopupMenu` |  | `__property PopupMenu;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
@@ -41,6 +60,8 @@ Add `sgcHTML_Component_DataTable` to your `uses` clause. Property and event type
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDataChanged;` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeRefresh;` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterRefresh;` |
+| `OnClick: string` | `string` | `__property UnicodeString OnClick;` |
+| `OnDblClick` |  | `__property OnDblClick;` |
 
 ## Methods
 

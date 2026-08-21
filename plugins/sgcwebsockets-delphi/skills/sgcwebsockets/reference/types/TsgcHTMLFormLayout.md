@@ -6,6 +6,6 @@ unit: sgcHTML_Component_Form
 ## Values
 
 ```pascal
-(flVertical, flHorizontal, flInline)
+(flVertical, flHorizontal, flInline, flSearchBar)
 ```
 

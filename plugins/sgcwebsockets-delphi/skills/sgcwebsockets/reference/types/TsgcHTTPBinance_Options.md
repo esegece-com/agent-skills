@@ -13,6 +13,7 @@ unit: sgcHTTP_API_Binance
 | `LogOptions: TsgcHTTPBinanceLog_Options` | `TsgcHTTPBinanceLog_Options` |
 | `RecvWindow: Integer` | `Integer` |
 | `TestNet: Boolean` | `Boolean` |
+| `UseServerTimeOffset: Boolean` | `Boolean` |
 
 ## Methods
 

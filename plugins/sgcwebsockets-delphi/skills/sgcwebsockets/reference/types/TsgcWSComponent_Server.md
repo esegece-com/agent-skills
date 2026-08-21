@@ -15,6 +15,7 @@ unit: sgcWebSocket_Classes
 | `TCPKeepAlive: TsgcTCPKeepAlive` | [TsgcTCPKeepAlive](./TsgcTCPKeepAlive.md) |
 | `Extensions: TsgcWSExtensions` | [TsgcWSExtensions](./TsgcWSExtensions.md) |
 | `QueueMessages: Boolean` | `Boolean` |
+| `LastError: string (read-only)` | `string` |
 | `Version: String (read-only)` | `String` |
 
 ## Events
@@ -30,6 +31,7 @@ unit: sgcWebSocket_Classes
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](./TsgcWSFragmentedEvent.md) |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](./TsgcWSErrorEvent.md) |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](./TsgcExceptionEvent.md) |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](./TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 

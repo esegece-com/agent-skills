@@ -18,9 +18,11 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `ConnectHeaders: TStringList` | `TStringList` | `__property TStringList * ConnectHeaders;` |
+| `NegotiatedVersion: String (read-only)` | `String` | `__property UnicodeString NegotiatedVersion /* read-only */;` |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
 | `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -39,6 +41,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -55,6 +58,8 @@ procedure CommitTransaction(const aTransaction: String);
 procedure AbortTransaction(const aTransaction: String);
 procedure Disconnect(const aGraceful: Boolean = True);
 procedure Ping;
+procedure ACKEx(const aId, aSubscription: string; const aTransaction: String = '');
+procedure NACKEx(const aId, aSubscription: string; const aTransaction: String = '');
 procedure WriteData(const aText: String);
 procedure EnterCS;
 procedure LeaveCS;
@@ -74,6 +79,8 @@ void __fastcall CommitTransaction(const UnicodeString aTransaction);
 void __fastcall AbortTransaction(const UnicodeString aTransaction);
 void __fastcall Disconnect(const bool aGraceful = True);
 void __fastcall Ping();
+void __fastcall ACKEx(const UnicodeString aId, const UnicodeString aSubscription, const UnicodeString aTransaction = '');
+void __fastcall NACKEx(const UnicodeString aId, const UnicodeString aSubscription, const UnicodeString aTransaction = '');
 void __fastcall WriteData(const UnicodeString aText);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();

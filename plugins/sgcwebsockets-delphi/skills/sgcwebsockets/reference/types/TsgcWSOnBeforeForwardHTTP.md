@@ -1,7 +1,7 @@
 # TsgcWSOnBeforeForwardHTTP
 
 kind: event handler type
-unit: sgcWebSocket_Server
+unit: sgcHTTP_Server
 
 A handler assigned to this event must match this signature:
 

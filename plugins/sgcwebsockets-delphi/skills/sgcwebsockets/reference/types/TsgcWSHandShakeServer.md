@@ -1,7 +1,7 @@
 # TsgcWSHandShakeServer
 
 kind: class
-unit: sgcWebSocket_Server
+unit: sgcServer_Indy_Base
 
 ## Properties
 

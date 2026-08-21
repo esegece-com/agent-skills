@@ -10,6 +10,7 @@ unit: sgcWebSocket_API_Deribit
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
 | `HTTPLogOptions: TsgcWSDeribitLog_Options` | [TsgcWSDeribitLog_Options](./TsgcWSDeribitLog_Options.md) |
+| `Resubscribe: Boolean` | `Boolean` |
 | `TestNet: Boolean` | `Boolean` |
 
 ## Methods

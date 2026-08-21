@@ -9,15 +9,15 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Client: TsgcHTTP_API_Pinecone` | [TsgcHTTP_API_Pinecone](../types/TsgcHTTP_API_Pinecone.md) | `__property TsgcHTTP_API_Pinecone * Client;` |
-| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |
-| `Authentication: TsgcAMQP1AuthenticationType` | [TsgcAMQP1AuthenticationType](../types/TsgcAMQP1AuthenticationType.md) | `__property TsgcAMQP1AuthenticationType * Authentication;` |
-| `HeartBeat: TsgcAI_MCP_Client_HeartBeatOptions` | [TsgcAI_MCP_Client_HeartBeatOptions](../types/TsgcAI_MCP_Client_HeartBeatOptions.md) | `__property TsgcAI_MCP_Client_HeartBeatOptions * HeartBeat;` |
+| `Client` |  | `__property Client;` |
+| `Broker` |  | `__property Broker;` |
+| `Authentication` |  | `__property Authentication;` |
+| `HeartBeat` |  | `__property HeartBeat;` |
 | `Versions: TsgcWSSTOMPVersion_Options` | [TsgcWSSTOMPVersion_Options](../types/TsgcWSSTOMPVersion_Options.md) | `__property TsgcWSSTOMPVersion_Options * Versions;` |
-| `Options: TsgcHTMLChat_Options` | [TsgcHTMLChat_Options](../types/TsgcHTMLChat_Options.md) | `__property TsgcHTMLChat_Options * Options;` |
+| `Options` |  | `__property Options;` |
 | `ActiveMQ_Options: TsgcWSActiveMQSTOMP_Options` | [TsgcWSActiveMQSTOMP_Options](../types/TsgcWSActiveMQSTOMP_Options.md) | `__property TsgcWSActiveMQSTOMP_Options * ActiveMQ_Options;` |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version: string` | `string` | `__property UnicodeString Version;` |
+| `Version` |  | `__property Version;` |
 | `Queue: TsgcWSActiveMQSTOMP_Queue_Options` | [TsgcWSActiveMQSTOMP_Queue_Options](../types/TsgcWSActiveMQSTOMP_Queue_Options.md) | `__property TsgcWSActiveMQSTOMP_Queue_Options * Queue;` |
 
 ## Events

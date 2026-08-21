@@ -7,19 +7,21 @@ unit: sgcWebSocket_Server
 
 | Delphi | Type |
 | --- | --- |
+| `Groups: TsgcWSServerGroups` | [TsgcWSServerGroups](./TsgcWSServerGroups.md) |
+| `LoadBalancer: TsgcWSLoadBalancerServer_Options` | [TsgcWSLoadBalancerServer_Options](./TsgcWSLoadBalancerServer_Options.md) |
+| `ClientLoadBalancer: IsgcWSLoadBalancerClient` | [IsgcWSLoadBalancerClient](./IsgcWSLoadBalancerClient.md) |
 | `AutoStartSession: Boolean` | `Boolean` |
 | `Charset: string` | `string` |
+| `HTTPCompression: TsgcHTTPCompression_Options` | [TsgcHTTPCompression_Options](./TsgcHTTPCompression_Options.md) |
 | `DocumentRoot: String` | `String` |
 | `KeepAlive: Boolean` | `Boolean` |
 | `MaxRequestBodySize: Int64` | `Int64` |
 | `ParseParams: Boolean` | `Boolean` |
-| `ReadEmptySource: Integer` | `Integer` |
-| `ReadStartSSL: Integer` | `Integer` |
-| `SessionList: TIdHTTPCustomSessionList (read-only)` | [TIdHTTPCustomSessionList](./TIdHTTPCustomSessionList.md) |
+| `SessionClass: TsgcIdHTTPSessionClass` | [TsgcIdHTTPSessionClass](./TsgcIdHTTPSessionClass.md) |
+| `SessionList: TIdHTTPCustomSessionList` | [TIdHTTPCustomSessionList](./TIdHTTPCustomSessionList.md) |
 | `SessionState: Boolean` | `Boolean` |
 | `SessionTimeOut: Integer` | `Integer` |
 | `StrictRequestParsing: Boolean` | `Boolean` |
-| `Groups: TsgcWSServerGroups` | [TsgcWSServerGroups](./TsgcWSServerGroups.md) |
 | `Throttle: TsgcWSThrottle` | [TsgcWSThrottle](./TsgcWSThrottle.md) |
 | `Port: Integer` | `Integer` |
 | `Bindings: TIdSocketHandles` | [TIdSocketHandles](./TIdSocketHandles.md) |
@@ -30,6 +32,8 @@ unit: sgcWebSocket_Server
 | `UseNagle: Boolean` | `Boolean` |
 | `MaxReadBufferSize: Int64` | `Int64` |
 | `MaxMessageSize: Int64` | `Int64` |
+| `ReadEmptySource: Integer` | `Integer` |
+| `ReadStartSSL: Integer` | `Integer` |
 | `SSLOptions: TsgcWSSSL_Options` | `TsgcWSSSL_Options` |
 | `SSL: Boolean` | `Boolean` |
 | `HTTPUploadFiles: TsgcHTTPUploadFilesServer` | [TsgcHTTPUploadFilesServer](./TsgcHTTPUploadFilesServer.md) |
@@ -41,8 +45,6 @@ unit: sgcWebSocket_Server
 | `Firewall: TsgcWSFirewall` | [TsgcWSFirewall](./TsgcWSFirewall.md) |
 | `RateLimiter: TsgcWSRateLimiter` | [TsgcWSRateLimiter](./TsgcWSRateLimiter.md) |
 | `APIKeyManager: TsgcWSAPIKeyManager` | [TsgcWSAPIKeyManager](./TsgcWSAPIKeyManager.md) |
-| `LoadBalancer: TsgcWSLoadBalancerServer_Options` | [TsgcWSLoadBalancerServer_Options](./TsgcWSLoadBalancerServer_Options.md) |
-| `ClientLoadBalancer: TsgcWSLoadBalancerClient` | [TsgcWSLoadBalancerClient](./TsgcWSLoadBalancerClient.md) |
 | `ConnectionsByGUID[const[const Guid: String]: TsgcWSConnectionServer (read-only)` | [TsgcWSConnectionServer](./TsgcWSConnectionServer.md) |
 | `Connections[Index[Index: Integer]: TsgcWSConnectionServer (read-only)` | [TsgcWSConnectionServer](./TsgcWSConnectionServer.md) |
 | `Count: Integer (read-only)` | `Integer` |
@@ -55,12 +57,16 @@ unit: sgcWebSocket_Server
 | `TCPKeepAlive: TsgcTCPKeepAlive` | [TsgcTCPKeepAlive](./TsgcTCPKeepAlive.md) |
 | `Extensions: TsgcWSExtensions` | [TsgcWSExtensions](./TsgcWSExtensions.md) |
 | `QueueMessages: Boolean` | `Boolean` |
+| `LastError: string (read-only)` | `string` |
 | `Version: String (read-only)` | `String` |
 
 ## Events
 
 | Delphi | Type |
 | --- | --- |
+| `OnLoadBalancerConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](./TsgcWSConnectEvent.md) |
+| `OnLoadBalancerDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](./TsgcWSDisconnectEvent.md) |
+| `OnLoadBalancerError: TsgcWSLoadBalancerErrorEvent` | [TsgcWSLoadBalancerErrorEvent](./TsgcWSLoadBalancerErrorEvent.md) |
 | `OnBeforeCommand: TsgcWSOnBeforeCommand` | [TsgcWSOnBeforeCommand](./TsgcWSOnBeforeCommand.md) |
 | `OnCommandGet: TIdHTTPCommandEvent` | [TIdHTTPCommandEvent](./TIdHTTPCommandEvent.md) |
 | `OnCommandOther: TIdHTTPCommandEvent` | [TIdHTTPCommandEvent](./TIdHTTPCommandEvent.md) |
@@ -72,14 +78,11 @@ unit: sgcWebSocket_Server
 | `OnAfterForwardHTTP: TsgcWSOnAfterForwardHTTP` | [TsgcWSOnAfterForwardHTTP](./TsgcWSOnAfterForwardHTTP.md) |
 | `OnHTTP2BeforeAsyncRequest: TsgcWSOnBeforeHttp2AsyncRequest` | [TsgcWSOnBeforeHttp2AsyncRequest](./TsgcWSOnBeforeHttp2AsyncRequest.md) |
 | `OnTCPConnect: TsgcWSOnTCPConnect` | [TsgcWSOnTCPConnect](./TsgcWSOnTCPConnect.md) |
-| `OnSSLGetHandler: TsgcWSOnSSLGetHandler` | `TsgcWSOnSSLGetHandler` |
-| `OnSSLAfterCreateHandler: TsgcWSOnSSLAfterCreateHandler` | `TsgcWSOnSSLAfterCreateHandler` |
+| `OnSSLGetHandler: TsgcWSOnSSLGetHandler` | [TsgcWSOnSSLGetHandler](./TsgcWSOnSSLGetHandler.md) |
+| `OnSSLAfterCreateHandler: TsgcWSOnSSLAfterCreateHandler` | [TsgcWSOnSSLAfterCreateHandler](./TsgcWSOnSSLAfterCreateHandler.md) |
 | `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](./TsgcOnSSLVerifyPeer.md) |
 | `OnSSLALPNSelect: TsgcWSOnSSLALPNSelect` | [TsgcWSOnSSLALPNSelect](./TsgcWSOnSSLALPNSelect.md) |
 | `OnBeforeHeartBeat: TsgcWSOnBeforeHeartBeatEvent` | [TsgcWSOnBeforeHeartBeatEvent](./TsgcWSOnBeforeHeartBeatEvent.md) |
-| `OnLoadBalancerConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](./TsgcWSConnectEvent.md) |
-| `OnLoadBalancerDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](./TsgcWSDisconnectEvent.md) |
-| `OnLoadBalancerError: TsgcWSLoadBalancerErrorEvent` | [TsgcWSLoadBalancerErrorEvent](./TsgcWSLoadBalancerErrorEvent.md) |
 | `OnStartup: TNotifyEvent` | `TNotifyEvent` |
 | `OnShutdown: TNotifyEvent` | `TNotifyEvent` |
 | `OnAuthentication: TsgcWSAuthenticationEvent` | [TsgcWSAuthenticationEvent](./TsgcWSAuthenticationEvent.md) |
@@ -97,6 +100,7 @@ unit: sgcWebSocket_Server
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](./TsgcWSFragmentedEvent.md) |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](./TsgcWSErrorEvent.md) |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](./TsgcExceptionEvent.md) |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](./TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 

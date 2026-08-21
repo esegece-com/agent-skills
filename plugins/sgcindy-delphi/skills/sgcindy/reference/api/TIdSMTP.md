@@ -12,7 +12,7 @@ Add `IdSMTP` to your `uses` clause. Property and event types that link below are
 | `AuthType: TIdSMTPAuthenticationType` | [TIdSMTPAuthenticationType](../types/TIdSMTPAuthenticationType.md) | `__property TIdSMTPAuthenticationType * AuthType;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `Password: String` | `String` | `__property UnicodeString Password;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `SASLMechanisms: TIdSASLEntries` | [TIdSASLEntries](../types/TIdSASLEntries.md) | `__property TIdSASLEntries * SASLMechanisms;` |
 | `UseTLS: TIdUseTLS` | [TIdUseTLS](../types/TIdUseTLS.md) | `__property TIdUseTLS * UseTLS;` |
 | `Username: String` | `String` | `__property UnicodeString Username;` |

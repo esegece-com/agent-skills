@@ -11,6 +11,8 @@ unit: sgcHTTP_OpenAPI_Server_Engine
 | `SpecFile: string` | `string` |
 | `ServeSpec: Boolean` | `Boolean` |
 | `ServeSwaggerUI: Boolean` | `Boolean` |
+| `SwaggerUIBaseURL: string` | `string` |
+| `SwaggerUIAssetsPath: string` | `string` |
 
 ## Methods
 

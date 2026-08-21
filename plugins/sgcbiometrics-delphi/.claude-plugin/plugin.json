@@ -5,16 +5,20 @@
   "version": "2.4.0",
   "author": {
     "name": "eSeGeCe",
-    "email": "info@esegece.com"
+    "email": "info@esegece.com",
+    "url": "https://www.esegece.com"
   },
   "homepage": "https://www.esegece.com/products/sgcbiometrics/",
-  "repository": "https://github.com/esegece-com/claude-skills",
-  "license": "Proprietary",
+  "repository": "https://github.com/esegece-com/agent-skills",
+  "license": "MIT",
+  "skills": "./skills/",
   "keywords": [
     "delphi",
     "cbuilder",
     "sgcbiometrics",
     "components",
-    "esegece"
+    "esegece",
+    "skills",
+    "ai-agent"
   ]
 }

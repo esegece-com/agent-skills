@@ -9,7 +9,7 @@ unit: IdTelnet
 | --- | --- |
 | `TelnetThread: TIdTelnetReadThread (read-only)` | `TIdTelnetReadThread` |
 | `Host: String` | `String` |
-| `Port: TIdPort` | `TIdPort` |
+| `Port` |  |
 | `Terminal: string` | `string` |
 | `ThreadedEvent: Boolean` | `Boolean` |
 | `BoundIP: string` | `string` |

@@ -14,8 +14,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, sgcHTTP_Classes, sgcHTTP_OAuth_Server, sgcHTTP_OAuth2_Server,
   sgcHTTP, sgcBase_Classes, sgcTCP_Classes, sgcWebSocket_Classes,
-  sgcWebSocket_Classes_Indy, sgcWebSocket_Server, sgcWebSocket, StdCtrls,
-  ExtCtrls,
+  sgcHTTP_Server, StdCtrls, ExtCtrls,
   // indy
   IdContext, IdCustomHTTPServer, sgcSocket_Classes;
 
@@ -42,7 +41,7 @@ type
     txtClientSecret: TEdit;
     txtAppName: TEdit;
     chkOAuth2: TCheckBox;
-    WSServer: TsgcWebSocketHTTPServer;
+    WSServer: TsgcHTTPServer;
     OAuth2: TsgcHTTP_OAuth2_Server;
     procedure btnStartClick(Sender: TObject);
     procedure btnStopClick(Sender: TObject);

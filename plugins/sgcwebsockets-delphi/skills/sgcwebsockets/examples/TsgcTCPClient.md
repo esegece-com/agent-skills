@@ -13,8 +13,8 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ComCtrls, Menus, StdCtrls, ExtCtrls,
-  sgcWebSocket_Protocol_Base_Client, sgcWebSocket_Classes, sgcWebSocket_Client,
-  sgcWebSocket,
+  sgcWebSocket_Protocol_Base_Client, sgcWebSocket_Classes, 
+  sgcTCP_Client_WS,
   sgcWebSocket_Protocols, sgcWebSocket_Types, sgcWebSocket_Classes_Indy,
   sgcWebSocket_Protocol_AMQP_Client, sgcAMQP_Classes, sgcBase_Classes,
   sgcSocket_Classes, sgcTCP_Classes, sgcWebSocket_Classes_SyncObjs;
@@ -23,7 +23,7 @@ type
   TfrmClientAMQP = class(TForm)
     pnlClient: TPanel;
     memoLog: TMemo;
-    WSClient: TsgcWebSocketClient;
+    WSClient: TsgcTCPClient;
     pnlClientActive: TPanel;
     btnStart: TButton;
     btnStop: TButton;
@@ -235,7 +235,7 @@ procedure TfrmClientAMQP.AMQPAMQPAuthentication(Sender: TObject;
   var User, Password: string);
 begin
   User := txtUser.text;
-  Password := txtPassword.Text;
+  Password := txtPassword.text;
 end;
 
 procedure TfrmClientAMQP.AMQPAMQPBasicCancelConsume(Sender: TObject;
@@ -272,7 +272,7 @@ begin
   DoLog('#AMQP_basic_GetOk: ' + aChannel + ' ' + IntToStr(aGetOk.MessageCount) +
     ' ' + aContent.Body.AsString);
 
-  txtDeliveryTag.Text := IntToStr(aGetOk.DeliveryTag);
+  txtDeliveryTag.text := IntToStr(aGetOk.DeliveryTag);
 end;
 
 procedure TfrmClientAMQP.AMQPAMQPBasicQoS(Sender: TObject;
@@ -303,8 +303,7 @@ procedure TfrmClientAMQP.AMQPAMQPChannelClose(Sender: TObject;
 begin
   DoLog('#AMQP_channel_Close: ' + aChannel + ' ' + aChannelClose.ReplyText);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     var
       i: Integer;
     begin
@@ -326,8 +325,7 @@ const aChannel: string);
 begin
   DoLog('#AMQP_channel_open: ' + aChannel);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       if Assigned(listChannels) then
         listChannels.AddItem(aChannel, nil);
@@ -345,8 +343,7 @@ begin
   DoLog('#AMQP_disconnected: ' + IntToStr(aClose.ReplyCode) + ' ' +
     aClose.ReplyText);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       if Assigned(listChannels) then
         listChannels.Clear;
@@ -365,8 +362,7 @@ const aChannel, aExchange: string);
 begin
   DoLog('#AMQP_exchange_declare: [' + aChannel + '] ' + aExchange);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       Exchanges.Add(aChannel + Exchanges.NameValueSeparator + aExchange);
       DoListExchanges(aChannel);
@@ -378,8 +374,7 @@ const aChannel, aExchange: string);
 begin
   DoLog('#AMQP_exchange_delete: [' + aChannel + '] ' + aExchange);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     var
       i: Integer;
     begin
@@ -413,8 +408,7 @@ const aChannel, aQueue: string; aMessageCount, aConsumerCount: Integer);
 begin
   DoLog('#AMQP_queue_declare: [' + aChannel + '] ' + aQueue);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       Queues.Add(aChannel + Exchanges.NameValueSeparator + aQueue);
       DoListQueues(aChannel);
@@ -426,8 +420,7 @@ const aChannel, aQueue: string; aMessageCount: Integer);
 begin
   DoLog('#AMQP_queue_delete: [' + aChannel + '] ' + aQueue);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     var
       i: Integer;
     begin
@@ -472,46 +465,46 @@ end;
 
 procedure TfrmClientAMQP.btnAckMessageClick(Sender: TObject);
 begin
-  if ((txtChannelName.Text <> '') and (txtDeliveryTag.Text <> '')) then
-    AMQP.AckMessage(txtChannelName.Text, StrToInt(txtDeliveryTag.Text),
+  if ((txtChannelName.text <> '') and (txtDeliveryTag.text <> '')) then
+    AMQP.AckMessage(txtChannelName.text, StrToInt(txtDeliveryTag.text),
       chkAckMultiple.checked);
 end;
 
 procedure TfrmClientAMQP.btnChannelOpenClick(Sender: TObject);
 begin
-  AMQP.OpenChannel(txtChannelName.Text);
+  AMQP.OpenChannel(txtChannelName.text);
 end;
 
 procedure TfrmClientAMQP.btnConsumeClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtQueueName.Text <> '') then
-    AMQP.Consume(txtChannelName.Text, txtQueueName.Text,
-      txtConsumeConsumerTag.Text, chkConsumeNoLocal.checked,
+  if (txtChannelName.text <> '') and (txtQueueName.text <> '') then
+    AMQP.Consume(txtChannelName.text, txtQueueName.text,
+      txtConsumeConsumerTag.text, chkConsumeNoLocal.checked,
       chkConsumeNoAck.checked, chkConsumeExclusive.checked,
       chkConsumeNoWait.checked);
 end;
 
 procedure TfrmClientAMQP.btnExchangeDeclareClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtExchangeName.Text <> '') then
-    AMQP.DeclareExchange(txtChannelName.Text, txtExchangeName.Text,
-      txtExchangeType.Text, chkExchangePassive.checked,
+  if (txtChannelName.text <> '') and (txtExchangeName.text <> '') then
+    AMQP.DeclareExchange(txtChannelName.text, txtExchangeName.text,
+      txtExchangeType.text, chkExchangePassive.checked,
       chkExchangeDurable.checked, chkExchangeAutoDelete.checked,
       chkExchangeInternal.checked, chkExchangeNoWait.checked);
 end;
 
 procedure TfrmClientAMQP.btnQueueBindClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtExchangeName.Text <> '') and
-    (txtQueueName.Text <> '') then
-    AMQP.BindQueueEx(txtChannelName.Text, txtQueueName.Text, txtExchangeName.Text,
-      txtQueueRoutingKey.Text);
+  if (txtChannelName.text <> '') and (txtExchangeName.text <> '') and
+    (txtQueueName.text <> '') then
+    AMQP.BindQueueEx(txtChannelName.text, txtQueueName.text,
+      txtExchangeName.text, txtQueueRoutingKey.text);
 end;
 
 procedure TfrmClientAMQP.btnQueueDeclareClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtQueueName.Text <> '') then
-    AMQP.DeclareQueue(txtChannelName.Text, txtQueueName.Text,
+  if (txtChannelName.text <> '') and (txtQueueName.text <> '') then
+    AMQP.DeclareQueue(txtChannelName.text, txtQueueName.text,
       chkQueuePassive.checked, chkQueueDurable.checked,
       chkQueueExclusive.checked, chkQueueAutoDelete.checked,
       chkQueueNoWait.checked);
@@ -519,43 +512,42 @@ end;
 
 procedure TfrmClientAMQP.btnQueueDeleteClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtQueueName.Text <> '') then
-    AMQP.DeleteQueue(txtChannelName.Text, txtQueueName.Text);
+  if (txtChannelName.text <> '') and (txtQueueName.text <> '') then
+    AMQP.DeleteQueue(txtChannelName.text, txtQueueName.text);
 end;
 
 procedure TfrmClientAMQP.btnQueuePurgeClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtQueueName.Text <> '') then
-    AMQP.PurgeQueue(txtChannelName.Text, txtQueueName.Text);
+  if (txtChannelName.text <> '') and (txtQueueName.text <> '') then
+    AMQP.PurgeQueue(txtChannelName.text, txtQueueName.text);
 end;
 
 procedure TfrmClientAMQP.btnQueueUnBindClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtExchangeName.Text <> '') and
-    (txtQueueName.Text <> '') then
-    AMQP.UnBindQueue(txtChannelName.Text, txtQueueName.Text,
-      txtExchangeName.Text, txtQueueRoutingKey.Text);
+  if (txtChannelName.text <> '') and (txtExchangeName.text <> '') and
+    (txtQueueName.text <> '') then
+    AMQP.UnBindQueue(txtChannelName.text, txtQueueName.text,
+      txtExchangeName.text, txtQueueRoutingKey.text);
 end;
 
 procedure TfrmClientAMQP.btnStartClick(Sender: TObject);
 begin
   WSClient.NotifyEvents := neNoSync;
-  WSClient.Specifications.RFC6455 := False;
 
   if chkTLS.checked then
-    WSClient.Port := StrToInt(txtSSLPort.Text)
+    WSClient.Port := StrToInt(txtSSLPort.text)
   else
-    WSClient.Port := StrToInt(txtDefaultPort.Text);
-  WSClient.Host := txtHost.Text;
+    WSClient.Port := StrToInt(txtDefaultPort.text);
+  WSClient.Host := txtHost.text;
 
   WSClient.TLS := chkTLS.checked;
 
   WSClient.Proxy.Enabled := chkProxy.checked;
-  WSClient.Proxy.Username := txtProxyUsername.Text;
-  WSClient.Proxy.Password := txtProxyPassword.Text;
-  WSClient.Proxy.Host := txtProxyHost.Text;
-  if txtProxyPort.Text <> '' then
-    WSClient.Proxy.Port := StrToInt(txtProxyPort.Text);
+  WSClient.Proxy.Username := txtProxyUsername.text;
+  WSClient.Proxy.Password := txtProxyPassword.text;
+  WSClient.Proxy.Host := txtProxyHost.text;
+  if txtProxyPort.text <> '' then
+    WSClient.Proxy.Port := StrToInt(txtProxyPort.text);
 
   // ... active
   WSClient.Active := True;
@@ -573,98 +565,98 @@ end;
 
 procedure TfrmClientAMQP.btnSetQoSClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtQueueName.Text <> '') then
-    AMQP.SetQoS(txtChannelName.Text, StrToInt(txtQoSPrefetchSize.Text),
-      StrToInt(txtQoSPrefetchCount.Text), chkQoSGlobal.checked)
+  if (txtChannelName.text <> '') and (txtQueueName.text <> '') then
+    AMQP.SetQoS(txtChannelName.text, StrToInt(txtQoSPrefetchSize.text),
+      StrToInt(txtQoSPrefetchCount.text), chkQoSGlobal.checked)
 end;
 
 procedure TfrmClientAMQP.btnCancelConsumeClick(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.CancelConsume(txtChannelName.Text, txtConsumeConsumerTag.Text,
+  if txtChannelName.text <> '' then
+    AMQP.CancelConsume(txtChannelName.text, txtConsumeConsumerTag.text,
       chkConsumeNoWait.checked);
 end;
 
 procedure TfrmClientAMQP.btnCommitTransactionClick(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.CommitTransaction(txtChannelName.Text);
+  if txtChannelName.text <> '' then
+    AMQP.CommitTransaction(txtChannelName.text);
 end;
 
 procedure TfrmClientAMQP.btnGetMessageClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtQueueName.Text <> '') then
-    AMQP.GetMessage(txtChannelName.Text, txtQueueName.Text);
+  if (txtChannelName.text <> '') and (txtQueueName.text <> '') then
+    AMQP.GetMessage(txtChannelName.text, txtQueueName.text);
 end;
 
 procedure TfrmClientAMQP.btnPublishMessageClick(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtExchangeName.Text <> '') then
-    AMQP.PublishMessage(txtChannelName.Text, txtExchangeName.Text,
-      txtRoutingKey.Text, txtPublishMessage.Text, chkMandatory.checked,
+  if (txtChannelName.text <> '') and (txtExchangeName.text <> '') then
+    AMQP.PublishMessage(txtChannelName.text, txtExchangeName.text,
+      txtRoutingKey.text, txtPublishMessage.text, chkMandatory.checked,
       chkImmediate.checked);
 end;
 
 procedure TfrmClientAMQP.btnRecoverAsyncMessageClick(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.RecoverAsync(txtChannelName.Text, chkRecoverRequeue.checked);
+  if txtChannelName.text <> '' then
+    AMQP.RecoverAsync(txtChannelName.text, chkRecoverRequeue.checked);
 end;
 
 procedure TfrmClientAMQP.btnRejectMessageClick(Sender: TObject);
 begin
-  if ((txtChannelName.Text <> '') and (txtDeliveryTag.Text <> '')) then
-    AMQP.RejectMessage(txtChannelName.Text, StrToInt(txtDeliveryTag.Text),
+  if ((txtChannelName.text <> '') and (txtDeliveryTag.text <> '')) then
+    AMQP.RejectMessage(txtChannelName.text, StrToInt(txtDeliveryTag.text),
       chkRejectRequeue.checked);
 end;
 
 procedure TfrmClientAMQP.btnRecoverMessageClick(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    if AMQP.RecoverEx(txtChannelName.Text, chkRecoverRequeue.checked) then
+  if txtChannelName.text <> '' then
+    if AMQP.RecoverEx(txtChannelName.text, chkRecoverRequeue.checked) then
       ShowMessage('ok');
 end;
 
 procedure TfrmClientAMQP.btnRollbackTransactionClick(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.RollbackTransaction(txtChannelName.Text);
+  if txtChannelName.text <> '' then
+    AMQP.RollbackTransaction(txtChannelName.text);
 end;
 
 procedure TfrmClientAMQP.btnSelectTransactionClick(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.SelectTransactionEx(txtChannelName.Text);
+  if txtChannelName.text <> '' then
+    AMQP.SelectTransactionEx(txtChannelName.text);
 end;
 
 procedure TfrmClientAMQP.ChannelClose1Click(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.CloseChannel(txtChannelName.Text);
+  if txtChannelName.text <> '' then
+    AMQP.CloseChannel(txtChannelName.text);
 end;
 
 procedure TfrmClientAMQP.ChannelDisable1Click(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.DisableChannel(txtChannelName.Text);
+  if txtChannelName.text <> '' then
+    AMQP.DisableChannel(txtChannelName.text);
 end;
 
 procedure TfrmClientAMQP.ChannelEnable1Click(Sender: TObject);
 begin
-  if txtChannelName.Text <> '' then
-    AMQP.EnableChannel(txtChannelName.Text);
+  if txtChannelName.text <> '' then
+    AMQP.EnableChannel(txtChannelName.text);
 end;
 
 procedure TfrmClientAMQP.DeleteExchange1Click(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtExchangeName.Text <> '') then
-    AMQP.DeleteExchange(txtChannelName.Text, txtExchangeName.Text);
+  if (txtChannelName.text <> '') and (txtExchangeName.text <> '') then
+    AMQP.DeleteExchange(txtChannelName.text, txtExchangeName.text);
 end;
 
 procedure TfrmClientAMQP.DeleteQueue1Click(Sender: TObject);
 begin
-  if (txtChannelName.Text <> '') and (txtQueueName.Text <> '') then
-    AMQP.DeleteQueue(txtChannelName.Text, txtQueueName.Text);
+  if (txtChannelName.text <> '') and (txtQueueName.text <> '') then
+    AMQP.DeleteQueue(txtChannelName.text, txtQueueName.text);
 end;
 
 procedure TfrmClientAMQP.DoListExchanges(const aChannel: string);
@@ -695,8 +687,7 @@ end;
 
 procedure TfrmClientAMQP.DoLog(const aText: string);
 begin
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       if Assigned(memoLog) then
         memoLog.Lines.Add(aText);
@@ -724,9 +715,9 @@ begin
   i := listChannels.ItemIndex;
   if i >= 0 then
   begin
-    txtChannelName.Text := listChannels.Items[i].Caption;
-    DoListExchanges(txtChannelName.Text);
-    DoListQueues(txtChannelName.Text);
+    txtChannelName.text := listChannels.Items[i].Caption;
+    DoListExchanges(txtChannelName.text);
+    DoListQueues(txtChannelName.text);
   end
   else
     listExchanges.Clear;
@@ -738,7 +729,7 @@ var
 begin
   i := listExchanges.ItemIndex;
   if i >= 0 then
-    txtExchangeName.Text := listExchanges.Items[i].Caption;
+    txtExchangeName.text := listExchanges.Items[i].Caption;
 end;
 
 procedure TfrmClientAMQP.listQueuesClick(Sender: TObject);
@@ -747,7 +738,7 @@ var
 begin
   i := listQueues.ItemIndex;
   if i >= 0 then
-    txtQueueName.Text := listQueues.Items[i].Caption;
+    txtQueueName.text := listQueues.Items[i].Caption;
 end;
 
 procedure TfrmClientAMQP.WSClientException(Connection: TsgcWSConnection;

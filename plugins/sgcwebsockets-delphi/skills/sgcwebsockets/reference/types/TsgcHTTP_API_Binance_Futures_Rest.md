@@ -9,8 +9,18 @@ unit: sgcHTTP_API_Binance
 | --- | --- |
 | `FuturesContracts: TsgcHTTPBinanceFuturesContracts` | [TsgcHTTPBinanceFuturesContracts](./TsgcHTTPBinanceFuturesContracts.md) |
 | `BinanceOptions: TsgcHTTPBinance_Options` | [TsgcHTTPBinance_Options](./TsgcHTTPBinance_Options.md) |
+| `ServerTimeOffset: Int64 (read-only)` | `Int64` |
 | `ReadTimeout: Integer` | `Integer` |
+| `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` |
+| `NoInsecureRedirect: Boolean` | `Boolean` |
+| `MaxChunkSize: Integer` | `Integer` |
+| `RejectPublicSuffixCookies: Boolean` | `Boolean` |
+| `UseExpect100Continue: Boolean` | `Boolean` |
+| `UseChunkedTransferEncoding: Boolean` | `Boolean` |
+| `MaxResponseSize: Int64` | `Int64` |
 | `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](./TsgcHTTPTLS_Options.md) |
+| `RetryOptions: TsgcIdHTTPRetry_Options` | [TsgcIdHTTPRetry_Options](./TsgcIdHTTPRetry_Options.md) |
+| `RateLimit: TsgcHTTPRateLimit_Options` | [TsgcHTTPRateLimit_Options](./TsgcHTTPRateLimit_Options.md) |
 | `CircuitBreaker: TsgcWSCircuitBreaker` | [TsgcWSCircuitBreaker](./TsgcWSCircuitBreaker.md) |
 | `Version: String (read-only)` | `String` |
 
@@ -73,7 +83,7 @@ function ChangeMarginType(const aSymbol, aMarginType: String): string;
 function ModifyIsolatedPositionMargin(const aSymbol: String; aAmount: Double; aType: Integer; aPositionSide: String = ''): string;
 function GetPositionMarginChangeHistory(const aSymbol: String; aType: Integer = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): string;
 function GetPositionInformation(const aSymbol: String = ''): string;
-function GetAccountTradeList(const aSymbol: String; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aFromId: Integer = 0; aLimit: Integer = 500): String;
+function GetAccountTradeList(const aSymbol: String; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aFromId: Int64 = 0; aLimit: Integer = 500): String;
 function GetIncomeHistory(const aSymbol: String = ''; const aIncomeType: String = ''; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 100): string;
 function GetNotionalLeverageBracket(const aSymbol: String = ''): string;
 function GetAccountBalanceV3: string;
@@ -93,20 +103,23 @@ function KeepAliveListenKey: string;
 function CloseListenKey: string;
 function Ping: Boolean;
 function GetServerTime: String;
+function SyncServerTime: Int64;
 function GetExchangeInformation: String;
 function GetOrderBook(const aSymbol: String; aLimit: Integer = 100): string;
 function GetTrades(const aSymbol: String; aLimit: Integer = 500): string;
-function GetHistoricalTrades(const aSymbol: String; aLimit: Integer = 500; aFromId: Integer = 0): string;
-function GetAggregateTrades(const aSymbol: String; aFromId: Integer = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): String;
+function GetHistoricalTrades(const aSymbol: String; aLimit: Integer = 500; aFromId: Int64 = 0): string;
+function GetAggregateTrades(const aSymbol: String; aFromId: Int64 = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): String;
 function GetKLines(const aSymbol: String; aInterval: TsgcHTTPBinanceChartIntervals; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): String;
 function Get24hrTicker(const aSymbol: String): string;
 function GetPriceTicker(const aSymbol: String = ''): string;
 function GetPriceTickers(const aSymbols: String = ''): string;
 function GetBookTicker(const aSymbol: String = ''): string;
+procedure Abort;
 function Get(const aURL: String; const aHeaders: TStrings = nil; aSSE: Boolean = False): String;
 function Post(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 function Delete(const aURL: String; const aHeader: TStrings = nil; const aBody: string = ''): String;
 function Patch(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Put(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
+function Query(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 ```
 

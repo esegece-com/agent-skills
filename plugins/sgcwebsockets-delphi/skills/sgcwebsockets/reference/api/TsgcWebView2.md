@@ -28,10 +28,10 @@ Add `sgcWebView2` to your `uses` clause. Property and event types that link belo
 | `UserDataFolder: string` | `string` | `__property UnicodeString UserDataFolder;` |
 | `BrowserExecutableFolder: string` | `string` | `__property UnicodeString BrowserExecutableFolder;` |
 | `Settings: TsgcWebView2Settings (read-only)` | [TsgcWebView2Settings](../types/TsgcWebView2Settings.md) | `__property TsgcWebView2Settings * Settings /* read-only */;` |
-| `Align: TsgcHTMLChatMessageAlign` | [TsgcHTMLChatMessageAlign](../types/TsgcHTMLChatMessageAlign.md) | `__property TsgcHTMLChatMessageAlign * Align;` |
+| `Align` |  | `__property Align;` |
 | `Anchors` |  | `__property Anchors;` |
-| `Visible` |  | `__property Visible;` |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
+| `Enabled` |  | `__property Enabled;` |
 | `TabOrder` |  | `__property TabOrder;` |
 | `TabStop` |  | `__property TabStop;` |
 | `PopupMenu` |  | `__property PopupMenu;` |

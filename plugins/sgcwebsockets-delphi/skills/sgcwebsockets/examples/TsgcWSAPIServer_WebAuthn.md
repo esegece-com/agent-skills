@@ -14,8 +14,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, StrUtils,
   // sgc
-  sgcBase_Classes, sgcTCP_Classes, sgcWebSocket_Classes, sgcWebSocket_Types,
-  sgcWebSocket_Classes_Indy, sgcWebSocket_Server, sgcWebSocket,
+  sgcBase_Classes, sgcTCP_Classes, sgcWebSocket_Types, sgcHTTP_Server,
   sgcIdCustomHTTPServer, sgcSocket_Classes, sgcHTTP_Classes, sgcHTTP,
   sgcWebSocket_Server_API_WebAuthn, sgcWebSocket_Server_APIs,
   sgcWebAuthn_Classes, sgcWebAuthn_Types;
@@ -33,7 +32,7 @@ type
     pnlLeft: TPanel;
     pnlOptions: TPanel;
     memoLog: TMemo;
-    Server: TsgcWebSocketHTTPServer;
+    Server: TsgcHTTPServer;
     WebAuthnServer: TsgcWSAPIServer_WebAuthn;
     Label4: TLabel;
     pnlBrowsers: TPanel;
@@ -52,28 +51,32 @@ type
     procedure btnStopClick(Sender: TObject);
     procedure serverShutdown(Sender: TObject);
     procedure serverStartup(Sender: TObject);
-    procedure WebAuthnServerWebAuthnAuthenticationError(Sender: TObject; const
-        aRequest: TsgcWebAuthn_AuthenticationVerify_Request; const aError: string);
-    procedure WebAuthnServerWebAuthnAuthenticationOptionsRequest(Sender: TObject;
-        const aRequest: TsgcWebAuthn_AuthenticationOptions_Request; var
-        CredentialRecords: TsgcWebAuthn_CredentialRecords; var Accept: Boolean);
-    procedure WebAuthnServerWebAuthnAuthenticationSuccessful(Sender: TObject; const
-        aRequest: TsgcWebAuthn_AuthenticationVerify_Request; const aAuthentication:
-        TsgcWebAuthn_Authentication; var Accept: Boolean);
-    procedure WebAuthnServerWebAuthnException(Sender: TObject; E: Exception; var
-        aResponseCode: Integer);
-    procedure WebAuthnServerWebAuthnHTTPRequest(Sender: TObject; aMethod:
-        TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest; var Accept:
-        Boolean);
-    procedure WebAuthnServerWebAuthnHTTPResponse(Sender: TObject; aMethod:
-        TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest; const
-        aResponse: TsgcHTTPResponse);
-    procedure WebAuthnServerWebAuthnRegistrationError(Sender: TObject; const
-        aRequest: TsgcWebAuthn_RegistrationVerify_Request; const aRegistration:
-        TsgcWebAuthn_Registration; const aError: string);
-    procedure WebAuthnServerWebAuthnRegistrationSuccessful(Sender: TObject; const
-        aRegistration: TsgcWebAuthn_Registration; const aCredentialRecord:
-        TsgcWebAuthn_CredentialRecord; var Accept: Boolean);
+    procedure WebAuthnServerWebAuthnAuthenticationError(Sender: TObject;
+      const aRequest: TsgcWebAuthn_AuthenticationVerify_Request;
+      const aError: string);
+    procedure WebAuthnServerWebAuthnAuthenticationOptionsRequest
+      (Sender: TObject;
+      const aRequest: TsgcWebAuthn_AuthenticationOptions_Request;
+      var CredentialRecords: TsgcWebAuthn_CredentialRecords;
+      var Accept: Boolean);
+    procedure WebAuthnServerWebAuthnAuthenticationSuccessful(Sender: TObject;
+      const aRequest: TsgcWebAuthn_AuthenticationVerify_Request;
+      const aAuthentication: TsgcWebAuthn_Authentication; var Accept: Boolean);
+    procedure WebAuthnServerWebAuthnException(Sender: TObject; E: Exception;
+      var aResponseCode: Integer);
+    procedure WebAuthnServerWebAuthnHTTPRequest(Sender: TObject;
+      aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest;
+      var Accept: Boolean);
+    procedure WebAuthnServerWebAuthnHTTPResponse(Sender: TObject;
+      aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest;
+      const aResponse: TsgcHTTPResponse);
+    procedure WebAuthnServerWebAuthnRegistrationError(Sender: TObject;
+      const aRequest: TsgcWebAuthn_RegistrationVerify_Request;
+      const aRegistration: TsgcWebAuthn_Registration; const aError: string);
+    procedure WebAuthnServerWebAuthnRegistrationSuccessful(Sender: TObject;
+      const aRegistration: TsgcWebAuthn_Registration;
+      const aCredentialRecord: TsgcWebAuthn_CredentialRecord;
+      var Accept: Boolean);
   private
     procedure DoLog(const aText: String);
     procedure DoOpenBrowser(const aBrowserName: string);
@@ -136,14 +139,14 @@ begin
   WebAuthnServer.WebAuthnOptions.MDS.LeafCertificateCRL := True;
 
   // ... bindings
-  Server.Port := StrToInt(txtDefaultPort.Text);
-  Server.SSLOptions.Port := StrToInt(txtDefaultPort.Text);
+  Server.Port := StrToInt(txtDefaultPort.text);
+  Server.SSLOptions.Port := StrToInt(txtDefaultPort.text);
   Server.SSLOptions.OpenSSL_Options.APIVersion := oslAPI_3_0;
   Server.Bindings.Clear;
   With Server.Bindings.Add do
   begin
-    Port := StrToInt(txtDefaultPort.Text);
-    IP := txtHost.Text;
+    Port := StrToInt(txtDefaultPort.text);
+    IP := txtHost.text;
   end;
   Server.SSL := True;
 
@@ -158,8 +161,7 @@ end;
 
 procedure TFRMWebAuthnServer.DoLog(const aText: String);
 begin
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       if Assigned(memoLog) then
         memoLog.Lines.Add(aText);
@@ -170,37 +172,35 @@ procedure TFRMWebAuthnServer.DoOpenBrowser(const aBrowserName: string);
 begin
 {$IFDEF UNICODE}
   ShellExecute(Application.Handle, 'open', PWideChar(aBrowserName),
-    PWideChar('https://' + txtRelyingParty.text + ':' + txtDefaultPort.Text +
+    PWideChar('https://' + txtRelyingParty.text + ':' + txtDefaultPort.text +
     WebAuthnServer.EndpointsOptions.Test.Endpoint), '', 0);
 {$ELSE}
   ShellExecute(Application.Handle, 'open', PAnsiChar(aBrowserName),
-    PAnsiChar('https://' + txtRelyingParty.text + ':' + txtDefaultPort.Text +
+    PAnsiChar('https://' + txtRelyingParty.text + ':' + txtDefaultPort.text +
     WebAuthnServer.EndpointsOptions.Test.Endpoint), '', 0);
 {$ENDIF}
 end;
 
 procedure TFRMWebAuthnServer.serverShutdown(Sender: TObject);
 begin
-  DoLog('#Server Stopped: ' + txtHost.Text + ':' + txtDefaultPort.Text);
+  DoLog('#Server Stopped: ' + txtHost.text + ':' + txtDefaultPort.text);
 end;
 
 procedure TFRMWebAuthnServer.serverStartup(Sender: TObject);
 begin
-  DoLog('#Server Started: ' + txtHost.Text + ':' + txtDefaultPort.Text);
+  DoLog('#Server Started: ' + txtHost.text + ':' + txtDefaultPort.text);
 end;
 
-procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnAuthenticationError(Sender:
-    TObject; const aRequest: TsgcWebAuthn_AuthenticationVerify_Request; const
-    aError: string);
+procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnAuthenticationError
+  (Sender: TObject; const aRequest: TsgcWebAuthn_AuthenticationVerify_Request;
+const aError: string);
 begin
   DoLog('#webauthn_authentication_error: ' + aError);
 end;
 
-procedure
-    TFRMWebAuthnServer.WebAuthnServerWebAuthnAuthenticationOptionsRequest(
-    Sender: TObject; const aRequest:
-    TsgcWebAuthn_AuthenticationOptions_Request; var CredentialRecords:
-    TsgcWebAuthn_CredentialRecords; var Accept: Boolean);
+procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnAuthenticationOptionsRequest
+  (Sender: TObject; const aRequest: TsgcWebAuthn_AuthenticationOptions_Request;
+var CredentialRecords: TsgcWebAuthn_CredentialRecords; var Accept: Boolean);
 var
   i: Integer;
   oList: TStringList;
@@ -236,44 +236,45 @@ begin
   end;
 end;
 
-procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnAuthenticationSuccessful(
-    Sender: TObject; const aRequest: TsgcWebAuthn_AuthenticationVerify_Request;
-    const aAuthentication: TsgcWebAuthn_Authentication; var Accept: Boolean);
+procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnAuthenticationSuccessful
+  (Sender: TObject; const aRequest: TsgcWebAuthn_AuthenticationVerify_Request;
+const aAuthentication: TsgcWebAuthn_Authentication; var Accept: Boolean);
 begin
   DoLog('#webauthn_authentication_successful');
 end;
 
 procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnException(Sender: TObject;
-    E: Exception; var aResponseCode: Integer);
+E: Exception; var aResponseCode: Integer);
 begin
   DoLog('#exception: ' + E.Message);
 end;
 
 procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnHTTPRequest(Sender: TObject;
-    aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest;
-    var Accept: Boolean);
+aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest;
+var Accept: Boolean);
 begin
   Accept := True;
   DoLog('***RAW***' + #13#10 + aRequest.Content + #13#10);
 end;
 
-procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnHTTPResponse(Sender:
-    TObject; aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest:
-    TsgcHTTPRequest; const aResponse: TsgcHTTPResponse);
+procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnHTTPResponse(Sender: TObject;
+aMethod: TsgcWebAuthnHTTPRequestMethod; const aRequest: TsgcHTTPRequest;
+const aResponse: TsgcHTTPResponse);
 begin
-  DoLog('***REQUEST***' + #13#10 + aRequest.Content + #13#10 + '***RESPONSE***' + #13#10 + aResponse.Content);
+  DoLog('***REQUEST***' + #13#10 + aRequest.Content + #13#10 + '***RESPONSE***'
+    + #13#10 + aResponse.Content);
 end;
 
-procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnRegistrationError(Sender:
-    TObject; const aRequest: TsgcWebAuthn_RegistrationVerify_Request; const
-    aRegistration: TsgcWebAuthn_Registration; const aError: string);
+procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnRegistrationError
+  (Sender: TObject; const aRequest: TsgcWebAuthn_RegistrationVerify_Request;
+const aRegistration: TsgcWebAuthn_Registration; const aError: string);
 begin
   DoLog('#webauthn_registration_error: ' + aError);
 end;
 
-procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnRegistrationSuccessful(
-    Sender: TObject; const aRegistration: TsgcWebAuthn_Registration; const
-    aCredentialRecord: TsgcWebAuthn_CredentialRecord; var Accept: Boolean);
+procedure TFRMWebAuthnServer.WebAuthnServerWebAuthnRegistrationSuccessful
+  (Sender: TObject; const aRegistration: TsgcWebAuthn_Registration;
+const aCredentialRecord: TsgcWebAuthn_CredentialRecord; var Accept: Boolean);
 var
   oList: TStringList;
 begin

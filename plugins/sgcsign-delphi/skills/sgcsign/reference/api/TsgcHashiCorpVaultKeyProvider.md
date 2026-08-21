@@ -14,6 +14,7 @@ Add `sgcSign_KeyProvider_Vault` to your `uses` clause. Property and event types 
 | `MountPath: string` | `string` | `__property UnicodeString MountPath;` |
 | `KeyName: string` | `string` | `__property UnicodeString KeyName;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
+| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods
@@ -24,6 +25,8 @@ Delphi
 procedure Connect;
 procedure SetCertificate(const aCertDER: TBytes);
 procedure SetCertificateFromFile(const aFileName: string);
+function GetIssuerCertificate: TBytes;
+function GetCertificateChain: TsgcCertificateChain;
 ```
 
 C++Builder
@@ -32,5 +35,7 @@ C++Builder
 void __fastcall Connect();
 void __fastcall SetCertificate(const System::DynamicArray<System::Byte> aCertDER);
 void __fastcall SetCertificateFromFile(const UnicodeString aFileName);
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+TsgcCertificateChain * __fastcall GetCertificateChain();
 ```
 

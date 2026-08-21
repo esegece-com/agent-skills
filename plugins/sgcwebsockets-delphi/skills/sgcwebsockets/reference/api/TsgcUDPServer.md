@@ -31,8 +31,8 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | --- | --- | --- |
 | `OnStartup: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStartup;` |
 | `OnShutdown: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShutdown;` |
-| `OnUDPRead: TUDPReadEvent` | [TUDPReadEvent](../types/TUDPReadEvent.md) | `__property TUDPReadEvent OnUDPRead;` |
-| `OnUDPException: TIdUDPExceptionEvent` | [TIdUDPExceptionEvent](../types/TIdUDPExceptionEvent.md) | `__property TIdUDPExceptionEvent OnUDPException;` |
+| `OnUDPRead` |  | `__property OnUDPRead;` |
+| `OnUDPException` |  | `__property OnUDPException;` |
 | `OnBeforeWatchDog: TsgcUDPOnBeforeWatchDogEvent` | [TsgcUDPOnBeforeWatchDogEvent](../types/TsgcUDPOnBeforeWatchDogEvent.md) | `__property TsgcUDPOnBeforeWatchDogEvent OnBeforeWatchDog;` |
 | `OnDTLSVerifyPeer: TsgcUDPDTLSVerifyPeerEvent` | [TsgcUDPDTLSVerifyPeerEvent](../types/TsgcUDPDTLSVerifyPeerEvent.md) | `__property TsgcUDPDTLSVerifyPeerEvent OnDTLSVerifyPeer;` |
 

@@ -10,6 +10,7 @@ unit: sgcWebSocket_API_GateIO
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
 | `HTTPLogOptions: TsgcWSGateIOLog_Options` | [TsgcWSGateIOLog_Options](./TsgcWSGateIOLog_Options.md) |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

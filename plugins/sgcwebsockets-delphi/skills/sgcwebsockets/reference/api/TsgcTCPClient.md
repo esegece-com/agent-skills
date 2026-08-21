@@ -11,6 +11,7 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | --- | --- | --- |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `Port: Integer` | `Integer` | `__property int Port;` |
+| `URL: String` | `String` | `__property UnicodeString URL;` |
 | `TLS: Boolean` | `Boolean` | `__property bool TLS;` |
 | `TLSOptions: TsgcWSTLS_Options` | [TsgcWSTLS_Options](../types/TsgcWSTLS_Options.md) | `__property TsgcWSTLS_Options * TLSOptions;` |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
@@ -36,11 +37,12 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | `Connection: TsgcWSConnection (read-only)` | [TsgcWSConnection](../types/TsgcWSConnection.md) | `__property TsgcWSConnection * Connection /* read-only */;` |
 | `Protocol: String (read-only)` | `String` | `__property UnicodeString Protocol /* read-only */;` |
 | `Options: TsgcWSOptionsClient` | [TsgcWSOptionsClient](../types/TsgcWSOptionsClient.md) | `__property TsgcWSOptionsClient * Options;` |
+| `MaxMessageSize: Int64` | `Int64` | `__property long long MaxMessageSize;` |
 | `FreeConnectionOnDestroy: Boolean` | `Boolean` | `__property bool FreeConnectionOnDestroy;` |
-| `URL: String` | `String` | `__property UnicodeString URL;` |
 | `Specifications: TsgcWSSpecifications` | [TsgcWSSpecifications](../types/TsgcWSSpecifications.md) | `__property TsgcWSSpecifications * Specifications;` |
 | `Extensions: TsgcWSExtensions` | [TsgcWSExtensions](../types/TsgcWSExtensions.md) | `__property TsgcWSExtensions * Extensions;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
@@ -53,8 +55,8 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
-| `OnSSLGetHandler: TsgcWSOnSSLGetHandler` | `TsgcWSOnSSLGetHandler` | `__property TsgcWSOnSSLGetHandler OnSSLGetHandler;` |
-| `OnSSLAfterCreateHandler: TsgcWSOnSSLAfterCreateHandler` | `TsgcWSOnSSLAfterCreateHandler` | `__property TsgcWSOnSSLAfterCreateHandler OnSSLAfterCreateHandler;` |
+| `OnSSLGetHandler: TsgcWSOnSSLGetHandler` | [TsgcWSOnSSLGetHandler](../types/TsgcWSOnSSLGetHandler.md) | `__property TsgcWSOnSSLGetHandler OnSSLGetHandler;` |
+| `OnSSLAfterCreateHandler: TsgcWSOnSSLAfterCreateHandler` | [TsgcWSOnSSLAfterCreateHandler](../types/TsgcWSOnSSLAfterCreateHandler.md) | `__property TsgcWSOnSSLAfterCreateHandler OnSSLAfterCreateHandler;` |
 | `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | `__property TsgcOnSSLVerifyPeer * OnSSLVerifyPeer;` |
 | `OnSChannelVerifyPeer: TsgcSChannelOnVerifyPeerEvent` | [TsgcSChannelOnVerifyPeerEvent](../types/TsgcSChannelOnVerifyPeerEvent.md) | `__property TsgcSChannelOnVerifyPeerEvent OnSChannelVerifyPeer;` |
 | `OnBeforeHeartBeat: TsgcWSOnBeforeHeartBeatEvent` | [TsgcWSOnBeforeHeartBeatEvent](../types/TsgcWSOnBeforeHeartBeatEvent.md) | `__property TsgcWSOnBeforeHeartBeatEvent OnBeforeHeartBeat;` |
@@ -63,6 +65,7 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | `OnAppleTLSVerifyPeer: TsgcAppleTLSOnVerifyPeerEvent` | [TsgcAppleTLSOnVerifyPeerEvent](../types/TsgcAppleTLSOnVerifyPeerEvent.md) | `__property TsgcAppleTLSOnVerifyPeerEvent OnAppleTLSVerifyPeer;` |
 | `OnHandshake: TsgcWSHandshakeEvent` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) | `__property TsgcWSHandshakeEvent OnHandshake;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -75,6 +78,7 @@ procedure Stop;
 function Connect(const aTimeout: Integer = 10000): Boolean;
 function Disconnect(const aTimeout: Integer = 10000): Boolean;
 function Connected: Boolean;
+function ConnectTask(const aTimeout: Integer = 10000): IsgcTask;
 procedure WriteData(const aText: String; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 function WriteAndWaitData(const aText: String; const aTimeout: Integer = 10000): string;
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
@@ -96,6 +100,7 @@ void __fastcall Stop();
 bool __fastcall Connect(const int aTimeout = 10000);
 bool __fastcall Disconnect(const int aTimeout = 10000);
 bool __fastcall Connected();
+IsgcTask __fastcall ConnectTask(const int aTimeout = 10000);
 void __fastcall WriteData(const UnicodeString aText, const int aSize = 0, const TwsStreaming * aStreaming = stmNone);
 UnicodeString __fastcall WriteAndWaitData(const UnicodeString aText, const int aTimeout = 10000);
 void __fastcall RegisterProtocol(TsgcWSProtocol * aObject);

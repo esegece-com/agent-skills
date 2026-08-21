@@ -9,13 +9,21 @@ Add `sgcHTML_Component_AutoComplete` to your `uses` clause. Property and event t
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Name: string` | `string` | `__property UnicodeString Name;` |
+| `Results: TStringList (read-only)` | `TStringList` | `__property TStringList * Results /* read-only */;` |
+| `LastQuery: string (read-only)` | `string` | `__property UnicodeString LastQuery /* read-only */;` |
+| `ElementName: string` | `string` | `__property UnicodeString ElementName;` |
 | `Label_: string` | `string` | `__property UnicodeString Label_;` |
 | `Placeholder: string` | `string` | `__property UnicodeString Placeholder;` |
 | `Value: string` | `string` | `__property UnicodeString Value;` |
 | `Items: TStringList` | `TStringList` | `__property TStringList * Items;` |
 | `AutoCompleteID: string` | `string` | `__property UnicodeString AutoCompleteID;` |
 | `MinLength: Integer` | `Integer` | `__property int MinLength;` |
+| `Mode: TsgcHTMLAutoCompleteMode` | [TsgcHTMLAutoCompleteMode](../types/TsgcHTMLAutoCompleteMode.md) | `__property TsgcHTMLAutoCompleteMode * Mode;` |
+| `DebounceMs: Integer` | `Integer` | `__property int DebounceMs;` |
+| `NoResultsText: string` | `string` | `__property UnicodeString NoResultsText;` |
+| `LoadingText: string` | `string` | `__property UnicodeString LoadingText;` |
+| `MaxResults: Integer` | `Integer` | `__property int MaxResults;` |
+| `HighlightMatch: Boolean` | `Boolean` | `__property bool HighlightMatch;` |
 | `HTML: string (read-only)` | `string` | `__property UnicodeString HTML /* read-only */;` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](../types/TsgcHTMLPageBuilder.md) | `__property TsgcHTMLPageBuilder * PageBuilder;` |
 | `Section: string` | `string` | `__property UnicodeString Section;` |
@@ -27,13 +35,51 @@ Add `sgcHTML_Component_AutoComplete` to your `uses` clause. Property and event t
 | `DataSource: TDataSource` | `TDataSource` | `__property TDataSource * DataSource;` |
 | `DataAutoRefresh: Boolean` | `Boolean` | `__property bool DataAutoRefresh;` |
 | `HTMXEngine: TComponent` | `TComponent` | `__property TComponent * HTMXEngine;` |
+| `ElementID: string` | `string` | `__property UnicodeString ElementID;` |
+| `CSSClass: string` | `string` | `__property UnicodeString CSSClass;` |
+| `Style: string` | `string` | `__property UnicodeString Style;` |
+| `Attributes: string` | `string` | `__property UnicodeString Attributes;` |
+| `Slot: string` | `string` | `__property UnicodeString Slot;` |
+| `Left` |  | `__property Left;` |
+| `Top` |  | `__property Top;` |
+| `Width` |  | `__property Width;` |
+| `Height` |  | `__property Height;` |
+| `Align` |  | `__property Align;` |
+| `Anchors` |  | `__property Anchors;` |
+| `Constraints` |  | `__property Constraints;` |
+| `Hint` |  | `__property Hint;` |
+| `ShowHint` |  | `__property ShowHint;` |
+| `PopupMenu` |  | `__property PopupMenu;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
+| `OnSearch: TsgcHTMLAutoCompleteSearchEvent` | [TsgcHTMLAutoCompleteSearchEvent](../types/TsgcHTMLAutoCompleteSearchEvent.md) | `__property TsgcHTMLAutoCompleteSearchEvent OnSearch;` |
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDataChanged;` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeRefresh;` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterRefresh;` |
+| `OnClick: string` | `string` | `__property UnicodeString OnClick;` |
+| `OnDblClick` |  | `__property OnDblClick;` |
+
+## Methods
+
+Delphi
+
+```pascal
+procedure LoadFromDataSet(aDataSet: TDataSet; const aItemField: string);
+procedure ProcessSearch(const aQuery: string);
+function GetResultsHTML: string;
+function GetResultsFragmentHTML: string;
+```
+
+C++Builder
+
+```cpp
+void __fastcall LoadFromDataSet(TDataSet * aDataSet, const UnicodeString aItemField);
+void __fastcall ProcessSearch(const UnicodeString aQuery);
+UnicodeString __fastcall GetResultsHTML();
+UnicodeString __fastcall GetResultsFragmentHTML();
+```
 

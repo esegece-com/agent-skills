@@ -11,6 +11,7 @@ unit: sgcHTTP2_Classes
 | `URL: String` | `String` |
 | `Cookies: TStringList` | `TStringList` |
 | `Redirect: Boolean` | `Boolean` |
+| `CorrelationId: Int64` | `Int64` |
 | `Accept: String` | `String` |
 | `AcceptCharSet: String` | `String` |
 | `AcceptEncoding: string` | `string` |

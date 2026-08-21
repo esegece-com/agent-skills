@@ -13,6 +13,9 @@ Add `sgcSign_XAdES` to your `uses` clause. Property and event types that link be
 | `Profile: TsgcSignProfileConfig` | [TsgcSignProfileConfig](../types/TsgcSignProfileConfig.md) | `__property TsgcSignProfileConfig * Profile;` |
 | `XAdESType: TsgcXAdESType` | [TsgcXAdESType](../types/TsgcXAdESType.md) | `__property TsgcXAdESType * XAdESType;` |
 | `TSAClient: IsgcTSAClient` | [IsgcTSAClient](../types/IsgcTSAClient.md) | `__property IsgcTSAClient TSAClient;` |
+| `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property IsgcOCSPClient OCSPClient;` |
+| `AdditionalCertificates: TStrings` | `TStrings` | `__property TStrings * AdditionalCertificates;` |
+| `CRLFiles: TStrings` | `TStrings` | `__property TStrings * CRLFiles;` |
 | `SignatureParentElement: string` | `string` | `__property UnicodeString SignatureParentElement;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 

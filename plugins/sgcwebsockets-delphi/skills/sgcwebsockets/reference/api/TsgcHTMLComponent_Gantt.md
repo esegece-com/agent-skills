@@ -12,6 +12,14 @@ Add `sgcHTML_Component_Gantt` to your `uses` clause. Property and event types th
 | `Tasks: TsgcHTMLGanttTasks` | [TsgcHTMLGanttTasks](../types/TsgcHTMLGanttTasks.md) | `__property TsgcHTMLGanttTasks * Tasks;` |
 | `GanttID: string` | `string` | `__property UnicodeString GanttID;` |
 | `Title: string` | `string` | `__property UnicodeString Title;` |
+| `ShowDependencies: Boolean` | `Boolean` | `__property bool ShowDependencies;` |
+| `ShowToday: Boolean` | `Boolean` | `__property bool ShowToday;` |
+| `ShowGrid: Boolean` | `Boolean` | `__property bool ShowGrid;` |
+| `ShowProgress: Boolean` | `Boolean` | `__property bool ShowProgress;` |
+| `Draggable: Boolean` | `Boolean` | `__property bool Draggable;` |
+| `Resizable: Boolean` | `Boolean` | `__property bool Resizable;` |
+| `Zoom: TsgcHTMLGanttZoom` | [TsgcHTMLGanttZoom](../types/TsgcHTMLGanttZoom.md) | `__property TsgcHTMLGanttZoom * Zoom;` |
+| `RowHeight: Integer` | `Integer` | `__property int RowHeight;` |
 | `HTML: string (read-only)` | `string` | `__property UnicodeString HTML /* read-only */;` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](../types/TsgcHTMLPageBuilder.md) | `__property TsgcHTMLPageBuilder * PageBuilder;` |
 | `Section: string` | `string` | `__property UnicodeString Section;` |
@@ -23,15 +31,33 @@ Add `sgcHTML_Component_Gantt` to your `uses` clause. Property and event types th
 | `DataSource: TDataSource` | `TDataSource` | `__property TDataSource * DataSource;` |
 | `DataAutoRefresh: Boolean` | `Boolean` | `__property bool DataAutoRefresh;` |
 | `HTMXEngine: TComponent` | `TComponent` | `__property TComponent * HTMXEngine;` |
+| `ElementID: string` | `string` | `__property UnicodeString ElementID;` |
+| `CSSClass: string` | `string` | `__property UnicodeString CSSClass;` |
+| `Style: string` | `string` | `__property UnicodeString Style;` |
+| `Attributes: string` | `string` | `__property UnicodeString Attributes;` |
+| `Slot: string` | `string` | `__property UnicodeString Slot;` |
+| `Left` |  | `__property Left;` |
+| `Top` |  | `__property Top;` |
+| `Width` |  | `__property Width;` |
+| `Height` |  | `__property Height;` |
+| `Align` |  | `__property Align;` |
+| `Anchors` |  | `__property Anchors;` |
+| `Constraints` |  | `__property Constraints;` |
+| `Hint` |  | `__property Hint;` |
+| `ShowHint` |  | `__property ShowHint;` |
+| `PopupMenu` |  | `__property PopupMenu;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
+| `OnTaskMoved: TsgcHTMLGanttTaskMovedEvent` | [TsgcHTMLGanttTaskMovedEvent](../types/TsgcHTMLGanttTaskMovedEvent.md) | `__property TsgcHTMLGanttTaskMovedEvent OnTaskMoved;` |
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDataChanged;` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeRefresh;` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterRefresh;` |
+| `OnClick: string` | `string` | `__property UnicodeString OnClick;` |
+| `OnDblClick` |  | `__property OnDblClick;` |
 
 ## Methods
 
@@ -39,11 +65,17 @@ Delphi
 
 ```pascal
 procedure AddTask(const aTitle: string; aStart, aEnd: TDateTime; aProgress: Integer = 0; aColor: TsgcHTMLColor = hcPrimary; const aAssignee: string = '');
+function AddTaskEx(const aId, aTitle: string; aStart, aEnd: TDateTime; const aDependsOn: string = ''; aProgress: Integer = 0; aColor: TsgcHTMLColor = hcPrimary; const aAssignee: string = '') : TsgcHTMLGanttTask;
+procedure LoadFromDataSet(aDataSet: TDataSet; const aIdField, aTaskField, aStartField, aEndField: string; const aProgressField: string = ''; const aAssigneeField: string = ''; const aDependsOnField: string = '');
+procedure ProcessTaskMoved(const aTaskId, aNewStart, aNewEnd: string);
 ```
 
 C++Builder
 
 ```cpp
 void __fastcall AddTask(const UnicodeString aTitle, System::TDateTime aStart, System::TDateTime aEnd, int aProgress = 0, TsgcHTMLColor * aColor = hcPrimary, const UnicodeString aAssignee = '');
+TsgcHTMLGanttTask * __fastcall AddTaskEx(const UnicodeString aId, const UnicodeString aTitle, System::TDateTime aStart, System::TDateTime aEnd, const UnicodeString aDependsOn = '', int aProgress = 0, TsgcHTMLColor * aColor = hcPrimary, const UnicodeString aAssignee = '');
+void __fastcall LoadFromDataSet(TDataSet * aDataSet, const UnicodeString aIdField, const UnicodeString aTaskField, const UnicodeString aStartField, const UnicodeString aEndField, const UnicodeString aProgressField = '', const UnicodeString aAssigneeField = '', const UnicodeString aDependsOnField = '');
+void __fastcall ProcessTaskMoved(const UnicodeString aTaskId, const UnicodeString aNewStart, const UnicodeString aNewEnd);
 ```
 

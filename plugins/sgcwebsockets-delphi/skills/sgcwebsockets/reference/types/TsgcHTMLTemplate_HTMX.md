@@ -25,11 +25,24 @@ unit: sgcHTMX_Template
 | `HtmlLang: string` | `string` |
 | `HtmlTheme: string` | `string` |
 | `HtmlDir: string` | `string` |
+| `BootstrapCSSPath: string` | `string` |
+| `BootstrapJSPath: string` | `string` |
+| `ThemeCSS: string` | `string` |
+| `ThemeBuilder: TsgcHTMLThemeBuilder` | [TsgcHTMLThemeBuilder](./TsgcHTMLThemeBuilder.md) |
+| `PWAEnabled: Boolean` | `Boolean` |
+| `PWAAppName: string` | `string` |
+| `PWAShortName: string` | `string` |
+| `PWAThemeColor: string` | `string` |
+| `PWABackgroundColor: string` | `string` |
+| `PWAIcon192: string` | `string` |
+| `PWAIcon512: string` | `string` |
 | `Version: String (read-only)` | `String` |
 
 ## Methods
 
 ```pascal
 function GetHTML: string;
+function GetManifestJSON: string;
+function GetServiceWorkerJS: string;
 ```
 

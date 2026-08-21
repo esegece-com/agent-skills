@@ -10,7 +10,16 @@ unit: sgcHTTP_API_Kraken
 | `KrakenOptions: TsgcHTTPKrakenFutures_Options` | [TsgcHTTPKrakenFutures_Options](./TsgcHTTPKrakenFutures_Options.md) |
 | `FormatExtended: String` | `String` |
 | `ReadTimeout: Integer` | `Integer` |
+| `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` |
+| `NoInsecureRedirect: Boolean` | `Boolean` |
+| `MaxChunkSize: Integer` | `Integer` |
+| `RejectPublicSuffixCookies: Boolean` | `Boolean` |
+| `UseExpect100Continue: Boolean` | `Boolean` |
+| `UseChunkedTransferEncoding: Boolean` | `Boolean` |
+| `MaxResponseSize: Int64` | `Int64` |
 | `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](./TsgcHTTPTLS_Options.md) |
+| `RetryOptions: TsgcIdHTTPRetry_Options` | [TsgcIdHTTPRetry_Options](./TsgcIdHTTPRetry_Options.md) |
+| `RateLimit: TsgcHTTPRateLimit_Options` | [TsgcHTTPRateLimit_Options](./TsgcHTTPRateLimit_Options.md) |
 | `CircuitBreaker: TsgcWSCircuitBreaker` | [TsgcWSCircuitBreaker](./TsgcWSCircuitBreaker.md) |
 | `Version: String (read-only)` | `String` |
 
@@ -60,10 +69,12 @@ function GetPNLCurrencyPreferences: string;
 function SetPNLCurrencyPreference(const aSymbol, aCurrency: string): string;
 function GetLeverageSettings(const aSymbol: string = ''): string;
 function SetLeverageSettings(const aSymbol: string; aMaxLeverage: Double): string;
+procedure Abort;
 function Get(const aURL: String; const aHeaders: TStrings = nil; aSSE: Boolean = False): String;
 function Post(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 function Delete(const aURL: String; const aHeader: TStrings = nil; const aBody: string = ''): String;
 function Patch(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Put(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
+function Query(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 ```
 

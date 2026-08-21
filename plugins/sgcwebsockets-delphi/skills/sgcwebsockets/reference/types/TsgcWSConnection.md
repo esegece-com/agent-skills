@@ -60,6 +60,7 @@ unit: sgcWebSocket_Classes
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](./TsgcWSSubscriptionEvent.md) |
 | `OnUnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](./TsgcWSSubscriptionEvent.md) |
 | `OnHandshake: TsgcWSHandshakeEvent` | [TsgcWSHandshakeEvent](./TsgcWSHandshakeEvent.md) |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](./TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 

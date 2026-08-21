@@ -8,6 +8,10 @@ unit: sgcHTTP_API_OpenAI
 | Delphi | Type |
 | --- | --- |
 | `Enabled: Boolean` | `Boolean` |
+| `HonorRetryAfter: Boolean` | `Boolean` |
+| `Jitter: Double` | `Double` |
+| `MaxInterval: Integer` | `Integer` |
+| `Multiplier: Double` | `Double` |
 | `Retries: Integer` | `Integer` |
 | `Wait: Integer` | `Integer` |
 

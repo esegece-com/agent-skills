@@ -23,3 +23,9 @@ unit: sgcP2P_TURN_Client
 | `Permissions: TsgcTURNAllocationPermissions` | [TsgcTURNAllocationPermissions](./TsgcTURNAllocationPermissions.md) |
 | `Channels: TsgcTURNChannels` | [TsgcTURNChannels](./TsgcTURNChannels.md) |
 
+## Methods
+
+```pascal
+procedure Reset;
+```
+

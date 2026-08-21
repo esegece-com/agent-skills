@@ -9,6 +9,9 @@ unit: sgcAI_MCP_Server
 | --- | --- |
 | `Name: string` | `string` |
 | `Version: string` | `string` |
+| `Title: string` | `string` |
+| `WebsiteUrl: string` | `string` |
+| `Icons: IsgcJSON` | `IsgcJSON` |
 
 ## Methods
 

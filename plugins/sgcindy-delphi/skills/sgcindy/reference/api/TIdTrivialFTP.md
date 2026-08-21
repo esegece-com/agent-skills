@@ -16,7 +16,7 @@ Add `IdTrivialFTP` to your `uses` clause. Property and event types that link bel
 | `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
 | `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `ReceiveTimeout: Integer` | `Integer` | `__property int ReceiveTimeout;` |
 | `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
 | `TransparentProxy: TIdCustomTransparentProxy` | [TIdCustomTransparentProxy](../types/TIdCustomTransparentProxy.md) | `__property TIdCustomTransparentProxy * TransparentProxy;` |

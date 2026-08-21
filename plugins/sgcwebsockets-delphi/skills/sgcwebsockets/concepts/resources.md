@@ -13,9 +13,6 @@ You normally do not reference these files directly; the server components emit t
 - `sgcWebSockets.module.min.js` - browser WebSocket client
 - `sgcWebSocketsEventSource.js` - Server-Sent Events client
 - `sgcWebSocketsEventSource.min.js` - Server-Sent Events client
-- `sgcWebSocketsFlash.js` - legacy Flash fallback
-- `sgcWebSocketsFlash.min.js` - legacy Flash fallback
-- `WebSocketMain.swf` - legacy Flash fallback
 
 ## sgcHTML / htmx UI
 
@@ -31,18 +28,6 @@ You normally do not reference these files directly; the server components emit t
 
 ## WebRTC
 
-- `apprtc.esegece.com.css`
-- `apprtc.esegece.com.js`
-- `apprtc.esegece.com.min.js`
-- `sgcRTCMultiConnection.css`
-- `sgcRTCMultiConnection.html`
-- `sgcRTCMultiConnection.js`
-- `sgcRTCMultiConnection.min.css`
-- `sgcRTCMultiConnection.min.js`
-- `sgcRTCMultiConnection_AudioConferencing.html`
-- `sgcRTCMultiConnection_ScreenSharing.html`
-- `sgcRTCMultiConnection_VideoBroadcasting.html`
-- `sgcRTCMultiConnection_VideoConferencing.html`
 - `webrtc.esegece.com.html`
 - `webrtc.esegece.com.js`
 - `webrtc.esegece.com.min.js`

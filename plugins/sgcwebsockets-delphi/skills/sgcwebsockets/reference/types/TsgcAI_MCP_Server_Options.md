@@ -10,6 +10,7 @@ unit: sgcAI_MCP_Server
 | `AuthenticationOptions: TsgcWSMCPServerAuthentication_Options` | [TsgcWSMCPServerAuthentication_Options](./TsgcWSMCPServerAuthentication_Options.md) |
 | `ServerInfo: TsgcAI_MCP_Server_Info` | [TsgcAI_MCP_Server_Info](./TsgcAI_MCP_Server_Info.md) |
 | `SessionTimeout: Integer` | `Integer` |
+| `TasksSupported: Boolean` | `Boolean` |
 
 ## Methods
 

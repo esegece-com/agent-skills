@@ -9,8 +9,12 @@ unit: sgcWebSocket_Classes
 | --- | --- |
 | `Monitor: TsgcWSWatchDogMonitorServer_Options` | [TsgcWSWatchDogMonitorServer_Options](./TsgcWSWatchDogMonitorServer_Options.md) |
 | `Attempts: Integer` | `Integer` |
+| `Backoff: TsgcWatchDogBackoff` | [TsgcWatchDogBackoff](./TsgcWatchDogBackoff.md) |
+| `BackoffMultiplier: Double` | `Double` |
 | `Enabled: Boolean` | `Boolean` |
 | `Interval: Integer` | `Integer` |
+| `Jitter: Double` | `Double` |
+| `MaxInterval: Integer` | `Integer` |
 
 ## Methods
 

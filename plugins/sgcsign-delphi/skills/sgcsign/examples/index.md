@@ -2,7 +2,7 @@
 
 Every shipped demo. Each entry lists the components it uses (linked to their API page) and the demo `dir`.
 
-Total demos: 31
+Total demos: 33
 
 ### Authenticode
 
@@ -15,6 +15,12 @@ Demo: `Authenticode`
 Components: [TsgcCAdESSigner](../reference/api/TsgcCAdESSigner.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
 
 Demo: `CAdES`
+
+### CertificateInfo
+
+Components: [TsgcOCSPClient](../reference/api/TsgcOCSPClient.md)
+
+Demo: `CertificateInfo`
 
 ### ClickOnce
 
@@ -30,7 +36,7 @@ Demo: `EFactura`
 
 ### EU Employment
 
-Components: [TsgcSignatureVerifier](../reference/api/TsgcSignatureVerifier.md), [TsgcXAdESSigner](../reference/api/TsgcXAdESSigner.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
+Components: [TsgcSignatureVerifier](../reference/api/TsgcSignatureVerifier.md), [TsgcXAdESSigner](../reference/api/TsgcXAdESSigner.md), [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
 
 Demo: `EU_Employment`
 
@@ -162,7 +168,7 @@ Demo: `PeppolBG`
 
 ### SAFTPT
 
-Components: [TsgcDocumentSigner](../reference/api/TsgcDocumentSigner.md), [TsgcSignatureVerifier](../reference/api/TsgcSignatureVerifier.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
+Components: [TsgcDocumentSigner](../reference/api/TsgcDocumentSigner.md), [TsgcSAFTPTSigner](../reference/api/TsgcSAFTPTSigner.md), [TsgcSignatureVerifier](../reference/api/TsgcSignatureVerifier.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
 
 Demo: `SAFTPT`
 
@@ -186,7 +192,13 @@ Demo: `VSIX`
 
 ### XAdES
 
-Components: [TsgcDocumentSigner](../reference/api/TsgcDocumentSigner.md), [TsgcSignatureVerifier](../reference/api/TsgcSignatureVerifier.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
+Components: [TsgcSignatureVerifier](../reference/api/TsgcSignatureVerifier.md), [TsgcXAdESSigner](../reference/api/TsgcXAdESSigner.md), [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
 
 Demo: `XAdES`
+
+### XMLDSig
+
+Components: [TsgcSignatureVerifier](../reference/api/TsgcSignatureVerifier.md), [TsgcXMLDSigSigner](../reference/api/TsgcXMLDSigSigner.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md)
+
+Demo: `XMLDSig`
 

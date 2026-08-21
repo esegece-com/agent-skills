@@ -10,6 +10,7 @@ Add `sgcHTML_Component` to your `uses` clause. Property and event types that lin
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Title: string` | `string` | `__property UnicodeString Title;` |
+| `HtmlLang: string` | `string` | `__property UnicodeString HtmlLang;` |
 | `DarkMode: Boolean` | `Boolean` | `__property bool DarkMode;` |
 | `IncludeBootstrap: Boolean` | `Boolean` | `__property bool IncludeBootstrap;` |
 | `CustomCSS: string` | `string` | `__property UnicodeString CustomCSS;` |
@@ -30,6 +31,7 @@ Add `sgcHTML_Component` to your `uses` clause. Property and event types that lin
 | `PWABackgroundColor: string` | `string` | `__property UnicodeString PWABackgroundColor;` |
 | `PWAIcon192: string` | `string` | `__property UnicodeString PWAIcon192;` |
 | `PWAIcon512: string` | `string` | `__property UnicodeString PWAIcon512;` |
+| `Responsive: Boolean` | `Boolean` | `__property bool Responsive;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods

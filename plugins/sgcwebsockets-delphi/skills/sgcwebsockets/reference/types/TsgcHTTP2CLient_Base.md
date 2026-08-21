@@ -41,17 +41,17 @@ unit: sgcHTTP2_Client
 
 | Delphi | Type |
 | --- | --- |
-| `OnHTTP2Connect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](./TsgcHTTP2ClientConnectEvent.md) |
-| `OnHTTP2Response: TsgcHTTP2ClientResponseEvent` | [TsgcHTTP2ClientResponseEvent](./TsgcHTTP2ClientResponseEvent.md) |
-| `OnHTTP2ResponseFragment: TsgcHTTP2ClientResponseFragmentEvent` | [TsgcHTTP2ClientResponseFragmentEvent](./TsgcHTTP2ClientResponseFragmentEvent.md) |
-| `OnHTTP2GoAway: TsgcHTTP2ClientGoAwayEvent` | [TsgcHTTP2ClientGoAwayEvent](./TsgcHTTP2ClientGoAwayEvent.md) |
-| `OnHTTP2PushPromise: TsgcHTTP2ClientPushPromiseEvent` | [TsgcHTTP2ClientPushPromiseEvent](./TsgcHTTP2ClientPushPromiseEvent.md) |
-| `OnHTTP2RSTStream: TsgcHTTP2ClientRSTStreamEvent` | [TsgcHTTP2ClientRSTStreamEvent](./TsgcHTTP2ClientRSTStreamEvent.md) |
-| `OnHTTP2Disconnect: TsgcHTTP2ClientDisconnectEvent` | [TsgcHTTP2ClientDisconnectEvent](./TsgcHTTP2ClientDisconnectEvent.md) |
-| `OnHTTP2Exception: TsgcHTTP2ClientExceptionEvent` | [TsgcHTTP2ClientExceptionEvent](./TsgcHTTP2ClientExceptionEvent.md) |
-| `OnHTTP2PendingRequests: TsgcHTTP2ClientPendingRequestsEvent` | [TsgcHTTP2ClientPendingRequestsEvent](./TsgcHTTP2ClientPendingRequestsEvent.md) |
-| `OnHTTP2Authorization: TsgcHTTP2ClientAuthorizationEvent` | [TsgcHTTP2ClientAuthorizationEvent](./TsgcHTTP2ClientAuthorizationEvent.md) |
-| `OnHTTP2BeforeRequest: TsgcHTTPClientBeforeRequestEvent` | [TsgcHTTPClientBeforeRequestEvent](./TsgcHTTPClientBeforeRequestEvent.md) |
+| `OnHTTP2Connect: TsgcHTTP2ClientConnectEvent` | `TsgcHTTP2ClientConnectEvent` |
+| `OnHTTP2Response: TsgcHTTP2ClientResponseEvent` | `TsgcHTTP2ClientResponseEvent` |
+| `OnHTTP2ResponseFragment: TsgcHTTP2ClientResponseFragmentEvent` | `TsgcHTTP2ClientResponseFragmentEvent` |
+| `OnHTTP2GoAway: TsgcHTTP2ClientGoAwayEvent` | `TsgcHTTP2ClientGoAwayEvent` |
+| `OnHTTP2PushPromise: TsgcHTTP2ClientPushPromiseEvent` | `TsgcHTTP2ClientPushPromiseEvent` |
+| `OnHTTP2RSTStream: TsgcHTTP2ClientRSTStreamEvent` | `TsgcHTTP2ClientRSTStreamEvent` |
+| `OnHTTP2Disconnect: TsgcHTTP2ClientDisconnectEvent` | `TsgcHTTP2ClientDisconnectEvent` |
+| `OnHTTP2Exception: TsgcHTTP2ClientExceptionEvent` | `TsgcHTTP2ClientExceptionEvent` |
+| `OnHTTP2PendingRequests: TsgcHTTP2ClientPendingRequestsEvent` | `TsgcHTTP2ClientPendingRequestsEvent` |
+| `OnHTTP2Authorization: TsgcHTTP2ClientAuthorizationEvent` | `TsgcHTTP2ClientAuthorizationEvent` |
+| `OnHTTP2BeforeRequest: TsgcHTTPClientBeforeRequestEvent` | `TsgcHTTPClientBeforeRequestEvent` |
 | `OnSSLGetHandler: TsgcTCPOnSSLGetHandler` | `TsgcTCPOnSSLGetHandler` |
 | `OnSSLAfterCreateHandler: TsgcTCPOnSSLAfterCreateHandler` | `TsgcTCPOnSSLAfterCreateHandler` |
 | `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](./TsgcOnSSLVerifyPeer.md) |
@@ -70,18 +70,22 @@ procedure OptionsAsync(const aURL: string);
 function Options(const aURL: string): string;
 procedure GetAsync(const aURL: string);
 function Get(const aURL: string): string;
-procedure PostAsync(const aURL: string; const aSource: TStream);
+procedure PostAsync(const aURL: string; const aSource: TStream; aCorrelationId: Int64 = 0);
 function Post(const aURL: string; const aSource: TStream): string;
 procedure PutAsync(const aURL: string; const aSource: TStream);
 function Put(const aURL: string; const aSource: TStream): string;
 procedure PatchAsync(const aURL: string; const aSource: TStream);
 function Patch(const aURL: string; const aSource: TStream): string;
+procedure QueryAsync(const aURL: string; const aSource: TStream);
+function Query(const aURL: string; const aSource: TStream): string;
 procedure TraceAsync(const aURL: string);
 function Trace(Const aURL: string): string;
 procedure Head(const aURL: string);
 procedure Ping;
 procedure Close(aCode: Th2ErrorCodes = h2erNO_ERROR; const aDescription: String = '');
 procedure Disconnect;
+function GetFuture(const aURL: string): IsgcFuture<string>;
+function PostFuture(const aURL: string; aData: TStream): IsgcFuture<string>;
 procedure AddCommand(const aCommand: TsgcTCPCommands);
 procedure AddBytes(const ABytes: TIdBytes);
 procedure QueueClear;

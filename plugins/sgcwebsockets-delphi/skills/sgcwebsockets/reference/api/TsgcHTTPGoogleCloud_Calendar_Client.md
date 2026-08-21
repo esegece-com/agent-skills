@@ -10,10 +10,10 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `GoogleCloudOptions: TsgcHTTP_Google_Cloud_Options` | [TsgcHTTP_Google_Cloud_Options](../types/TsgcHTTP_Google_Cloud_Options.md) | `__property TsgcHTTP_Google_Cloud_Options * GoogleCloudOptions;` |
-| `LogFile: TsgcAWSLogFile` | [TsgcAWSLogFile](../types/TsgcAWSLogFile.md) | `__property TsgcAWSLogFile * LogFile;` |
-| `Scopes: TsgcGoogleCalendarScopes` | [TsgcGoogleCalendarScopes](../types/TsgcGoogleCalendarScopes.md) | `__property TsgcGoogleCalendarScopes * Scopes;` |
-| `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](../types/TsgcHTTPTLS_Options.md) | `__property TsgcHTTPTLS_Options * TLSOptions;` |
-| `Version: string` | `string` | `__property UnicodeString Version;` |
+| `LogFile` |  | `__property LogFile;` |
+| `Scopes` |  | `__property Scopes;` |
+| `TLSOptions` |  | `__property TLSOptions;` |
+| `Version` |  | `__property Version;` |
 
 ## Events
 
@@ -23,5 +23,5 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `OnAuthTokenError: TsgcOnAuthTokenError` | [TsgcOnAuthTokenError](../types/TsgcOnAuthTokenError.md) | `__property TsgcOnAuthTokenError * OnAuthTokenError;` |
 | `OnGetCalendar: TsgcGoogleCalendarEvent` | [TsgcGoogleCalendarEvent](../types/TsgcGoogleCalendarEvent.md) | `__property TsgcGoogleCalendarEvent OnGetCalendar;` |
 | `OnGetCalendarEvent: TsgcGoogleCalendarGetEventEvent` | [TsgcGoogleCalendarGetEventEvent](../types/TsgcGoogleCalendarGetEventEvent.md) | `__property TsgcGoogleCalendarGetEventEvent OnGetCalendarEvent;` |
-| `OnError: TsgcHTTP3ErrorEvent` | `TsgcHTTP3ErrorEvent` | `__property TsgcHTTP3ErrorEvent OnError;` |
+| `OnError` |  | `__property OnError;` |
 

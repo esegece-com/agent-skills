@@ -8,8 +8,10 @@ Add the listed `unit` to your `uses` clause to use a component.
 | Component | unit |
 | --- | --- |
 | [TsgcDocumentSigner](api/TsgcDocumentSigner.md) | sgcSign_DocumentSigner |
+| [TsgcSAFTPTSigner](api/TsgcSAFTPTSigner.md) | sgcSign_DocumentSigner |
 | [TsgcSignatureVerifier](api/TsgcSignatureVerifier.md) | sgcSign_Verifier |
 | [TsgcXAdESSigner](api/TsgcXAdESSigner.md) | sgcSign_XAdES |
+| [TsgcXMLDSigSigner](api/TsgcXMLDSigSigner.md) | sgcSign_XMLDSig |
 | [TsgcCAdESSigner](api/TsgcCAdESSigner.md) | sgcSign_CAdES |
 | [TsgcPAdESSigner](api/TsgcPAdESSigner.md) | sgcSign_PAdES |
 | [TsgcTSAClient](api/TsgcTSAClient.md) | sgcSign_TSA |

@@ -1,7 +1,7 @@
 # TsgcWSAPIServer_MCP
 
 unit: sgcAI
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcAI` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -20,6 +20,7 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 | `ResourceTemplates: TsgcAI_MCP_ResourceTemplatesList (read-only)` | [TsgcAI_MCP_ResourceTemplatesList](../types/TsgcAI_MCP_ResourceTemplatesList.md) | `__property TsgcAI_MCP_ResourceTemplatesList * ResourceTemplates /* read-only */;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -51,6 +52,7 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

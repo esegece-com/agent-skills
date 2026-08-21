@@ -17,6 +17,7 @@ Add `sgcSign_KeyProvider_Certum` to your `uses` clause. Property and event types
 | `PIN: string` | `string` | `__property UnicodeString PIN;` |
 | `BaseURL: string` | `string` | `__property UnicodeString BaseURL;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
+| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods
@@ -27,6 +28,8 @@ Delphi
 procedure Connect;
 function ListCertificates: string;
 procedure SelectCertificate(const aCertId: string);
+function GetIssuerCertificate: TBytes;
+function GetCertificateChain: TsgcCertificateChain;
 ```
 
 C++Builder
@@ -35,5 +38,7 @@ C++Builder
 void __fastcall Connect();
 UnicodeString __fastcall ListCertificates();
 void __fastcall SelectCertificate(const UnicodeString aCertId);
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+TsgcCertificateChain * __fastcall GetCertificateChain();
 ```
 

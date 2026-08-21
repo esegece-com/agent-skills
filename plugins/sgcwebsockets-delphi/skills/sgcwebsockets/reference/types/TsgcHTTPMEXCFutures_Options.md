@@ -11,7 +11,6 @@ unit: sgcHTTP_API_MEXC
 | `ApiSecret: string` | `string` |
 | `LogOptions: TsgcHTTPMEXCLog_Options` | `TsgcHTTPMEXCLog_Options` |
 | `RecvWindow: Integer` | `Integer` |
-| `TestNet: Boolean` | `Boolean` |
 
 ## Methods
 

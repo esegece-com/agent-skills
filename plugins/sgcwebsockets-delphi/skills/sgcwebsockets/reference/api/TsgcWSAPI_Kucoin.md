@@ -13,9 +13,11 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `Kucoin: TsgcWSKucoin_Options` | [TsgcWSKucoin_Options](../types/TsgcWSKucoin_Options.md) | `__property TsgcWSKucoin_Options * Kucoin;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_Kucoin_Rest` | [TsgcHTTP_API_Kucoin_Rest](../types/TsgcHTTP_API_Kucoin_Rest.md) | `__property TsgcHTTP_API_Kucoin_Rest * REST_API;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -29,6 +31,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -77,6 +80,7 @@ function SubscribeCrossMarginPosition(aAck: Boolean = False): Integer;
 function UnSubscribeCrossMarginPosition(aAck: Boolean = False): Integer;
 function SubscribeIsolatedMarginPosition(const aSymbol: string; aAck: Boolean = False): Integer;
 function UnSubscribeIsolatedMarginPosition(const aSymbol: string; aAck: Boolean = False): Integer;
+procedure Ping;
 procedure QueueClear;
 ```
 
@@ -125,6 +129,7 @@ int __fastcall SubscribeCrossMarginPosition(bool aAck = False);
 int __fastcall UnSubscribeCrossMarginPosition(bool aAck = False);
 int __fastcall SubscribeIsolatedMarginPosition(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall UnSubscribeIsolatedMarginPosition(const UnicodeString aSymbol, bool aAck = False);
+void __fastcall Ping();
 void __fastcall QueueClear();
 ```
 

@@ -9,6 +9,7 @@ unit: sgcWebSocket_API_MEXC
 | --- | --- |
 | `ApiKey: string` | `string` |
 | `ApiSecret: string` | `string` |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

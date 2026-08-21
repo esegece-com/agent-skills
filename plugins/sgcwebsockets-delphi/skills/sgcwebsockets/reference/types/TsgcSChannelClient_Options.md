@@ -7,11 +7,14 @@ unit: sgcSocket_Classes
 
 | Delphi | Type |
 | --- | --- |
+| `Revocation: TsgcSChannelRevocation_Options` | `TsgcSChannelRevocation_Options` |
 | `CertStoreName: TsgcSChannelCertStoreName` | `TsgcSChannelCertStoreName` |
 | `CertStorePath: TsgcSChannelCertStorePath` | `TsgcSChannelCertStorePath` |
 | `CertHash: String` | `String` |
 | `CipherList: string` | `string` |
 | `UseLegacyCredentials: Boolean` | `Boolean` |
+| `UseStrongCrypto: Boolean` | `Boolean` |
+| `VersionMin: TwsTLSVersions` | `TwsTLSVersions` |
 
 ## Methods
 

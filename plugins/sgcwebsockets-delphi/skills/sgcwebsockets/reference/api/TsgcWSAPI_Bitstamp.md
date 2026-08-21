@@ -14,8 +14,10 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_Bitstamp_Rest` | [TsgcHTTP_API_Bitstamp_Rest](../types/TsgcHTTP_API_Bitstamp_Rest.md) | `__property TsgcHTTP_API_Bitstamp_Rest * REST_API;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -29,6 +31,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnBitstampHTTPException: TsgcWSBitstampHTTPExceptionEvent` | [TsgcWSBitstampHTTPExceptionEvent](../types/TsgcWSBitstampHTTPExceptionEvent.md) | `__property TsgcWSBitstampHTTPExceptionEvent OnBitstampHTTPException;` |
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

@@ -10,12 +10,12 @@ Add `sgcIoT` to your `uses` clause. Property and event types that link below are
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
-| `Certificate: PX509 (read-only)` | `PX509` | `__property PX509 Certificate /* read-only */;` |
+| `Certificate` |  | `__property Certificate;` |
 | `Amazon: TsgcIoT_Amazon_MQTT_Client_Options` | [TsgcIoT_Amazon_MQTT_Client_Options](../types/TsgcIoT_Amazon_MQTT_Client_Options.md) | `__property TsgcIoT_Amazon_MQTT_Client_Options * Amazon;` |
 | `MQTTHeartBeat: TsgcWSMQTTHeartBeat_Options` | [TsgcWSMQTTHeartBeat_Options](../types/TsgcWSMQTTHeartBeat_Options.md) | `__property TsgcWSMQTTHeartBeat_Options * MQTTHeartBeat;` |
 | `MQTTAuthentication: TsgcWSMQTTAuthentication_Options` | [TsgcWSMQTTAuthentication_Options](../types/TsgcWSMQTTAuthentication_Options.md) | `__property TsgcWSMQTTAuthentication_Options * MQTTAuthentication;` |
-| `WatchDog: TsgcWSWatchDogClient_Options` | [TsgcWSWatchDogClient_Options](../types/TsgcWSWatchDogClient_Options.md) | `__property TsgcWSWatchDogClient_Options * WatchDog;` |
-| `LogFile: TsgcAWSLogFile` | [TsgcAWSLogFile](../types/TsgcAWSLogFile.md) | `__property TsgcAWSLogFile * LogFile;` |
+| `WatchDog` |  | `__property WatchDog;` |
+| `LogFile` |  | `__property LogFile;` |
 | `SignatureV4: TsgcIoT_Amazon_MQTT_Signature_V4_Options` | [TsgcIoT_Amazon_MQTT_Signature_V4_Options](../types/TsgcIoT_Amazon_MQTT_Signature_V4_Options.md) | `__property TsgcIoT_Amazon_MQTT_Signature_V4_Options * SignatureV4;` |
 | `CustomAuthentication: TsgcIoT_Amazon_MQTT_Custom_Authentication_Options` | [TsgcIoT_Amazon_MQTT_Custom_Authentication_Options](../types/TsgcIoT_Amazon_MQTT_Custom_Authentication_Options.md) | `__property TsgcIoT_Amazon_MQTT_Custom_Authentication_Options * CustomAuthentication;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
@@ -28,10 +28,10 @@ Add `sgcIoT` to your `uses` clause. Property and event types that link below are
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnConnect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](../types/TsgcHTTP2ClientConnectEvent.md) | `__property TsgcHTTP2ClientConnectEvent OnConnect;` |
-| `OnDisconnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDisconnect;` |
-| `OnException: TsgcAMQP1OnExceptionEvent` | [TsgcAMQP1OnExceptionEvent](../types/TsgcAMQP1OnExceptionEvent.md) | `__property TsgcAMQP1OnExceptionEvent OnException;` |
-| `OnError: TsgcHTTP3ErrorEvent` | `TsgcHTTP3ErrorEvent` | `__property TsgcHTTP3ErrorEvent OnError;` |
+| `OnConnect` |  | `__property OnConnect;` |
+| `OnDisconnect` |  | `__property OnDisconnect;` |
+| `OnException` |  | `__property OnException;` |
+| `OnError` |  | `__property OnError;` |
 | `OnMQTTBeforeConnect: TsgcIoTMQTTBeforeConnectEvent` | `TsgcIoTMQTTBeforeConnectEvent` | `__property TsgcIoTMQTTBeforeConnectEvent OnMQTTBeforeConnect;` |
 | `OnMQTTConnect: TsgcIoTMQTTConnectEvent` | `TsgcIoTMQTTConnectEvent` | `__property TsgcIoTMQTTConnectEvent OnMQTTConnect;` |
 | `OnMQTTPublish: TsgcIoTMQTTPublishEvent` | `TsgcIoTMQTTPublishEvent` | `__property TsgcIoTMQTTPublishEvent OnMQTTPublish;` |

@@ -14,6 +14,7 @@ unit: sgcWebSocket_Protocol_Broker_Client
 | `Guid: String` | `String` |
 | `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](./TwsProtocolMessage.md) |
 | `QueueMessages: Boolean` | `Boolean` |
+| `LastError: string (read-only)` | `string` |
 | `Version: String (read-only)` | `String` |
 
 ## Events
@@ -27,6 +28,7 @@ unit: sgcWebSocket_Protocol_Broker_Client
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](./TsgcWSFragmentedEvent.md) |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](./TsgcWSErrorEvent.md) |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](./TsgcExceptionEvent.md) |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](./TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 

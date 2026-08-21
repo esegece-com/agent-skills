@@ -1,7 +1,7 @@
 # TsgcGRPCClient
 
 unit: sgcHTTP
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 

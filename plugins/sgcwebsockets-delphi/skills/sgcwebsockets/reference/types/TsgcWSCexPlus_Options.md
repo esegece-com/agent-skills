@@ -9,6 +9,7 @@ unit: sgcWebSocket_API_CexPlus
 | --- | --- |
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

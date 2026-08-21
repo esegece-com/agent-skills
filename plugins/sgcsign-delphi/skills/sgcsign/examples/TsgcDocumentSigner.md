@@ -174,6 +174,7 @@ procedure TFormMain.btnSignClick(Sender: TObject);
 var
   vSigner: TsgcDocumentSigner;
   vKeyProvider: TComponent;
+  vProviderIntf: IsgcKeyProvider;
   vSignedXML: string;
   vCertFile: string;
   vKeyFile: string;
@@ -256,7 +257,12 @@ begin
         Log('Certificate found: ' + TsgcWindowsCertStoreProvider(vKeyProvider)
           .Certificate.Subject);
 
-      vSigner.KeyProvider := vKeyProvider as IsgcKeyProvider;
+      // Hold the interface in an explicit local: an inline "as" cast
+      // would leave a compiler-generated interface temporary alive in
+      // this stack frame until the routine returns, i.e. past
+      // vKeyProvider.Free, and releasing it would touch freed memory.
+      vProviderIntf := vKeyProvider as IsgcKeyProvider;
+      vSigner.KeyProvider := vProviderIntf;
       vSigner.Profile := spEFactura;
       vSignedXML := vSigner.SignXML(memoXML.Lines.Text);
 
@@ -269,6 +275,7 @@ begin
     end;
   finally
     vSigner.Free;
+    vProviderIntf := nil;
     vKeyProvider.Free;
   end;
 end;

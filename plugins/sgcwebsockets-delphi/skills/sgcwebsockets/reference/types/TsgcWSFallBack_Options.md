@@ -7,7 +7,6 @@ unit: sgcWebSocket_Server_Base
 
 | Delphi | Type |
 | --- | --- |
-| `Flash: TsgcWSFallBack_Flash` | [TsgcWSFallBack_Flash](./TsgcWSFallBack_Flash.md) |
 | `ServerSentEvents: TsgcWSFallBack_SSE` | [TsgcWSFallBack_SSE](./TsgcWSFallBack_SSE.md) |
 
 ## Methods

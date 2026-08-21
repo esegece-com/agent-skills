@@ -33,6 +33,7 @@ Add `sgcWebSocket_Server_APIKeyManager` to your `uses` clause. Property and even
 | `OnKeyExpired: TsgcAPIKeyOnKeyExpired` | [TsgcAPIKeyOnKeyExpired](../types/TsgcAPIKeyOnKeyExpired.md) | `__property TsgcAPIKeyOnKeyExpired * OnKeyExpired;` |
 | `OnValidation: TsgcAPIKeyOnValidation` | [TsgcAPIKeyOnValidation](../types/TsgcAPIKeyOnValidation.md) | `__property TsgcAPIKeyOnValidation * OnValidation;` |
 | `OnAuditEvent: TsgcAPIKeyOnAuditEvent` | [TsgcAPIKeyOnAuditEvent](../types/TsgcAPIKeyOnAuditEvent.md) | `__property TsgcAPIKeyOnAuditEvent OnAuditEvent;` |
+| `OnException: TsgcAPIKeyOnException` | [TsgcAPIKeyOnException](../types/TsgcAPIKeyOnException.md) | `__property TsgcAPIKeyOnException * OnException;` |
 
 ## Methods
 

@@ -13,6 +13,7 @@ unit: sgcWebSocket_Server_Base
 | `EnforceWebSocketVersion: Boolean` | `Boolean` |
 | `ValidateWebSocketKey: Boolean` | `Boolean` |
 | `MaxMessageSize: Int64` | `Int64` |
+| `MaxControlFramesPerSecond: Integer` | `Integer` |
 | `HeadersRequest: TIdHeaderList (read-only)` | [TIdHeaderList](./TIdHeaderList.md) |
 | `Forward_HTTP: TsgcWSServerForwardHTTP (read-only)` | [TsgcWSServerForwardHTTP](./TsgcWSServerForwardHTTP.md) |
 

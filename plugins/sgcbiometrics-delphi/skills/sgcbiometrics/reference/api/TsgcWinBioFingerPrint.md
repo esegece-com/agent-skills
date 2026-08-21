@@ -35,7 +35,7 @@ Add `sgcBiometrics` to your `uses` clause. Property and event types that link be
 | `OnBeforeInitializeStorage: TsgcWinBioBeforeInitializeStorage` | [TsgcWinBioBeforeInitializeStorage](../types/TsgcWinBioBeforeInitializeStorage.md) | `__property TsgcWinBioBeforeInitializeStorage * OnBeforeInitializeStorage;` |
 | `OnAfterInitializeStorage: TsgcWinBioAfterInitializeStorage` | [TsgcWinBioAfterInitializeStorage](../types/TsgcWinBioAfterInitializeStorage.md) | `__property TsgcWinBioAfterInitializeStorage * OnAfterInitializeStorage;` |
 | `OnTemplateDeleted: TsgcWinBioTemplateDeleted` | [TsgcWinBioTemplateDeleted](../types/TsgcWinBioTemplateDeleted.md) | `__property TsgcWinBioTemplateDeleted * OnTemplateDeleted;` |
-| `OnError: TsgcWinBioErrorEvent` | [TsgcWinBioErrorEvent](../types/TsgcWinBioErrorEvent.md) | `__property TsgcWinBioErrorEvent OnError;` |
+| `OnError` |  | `__property OnError;` |
 
 ## Methods
 

@@ -7,6 +7,7 @@ unit: sgcWebSocket_Protocol_STOMP_Client
 
 | Delphi | Type |
 | --- | --- |
+| `DisconnectTimeout: Integer` | `Integer` |
 | `VirtualHost: String` | `String` |
 
 ## Methods

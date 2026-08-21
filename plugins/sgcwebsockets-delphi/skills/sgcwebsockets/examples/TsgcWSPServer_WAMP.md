@@ -44,7 +44,6 @@ type
     Default: TLabel;
     WSPWAMP: TsgcWSPServer_WAMP;
     Label4: TLabel;
-    chkFlash: TCheckBox;
     chkSSE: TCheckBox;
     procedure FormCreate(Sender: TObject);
     procedure btnChromeClick(Sender: TObject);
@@ -53,7 +52,6 @@ type
     procedure btnSafariClick(Sender: TObject);
     procedure btnStartClick(Sender: TObject);
     procedure btnStopClick(Sender: TObject);
-    procedure chkFlashClick(Sender: TObject);
     procedure chkSSEClick(Sender: TObject);
     procedure pageWAMPHTMLTag(Sender: TObject; Tag: TTag; const TagString: string;
         TagParams: TStrings; var ReplaceText: string);
@@ -139,22 +137,11 @@ begin
     IP := txtHost.Text;
   end;
 
-  if chkFlash.Checked then
-  begin
-    With WSServer.Bindings.Add do
-    begin
-      Port := 843;
-      IP := txtHost.Text;
-    end;
-  end;
-
   // ... active
   WSServer.Active := True;
   if WSServer.Active then
   begin
     memoLog.Lines.Add('#Server Started: ' + txtHost.Text + ':' + IntToStr(WSServer.Port));
-    if chkFlash.checked then
-      memoLog.Lines.Add('#Flash FallBack Enabled');
     if chkSSE.checked then
       memoLog.Lines.Add('#SSE FallBack Enabled');
     pnlServerOptions.Enabled := False;
@@ -173,11 +160,6 @@ begin
     pnlServerOptions.Enabled := True;
     pnlBrowsers.Enabled := False;
   end;
-end;
-
-procedure TfrmServerWAMP.chkFlashClick(Sender: TObject);
-begin
-  WSServer.FallBack.Flash.Enabled := chkFlash.Checked;
 end;
 
 procedure TfrmServerWAMP.chkSSEClick(Sender: TObject);

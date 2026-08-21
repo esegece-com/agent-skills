@@ -1,7 +1,7 @@
 # TsgcWSThreadPool_Options
 
 kind: class
-unit: sgcWebSocket_Server
+unit: sgcServer_Indy_Base
 
 ## Properties
 

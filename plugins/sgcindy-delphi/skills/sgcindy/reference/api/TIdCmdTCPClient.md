@@ -15,7 +15,7 @@ Add `IdCmdTCPClient` to your `uses` clause. Property and event types that link b
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
 | `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |

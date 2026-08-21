@@ -10,7 +10,7 @@ Add `IdRexec` to your `uses` clause. Property and event types that link below ar
 | --- | --- | --- |
 | `Username: String` | `String` | `__property UnicodeString Username;` |
 | `Password: String` | `String` | `__property UnicodeString Password;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `ErrorReply: Boolean (read-only)` | `Boolean` | `__property bool ErrorReply /* read-only */;` |
 | `ErrorMessage: String (read-only)` | `String` | `__property UnicodeString ErrorMessage /* read-only */;` |

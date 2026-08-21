@@ -10,6 +10,7 @@ unit: sgcWebSocket_API_Coinbase
 | `ApiKey: String` | `String` |
 | `ApiSecret: String` | `String` |
 | `HTTPLogOptions: TsgcWSCoinbaseLog_Options` | [TsgcWSCoinbaseLog_Options](./TsgcWSCoinbaseLog_Options.md) |
+| `Resubscribe: Boolean` | `Boolean` |
 | `SandBox: Boolean` | `Boolean` |
 | `UserEndpoint: Boolean` | `Boolean` |
 

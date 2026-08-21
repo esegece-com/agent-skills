@@ -11,6 +11,7 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | --- | --- | --- |
 | `TURNClient: TsgcTURNClient_Base` | [TsgcTURNClient_Base](../types/TsgcTURNClient_Base.md) | `__property TsgcTURNClient_Base * TURNClient;` |
 | `ICEOptions: TsgcICEClient_Options` | [TsgcICEClient_Options](../types/TsgcICEClient_Options.md) | `__property TsgcICEClient_Options * ICEOptions;` |
+| `ICEServers: TsgcICEServers` | [TsgcICEServers](../types/TsgcICEServers.md) | `__property TsgcICEServers * ICEServers;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `LocalDescription: TsgcICE_RTCSessionDescription` | [TsgcICE_RTCSessionDescription](../types/TsgcICE_RTCSessionDescription.md) | `__property TsgcICE_RTCSessionDescription * LocalDescription;` |
 | `RemoteDescription: TsgcICE_RTCSessionDescription` | [TsgcICE_RTCSessionDescription](../types/TsgcICE_RTCSessionDescription.md) | `__property TsgcICE_RTCSessionDescription * RemoteDescription;` |

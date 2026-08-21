@@ -1,7 +1,7 @@
 # TsgcHTTP_OAuth2_Server_Provider
 
 unit: sgcHTTP
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -9,8 +9,8 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OAuth2Options: TsgcHTTPOAuth2_Options` | [TsgcHTTPOAuth2_Options](../types/TsgcHTTPOAuth2_Options.md) | `__property TsgcHTTPOAuth2_Options * OAuth2Options;` |
-| `Version: string` | `string` | `__property UnicodeString Version;` |
+| `OAuth2Options` |  | `__property OAuth2Options;` |
+| `Version` |  | `__property Version;` |
 
 ## Events
 

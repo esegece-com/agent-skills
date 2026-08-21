@@ -10,22 +10,22 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Presence: TsgcWSPresenceMember_Options` | [TsgcWSPresenceMember_Options](../types/TsgcWSPresenceMember_Options.md) | `__property TsgcWSPresenceMember_Options * Presence;` |
-| `Acknowledgment: TsgcWSAckClient_Options` | [TsgcWSAckClient_Options](../types/TsgcWSAckClient_Options.md) | `__property TsgcWSAckClient_Options * Acknowledgment;` |
+| `Acknowledgment` |  | `__property Acknowledgment;` |
 | `EncodeBase64: Boolean` | `Boolean` | `__property bool EncodeBase64;` |
-| `Client: TsgcHTTP_API_Pinecone` | [TsgcHTTP_API_Pinecone](../types/TsgcHTTP_API_Pinecone.md) | `__property TsgcHTTP_API_Pinecone * Client;` |
-| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |
+| `Client` |  | `__property Client;` |
+| `Broker` |  | `__property Broker;` |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version: string` | `string` | `__property UnicodeString Version;` |
+| `Version` |  | `__property Version;` |
 
 ## Events
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnConnect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](../types/TsgcHTTP2ClientConnectEvent.md) | `__property TsgcHTTP2ClientConnectEvent OnConnect;` |
-| `OnDisconnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDisconnect;` |
-| `OnError: TsgcHTTP3ErrorEvent` | `TsgcHTTP3ErrorEvent` | `__property TsgcHTTP3ErrorEvent OnError;` |
-| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage * OnRawMessage;` |
-| `OnException: TsgcAMQP1OnExceptionEvent` | [TsgcAMQP1OnExceptionEvent](../types/TsgcAMQP1OnExceptionEvent.md) | `__property TsgcAMQP1OnExceptionEvent OnException;` |
+| `OnConnect` |  | `__property OnConnect;` |
+| `OnDisconnect` |  | `__property OnDisconnect;` |
+| `OnError` |  | `__property OnError;` |
+| `OnRawMessage` |  | `__property OnRawMessage;` |
+| `OnException` |  | `__property OnException;` |
 | `OnSession: TsgcWSPresenceSessionEvent` | [TsgcWSPresenceSessionEvent](../types/TsgcWSPresenceSessionEvent.md) | `__property TsgcWSPresenceSessionEvent OnSession;` |
 | `OnNewMember: TsgcWSPresenceNewMemberEvent` | [TsgcWSPresenceNewMemberEvent](../types/TsgcWSPresenceNewMemberEvent.md) | `__property TsgcWSPresenceNewMemberEvent OnNewMember;` |
 | `OnRemoveMember: TsgcWSPresenceRemoveMemberEvent` | [TsgcWSPresenceRemoveMemberEvent](../types/TsgcWSPresenceRemoveMemberEvent.md) | `__property TsgcWSPresenceRemoveMemberEvent OnRemoveMember;` |

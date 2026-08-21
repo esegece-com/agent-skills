@@ -18,6 +18,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
 | `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -42,11 +43,14 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnE2EEGroupLeave: TsgcWSE2EEOnGroupLeave` | [TsgcWSE2EEOnGroupLeave](../types/TsgcWSE2EEOnGroupLeave.md) | `__property TsgcWSE2EEOnGroupLeave * OnE2EEGroupLeave;` |
 | `OnE2EEGroupMemberJoin: TsgcWSE2EEOnGroupMemberJoin` | [TsgcWSE2EEOnGroupMemberJoin](../types/TsgcWSE2EEOnGroupMemberJoin.md) | `__property TsgcWSE2EEOnGroupMemberJoin * OnE2EEGroupMemberJoin;` |
 | `OnE2EEGroupMemberLeave: TsgcWSE2EEOnGroupMemberLeave` | [TsgcWSE2EEOnGroupMemberLeave](../types/TsgcWSE2EEOnGroupMemberLeave.md) | `__property TsgcWSE2EEOnGroupMemberLeave * OnE2EEGroupMemberLeave;` |
+| `OnE2EEVerifyPeerIdentity: TsgcWSE2EEOnVerifyPeerIdentityEvent` | [TsgcWSE2EEOnVerifyPeerIdentityEvent](../types/TsgcWSE2EEOnVerifyPeerIdentityEvent.md) | `__property TsgcWSE2EEOnVerifyPeerIdentityEvent OnE2EEVerifyPeerIdentity;` |
+| `OnE2EEKeyChange: TsgcWSE2EEOnKeyChangeEvent` | [TsgcWSE2EEOnKeyChangeEvent](../types/TsgcWSE2EEOnKeyChangeEvent.md) | `__property TsgcWSE2EEOnKeyChangeEvent OnE2EEKeyChange;` |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` |
 | `OnUnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnUnSubscription;` |
 | `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

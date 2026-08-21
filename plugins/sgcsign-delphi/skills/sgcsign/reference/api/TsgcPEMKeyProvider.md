@@ -15,6 +15,7 @@ Add `sgcSign_KeyProvider_PEM` to your `uses` clause. Property and event types th
 | `PrivateKeyFile: string` | `string` | `__property UnicodeString PrivateKeyFile;` |
 | `PrivateKeyPassword: string` | `string` | `__property UnicodeString PrivateKeyPassword;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
+| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods
@@ -25,6 +26,10 @@ Delphi
 procedure LoadFromFile;
 procedure LoadCertificateOnly;
 function SignDataPSS(const aData: TBytes): TBytes;
+procedure SaveToP12(const aFileName: string; const aPassword: string);
+function SaveToP12Bytes(const aPassword: string): TBytes;
+function GetIssuerCertificate: TBytes;
+function GetCertificateChain: TsgcCertificateChain;
 ```
 
 C++Builder
@@ -33,5 +38,9 @@ C++Builder
 void __fastcall LoadFromFile();
 void __fastcall LoadCertificateOnly();
 System::DynamicArray<System::Byte> __fastcall SignDataPSS(const System::DynamicArray<System::Byte> aData);
+void __fastcall SaveToP12(const UnicodeString aFileName, const UnicodeString aPassword);
+System::DynamicArray<System::Byte> __fastcall SaveToP12Bytes(const UnicodeString aPassword);
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+TsgcCertificateChain * __fastcall GetCertificateChain();
 ```
 

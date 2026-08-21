@@ -11,6 +11,7 @@ unit: sgcHTTP_Client
 | `IOHandler: TwsTLSIOHandler` | [TwsTLSIOHandler](./TwsTLSIOHandler.md) |
 | `OpenSSL_Options: TsgcOpenSSLClient_Options` | [TsgcOpenSSLClient_Options](./TsgcOpenSSLClient_Options.md) |
 | `SChannel_Options: TsgcSChannelClient_Options` | [TsgcSChannelClient_Options](./TsgcSChannelClient_Options.md) |
+| `Preset: TsgcTLSPreset` | [TsgcTLSPreset](./TsgcTLSPreset.md) |
 | `CertFile: String` | `String` |
 | `KeyFile: String` | `String` |
 | `Password:  (read-only)` |  |

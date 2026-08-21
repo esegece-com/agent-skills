@@ -1,28 +1,28 @@
 {
   "name": "esegece",
+  "description": "eSeGeCe component libraries for AI coding agents: public API reference, uses/import mapping, edition availability, and usage examples for Delphi, C++Builder and .NET.",
   "owner": {
     "name": "eSeGeCe",
     "email": "info@esegece.com"
   },
-  "description": "eSeGeCe component libraries for Claude Code.",
   "plugins": [
     {
       "name": "sgcwebsockets-delphi",
       "source": "./plugins/sgcwebsockets-delphi",
       "description": "sgcWebSockets for Delphi and C++Builder: public API, uses mapping, editions, examples.",
-      "version": "2026.7.0"
+      "version": "2026.9.0"
     },
     {
       "name": "sgcsign-delphi",
       "source": "./plugins/sgcsign-delphi",
       "description": "sgcSign for Delphi and C++Builder: public API, uses mapping, examples.",
-      "version": "2026.6.0"
+      "version": "2026.9.0"
     },
     {
       "name": "sgcopenapi-delphi",
       "source": "./plugins/sgcopenapi-delphi",
       "description": "sgcOpenAPI for Delphi and C++Builder: public API, uses mapping, examples.",
-      "version": "2026.6.0"
+      "version": "2026.8.0"
     },
     {
       "name": "sgcbiometrics-delphi",
@@ -34,7 +34,7 @@
       "name": "sgcindy-delphi",
       "source": "./plugins/sgcindy-delphi",
       "description": "sgcIndy for Delphi and C++Builder: public API, uses mapping, examples.",
-      "version": "2026.6.0"
+      "version": "2026.8.0"
     }
   ]
 }

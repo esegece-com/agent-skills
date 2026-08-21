@@ -1,7 +1,7 @@
 # TsgcWhatsApp_Client
 
 unit: sgcLibs
-Edition: Professional
+Edition: Standard
 
 Add `sgcLibs` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -16,6 +16,13 @@ Add `sgcLibs` to your `uses` clause. Property and event types that link below ar
 | `ServerOptions: TsgcWhatsApp_Server_Options` | [TsgcWhatsApp_Server_Options](../types/TsgcWhatsApp_Server_Options.md) | `__property TsgcWhatsApp_Server_Options * ServerOptions;` |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` | `__property bool StripAuthOnCrossHostRedirect;` |
+| `NoInsecureRedirect: Boolean` | `Boolean` | `__property bool NoInsecureRedirect;` |
+| `MaxChunkSize: Integer` | `Integer` | `__property int MaxChunkSize;` |
+| `RejectPublicSuffixCookies: Boolean` | `Boolean` | `__property bool RejectPublicSuffixCookies;` |
+| `UseExpect100Continue: Boolean` | `Boolean` | `__property bool UseExpect100Continue;` |
+| `UseChunkedTransferEncoding: Boolean` | `Boolean` | `__property bool UseChunkedTransferEncoding;` |
+| `MaxResponseSize: Int64` | `Int64` | `__property long long MaxResponseSize;` |
 
 ## Events
 

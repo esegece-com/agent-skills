@@ -7,6 +7,7 @@ unit: sgcP2P_ICE_Client
 
 | Delphi | Type |
 | --- | --- |
+| `AutoStartChecks: Boolean` | `Boolean` |
 | `MaxCandidatePairs: Integer` | `Integer` |
 
 ## Methods

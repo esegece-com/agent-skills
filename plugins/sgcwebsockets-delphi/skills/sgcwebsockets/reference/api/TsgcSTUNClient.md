@@ -37,6 +37,8 @@ Delphi
 ```pascal
 procedure Clear;
 function SendRequest: Boolean;
+function SendBindingRequest(const aHost: string; aPort: Integer): Boolean;
+function GetLocalSocketBinding(var aIPAddress: string; var aPort: Word) : Boolean;
 procedure WriteData(const aBytes: TBytes);
 ```
 
@@ -45,6 +47,8 @@ C++Builder
 ```cpp
 void __fastcall Clear();
 bool __fastcall SendRequest();
+bool __fastcall SendBindingRequest(const UnicodeString aHost, int aPort);
+bool __fastcall GetLocalSocketBinding(UnicodeString &aIPAddress, unsigned short &aPort);
 void __fastcall WriteData(const System::DynamicArray<System::Byte> aBytes);
 ```
 

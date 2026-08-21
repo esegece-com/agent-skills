@@ -77,6 +77,14 @@ type
     cboHuobiMBPLevels: TComboBox;
     btnSubscribeHuobiAccountChange: TButton;
     cboHuobiAccountMode: TComboBox;
+    btnUnSubscribeHuobiAccountChange: TButton;
+    lblHuobiPrivate: TLabel;
+    btnSubscribeHuobiOrderUpdates: TButton;
+    btnUnSubscribeHuobiOrderUpdates: TButton;
+    btnSubscribeHuobiTradeClearing: TButton;
+    btnUnSubscribeHuobiTradeClearing: TButton;
+    cboHuobiTradeClearingMode: TComboBox;
+    lblHuobiDualSocket: TLabel;
     procedure btnStartClick(Sender: TObject);
     procedure btnStopClick(Sender: TObject);
     procedure WSClientConnect(Connection: TsgcWSConnection);
@@ -97,6 +105,11 @@ type
     procedure btnSubscribeHuobiMBPClick(Sender: TObject);
     procedure btnUnSubscribeHuobiMBPClick(Sender: TObject);
     procedure btnSubscribeHuobiAccountChangeClick(Sender: TObject);
+    procedure btnUnSubscribeHuobiAccountChangeClick(Sender: TObject);
+    procedure btnSubscribeHuobiOrderUpdatesClick(Sender: TObject);
+    procedure btnUnSubscribeHuobiOrderUpdatesClick(Sender: TObject);
+    procedure btnSubscribeHuobiTradeClearingClick(Sender: TObject);
+    procedure btnUnSubscribeHuobiTradeClearingClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure HUOBIConnect(Connection: TsgcWSConnection);
     procedure HUOBIDisconnect(Connection: TsgcWSConnection; Code: Integer);
@@ -110,6 +123,9 @@ type
   private
     procedure DoLog(const aText: String);
     procedure DoClear;
+  private
+    function DoGetLegByTopic(const aTopic: String): String;
+    function DoGetLegByData(const aData: String): String;
   private
     procedure DoBeforeConnect;
   private
@@ -125,6 +141,18 @@ uses
   sgcWebSocket_Helpers, sgcJSON, StrUtils, sgcBase_Helpers,
   ShellAPI, DateUtils;
 {$R *.dfm}
+
+const
+  // ... a single TsgcWSAPI_Huobi instance keeps two connections open: the
+  // ... Client assigned to the component serves the public market data, and the
+  // ... component opens a second connection of its own to the private account
+  // ... endpoint when an ApiKey is configured. Every logged line says which one
+  // ... the message travelled on
+  CS_HUOBI_LEG_PUBLIC = '[PUBLIC ] ';
+  CS_HUOBI_LEG_PRIVATE = '[PRIVATE] ';
+  // ... reported by OnHuobiError when a private channel is requested and no
+  // ... credentials are configured, so no private connection exists
+  CS_HUOBI_ERROR_PRIVATE = 'private-credentials';
 
 procedure TfrmWebSocketClient.btnStartClick(Sender: TObject);
 begin
@@ -254,6 +282,46 @@ begin
 end;
 
 
+procedure TfrmWebSocketClient.btnUnSubscribeHuobiAccountChangeClick
+  (Sender: TObject);
+begin
+  HUOBI.UnSubscribeAccountChange(cboHuobiAccountMode.ItemIndex);
+end;
+
+
+procedure TfrmWebSocketClient.btnSubscribeHuobiOrderUpdatesClick
+  (Sender: TObject);
+begin
+  // ... a private channel: it is requested on the connection the component
+  // ... keeps to the account endpoint, while the market data keeps flowing on
+  // ... the connection assigned to the component
+  HUOBI.SubscribeOrderUpdates(txtHuobiSymbol.Text);
+end;
+
+
+procedure TfrmWebSocketClient.btnUnSubscribeHuobiOrderUpdatesClick
+  (Sender: TObject);
+begin
+  HUOBI.UnSubscribeOrderUpdates(txtHuobiSymbol.Text);
+end;
+
+
+procedure TfrmWebSocketClient.btnSubscribeHuobiTradeClearingClick
+  (Sender: TObject);
+begin
+  HUOBI.SubscribeTradeClearing(txtHuobiSymbol.Text,
+    cboHuobiTradeClearingMode.ItemIndex);
+end;
+
+
+procedure TfrmWebSocketClient.btnUnSubscribeHuobiTradeClearingClick
+  (Sender: TObject);
+begin
+  HUOBI.UnSubscribeTradeClearing(txtHuobiSymbol.Text,
+    cboHuobiTradeClearingMode.ItemIndex);
+end;
+
+
 procedure TfrmWebSocketClient.DoServerHUOBI;
 begin
   DoClear;
@@ -276,41 +344,48 @@ end;
 
 procedure TfrmWebSocketClient.HUOBIConnect(Connection: TsgcWSConnection);
 begin
-  DoLog('#connected');
+  // ... the connection of the component is the one which serves the public
+  // ... market data, the private one is opened by the component itself
+  DoLog(CS_HUOBI_LEG_PUBLIC + '#connected');
 end;
 
 
 procedure TfrmWebSocketClient.HUOBIDisconnect(Connection: TsgcWSConnection;
   Code: Integer);
 begin
-  DoLog('#disconnected');
+  DoLog(CS_HUOBI_LEG_PUBLIC + '#disconnected');
 end;
 
 
 procedure TfrmWebSocketClient.HUOBIHuobiError(Sender: TObject;
   Id, Code, Msg, Ts: string);
 begin
-  DoLog('#error: ' + Code + ' ' + Msg);
+  // ... a private channel requested without credentials is reported here, the
+  // ... component no longer writes a frame nobody will answer
+  if Code = CS_HUOBI_ERROR_PRIVATE then
+    DoLog(CS_HUOBI_LEG_PRIVATE + '#error: ' + Code + ' ' + Msg)
+  else
+    DoLog('#error: ' + Code + ' ' + Msg);
 end;
 
 
 procedure TfrmWebSocketClient.HUOBIHuobiSubscribed(Sender: TObject;
   Topic, Ts: string);
 begin
-  DoLog('#subscribed: ' + Topic);
+  DoLog(DoGetLegByTopic(Topic) + '#subscribed: ' + Topic);
 end;
 
 
 procedure TfrmWebSocketClient.HUOBIHuobiUnSubscribed(Sender: TObject;
   Topic, Ts: string);
 begin
-  DoLog('#unsubscribed: ' + Topic);
+  DoLog(DoGetLegByTopic(Topic) + '#unsubscribed: ' + Topic);
 end;
 
 
 procedure TfrmWebSocketClient.HUOBIHuobiUpdate(Sender: TObject; Data: string);
 begin
-  DoLog(Data);
+  DoLog(DoGetLegByData(Data) + Data);
 end;
 
 
@@ -363,7 +438,9 @@ end;
 procedure TfrmWebSocketClient.WSClientMessage(Connection: TsgcWSConnection;
   const Text: string);
 begin
-  DoLog(Text);
+  // ... only reached when RawMessages is enabled, and then the raw text of both
+  // ... connections surfaces here, so the leg is read from the message itself
+  DoLog(DoGetLegByData(Text) + Text);
 end;
 
 
@@ -374,6 +451,49 @@ end;
 
 procedure TfrmWebSocketClient.DoBeforeConnect;
 begin
+  // ... only one Active is started here. The component opens the connection to
+  // ... the private account endpoint by itself, and only when it has the
+  // ... credentials to authenticate it
+  if HUOBI.Huobi.ApiKey <> '' then
+    DoLog(CS_HUOBI_LEG_PRIVATE +
+      '#credentials set, the component opens a second connection to the account endpoint')
+  else
+    DoLog(CS_HUOBI_LEG_PUBLIC +
+      '#no credentials, only the market data endpoint is connected');
+end;
+
+function TfrmWebSocketClient.DoGetLegByTopic(const aTopic: String): String;
+begin
+  // ... the market data endpoint serves the "market.*" topics of the v1
+  // ... schema, every other channel travels on the private connection
+  if LowerCase(Copy(aTopic, 1, 7)) = 'market.' then
+    result := CS_HUOBI_LEG_PUBLIC
+  else
+    result := CS_HUOBI_LEG_PRIVATE;
+end;
+
+function TfrmWebSocketClient.DoGetLegByData(const aData: String): String;
+var
+  oJSON: TsgcJSON;
+  vTopic: String;
+begin
+  result := CS_HUOBI_LEG_PUBLIC;
+
+  oJSON := TsgcJSON.Create(nil);
+  Try
+    oJSON.Read(aData);
+    // ... the frames of the private connection are written in the v2 schema and
+    // ... always carry an "action", the market data of the public one never does
+    if oJSON.Node['action'] <> nil then
+      result := CS_HUOBI_LEG_PRIVATE
+    else if oJSON.Node['ch'] <> nil then
+    begin
+      vTopic := oJSON.Node['ch'].Value;
+      result := DoGetLegByTopic(vTopic);
+    end;
+  Finally
+    sgcFree(oJSON);
+  End;
 end;
 
 procedure TfrmWebSocketClient.DoLog(const aText: String);

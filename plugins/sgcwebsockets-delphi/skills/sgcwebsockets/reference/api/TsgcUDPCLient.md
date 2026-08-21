@@ -25,8 +25,8 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnUDPRead: TUDPReadEvent` | [TUDPReadEvent](../types/TUDPReadEvent.md) | `__property TUDPReadEvent OnUDPRead;` |
-| `OnUDPException: TIdUDPExceptionEvent` | [TIdUDPExceptionEvent](../types/TIdUDPExceptionEvent.md) | `__property TIdUDPExceptionEvent OnUDPException;` |
+| `OnUDPRead` |  | `__property OnUDPRead;` |
+| `OnUDPException` |  | `__property OnUDPException;` |
 | `OnDTLSVerifyPeer: TsgcUDPDTLSVerifyPeerEvent` | [TsgcUDPDTLSVerifyPeerEvent](../types/TsgcUDPDTLSVerifyPeerEvent.md) | `__property TsgcUDPDTLSVerifyPeerEvent OnDTLSVerifyPeer;` |
 
 ## Methods

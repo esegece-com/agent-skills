@@ -13,8 +13,10 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `Huobi: TsgcWSHuobi_Options` | [TsgcWSHuobi_Options](../types/TsgcWSHuobi_Options.md) | `__property TsgcWSHuobi_Options * Huobi;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -31,6 +33,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -53,8 +56,11 @@ procedure UnSubscribeMarketTicker(const aSymbol: String; const aId: String = '')
 procedure SubscribeMarketByPrice(const aSymbol: String; aLevel: TsgcWSHuobiLevels; const aId: String = '');
 procedure UnSubscribeMarketByPrice(const aSymbol: String; aLevel: TsgcWSHuobiLevels; const aId: String = '');
 procedure SubscribeOrderUpdates(const aSymbol: String);
+procedure UnSubscribeOrderUpdates(const aSymbol: String);
 procedure SubscribeTradeClearing(const aSymbol: String; aMode: Integer = 0);
+procedure UnSubscribeTradeClearing(const aSymbol: String; aMode: Integer = 0);
 procedure SubscribeAccountChange(aMode: Integer = 0);
+procedure UnSubscribeAccountChange(aMode: Integer = 0);
 procedure QueueClear;
 ```
 
@@ -77,8 +83,11 @@ void __fastcall UnSubscribeMarketTicker(const UnicodeString aSymbol, const Unico
 void __fastcall SubscribeMarketByPrice(const UnicodeString aSymbol, TsgcWSHuobiLevels * aLevel, const UnicodeString aId = '');
 void __fastcall UnSubscribeMarketByPrice(const UnicodeString aSymbol, TsgcWSHuobiLevels * aLevel, const UnicodeString aId = '');
 void __fastcall SubscribeOrderUpdates(const UnicodeString aSymbol);
+void __fastcall UnSubscribeOrderUpdates(const UnicodeString aSymbol);
 void __fastcall SubscribeTradeClearing(const UnicodeString aSymbol, int aMode = 0);
+void __fastcall UnSubscribeTradeClearing(const UnicodeString aSymbol, int aMode = 0);
 void __fastcall SubscribeAccountChange(int aMode = 0);
+void __fastcall UnSubscribeAccountChange(int aMode = 0);
 void __fastcall QueueClear();
 ```
 

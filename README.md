@@ -1,12 +1,67 @@
-# eSeGeCe Claude Code skills
+# eSeGeCe Agent Skills
 
-This repository is the Claude Code plugin marketplace for the eSeGeCe component libraries. Each plugin packages a skill that gives Claude Code the public API of a library (components, properties, events, methods, the unit/uses mapping, edition availability, and usage examples) so Claude can help you write correct code without the library source.
+This repository is the plugin marketplace for the eSeGeCe component libraries.
+Each plugin packages a skill that gives an AI coding agent the public API of a
+library (components, properties, events, methods, the unit/uses mapping, edition
+availability, and usage examples) so the agent can write correct code without
+the library source.
 
-## Install
+Works with Claude Code, GitHub Copilot, Cursor, Codex CLI and JetBrains Junie.
 
-Add this marketplace, then install a plugin from it:
+## Install as a plugin
 
-    /plugin marketplace add esegece-com/claude-skills
-    /plugin install sgcwebsockets-delphi@esegece
+Plugin install is available in Claude Code, GitHub Copilot CLI and Codex CLI.
 
-Restart Claude Code. The skill is discovered automatically and Claude pulls it in when you work on code that uses the library.
+In Claude Code and GitHub Copilot CLI:
+
+    /plugin marketplace add esegece-com/agent-skills
+    /plugin install <plugin>@esegece
+
+Run `/skills` to list the active entries.
+
+In Codex CLI:
+
+    codex plugin marketplace add esegece-com/agent-skills
+    codex plugin add <plugin>@esegece
+    codex plugin list
+
+## Plugins
+
+| Plugin | Version | Covers |
+| --- | --- | --- |
+| `sgcwebsockets-delphi` | 2026.9.0 | sgcWebSockets for Delphi and C++Builder: public API, uses mapping, editions, examples. |
+| `sgcsign-delphi` | 2026.9.0 | sgcSign for Delphi and C++Builder: public API, uses mapping, examples. |
+| `sgcopenapi-delphi` | 2026.8.0 | sgcOpenAPI for Delphi and C++Builder: public API, uses mapping, examples. |
+| `sgcbiometrics-delphi` | 2.4.0 | sgcBiometrics for Delphi and C++Builder: public API, uses mapping, examples. |
+| `sgcindy-delphi` | 2026.8.0 | sgcIndy for Delphi and C++Builder: public API, uses mapping, examples. |
+
+In VS Code, open the Command Palette, run "Chat: Install Plugin From Source",
+and enter https://github.com/esegece-com/agent-skills
+
+Note for Visual Studio and VS Code users: Copilot CLI plugin install places
+skills in `%USERPROFILE%\.copilot\installed-plugins\`, which the IDE agents do
+not read. For IDE use, copy the skill folder as described below.
+
+## Manual install
+
+Copy a skill folder from `plugins/<plugin>/skills/` into the directory your
+agent reads.
+
+| Agent | Project level | Global |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/` | `%USERPROFILE%\.claude\skills\` |
+| GitHub Copilot | `.github/skills/` | `%USERPROFILE%\.copilot\skills\` |
+| Cursor | `.cursor/skills/` | |
+| Codex CLI | `.agents/skills/` | |
+| JetBrains Junie | `.junie/skills/` | `%USERPROFILE%\.junie\skills\` |
+
+Project level takes precedence. The Copilot paths are read by Visual Studio,
+VS Code and the Copilot CLI alike. In VS Code, enable the "Chat: Use Agent
+Skills" setting.
+
+To reference a skill by hand, use `/` in Claude Code, `#` in Copilot Chat.
+
+## License
+
+MIT for the repository structure and tooling. See NOTICE for the documentation
+content.

@@ -151,6 +151,7 @@ procedure TFormMain.btnSignClick(Sender: TObject);
 var
   vSigner: TsgcCAdESSigner;
   vKeyProvider: TComponent;
+  vProviderIntf: IsgcKeyProvider;
   vCertFile: string;
   vKeyFile: string;
   vUsePFX: Boolean;
@@ -240,7 +241,12 @@ begin
         Log('Certificate found: ' + TsgcWindowsCertStoreProvider(vKeyProvider)
           .Certificate.Subject);
 
-      vSigner.KeyProvider := vKeyProvider as IsgcKeyProvider;
+      // Hold the interface in an explicit local: an inline "as" cast
+      // would leave a compiler-generated interface temporary alive in
+      // this stack frame until the routine returns, i.e. past
+      // vKeyProvider.Free, and releasing it would touch freed memory.
+      vProviderIntf := vKeyProvider as IsgcKeyProvider;
+      vSigner.KeyProvider := vProviderIntf;
       vSigner.Level := clBES;
       vSigner.Detached := True;
 
@@ -258,6 +264,7 @@ begin
     end;
   finally
     vSigner.Free;
+    vProviderIntf := nil;
     vKeyProvider.Free;
   end;
 end;

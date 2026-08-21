@@ -10,7 +10,7 @@ Add `IdTelnet` to your `uses` clause. Property and event types that link below a
 | --- | --- | --- |
 | `TelnetThread: TIdTelnetReadThread (read-only)` | [TIdTelnetReadThread](../types/TIdTelnetReadThread.md) | `__property TIdTelnetReadThread * TelnetThread /* read-only */;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Terminal: string` | `string` | `__property UnicodeString Terminal;` |
 | `ThreadedEvent: Boolean` | `Boolean` | `__property bool ThreadedEvent;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |

@@ -9,7 +9,7 @@ Add `IdUserAccounts` to your `uses` clause. Property and event types that link b
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Accounts: TIdUserAccounts` | [TIdUserAccounts](../types/TIdUserAccounts.md) | `__property TIdUserAccounts * Accounts;` |
-| `Options: TIdCustomUserManagerOptions` | `TIdCustomUserManagerOptions` | `__property TIdCustomUserManagerOptions * Options;` |
+| `Options` |  | `__property Options;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events

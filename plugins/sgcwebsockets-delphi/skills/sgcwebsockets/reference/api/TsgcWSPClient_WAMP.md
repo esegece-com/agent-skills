@@ -16,6 +16,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
 | `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -27,13 +28,14 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
-| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage * OnRawMessage;` |
+| `OnRawMessage` |  | `__property OnRawMessage;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnWelcome: TsgcWSWelcomeEvent` | [TsgcWSWelcomeEvent](../types/TsgcWSWelcomeEvent.md) | `__property TsgcWSWelcomeEvent OnWelcome;` |
 | `OnCallResult: TsgcWSCallResultEvent` | [TsgcWSCallResultEvent](../types/TsgcWSCallResultEvent.md) | `__property TsgcWSCallResultEvent OnCallResult;` |
 | `OnCallProgressResult: TsgcWSCallProgresslResultEvent` | [TsgcWSCallProgresslResultEvent](../types/TsgcWSCallProgresslResultEvent.md) | `__property TsgcWSCallProgresslResultEvent OnCallProgressResult;` |
 | `OnCallError: TsgcWSCallErrorEvent` | [TsgcWSCallErrorEvent](../types/TsgcWSCallErrorEvent.md) | `__property TsgcWSCallErrorEvent OnCallError;` |
 | `OnEvent: TsgcWSEvent` | [TsgcWSEvent](../types/TsgcWSEvent.md) | `__property TsgcWSEvent OnEvent;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

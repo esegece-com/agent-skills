@@ -46,7 +46,7 @@ Add `IdFTP` to your `uses` clause. Property and event types that link below are 
 | `TransferTimeout: Integer` | `Integer` | `__property int TransferTimeout;` |
 | `ListenTimeout: Integer` | `Integer` | `__property int ListenTimeout;` |
 | `Username: String` | `String` | `__property UnicodeString Username;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `UseExtensionDataPort: Boolean` | `Boolean` | `__property bool UseExtensionDataPort;` |
 | `UseMLIS: Boolean` | `Boolean` | `__property bool UseMLIS;` |
 | `TryNATFastTrack: Boolean` | `Boolean` | `__property bool TryNATFastTrack;` |

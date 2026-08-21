@@ -15,11 +15,13 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `QoS: TsgcWSQoS_Options` | [TsgcWSQoS_Options](../types/TsgcWSQoS_Options.md) | `__property TsgcWSQoS_Options * QoS;` |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `History: TsgcWSHistoryOptions` | [TsgcWSHistoryOptions](../types/TsgcWSHistoryOptions.md) | `__property TsgcWSHistoryOptions * History;` |
 | `Subscriptions: TsgcQueueListChannels` | [TsgcQueueListChannels](../types/TsgcQueueListChannels.md) | `__property TsgcQueueListChannels * Subscriptions;` |
 | `UseMatchesMask: Boolean` | `Boolean` | `__property bool UseMatchesMask;` |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
 | `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -34,13 +36,14 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBeforeSubscription: TsgcWSBeforeSubscriptionEvent` | [TsgcWSBeforeSubscriptionEvent](../types/TsgcWSBeforeSubscriptionEvent.md) | `__property TsgcWSBeforeSubscriptionEvent OnBeforeSubscription;` |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` |
 | `OnUnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnUnSubscription;` |
-| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage * OnRawMessage;` |
+| `OnRawMessage` |  | `__property OnRawMessage;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnNotification: TsgcWSNotificationEvent` | [TsgcWSNotificationEvent](../types/TsgcWSNotificationEvent.md) | `__property TsgcWSNotificationEvent OnNotification;` |
 | `OnRPC: TsgcWSRPCEvent` | [TsgcWSRPCEvent](../types/TsgcWSRPCEvent.md) | `__property TsgcWSRPCEvent OnRPC;` |
 | `OnRPCAuthentication: TsgcWSRPCAuthenticationEvent` | [TsgcWSRPCAuthenticationEvent](../types/TsgcWSRPCAuthenticationEvent.md) | `__property TsgcWSRPCAuthenticationEvent OnRPCAuthentication;` |
 | `OnBeforePublish: TsgcWSBeforePublish` | [TsgcWSBeforePublish](../types/TsgcWSBeforePublish.md) | `__property TsgcWSBeforePublish * OnBeforePublish;` |
 | `OnAcknowledgment: TsgcWSAcknowledgment` | [TsgcWSAcknowledgment](../types/TsgcWSAcknowledgment.md) | `__property TsgcWSAcknowledgment * OnAcknowledgment;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -53,6 +56,9 @@ function ClearQueue(const aChannel: String): Boolean;
 procedure Publish(const aMessage, aChannel: String; const aExclude: String = ''; const aInclude: String = ''; const aQueue: TwsQueue = queueLevel0);
 procedure RPCResult(aID, aResult: String);
 procedure RPCError(aID: String; aCode: Integer; aMessage: String; aData: String = '');
+function ClusterProtocolName: string;
+procedure InjectClusterMessage(const aMsg: TsgcWSClusterMessage);
+procedure SetCluster(const aCluster: TObject);
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -67,6 +73,9 @@ bool __fastcall ClearQueue(const UnicodeString aChannel);
 void __fastcall Publish(const UnicodeString aMessage, const UnicodeString aChannel, const UnicodeString aExclude = '', const UnicodeString aInclude = '', const TwsQueue * aQueue = queueLevel0);
 void __fastcall RPCResult(UnicodeString aID, UnicodeString aResult);
 void __fastcall RPCError(UnicodeString aID, int aCode, UnicodeString aMessage, UnicodeString aData = '');
+UnicodeString __fastcall ClusterProtocolName();
+void __fastcall InjectClusterMessage(const TsgcWSClusterMessage * aMsg);
+void __fastcall SetCluster(const TObject * aCluster);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

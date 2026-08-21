@@ -9,18 +9,18 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Server: TsgcWSHTTPServer` | [TsgcWSHTTPServer](../types/TsgcWSHTTPServer.md) | `__property TsgcWSHTTPServer * Server;` |
-| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |
+| `Server` |  | `__property Server;` |
+| `Broker` |  | `__property Broker;` |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version: string` | `string` | `__property UnicodeString Version;` |
+| `Version` |  | `__property Version;` |
 
 ## Events
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnConnect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](../types/TsgcHTTP2ClientConnectEvent.md) | `__property TsgcHTTP2ClientConnectEvent OnConnect;` |
-| `OnDisconnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDisconnect;` |
-| `OnError: TsgcHTTP3ErrorEvent` | `TsgcHTTP3ErrorEvent` | `__property TsgcHTTP3ErrorEvent OnError;` |
-| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage * OnRawMessage;` |
-| `OnException: TsgcAMQP1OnExceptionEvent` | [TsgcAMQP1OnExceptionEvent](../types/TsgcAMQP1OnExceptionEvent.md) | `__property TsgcAMQP1OnExceptionEvent OnException;` |
+| `OnConnect` |  | `__property OnConnect;` |
+| `OnDisconnect` |  | `__property OnDisconnect;` |
+| `OnError` |  | `__property OnError;` |
+| `OnRawMessage` |  | `__property OnRawMessage;` |
+| `OnException` |  | `__property OnException;` |
 

@@ -1,7 +1,7 @@
 # TsgcWSAPIServer_OpenAPI
 
 unit: sgcWebSocket_Server_API_OpenAPI
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcWebSocket_Server_API_OpenAPI` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -12,8 +12,10 @@ Add `sgcWebSocket_Server_API_OpenAPI` to your `uses` clause. Property and event 
 | `OpenAPIOptions: TsgcOpenAPIServer_Options` | [TsgcOpenAPIServer_Options](../types/TsgcOpenAPIServer_Options.md) | `__property TsgcOpenAPIServer_Options * OpenAPIOptions;` |
 | `Server: TsgcWSComponent_Server` | [TsgcWSComponent_Server](../types/TsgcWSComponent_Server.md) | `__property TsgcWSComponent_Server * Server;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `Dispatcher: IsgcOpenAPIDispatcher` | [IsgcOpenAPIDispatcher](../types/IsgcOpenAPIDispatcher.md) | `__property IsgcOpenAPIDispatcher Dispatcher;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -25,12 +27,16 @@ Add `sgcWebSocket_Server_API_OpenAPI` to your `uses` clause. Property and event 
 | `OnValidationError: TsgcOpenAPIValidationErrorEvent` | [TsgcOpenAPIValidationErrorEvent](../types/TsgcOpenAPIValidationErrorEvent.md) | `__property TsgcOpenAPIValidationErrorEvent OnValidationError;` |
 | `OnAuthenticate: TsgcOpenAPIAuthenticateEvent` | [TsgcOpenAPIAuthenticateEvent](../types/TsgcOpenAPIAuthenticateEvent.md) | `__property TsgcOpenAPIAuthenticateEvent OnAuthenticate;` |
 | `OnException: TsgcOpenAPIExceptionEvent` | [TsgcOpenAPIExceptionEvent](../types/TsgcOpenAPIExceptionEvent.md) | `__property TsgcOpenAPIExceptionEvent OnException;` |
+| `OnValidateAPIKey: TsgcOpenAPIValidateAPIKeyEvent` | [TsgcOpenAPIValidateAPIKeyEvent](../types/TsgcOpenAPIValidateAPIKeyEvent.md) | `__property TsgcOpenAPIValidateAPIKeyEvent OnValidateAPIKey;` |
+| `OnValidateBasic: TsgcOpenAPIValidateBasicEvent` | [TsgcOpenAPIValidateBasicEvent](../types/TsgcOpenAPIValidateBasicEvent.md) | `__property TsgcOpenAPIValidateBasicEvent OnValidateBasic;` |
+| `OnValidateBearer: TsgcOpenAPIValidateBearerEvent` | [TsgcOpenAPIValidateBearerEvent](../types/TsgcOpenAPIValidateBearerEvent.md) | `__property TsgcOpenAPIValidateBearerEvent OnValidateBearer;` |
 | `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |
 | `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |
 | `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 

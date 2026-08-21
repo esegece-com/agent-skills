@@ -20,6 +20,8 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `CurrentExpiresIn: Integer (read-only)` | `Integer` | `__property int CurrentExpiresIn /* read-only */;` |
 | `CurrentRefreshToken: String (read-only)` | `String` | `__property UnicodeString CurrentRefreshToken /* read-only */;` |
 | `DPoPNonce: String (read-only)` | `String` | `__property UnicodeString DPoPNonce /* read-only */;` |
+| `IdentityAssertionOptions: TsgcHTTPOAuth2_IdentityAssertion_Options` | [TsgcHTTPOAuth2_IdentityAssertion_Options](../types/TsgcHTTPOAuth2_IdentityAssertion_Options.md) | `__property TsgcHTTPOAuth2_IdentityAssertion_Options * IdentityAssertionOptions;` |
+| `IdentityAssertion: String (read-only)` | `String` | `__property UnicodeString IdentityAssertion /* read-only */;` |
 
 ## Events
 
@@ -44,6 +46,9 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `OnDeviceCode: TsgcOnAuth2DeviceCode` | [TsgcOnAuth2DeviceCode](../types/TsgcOnAuth2DeviceCode.md) | `__property TsgcOnAuth2DeviceCode * OnDeviceCode;` |
 | `OnDeviceCodeExpired: TsgcOnAuth2DeviceCodeExpired` | [TsgcOnAuth2DeviceCodeExpired](../types/TsgcOnAuth2DeviceCodeExpired.md) | `__property TsgcOnAuth2DeviceCodeExpired * OnDeviceCodeExpired;` |
 | `OnDPoPSign: TsgcOnDPoPSignEvent` | [TsgcOnDPoPSignEvent](../types/TsgcOnDPoPSignEvent.md) | `__property TsgcOnDPoPSignEvent OnDPoPSign;` |
+| `OnBeforeTokenExchange: TsgcOnAuth2BeforeTokenExchange` | [TsgcOnAuth2BeforeTokenExchange](../types/TsgcOnAuth2BeforeTokenExchange.md) | `__property TsgcOnAuth2BeforeTokenExchange * OnBeforeTokenExchange;` |
+| `OnAfterTokenExchange: TsgcOnAuth2AfterTokenExchange` | [TsgcOnAuth2AfterTokenExchange](../types/TsgcOnAuth2AfterTokenExchange.md) | `__property TsgcOnAuth2AfterTokenExchange * OnAfterTokenExchange;` |
+| `OnErrorTokenExchange: TsgcOnAuth2ErrorTokenExchange` | [TsgcOnAuth2ErrorTokenExchange](../types/TsgcOnAuth2ErrorTokenExchange.md) | `__property TsgcOnAuth2ErrorTokenExchange * OnErrorTokenExchange;` |
 | `OnAuthToken: TsgcOnAuthToken` | [TsgcOnAuthToken](../types/TsgcOnAuthToken.md) | `__property TsgcOnAuthToken * OnAuthToken;` |
 | `OnAuthTokenError: TsgcOnAuthTokenError` | [TsgcOnAuthTokenError](../types/TsgcOnAuthTokenError.md) | `__property TsgcOnAuthTokenError * OnAuthTokenError;` |
 

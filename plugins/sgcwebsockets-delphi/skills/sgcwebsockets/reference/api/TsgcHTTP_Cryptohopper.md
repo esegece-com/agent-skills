@@ -12,7 +12,16 @@ Add `sgcLibs` to your `uses` clause. Property and event types that link below ar
 | `CryptohopperOptions: TsgcHTTPCryptohopper_Options` | [TsgcHTTPCryptohopper_Options](../types/TsgcHTTPCryptohopper_Options.md) | `__property TsgcHTTPCryptohopper_Options * CryptohopperOptions;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
+| `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` | `__property bool StripAuthOnCrossHostRedirect;` |
+| `NoInsecureRedirect: Boolean` | `Boolean` | `__property bool NoInsecureRedirect;` |
+| `MaxChunkSize: Integer` | `Integer` | `__property int MaxChunkSize;` |
+| `RejectPublicSuffixCookies: Boolean` | `Boolean` | `__property bool RejectPublicSuffixCookies;` |
+| `UseExpect100Continue: Boolean` | `Boolean` | `__property bool UseExpect100Continue;` |
+| `UseChunkedTransferEncoding: Boolean` | `Boolean` | `__property bool UseChunkedTransferEncoding;` |
+| `MaxResponseSize: Int64` | `Int64` | `__property long long MaxResponseSize;` |
 | `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](../types/TsgcHTTPTLS_Options.md) | `__property TsgcHTTPTLS_Options * TLSOptions;` |
+| `RetryOptions: TsgcIdHTTPRetry_Options` | [TsgcIdHTTPRetry_Options](../types/TsgcIdHTTPRetry_Options.md) | `__property TsgcIdHTTPRetry_Options * RetryOptions;` |
+| `RateLimit: TsgcHTTPRateLimit_Options` | [TsgcHTTPRateLimit_Options](../types/TsgcHTTPRateLimit_Options.md) | `__property TsgcHTTPRateLimit_Options * RateLimit;` |
 | `CircuitBreaker: TsgcWSCircuitBreaker` | [TsgcWSCircuitBreaker](../types/TsgcWSCircuitBreaker.md) | `__property TsgcWSCircuitBreaker * CircuitBreaker;` |
 
 ## Events
@@ -55,11 +64,13 @@ function DeleteWebhook(const aURL: string): string;
 function SendSignal(const aSignal: TsgcHTTPCTHSignal): string;
 function SendTestSignal(const aSignal: TsgcHTTPCTHSignal): string;
 function GetSignalStats(const aSignalId: String; const aExchange: String = ''): string;
+procedure Abort;
 function Get(const aURL: String; const aHeaders: TStrings = nil; aSSE: Boolean = False): String;
 function Post(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 function Delete(const aURL: String; const aHeader: TStrings = nil; const aBody: string = ''): String;
 function Patch(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Put(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
+function Query(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
 ```
 
 C++Builder
@@ -92,10 +103,12 @@ UnicodeString __fastcall DeleteWebhook(const UnicodeString aURL);
 UnicodeString __fastcall SendSignal(const TsgcHTTPCTHSignal * aSignal);
 UnicodeString __fastcall SendTestSignal(const TsgcHTTPCTHSignal * aSignal);
 UnicodeString __fastcall GetSignalStats(const UnicodeString aSignalId, const UnicodeString aExchange = '');
+void __fastcall Abort();
 UnicodeString __fastcall Get(const UnicodeString aURL, const TStrings * aHeaders = nil, bool aSSE = False);
 UnicodeString __fastcall Post(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil, const TIdMultiPartFormDataStream * aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, const TStrings * aResponseHeaders = nil);
 UnicodeString __fastcall Delete(const UnicodeString aURL, const TStrings * aHeader = nil, const UnicodeString aBody = '');
 UnicodeString __fastcall Patch(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil);
 UnicodeString __fastcall Put(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil);
+UnicodeString __fastcall Query(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil, const TIdMultiPartFormDataStream * aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, const TStrings * aResponseHeaders = nil);
 ```
 

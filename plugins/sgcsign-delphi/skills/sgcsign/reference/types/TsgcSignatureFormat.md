@@ -6,6 +6,6 @@ unit: sgcSign_Types
 ## Values
 
 ```pascal
-(sfXAdES, sfPAdES, sfCAdES)
+(sfXAdES, sfPAdES, sfCAdES, sfXMLDSig)
 ```
 

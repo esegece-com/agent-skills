@@ -7,7 +7,7 @@ unit: sgcHTTP2_Client
 
 | Delphi | Type |
 | --- | --- |
-| `JWT: TsgcHTTPComponentClient_JWT` | `TsgcHTTPComponentClient_JWT` |
-| `OAuth: TsgcHTTPComponentClient_OAuth` | `TsgcHTTPComponentClient_OAuth` |
+| `JWT:  (read-only)` |  |
+| `OAuth:  (read-only)` |  |
 | `ReadTimeout: Integer` | `Integer` |
 

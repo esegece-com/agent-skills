@@ -14,15 +14,19 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_Binance_Rest` | [TsgcHTTP_API_Binance_Rest](../types/TsgcHTTP_API_Binance_Rest.md) | `__property TsgcHTTP_API_Binance_Rest * REST_API;` |
 | `ListenKey: string (read-only)` | `string` | `__property UnicodeString ListenKey /* read-only */;` |
+| `UserStreamSubscriptionId: Integer (read-only)` | `Integer` | `__property int UserStreamSubscriptionId /* read-only */;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `OnBinanceHTTPException: TsgcWSBinanceHTTPExceptionEvent` | [TsgcWSBinanceHTTPExceptionEvent](../types/TsgcWSBinanceHTTPExceptionEvent.md) | `__property TsgcWSBinanceHTTPExceptionEvent OnBinanceHTTPException;` |
+| `OnBinanceUserStreamSubscribed: TsgcWSBinanceUserStreamSubscribedEvent` | [TsgcWSBinanceUserStreamSubscribedEvent](../types/TsgcWSBinanceUserStreamSubscribedEvent.md) | `__property TsgcWSBinanceUserStreamSubscribedEvent OnBinanceUserStreamSubscribed;` |
 | `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |
 | `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |
 | `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
@@ -30,6 +34,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -55,16 +60,18 @@ function UnSubscribeBookTicker(const aSymbol: String): Integer;
 function SubscribeAllBookTickers: Integer;
 function UnSubscribeAllBookTickers: Integer;
 function SubscribePartialBookDepth(const aSymbol: String; const aDepth: TsgcWSBinanceDepthLevels; aUpdateSpeed: string = ''): Integer;
-function UnSubscribePartialBookDepth(const aSymbol: String; const aDepth: TsgcWSBinanceDepthLevels): Integer;
+function UnSubscribePartialBookDepth(const aSymbol: String; const aDepth: TsgcWSBinanceDepthLevels; const aUpdateSpeed: string = ''): Integer;
 function SubscribeDiffDepth(const aSymbol: String): Integer;
 function UnSubscribeDiffDepth(const aSymbol: String): Integer;
 function SubscribeAvgPrice(const aSymbol: String): Integer;
 function UnSubscribeAvgPrice(const aSymbol: String): Integer;
 function SubscribeRollingWindowTicker(const aSymbol: String; const aWindowSize: TsgcWSBinanceRollingWindowSize): Integer;
 function UnSubscribeRollingWindowTicker(const aSymbol: String; const aWindowSize: TsgcWSBinanceRollingWindowSize): Integer;
-function SubscribeAllRollingWindowTickers( const aWindowSize: TsgcWSBinanceRollingWindowSize): Integer;
-function UnSubscribeAllRollingWindowTickers( const aWindowSize: TsgcWSBinanceRollingWindowSize): Integer;
+function SubscribeAllRollingWindowTickers(const aWindowSize : TsgcWSBinanceRollingWindowSize): Integer;
+function UnSubscribeAllRollingWindowTickers(const aWindowSize : TsgcWSBinanceRollingWindowSize): Integer;
 function ListSubscriptions: Integer;
+function SubscribeStreams(const aStreams: array of string): Integer;
+function UnsubscribeStreams(const aStreams: array of string): Integer;
 procedure QueueClear;
 ```
 
@@ -90,7 +97,7 @@ int __fastcall UnSubscribeBookTicker(const UnicodeString aSymbol);
 int __fastcall SubscribeAllBookTickers();
 int __fastcall UnSubscribeAllBookTickers();
 int __fastcall SubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels * aDepth, UnicodeString aUpdateSpeed = '');
-int __fastcall UnSubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels * aDepth);
+int __fastcall UnSubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels * aDepth, const UnicodeString aUpdateSpeed = '');
 int __fastcall SubscribeDiffDepth(const UnicodeString aSymbol);
 int __fastcall UnSubscribeDiffDepth(const UnicodeString aSymbol);
 int __fastcall SubscribeAvgPrice(const UnicodeString aSymbol);
@@ -100,6 +107,8 @@ int __fastcall UnSubscribeRollingWindowTicker(const UnicodeString aSymbol, const
 int __fastcall SubscribeAllRollingWindowTickers(const TsgcWSBinanceRollingWindowSize * aWindowSize);
 int __fastcall UnSubscribeAllRollingWindowTickers(const TsgcWSBinanceRollingWindowSize * aWindowSize);
 int __fastcall ListSubscriptions();
+int __fastcall SubscribeStreams(const array of string aStreams);
+int __fastcall UnsubscribeStreams(const array of string aStreams);
 void __fastcall QueueClear();
 ```
 

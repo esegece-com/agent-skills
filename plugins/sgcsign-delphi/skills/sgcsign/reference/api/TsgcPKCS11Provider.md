@@ -16,6 +16,7 @@ Add `sgcSign_KeyProvider_PKCS11` to your `uses` clause. Property and event types
 | `PIN: string` | `string` | `__property UnicodeString PIN;` |
 | `CertificateLabel: string` | `string` | `__property UnicodeString CertificateLabel;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
+| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
@@ -32,7 +33,13 @@ Delphi
 procedure Connect;
 procedure Disconnect;
 function EnumerateSlots: TStringList;
+function TokenSlotCount: Integer;
 function EnumerateCertificates: TStringList;
+function EnumerateCertificateList (aFilters: sgcSign_Types.TsgcCertificateFilters = []) : sgcSign_Types.TsgcX509CertificateList;
+function EnumerateCertificateListAllSlots (aFilters: sgcSign_Types.TsgcCertificateFilters = []) : sgcSign_Types.TsgcX509CertificateList;
+procedure SelectCertificateByThumbprint(const aThumbprint: string);
+function GetIssuerCertificate: TBytes;
+function GetCertificateChain: TsgcCertificateChain;
 ```
 
 C++Builder
@@ -41,6 +48,12 @@ C++Builder
 void __fastcall Connect();
 void __fastcall Disconnect();
 TStringList * __fastcall EnumerateSlots();
+int __fastcall TokenSlotCount();
 TStringList * __fastcall EnumerateCertificates();
+sgcSign_Types.TsgcX509CertificateList __fastcall EnumerateCertificateList(sgcSign_Types.TsgcCertificateFilters aFilters = []);
+sgcSign_Types.TsgcX509CertificateList __fastcall EnumerateCertificateListAllSlots(sgcSign_Types.TsgcCertificateFilters aFilters = []);
+void __fastcall SelectCertificateByThumbprint(const UnicodeString aThumbprint);
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+TsgcCertificateChain * __fastcall GetCertificateChain();
 ```
 

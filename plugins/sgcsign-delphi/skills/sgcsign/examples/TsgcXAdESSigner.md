@@ -27,7 +27,8 @@ uses
   sgcSign_Types, sgcSign_Interfaces, sgcSign_Classes,
   sgcSign_KeyProvider_PEM, sgcSign_KeyProvider_PFX,
   sgcSign_KeyProvider_WinCertStore, sgcSign_KeyProvider_CSC,
-  sgcSign_XAdES, sgcSign_ASiC, sgcSign_Verifier, sgcSign_TrustList;
+  sgcSign_XAdES, sgcSign_TSA, sgcSign_ASiC, sgcSign_Verifier,
+  sgcSign_TrustList;
 
 type
   TsgcLastSignedKind = (lskNone, lskXML, lskASiCS, lskASiCE);
@@ -165,6 +166,10 @@ type
       : TsgcTrustServiceArray): Integer;
     function ExtractInnerSignatureXML(const aSignedBytes: TBytes;
       out aSigned: string): Boolean;
+    function StripASiCSignaturesWrapper(const aXML: string): string;
+    function UnresolvedReferenceURIs(const aSignatureXML: string): string;
+    procedure ReportVerification(const aCaption: string;
+      aStatus: TsgcVerificationStatus; const aDetails, aUnresolvedURIs: string);
     procedure SetStatus(const aText: string);
     procedure UpdateProfileSnapshot;
     procedure Log(const aMsg: string);
@@ -193,6 +198,13 @@ const
     ' and confidentiality obligations.';
 
   cTrustListDirLeaf = 'sgcSign_TrustList';
+
+  // B-LT / B-LTA material: the DE/IT/AT/BE/PT employment profiles are slBLT,
+  // which requires a TSA plus revocation data. The lt_ca test CA issued the
+  // default lt_signer certificate, so the embedded chain + CRL really match.
+  cTSAURL = 'http://timestamp.digicert.com';
+  cLtRootCert = 'C:\software\ai\sgcSign\test_certs\lt_ca\lt_root.crt';
+  cLtRootCRL = 'C:\software\ai\sgcSign\test_certs\lt_ca\lt_root.crl';
 
   { ----- helpers ------------------------------------------------------------ }
 
@@ -362,8 +374,8 @@ begin
   edSalary.Text := '4500.00';
   edLocation.Text := 'Berlin, DE';
 
-  edCertFile.Text := 'C:\software\ai\sgcSign\test_certs\test_vatpl.crt';
-  edKeyFile.Text := 'C:\software\ai\sgcSign\test_certs\test_vatpl.key';
+  edCertFile.Text := 'C:\software\ai\sgcSign\test_certs\lt_ca\lt_signer.crt';
+  edKeyFile.Text := 'C:\software\ai\sgcSign\test_certs\lt_ca\lt_signer.key';
   edPFXFile.Text := 'C:\software\ai\sgcSign\test_certs\test.p12';
   edWinStoreFilter.Text := '';
   edCSCBaseURL.Text := 'https://csc-sandbox.example/csc/v2';
@@ -784,6 +796,7 @@ var
   vKp: IsgcKeyProvider;
   vOwned: TComponent;
   vSigner: TsgcXAdESSigner;
+  vTSA: TsgcTSAClient;
   vSourceXML, vSignedXML: string;
   vDocs: TsgcASiCDocumentArray;
   vUTF8: UTF8String;
@@ -811,11 +824,18 @@ begin
   end;
 
   vSigner := TsgcXAdESSigner.Create(nil);
+  vTSA := TsgcTSAClient.Create(nil);
   try
     try
       vSigner.KeyProvider := vKp;
       vSigner.Profile.LoadProfile(CountryToProfile(cbCountry.ItemIndex));
       vSigner.XAdESType := xtEnveloped;
+      // B-LT profiles (DE/IT/AT/BE/PT) require a TSA plus revocation data;
+      // for B-T profiles the TSA supplies the xades:SignatureTimeStamp.
+      vTSA.URL := cTSAURL;
+      vSigner.TSAClient := vTSA;
+      vSigner.AdditionalCertificates.Add(cLtRootCert);
+      vSigner.CRLFiles.Add(cLtRootCRL);
       Log('Signing with ' + vCC + ' employment profile...');
       vSignedXML := vSigner.SignXML(vSourceXML);
       FLastSignedXML := vSignedXML;
@@ -876,6 +896,7 @@ begin
     end;
   finally
     vSigner.Free;
+    vTSA.Free;
     vKp := nil;
     if vOwned <> nil then
       vOwned.Free;
@@ -923,6 +944,141 @@ end;
 
 { ----- verify ------------------------------------------------------------- }
 
+// META-INF/signatures.xml stores the signature(s) inside an
+// <asic:XAdESSignatures> envelope (ETSI TS 102 918 clause A.3), so that is
+// what TsgcASiCContainer.GetSignatureXML hands back. TsgcSignatureVerifier
+// works on the signed document / ds:Signature itself and knows nothing about
+// that envelope, so it has to come off first. Feeding the envelope straight
+// into Verify makes every container report INVALID.
+function TFormMain.StripASiCSignaturesWrapper(const aXML: string): string;
+var
+  vText, vTag, vCloseTag: string;
+  vP, vOpenEnd, vClose: Integer;
+begin
+  Result := aXML;
+  vText := Trim(aXML);
+
+  // 1) drop the container-level <?xml ... ?> prolog, if there is one
+  if Copy(vText, 1, 5) = '<?xml' then
+  begin
+    vP := Pos('?>', vText);
+    if vP = 0 then
+      Exit;
+    vText := TrimLeft(Copy(vText, vP + 2, Length(vText) - vP - 1));
+  end;
+
+  // 2) recognise the envelope element (prefixed or not)
+  if Copy(vText, 1, 21) = '<asic:XAdESSignatures' then
+    vTag := 'asic:XAdESSignatures'
+  else if Copy(vText, 1, 16) = '<XAdESSignatures' then
+    vTag := 'XAdESSignatures'
+  else
+    Exit; // not wrapped - already a bare document or ds:Signature
+
+  vOpenEnd := Pos('>', vText);
+  if vOpenEnd = 0 then
+    Exit;
+  if (vOpenEnd > 1) and (vText[vOpenEnd - 1] = '/') then
+    Exit; // self-closing envelope: nothing inside
+
+  // last closing tag, so a payload that happens to embed the literal earlier
+  // does not truncate the result
+  vCloseTag := '</' + vTag + '>';
+  vClose := 0;
+  vP := Pos(vCloseTag, vText);
+  while vP > 0 do
+  begin
+    vClose := vP;
+    vP := PosEx(vCloseTag, vText, vP + 1);
+  end;
+  if vClose <= vOpenEnd then
+    Exit;
+
+  Result := Trim(Copy(vText, vOpenEnd + 1, vClose - vOpenEnd - 1));
+end;
+
+// Returns the ds:Reference URIs that point outside the XML we are about to
+// verify, i.e. detached references naming files stored elsewhere in the ASiC
+// container. TsgcSignatureVerifier verifies a signature from a single XML
+// string and has no container-aware reference resolution, so it cannot check
+// those digests - it reports 'External reference not supported' and returns
+// INVALID. That is not a real verdict on the signature, so the caller reports
+// it as unverified rather than as valid or invalid.
+function TFormMain.UnresolvedReferenceURIs(const aSignatureXML: string): string;
+var
+  vI, vTagEnd, vNameEnd, vU, vQ: Integer;
+  vTag, vName, vURI: string;
+begin
+  Result := '';
+  vI := 1;
+  repeat
+    vI := PosEx('<', aSignatureXML, vI);
+    if vI = 0 then
+      Break;
+    vTagEnd := PosEx('>', aSignatureXML, vI);
+    if vTagEnd = 0 then
+      Break;
+    vTag := Copy(aSignatureXML, vI, vTagEnd - vI + 1);
+    vI := vTagEnd + 1;
+
+    vNameEnd := 2;
+    while (vNameEnd <= Length(vTag)) and
+      (Pos(vTag[vNameEnd], ' ' + #9 + #10 + #13 + '/>') = 0) do
+      Inc(vNameEnd);
+    vName := Copy(vTag, 2, vNameEnd - 2);
+    if (vName <> 'Reference') and (RightStr(vName, 10) <> ':Reference') then
+      Continue;
+
+    vU := Pos('URI="', vTag);
+    if vU = 0 then
+      Continue; // no URI attribute: same-document reference
+    vQ := PosEx('"', vTag, vU + 5);
+    if vQ = 0 then
+      Continue;
+    vURI := Copy(vTag, vU + 5, vQ - vU - 5);
+    if (vURI = '') or (vURI[1] = '#') then
+      Continue; // whole document, or a fragment inside this XML
+
+    if Pos(vURI, Result) = 0 then
+    begin
+      if Result <> '' then
+        Result := Result + ', ';
+      Result := Result + vURI;
+    end;
+  until False;
+end;
+
+procedure TFormMain.ReportVerification(const aCaption: string;
+  aStatus: TsgcVerificationStatus; const aDetails, aUnresolvedURIs: string);
+var
+  vHeader: string;
+begin
+  if aUnresolvedURIs <> '' then
+  begin
+    // Detached references into the container: we genuinely cannot decide.
+    // Say so instead of printing a verdict we have not earned.
+    vHeader := aCaption + ': NOT VERIFIED (detached references)' + sLineBreak +
+      sLineBreak +
+      'This signature covers file(s) stored elsewhere in the ASiC container: ' +
+      aUnresolvedURIs + sLineBreak +
+      'sgcSign verifies a signature from XML alone and has no container-aware' +
+      sLineBreak +
+      'reference resolution, so those reference digests were NOT checked and' +
+      sLineBreak +
+      'the signature could be neither confirmed nor rejected. The raw verifier' +
+      sLineBreak + 'result below is reported for information only.' +
+      sLineBreak + sLineBreak + 'Raw verifier status: ' + StatusName(aStatus);
+    Log(aCaption + ' finished: NOT VERIFIED (detached references; raw status ' +
+      StatusName(aStatus) + ')');
+  end
+  else
+  begin
+    vHeader := aCaption + ': ' + StatusName(aStatus);
+    Log(aCaption + ' finished: ' + StatusName(aStatus));
+  end;
+  memoVerifyResult.Lines.Text := vHeader + sLineBreak + sLineBreak + aDetails;
+end;
+
 function TFormMain.ExtractInnerSignatureXML(const aSignedBytes: TBytes;
   out aSigned: string): Boolean;
 var
@@ -942,7 +1098,10 @@ begin
       try
         try
           vC.LoadFromBytes(aSignedBytes);
-          aSigned := vC.GetSignatureXML;
+          // GetSignatureXML returns the whole META-INF/signatures.xml,
+          // <asic:XAdESSignatures> envelope included. Strip it, otherwise the
+          // verifier hashes the envelope and reports a false INVALID.
+          aSigned := StripASiCSignaturesWrapper(vC.GetSignatureXML);
           Result := aSigned <> '';
           Exit;
         except
@@ -1045,6 +1204,7 @@ var
   vRawText: string;
   vUTF8: UTF8String;
   vBytes: TBytes;
+  vUnresolved: string;
   vI: Integer;
 begin
   vRawText := memoVerifyInput.Lines.Text;
@@ -1081,15 +1241,15 @@ begin
   end;
 
   Log('Verifying signature...');
+  vUnresolved := UnresolvedReferenceURIs(vSigned);
   vVerifier := TsgcSignatureVerifier.Create(nil);
   try
     try
       vStatus := vVerifier.Verify(vSigned);
-      memoVerifyResult.Lines.Text := 'Status: ' + StatusName(vStatus) +
-        sLineBreak + sLineBreak + vVerifier.GetVerificationDetails;
+      ReportVerification('Status', vStatus,
+        vVerifier.GetVerificationDetails, vUnresolved);
       FLastReport := vVerifier.GetValidationReportXML;
       memoEtsiReport.Lines.Text := FLastReport;
-      Log('Verify finished: ' + StatusName(vStatus));
     except
       on E: Exception do
         memoVerifyResult.Lines.Text := 'VERIFY ERROR: ' + E.Message;
@@ -1110,6 +1270,7 @@ var
   vRawText: string;
   vUTF8: UTF8String;
   vBytes: TBytes;
+  vUnresolved: string;
 begin
   vRawText := memoVerifyInput.Lines.Text;
   if (Trim(vRawText) = '') and (FLastSignedKind = lskNone) then
@@ -1142,15 +1303,15 @@ begin
   end;
 
   Log('Verifying signature (LTV)...');
+  vUnresolved := UnresolvedReferenceURIs(vSigned);
   vVerifier := TsgcSignatureVerifier.Create(nil);
   try
     try
       vStatus := vVerifier.VerifyLTV(vSigned);
-      memoVerifyResult.Lines.Text := 'Status (LTV): ' + StatusName(vStatus) +
-        sLineBreak + sLineBreak + vVerifier.GetVerificationDetails;
+      ReportVerification('Status (LTV)', vStatus,
+        vVerifier.GetVerificationDetails, vUnresolved);
       FLastReport := vVerifier.GetValidationReportXML;
       memoEtsiReport.Lines.Text := FLastReport;
-      Log('Verify (LTV) finished: ' + StatusName(vStatus));
     except
       on E: Exception do
         memoVerifyResult.Lines.Text := 'VERIFY ERROR: ' + E.Message;

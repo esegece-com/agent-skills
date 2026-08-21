@@ -11,9 +11,12 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | --- | --- | --- |
 | `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
+| `Resubscribe: Boolean` | `Boolean` | `__property bool Resubscribe;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `Throttle: TsgcWSAPIThrottle_Options` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) | `__property TsgcWSAPIThrottle_Options * Throttle;` |
 | `URL: String (read-only)` | `String` | `__property UnicodeString URL /* read-only */;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -34,6 +37,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnBitfinexError: TsgcWSBitfinexErrorEvent` | [TsgcWSBitfinexErrorEvent](../types/TsgcWSBitfinexErrorEvent.md) | `__property TsgcWSBitfinexErrorEvent OnBitfinexError;` |
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
 
 ## Methods
 
@@ -42,7 +46,7 @@ Delphi
 ```pascal
 procedure Ping;
 procedure Configuration(aFlags: Integer);
-procedure Authenticate(aAPIKey, aAuthPayload, aAuthNonce, aAuthSig: String);
+procedure Authenticate(aAPIKey, aAuthPayload, aAuthNonce, aAuthSig: String; const aAPISecret: String = '');
 procedure UnAuthenticate;
 procedure SubscribeTicker(const aSymbol: String);
 procedure UnSubscribeTicker(const aChanId: Integer);
@@ -62,7 +66,7 @@ C++Builder
 ```cpp
 void __fastcall Ping();
 void __fastcall Configuration(int aFlags);
-void __fastcall Authenticate(UnicodeString aAPIKey, UnicodeString aAuthPayload, UnicodeString aAuthNonce, UnicodeString aAuthSig);
+void __fastcall Authenticate(UnicodeString aAPIKey, UnicodeString aAuthPayload, UnicodeString aAuthNonce, UnicodeString aAuthSig, const UnicodeString aAPISecret = '');
 void __fastcall UnAuthenticate();
 void __fastcall SubscribeTicker(const UnicodeString aSymbol);
 void __fastcall UnSubscribeTicker(const int aChanId);

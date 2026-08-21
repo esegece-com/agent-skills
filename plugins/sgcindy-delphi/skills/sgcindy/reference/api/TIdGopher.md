@@ -8,7 +8,7 @@ Add `IdGopher` to your `uses` clause. Property and event types that link below a
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |

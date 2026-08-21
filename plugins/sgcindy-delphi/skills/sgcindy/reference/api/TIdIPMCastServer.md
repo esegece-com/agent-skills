@@ -15,7 +15,7 @@ Add `IdIPMCastServer` to your `uses` clause. Property and event types that link 
 | `Loopback: Boolean` | `Boolean` | `__property bool Loopback;` |
 | `MulticastGroup: string` | `string` | `__property UnicodeString MulticastGroup;` |
 | `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
 | `TimeToLive: Byte` | `Byte` | `__property unsigned char TimeToLive;` |
 | `WorkTarget: TIdComponent` | [TIdComponent](../types/TIdComponent.md) | `__property TIdComponent * WorkTarget;` |

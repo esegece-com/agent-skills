@@ -47,6 +47,7 @@ procedure SetBinding(const AIP: string; const APort: TIdPort; const AIPVersion :
 procedure GetSockOpt(ALevel: TIdSocketOptionLevel; AOptName: TIdSocketOption; out VOptVal: Integer);
 procedure SetSockOpt(ALevel: TIdSocketOptionLevel; AOptName: TIdSocketOption; AOptVal: Integer);
 procedure SetSendTimeout(const AMilliseconds: Integer);
+procedure SetReceiveTimeout(const AMilliseconds: Integer);
 function Select(ATimeout: Integer = IdTimeoutInfinite): Boolean;
 procedure UpdateBindingLocal;
 procedure UpdateBindingPeer;

@@ -12,6 +12,7 @@ unit: sgcHTTP_OAuth_Client
 | `IOHandler: TwsTLSIOHandler` | `TwsTLSIOHandler` |
 | `SChannel_Options: TsgcSocketSChannel_Options` | `TsgcSocketSChannel_Options` |
 | `VerifyCertificate_Options: TsgcSSL_Verify_Certificate_Options` | `TsgcSSL_Verify_Certificate_Options` |
+| `Preset: TsgcTLSPreset` | `TsgcTLSPreset` |
 | `CertFile: String` | `String` |
 | `KeyFile: String` | `String` |
 | `Password:  (read-only)` |  |

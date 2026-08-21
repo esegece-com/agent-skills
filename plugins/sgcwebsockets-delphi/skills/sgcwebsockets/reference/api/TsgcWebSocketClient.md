@@ -38,12 +38,14 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
 | `Protocol: String (read-only)` | `String` | `__property UnicodeString Protocol /* read-only */;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
+| `MaxMessageSize: Int64` | `Int64` | `__property long long MaxMessageSize;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
 | `FreeConnectionOnDestroy: Boolean` | `Boolean` | `__property bool FreeConnectionOnDestroy;` |
 | `TCPKeepAlive: TsgcTCPKeepAlive` | [TsgcTCPKeepAlive](../types/TsgcTCPKeepAlive.md) | `__property TsgcTCPKeepAlive * TCPKeepAlive;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
 ## Events
 
@@ -57,8 +59,9 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnHandshake: TsgcWSHandshakeEvent` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) | `__property TsgcWSHandshakeEvent OnHandshake;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
-| `OnSSLGetHandler: TsgcWSOnSSLGetHandler` | `TsgcWSOnSSLGetHandler` | `__property TsgcWSOnSSLGetHandler OnSSLGetHandler;` |
-| `OnSSLAfterCreateHandler: TsgcWSOnSSLAfterCreateHandler` | `TsgcWSOnSSLAfterCreateHandler` | `__property TsgcWSOnSSLAfterCreateHandler OnSSLAfterCreateHandler;` |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnSSLGetHandler: TsgcWSOnSSLGetHandler` | [TsgcWSOnSSLGetHandler](../types/TsgcWSOnSSLGetHandler.md) | `__property TsgcWSOnSSLGetHandler OnSSLGetHandler;` |
+| `OnSSLAfterCreateHandler: TsgcWSOnSSLAfterCreateHandler` | [TsgcWSOnSSLAfterCreateHandler](../types/TsgcWSOnSSLAfterCreateHandler.md) | `__property TsgcWSOnSSLAfterCreateHandler OnSSLAfterCreateHandler;` |
 | `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | `__property TsgcOnSSLVerifyPeer * OnSSLVerifyPeer;` |
 | `OnLoadBalancerError: TsgcWSLoadBalancerErrorEvent` | [TsgcWSLoadBalancerErrorEvent](../types/TsgcWSLoadBalancerErrorEvent.md) | `__property TsgcWSLoadBalancerErrorEvent OnLoadBalancerError;` |
 | `OnBeforeHeartBeat: TsgcWSOnBeforeHeartBeatEvent` | [TsgcWSOnBeforeHeartBeatEvent](../types/TsgcWSOnBeforeHeartBeatEvent.md) | `__property TsgcWSOnBeforeHeartBeatEvent OnBeforeHeartBeat;` |
@@ -80,6 +83,7 @@ procedure Stop;
 function Connect(const aTimeout: Integer = 10000): Boolean;
 function Disconnect(const aTimeout: Integer = 10000): Boolean;
 function Connected: Boolean;
+function ConnectTask(const aTimeout: Integer = 10000): IsgcTask;
 procedure WriteData(const aText: String; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 function WriteAndWaitData(const aText: String; const aTimeout: Integer = 10000): string;
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
@@ -102,6 +106,7 @@ void __fastcall Stop();
 bool __fastcall Connect(const int aTimeout = 10000);
 bool __fastcall Disconnect(const int aTimeout = 10000);
 bool __fastcall Connected();
+IsgcTask __fastcall ConnectTask(const int aTimeout = 10000);
 void __fastcall WriteData(const UnicodeString aText, const int aSize = 0, const TwsStreaming * aStreaming = stmNone);
 UnicodeString __fastcall WriteAndWaitData(const UnicodeString aText, const int aTimeout = 10000);
 void __fastcall RegisterProtocol(TsgcWSProtocol * aObject);

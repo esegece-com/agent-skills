@@ -9,7 +9,7 @@ Add `IdQOTDUDP` to your `uses` clause. Property and event types that link below 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Quote: String (read-only)` | `String` | `__property UnicodeString Quote /* read-only */;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
 | `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
 | `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |

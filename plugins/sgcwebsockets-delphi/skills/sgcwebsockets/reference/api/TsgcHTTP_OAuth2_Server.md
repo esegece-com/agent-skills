@@ -1,7 +1,7 @@
 # TsgcHTTP_OAuth2_Server
 
 unit: sgcHTTP
-Edition: Enterprise
+Edition: Standard
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -11,6 +11,7 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | --- | --- | --- |
 | `OAuth2Options: TsgcHTTPOAuth2Server_Options` | [TsgcHTTPOAuth2Server_Options](../types/TsgcHTTPOAuth2Server_Options.md) | `__property TsgcHTTPOAuth2Server_Options * OAuth2Options;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| `Users: TsgcHTTPServer_Users` | [TsgcHTTPServer_Users](../types/TsgcHTTPServer_Users.md) | `__property TsgcHTTPServer_Users * Users;` |
 | `Apps: TsgcHTTPOAuthApps` | [TsgcHTTPOAuthApps](../types/TsgcHTTPOAuthApps.md) | `__property TsgcHTTPOAuthApps * Apps;` |
 | `Providers: TsgcHTTPOAuthProviders` | [TsgcHTTPOAuthProviders](../types/TsgcHTTPOAuthProviders.md) | `__property TsgcHTTPOAuthProviders * Providers;` |
 

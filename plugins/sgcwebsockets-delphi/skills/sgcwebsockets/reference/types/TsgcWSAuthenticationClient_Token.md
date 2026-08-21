@@ -7,8 +7,8 @@ unit: sgcWebSocket_Client_Base
 
 | Delphi | Type |
 | --- | --- |
-| `JWT: TsgcHTTPComponentClient_JWT` | `TsgcHTTPComponentClient_JWT` |
-| `OAuth: TsgcHTTPComponentClient_OAuth` | `TsgcHTTPComponentClient_OAuth` |
+| `JWT:  (read-only)` |  |
+| `OAuth:  (read-only)` |  |
 | `Enabled: Boolean` | `Boolean` |
 | `AuthName: String` | `String` |
 | `AuthToken: String` | `String` |

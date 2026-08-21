@@ -9,6 +9,7 @@ Add `sgcSign_Verifier` to your `uses` clause. Property and event types that link
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `CheckCertificateValidity: Boolean` | `Boolean` | `__property bool CheckCertificateValidity;` |
+| `StrictCanonicalization: Boolean` | `Boolean` | `__property bool StrictCanonicalization;` |
 | `CheckCertificateRevocation: Boolean` | `Boolean` | `__property bool CheckCertificateRevocation;` |
 | `UseEmbeddedRevocationInfo: Boolean` | `Boolean` | `__property bool UseEmbeddedRevocationInfo;` |
 | `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property IsgcOCSPClient OCSPClient;` |

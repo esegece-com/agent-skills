@@ -13,6 +13,7 @@ unit: sgcWebSocket_API_OKX
 | `IsDemo: Boolean` | `Boolean` |
 | `IsPrivate: Boolean` | `Boolean` |
 | `Passphrase: string` | `string` |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

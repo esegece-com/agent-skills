@@ -11,6 +11,7 @@ unit: sgcWebSocket_API_Bitget
 | `ApiSecret: String` | `String` |
 | `Passphrase: String` | `String` |
 | `HTTPLogOptions: TsgcWSBitgetLog_Options` | [TsgcWSBitgetLog_Options](./TsgcWSBitgetLog_Options.md) |
+| `Resubscribe: Boolean` | `Boolean` |
 
 ## Methods
 

@@ -3,14 +3,32 @@
 All public registered components of sgcWebSockets.
 Add the listed `unit` to your `uses` clause to use a component.
 
+## sgcAI_Reg
+
+| Component | unit | edition |
+| --- | --- | --- |
+| [TsgcAIChat](api/TsgcAIChat.md) | sgcAI | Standard |
+| [TsgcAIOpenAIChatBot](api/TsgcAIOpenAIChatBot.md) | sgcAI | Standard |
+| [TsgcAIOpenAITranslator](api/TsgcAIOpenAITranslator.md) | sgcAI | Standard |
+| [TsgcAIOpenAIAssistant](api/TsgcAIOpenAIAssistant.md) | sgcAI | Standard |
+| [TsgcAudioRecorderMCI](api/TsgcAudioRecorderMCI.md) | sgcAI | Standard |
+| [TsgcAudioPlayerMCI](api/TsgcAudioPlayerMCI.md) | sgcAI | Standard |
+| [TsgcAudioRecorderWave](api/TsgcAudioRecorderWave.md) | sgcAI | Standard |
+| [TsgcTextToSpeechSystem](api/TsgcTextToSpeechSystem.md) | sgcAI | Standard |
+| [TsgcTextToSpeechGoogle](api/TsgcTextToSpeechGoogle.md) | sgcAI | Standard |
+| [TsgcTextToSpeechAmazon](api/TsgcTextToSpeechAmazon.md) | sgcAI | Standard |
+| [TsgcAIOpenAIEmbeddings](api/TsgcAIOpenAIEmbeddings.md) | sgcAI | Standard |
+| [TsgcAIDatabaseVectorFile](api/TsgcAIDatabaseVectorFile.md) | sgcAI | Standard |
+| [TsgcAIDatabaseVectorPinecone](api/TsgcAIDatabaseVectorPinecone.md) | sgcAI | Standard |
+| [TsgcWSAPIServer_MCP](api/TsgcWSAPIServer_MCP.md) | sgcAI | Standard |
+| [TsgcWSAPIClient_MCP](api/TsgcWSAPIClient_MCP.md) | sgcAI | Standard |
+
 ## sgcAPIs_Reg
 
 | Component | unit | edition |
 | --- | --- | --- |
 | [TsgcWSAPI_Discord](api/TsgcWSAPI_Discord.md) | sgcWebSocket_APIs | Standard |
 | [TsgcLib_RCON](api/TsgcLib_RCON.md) | sgcLibs | Standard |
-| [TsgcTDLib_Telegram](api/TsgcTDLib_Telegram.md) | sgcLibs | Standard |
-| [TsgcWhatsApp_Client](api/TsgcWhatsApp_Client.md) | sgcLibs | Professional |
 | [TsgcWSAPIServer_WebPush](api/TsgcWSAPIServer_WebPush.md) | sgcWebSocket_Server_APIs | Enterprise |
 | [TsgcWebPush_Client](api/TsgcWebPush_Client.md) | sgcHTTP | Enterprise |
 | [TsgcHTTPAWS_SQS_Client](api/TsgcHTTPAWS_SQS_Client.md) | sgcHTTP | Standard |
@@ -23,11 +41,11 @@ Add the listed `unit` to your `uses` clause to use a component.
 | Component | unit | edition |
 | --- | --- | --- |
 | [TsgcHTTP_OAuth2_Client](api/TsgcHTTP_OAuth2_Client.md) | sgcHTTP | Standard |
-| [TsgcHTTP_OAuth2_Server](api/TsgcHTTP_OAuth2_Server.md) | sgcHTTP | Enterprise |
-| [TsgcHTTP_OAuth2_Server_Provider](api/TsgcHTTP_OAuth2_Server_Provider.md) | sgcHTTP | Enterprise |
+| [TsgcHTTP_OAuth2_Server](api/TsgcHTTP_OAuth2_Server.md) | sgcHTTP | Standard |
+| [TsgcHTTP_OAuth2_Server_Provider](api/TsgcHTTP_OAuth2_Server_Provider.md) | sgcHTTP | Standard |
 | [TsgcHTTP_JWT_Client](api/TsgcHTTP_JWT_Client.md) | sgcHTTP | Standard |
-| [TsgcHTTP_JWT_Server](api/TsgcHTTP_JWT_Server.md) | sgcHTTP | Enterprise |
-| [TsgcWSAPIServer_WebAuthn](api/TsgcWSAPIServer_WebAuthn.md) | sgcWebSocket_Server_APIs | Enterprise |
+| [TsgcHTTP_JWT_Server](api/TsgcHTTP_JWT_Server.md) | sgcHTTP | Standard |
+| [TsgcWSAPIServer_WebAuthn](api/TsgcWSAPIServer_WebAuthn.md) | sgcWebSocket_Server_APIs | Standard |
 
 ## sgcControls_Reg
 
@@ -35,7 +53,13 @@ Add the listed `unit` to your `uses` clause to use a component.
 | --- | --- | --- |
 | [TsgcWebView2](api/TsgcWebView2.md) | sgcWebView2 | Standard |
 
-## sgcCrypto_Reg
+## sgcCore_Reg
+
+| Component | unit | edition |
+| --- | --- | --- |
+| [TsgcHTTPServer](api/TsgcHTTPServer.md) | sgcHTTP_Server | Standard |
+
+## sgcExchanges_Reg
 
 | Component | unit | edition |
 | --- | --- | --- |
@@ -48,6 +72,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcWSAPI_CexPlus](api/TsgcWSAPI_CexPlus.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_Bitmex](api/TsgcWSAPI_Bitmex.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_Kraken](api/TsgcWSAPI_Kraken.md) | sgcWebSocket_APIs | Standard |
+| [TsgcWSAPI_Kraken_V2](api/TsgcWSAPI_Kraken_V2.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_Kraken_Futures](api/TsgcWSAPI_Kraken_Futures.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_Coinbase](api/TsgcWSAPI_Coinbase.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_ThreeCommas](api/TsgcWSAPI_ThreeCommas.md) | sgcWebSocket_APIs | Standard |
@@ -131,16 +156,64 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcHTMLComponent_Diagram](api/TsgcHTMLComponent_Diagram.md) | sgcHTML_Component_Diagram | All-Access |
 | [TsgcHTMLComponent_AutoComplete](api/TsgcHTMLComponent_AutoComplete.md) | sgcHTML_Component_AutoComplete | All-Access |
 | [TsgcHTMLComponent_Snackbar](api/TsgcHTMLComponent_Snackbar.md) | sgcHTML_Component_Snackbar | All-Access |
+| [TsgcHTMLComponent_Site](api/TsgcHTMLComponent_Site.md) | sgcHTML_Component_Site | All-Access |
+| [TsgcHTMLComponent_MultiSelect](api/TsgcHTMLComponent_MultiSelect.md) | sgcHTML_Component_MultiSelect | All-Access |
+| [TsgcHTMLComponent_Transfer](api/TsgcHTMLComponent_Transfer.md) | sgcHTML_Component_Transfer | All-Access |
+| [TsgcHTMLComponent_TimePicker](api/TsgcHTMLComponent_TimePicker.md) | sgcHTML_Component_TimePicker | All-Access |
+| [TsgcHTMLComponent_DateTimePicker](api/TsgcHTMLComponent_DateTimePicker.md) | sgcHTML_Component_TimePicker | All-Access |
+| [TsgcHTMLComponent_DateRangePicker](api/TsgcHTMLComponent_DateRangePicker.md) | sgcHTML_Component_TimePicker | All-Access |
+| [TsgcHTMLComponent_Slider](api/TsgcHTMLComponent_Slider.md) | sgcHTML_Component_Slider | All-Access |
+| [TsgcHTMLComponent_RangeSlider](api/TsgcHTMLComponent_RangeSlider.md) | sgcHTML_Component_Slider | All-Access |
+| [TsgcHTMLComponent_ColorPicker](api/TsgcHTMLComponent_ColorPicker.md) | sgcHTML_Component_ColorPicker | All-Access |
+| [TsgcHTMLComponent_ProgressBar](api/TsgcHTMLComponent_ProgressBar.md) | sgcHTML_Component_ProgressBar | All-Access |
+| [TsgcHTMLComponent_ContextMenu](api/TsgcHTMLComponent_ContextMenu.md) | sgcHTML_Component_ContextMenu | All-Access |
+| [TsgcHTMLComponent_Badge](api/TsgcHTMLComponent_Badge.md) | sgcHTML_Component_Badge | All-Access |
+| [TsgcHTMLComponent_Chip](api/TsgcHTMLComponent_Chip.md) | sgcHTML_Component_Badge | All-Access |
+| [TsgcHTMLComponent_Splitter](api/TsgcHTMLComponent_Splitter.md) | sgcHTML_Component_Splitter | All-Access |
+| [TsgcHTMLComponent_QRCode](api/TsgcHTMLComponent_QRCode.md) | sgcHTML_Component_QRCode | All-Access |
+| [TsgcHTMLComponent_Barcode](api/TsgcHTMLComponent_Barcode.md) | sgcHTML_Component_Barcode | All-Access |
+| [TsgcHTMLComponent_SignaturePad](api/TsgcHTMLComponent_SignaturePad.md) | sgcHTML_Component_SignaturePad | All-Access |
+| [TsgcHTMLComponent_PivotTable](api/TsgcHTMLComponent_PivotTable.md) | sgcHTML_Component_PivotTable | All-Access |
+| [TsgcHTMLComponent_TreeGrid](api/TsgcHTMLComponent_TreeGrid.md) | sgcHTML_Component_TreeGrid | All-Access |
+| [TsgcHTMLComponent_Presence](api/TsgcHTMLComponent_Presence.md) | sgcHTML_Component_Presence | All-Access |
+| [TsgcHTMLComponent_ActivityFeed](api/TsgcHTMLComponent_ActivityFeed.md) | sgcHTML_Component_ActivityFeed | All-Access |
+| [TsgcHTMLComponent_AuditTrail](api/TsgcHTMLComponent_AuditTrail.md) | sgcHTML_Component_ActivityFeed | All-Access |
+| [TsgcHTMLComponent_JobProgress](api/TsgcHTMLComponent_JobProgress.md) | sgcHTML_Component_JobProgress | All-Access |
+| [TsgcHTMLComponent_LogViewer](api/TsgcHTMLComponent_LogViewer.md) | sgcHTML_Component_LogViewer | All-Access |
+| [TsgcHTMLComponent_PDFViewer](api/TsgcHTMLComponent_PDFViewer.md) | sgcHTML_Component_PDFViewer | All-Access |
+| [TsgcHTMLComponent_Sparkline](api/TsgcHTMLComponent_Sparkline.md) | sgcHTML_Component_Sparkline | All-Access |
+| [TsgcHTMLComponent_Heatmap](api/TsgcHTMLComponent_Heatmap.md) | sgcHTML_Component_Heatmap | All-Access |
+| [TsgcHTMLComponent_TreeMap](api/TsgcHTMLComponent_TreeMap.md) | sgcHTML_Component_TreeMap | All-Access |
+| [TsgcHTMLComponent_CandlestickChart](api/TsgcHTMLComponent_CandlestickChart.md) | sgcHTML_Component_CandlestickChart | All-Access |
+| [TsgcHTMLComponent_UserManagement](api/TsgcHTMLComponent_UserManagement.md) | sgcHTML_Component_UserManagement | All-Access |
+| [TsgcHTMLComponent_ImpersonateBanner](api/TsgcHTMLComponent_ImpersonateBanner.md) | sgcHTML_Component_UserManagement | All-Access |
+| [TsgcHTMLComponent_RolesPermissions](api/TsgcHTMLComponent_RolesPermissions.md) | sgcHTML_Component_RolesPermissions | All-Access |
 | [TsgcHTMX_Engine_Server](api/TsgcHTMX_Engine_Server.md) | sgcHTMX_Engine_Server | All-Access |
 | [TsgcHTMX_Fragment](api/TsgcHTMX_Fragment.md) | sgcHTMX_Fragment | All-Access |
 | [TsgcHTMX_Router](api/TsgcHTMX_Router.md) | sgcHTMX_Router | All-Access |
+
+## sgcHTMLDesign_Reg
+
+| Component | unit | edition |
+| --- | --- | --- |
+| [TsgcHTMLDesignSurface](api/TsgcHTMLDesignSurface.md) | sgcHTMLDesign_Surface | All-Access |
+| [TsgcHTMLDesignServer](api/TsgcHTMLDesignServer.md) | sgcHTMLDesign_Server_Indy | All-Access |
 
 ## sgcHTTP_Reg
 
 | Component | unit | edition |
 | --- | --- | --- |
-| [TsgcHTTP2Client](api/TsgcHTTP2Client.md) | sgcHTTP | Enterprise |
-| [TsgcGRPCClient](api/TsgcGRPCClient.md) | sgcHTTP | Enterprise |
+| [TsgcHTTP2Client](api/TsgcHTTP2Client.md) | sgcHTTP | Standard |
+| [TsgcGRPCClient](api/TsgcGRPCClient.md) | sgcHTTP | Standard |
+
+## sgcHTTP_REST_Reg
+
+| Component | unit | edition |
+| --- | --- | --- |
+| [TsgcHTTPRESTServer](api/TsgcHTTPRESTServer.md) | sgcHTTP_REST_Server | Standard |
+| [TsgcHTTPServer_Users](api/TsgcHTTPServer_Users.md) | sgcHTTP_REST_Server_Users | Standard |
+| [TsgcHTTPServer_Tenancy](api/TsgcHTTPServer_Tenancy.md) | sgcHTTP_REST_Server_Tenancy | Standard |
+| [TsgcHTTPServerStats](api/TsgcHTTPServerStats.md) | sgcHTTP_REST_Server_Stats | Standard |
 
 ## sgcIoT_Reg
 
@@ -149,17 +222,15 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcIoTAmazon_MQTT_Client](api/TsgcIoTAmazon_MQTT_Client.md) | sgcIoT | Standard |
 | [TsgcIoTAzure_MQTT_Client](api/TsgcIoTAzure_MQTT_Client.md) | sgcIoT | Standard |
 
-## sgcMessaging_Reg
+## sgcMQ_Reg
 
 | Component | unit | edition |
 | --- | --- | --- |
 | [TsgcWSPClient_MQTT](api/TsgcWSPClient_MQTT.md) | sgcWebSocket_Protocols | Standard |
-| [TsgcWSPClient_WAMP2](api/TsgcWSPClient_WAMP2.md) | sgcWebSocket_Protocols | Standard |
 | [TsgcWSPClient_STOMP](api/TsgcWSPClient_STOMP.md) | sgcWebSocket_Protocols | Standard |
 | [TsgcWSPClient_STOMP_RabbitMQ](api/TsgcWSPClient_STOMP_RabbitMQ.md) | sgcWebSocket_Protocols | Standard |
 | [TsgcWSPClient_STOMP_ActiveMQ](api/TsgcWSPClient_STOMP_ActiveMQ.md) | sgcWebSocket_Protocols | Standard |
-| [TsgcWSPServer_WAMP](api/TsgcWSPServer_WAMP.md) | sgcWebSocket_Protocols | Professional |
-| [TsgcWSPClient_WAMP](api/TsgcWSPClient_WAMP.md) | sgcWebSocket_Protocols | Professional |
+| [TsgcWSPClient_WAMP2](api/TsgcWSPClient_WAMP2.md) | sgcWebSocket_Protocols | Standard |
 | [TsgcWSPClient_AMQP](api/TsgcWSPClient_AMQP.md) | sgcWebSocket_Protocols | Standard |
 | [TsgcWSPClient_AMQP1](api/TsgcWSPClient_AMQP1.md) | sgcWebSocket_Protocols | Standard |
 | [TsgcWSPClient_Kafka](api/TsgcWSPClient_Kafka.md) | sgcWebSocket_Protocols | Standard |
@@ -176,7 +247,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 
 | Component | unit | edition |
 | --- | --- | --- |
-| [TsgcWSAPIServer_OpenAPI](api/TsgcWSAPIServer_OpenAPI.md) | sgcWebSocket_Server_API_OpenAPI | Enterprise |
+| [TsgcWSAPIServer_OpenAPI](api/TsgcWSAPIServer_OpenAPI.md) | sgcWebSocket_Server_API_OpenAPI | Standard |
 
 ## sgcP2P_Reg
 
@@ -189,28 +260,23 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcICEClient](api/TsgcICEClient.md) | sgcP2P | Enterprise |
 | [TsgcRTCPeerConnection](api/TsgcRTCPeerConnection.md) | sgcP2P | Enterprise |
 | [TsgcWSPServer_WebRTC](api/TsgcWSPServer_WebRTC.md) | sgcWebSocket_Protocols | Professional |
-| [TsgcWSPServer_AppRTC](api/TsgcWSPServer_AppRTC.md) | sgcWebSocket_Protocols | Professional |
 | [TsgcWSPServer_RTCPeerConnection](api/TsgcWSPServer_RTCPeerConnection.md) | sgcWebSocket_Protocols | Enterprise |
 
-## sgcReg_AI
+## sgcQUIC_Reg
 
 | Component | unit | edition |
 | --- | --- | --- |
-| [TsgcAIChat](api/TsgcAIChat.md) | sgcAI | Enterprise |
-| [TsgcAIOpenAIChatBot](api/TsgcAIOpenAIChatBot.md) | sgcAI | Enterprise |
-| [TsgcAIOpenAITranslator](api/TsgcAIOpenAITranslator.md) | sgcAI | Enterprise |
-| [TsgcAIOpenAIAssistant](api/TsgcAIOpenAIAssistant.md) | sgcAI | Enterprise |
-| [TsgcAudioRecorderMCI](api/TsgcAudioRecorderMCI.md) | sgcAI | Enterprise |
-| [TsgcAudioPlayerMCI](api/TsgcAudioPlayerMCI.md) | sgcAI | Enterprise |
-| [TsgcAudioRecorderWave](api/TsgcAudioRecorderWave.md) | sgcAI | Enterprise |
-| [TsgcTextToSpeechSystem](api/TsgcTextToSpeechSystem.md) | sgcAI | Enterprise |
-| [TsgcTextToSpeechGoogle](api/TsgcTextToSpeechGoogle.md) | sgcAI | Enterprise |
-| [TsgcTextToSpeechAmazon](api/TsgcTextToSpeechAmazon.md) | sgcAI | Enterprise |
-| [TsgcAIOpenAIEmbeddings](api/TsgcAIOpenAIEmbeddings.md) | sgcAI | Enterprise |
-| [TsgcAIDatabaseVectorFile](api/TsgcAIDatabaseVectorFile.md) | sgcAI | Enterprise |
-| [TsgcAIDatabaseVectorPinecone](api/TsgcAIDatabaseVectorPinecone.md) | sgcAI | Enterprise |
-| [TsgcWSAPIServer_MCP](api/TsgcWSAPIServer_MCP.md) | sgcAI | Enterprise |
-| [TsgcWSAPIClient_MCP](api/TsgcWSAPIClient_MCP.md) | sgcAI | Enterprise |
+| [TsgcQUICClient](api/TsgcQUICClient.md) | sgcQUIC | All-Access |
+| [TsgcQUICServer](api/TsgcQUICServer.md) | sgcQUIC | All-Access |
+| [TsgcHTTP3Client](api/TsgcHTTP3Client.md) | sgcQUIC | All-Access |
+| [TsgcHTTP3Server](api/TsgcHTTP3Server.md) | sgcQUIC | All-Access |
+
+## sgcSocial_Reg
+
+| Component | unit | edition |
+| --- | --- | --- |
+| [TsgcTDLib_Telegram](api/TsgcTDLib_Telegram.md) | sgcLibs | Standard |
+| [TsgcWhatsApp_Client](api/TsgcWhatsApp_Client.md) | sgcLibs | Standard |
 
 ## sgcWebSocket_APIs_Reg
 
@@ -220,8 +286,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcWSAPI_SignalR](api/TsgcWSAPI_SignalR.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_SignalRCore](api/TsgcWSAPI_SignalRCore.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_SocketIO](api/TsgcWSAPI_SocketIO.md) | sgcWebSocket_APIs | Standard |
-| [TsgcWSAPI_OpenAI](api/TsgcWSAPI_OpenAI.md) | sgcWebSocket_APIs | Enterprise |
-| [TsgcWSAPIServer_RTCMultiConnection](api/TsgcWSAPIServer_RTCMultiConnection.md) | sgcWebSocket_Server_APIs | Professional |
+| [TsgcWSAPI_OpenAI](api/TsgcWSAPI_OpenAI.md) | sgcWebSocket_APIs | Standard |
 
 ## sgcWebSocket_Protocols_Reg
 
@@ -237,6 +302,8 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcWSPClient_Files](api/TsgcWSPClient_Files.md) | sgcWebSocket_Protocols | Professional |
 | [TsgcWSPServer_Presence](api/TsgcWSPServer_Presence.md) | sgcWebSocket_Protocols | Professional |
 | [TsgcWSPClient_Presence](api/TsgcWSPClient_Presence.md) | sgcWebSocket_Protocols | Professional |
+| [TsgcWSPServer_WAMP](api/TsgcWSPServer_WAMP.md) | sgcWebSocket_Protocols | Professional |
+| [TsgcWSPClient_WAMP](api/TsgcWSPClient_WAMP.md) | sgcWebSocket_Protocols | Professional |
 | [TsgcWSPClient_Lightstreamer](api/TsgcWSPClient_Lightstreamer.md) | sgcWebSocket_Protocols | Standard |
 | [TsgcWSPServer_E2EE](api/TsgcWSPServer_E2EE.md) | sgcWebSocket_Protocols | Enterprise |
 | [TsgcWSPClient_E2EE](api/TsgcWSPClient_E2EE.md) | sgcWebSocket_Protocols | Enterprise |
@@ -255,5 +322,6 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcWSRateLimiter](api/TsgcWSRateLimiter.md) | sgcWebSocket_Server_RateLimiter | Professional |
 | [TsgcWSCircuitBreaker](api/TsgcWSCircuitBreaker.md) | sgcWebSocket_CircuitBreaker | Professional |
 | [TsgcWSAPIKeyManager](api/TsgcWSAPIKeyManager.md) | sgcWebSocket_Server_APIKeyManager | Professional |
+| [TsgcWSCluster](api/TsgcWSCluster.md) | sgcWebSocket_Cluster | Enterprise |
 | [TsgcWebSocketServer_HTTPAPI](api/TsgcWebSocketServer_HTTPAPI.md) | sgcWebSocket | Enterprise |
 

@@ -1,7 +1,7 @@
 # TsgcWSUnknownAuthenticationEvent
 
 kind: event handler type
-unit: sgcWebSocket_Server
+unit: sgcServer_Indy_Base
 
 A handler assigned to this event must match this signature:
 

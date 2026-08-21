@@ -14,8 +14,8 @@ Add `IdIcmpClient` to your `uses` clause. Property and event types that link bel
 | `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
 | `PacketSize: Integer` | `Integer` | `__property int PacketSize;` |
 | `ReceiveTimeout: integer` | `integer` | `__property int ReceiveTimeout;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
-| `Protocol: TIdSocketProtocol` | `TIdSocketProtocol` | `__property TIdSocketProtocol * Protocol;` |
+| `Port` |  | `__property Port;` |
+| `Protocol` |  | `__property Protocol;` |
 | `ProtocolIPv6: TIdSocketProtocol` | `TIdSocketProtocol` | `__property TIdSocketProtocol * ProtocolIPv6;` |
 | `Binding: TIdSocketHandle (read-only)` | [TIdSocketHandle](../types/TIdSocketHandle.md) | `__property TIdSocketHandle * Binding /* read-only */;` |
 | `WorkTarget: TIdComponent` | [TIdComponent](../types/TIdComponent.md) | `__property TIdComponent * WorkTarget;` |

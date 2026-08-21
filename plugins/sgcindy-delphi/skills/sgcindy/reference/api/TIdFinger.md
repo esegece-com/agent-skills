@@ -9,7 +9,7 @@ Add `IdFinger` to your `uses` clause. Property and event types that link below a
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `and` |  | `__property and;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `Query: String` | `String` | `__property UnicodeString Query;` |
 | `CompleteQuery: String` | `String` | `__property UnicodeString CompleteQuery;` |

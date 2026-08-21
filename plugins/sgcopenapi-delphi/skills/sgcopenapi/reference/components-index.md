@@ -33,9 +33,3 @@ Add the listed `unit` to your `uses` clause to use a component.
 | --- | --- |
 | [TsgcOpenAPI_Parser_Client_Pascal](api/TsgcOpenAPI_Parser_Client_Pascal.md) | sgcOpenAPI_Parser_Client_Pascal |
 
-## sgcOpenAPI_Reg
-
-| Component | unit |
-| --- | --- |
-| [TsgcHTTPServer_OpenAPI](api/TsgcHTTPServer_OpenAPI.md) | sgcHTTPServer_OpenAPI |
-

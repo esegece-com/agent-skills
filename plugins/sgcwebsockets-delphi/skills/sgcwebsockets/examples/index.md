@@ -2,7 +2,7 @@
 
 Every shipped sgcWebSockets demo, grouped by category. Each entry lists the components it uses (linked to their API page) and the demo `dir` (under `delphi\Demos`).
 
-Total demos: 120
+Total demos: 124
 
 ## WebSocket Quick Start
 
@@ -712,7 +712,7 @@ Demo: `20.HTTP_Protocol/13.HTTP2_LargeFile_Transfer`
 
 Performance benchmarking tool comparing HTTP/2 (TCP+TLS) and HTTP/3 (QUIC) with configurable iterations, high-resolution timing, and detailed statistical output.
 
-Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), TsgcHTTP3Client
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcHTTP3Client](../reference/api/TsgcHTTP3Client.md)
 
 Demo: `20.HTTP_Protocol/14.Benchmark_HTTP2_vs_HTTP3`
 
@@ -806,6 +806,24 @@ Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Clie
 
 Demo: `21.GRPC/17.Vertex_AI`
 
+## QUIC Protocol
+
+### HTTP/3 Client
+
+High-level HTTP/3 client supporting GET, POST, PUT, and DELETE requests over the QUIC transport with Alt-Svc discovery
+
+Components: [TsgcHTTP3Client](../reference/api/TsgcHTTP3Client.md)
+
+Demo: `22.QUIC_Protocol/03.HTTP3_Client`
+
+### HTTP/3 Server
+
+HTTP/3 web server built on QUIC that handles GET and POST requests with HTML and JSON responses
+
+Components: [TsgcHTTP3Server](../reference/api/TsgcHTTP3Server.md)
+
+Demo: `22.QUIC_Protocol/04.HTTP3_Server`
+
 ## Mobile
 
 ### Mobile WebSocket Client
@@ -830,7 +848,7 @@ Demo: `25.Mobile/02.Android_Service`
 
 WebSocket-based signaling server implementing the AppRTC protocol for browser-to-browser video chat
 
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWSPServer_AppRTC](../reference/api/TsgcWSPServer_AppRTC.md)
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcWSPServer_AppRTC
 
 Demo: `30.WebRTC_Protocol/01.AppRTC`
 
@@ -846,7 +864,7 @@ Demo: `30.WebRTC_Protocol/03.WebRTC`
 
 Multi-party WebRTC server supporting video conferencing, screen sharing, video broadcasting, and audio conferencing via Socket.IO signaling
 
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWSAPIServer_RTCMultiConnection](../reference/api/TsgcWSAPIServer_RTCMultiConnection.md)
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcWSAPIServer_RTCMultiConnection
 
 Demo: `30.WebRTC_Protocol/04.RTCMultiConnection`
 
@@ -915,6 +933,22 @@ Full peer-to-peer video and audio calling with Opus audio, VP8 video, local/remo
 Components: [TsgcRTCPeerConnection](../reference/api/TsgcRTCPeerConnection.md), TsgcRTC_AudioSession, TsgcRTC_VideoSession, TsgcAudioCapture_Win, TsgcAudioRenderer_Win, TsgcVideoCapture_Win, TsgcVideoRenderer_Win
 
 Demo: `35.P2P/08.VideoCall`
+
+### WebRTC Conference Server
+
+Signaling server with rooms, members, chat relay and SDP/ICE relay, plus an embedded STUN/TURN server for the multi-party WebRTC conference demo
+
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcTURNServer](../reference/api/TsgcTURNServer.md), TsgcJSON
+
+Demo: `35.P2P/09.WebRTC_Conference/Server`
+
+### WebRTC Conference Client
+
+Multi-party WebRTC conference with no browser: rooms, group chat over data channels, file transfer, audio, camera video and screen sharing
+
+Components: [TsgcRTCPeerConnection](../reference/api/TsgcRTCPeerConnection.md), TsgcRTCDataChannel, TsgcRTCTrack, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcScreenCapture_Win, TsgcWindowCapture_Win
+
+Demo: `35.P2P/09.WebRTC_Conference/Client`
 
 ## DataSnap
 

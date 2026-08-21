@@ -14,6 +14,7 @@ Add `sgcSign_KeyProvider_WinCertStore` to your `uses` clause. Property and event
 | `StoreName: string` | `string` | `__property UnicodeString StoreName;` |
 | `StoreLocation: TsgcCertStoreLocation` | [TsgcCertStoreLocation](../types/TsgcCertStoreLocation.md) | `__property TsgcCertStoreLocation * StoreLocation;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
+| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods
@@ -24,6 +25,9 @@ Delphi
 procedure SelectCertificateBySubject(const aSubjectFilter: string);
 procedure SelectCertificateByThumbprint(const aThumbprint: string);
 function EnumerateCertificates: TStringList;
+function EnumerateCertificateList(aFilters: TsgcCertificateFilters = []) : TsgcX509CertificateList;
+function GetIssuerCertificate: TBytes;
+function GetCertificateChain: TsgcCertificateChain;
 ```
 
 C++Builder
@@ -32,5 +36,8 @@ C++Builder
 void __fastcall SelectCertificateBySubject(const UnicodeString aSubjectFilter);
 void __fastcall SelectCertificateByThumbprint(const UnicodeString aThumbprint);
 TStringList * __fastcall EnumerateCertificates();
+TsgcX509CertificateList * __fastcall EnumerateCertificateList(TsgcCertificateFilters * aFilters = []);
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+TsgcCertificateChain * __fastcall GetCertificateChain();
 ```
 

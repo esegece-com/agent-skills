@@ -82,7 +82,7 @@ type
     procedure Log(const aMsg: string);
     procedure UpdateProviderControls;
     procedure UpdateLevelControls;
-    function CreateKeyProvider: IsgcKeyProvider;
+    function CreateKeyProvider(out aOwned: TComponent): IsgcKeyProvider;
     function MapHash: TsgcAuthenticodeHashAlgorithm;
     function MapLevel: TsgcAuthenticodeLevel;
     function BytesToHex(const aBytes: TBytes): string;
@@ -546,36 +546,53 @@ begin
     Result := alBES;
 end;
 
-function TFormMain.CreateKeyProvider: IsgcKeyProvider;
+// Key providers are components, not reference counted objects, so the caller
+// owns the instance returned here: it is passed back in aOwned and must be
+// freed once signing is done. The form is set as owner too, so the provider is
+// still destroyed with the form if the caller does not free it.
+function TFormMain.CreateKeyProvider(out aOwned: TComponent): IsgcKeyProvider;
 var
   oWin: TsgcWindowsCertStoreProvider;
   oPFX: TsgcPFXKeyProvider;
 begin
   Result := nil;
+  aOwned := nil;
   if cbProvider.ItemIndex = 1 then
   begin
     if Trim(edPFXFile.Text) = '' then
       raise Exception.Create('Please select a PFX file');
-    oPFX := TsgcPFXKeyProvider.Create(nil);
-    oPFX.FileName := edPFXFile.Text;
-    oPFX.Password := edPFXPassword.Text;
-    oPFX.LoadFromFile;
-    Log('PFX certificate loaded: ' + oPFX.Certificate.Subject);
-    Result := oPFX as IsgcKeyProvider;
+    oPFX := TsgcPFXKeyProvider.Create(Self);
+    try
+      oPFX.FileName := edPFXFile.Text;
+      oPFX.Password := edPFXPassword.Text;
+      oPFX.LoadFromFile;
+      Log('PFX certificate loaded: ' + oPFX.Certificate.Subject);
+      aOwned := oPFX;
+      Result := oPFX;
+    except
+      oPFX.Free;
+      raise;
+    end;
   end
   else
   begin
     if Trim(edCertFilter.Text) = '' then
       raise Exception.Create('Please enter a certificate filter (CN/subject) ' +
         'or use "Show Code-Signing Certificates"');
-    oWin := TsgcWindowsCertStoreProvider.Create(nil);
-    if Pos(THUMB_PREFIX, UpperCase(Trim(edCertFilter.Text))) = 1 then
-      oWin.SelectCertificateByThumbprint(Copy(Trim(edCertFilter.Text),
-        Length(THUMB_PREFIX) + 1, MaxInt))
-    else
-      oWin.SelectCertificateBySubject(edCertFilter.Text);
-    Log('Windows Store certificate loaded: ' + oWin.Certificate.Subject);
-    Result := oWin as IsgcKeyProvider;
+    oWin := TsgcWindowsCertStoreProvider.Create(Self);
+    try
+      if Pos(THUMB_PREFIX, UpperCase(Trim(edCertFilter.Text))) = 1 then
+        oWin.SelectCertificateByThumbprint(Copy(Trim(edCertFilter.Text),
+          Length(THUMB_PREFIX) + 1, MaxInt))
+      else
+        oWin.SelectCertificateBySubject(edCertFilter.Text);
+      Log('Windows Store certificate loaded: ' + oWin.Certificate.Subject);
+      aOwned := oWin;
+      Result := oWin;
+    except
+      oWin.Free;
+      raise;
+    end;
   end;
 end;
 
@@ -599,6 +616,7 @@ procedure TFormMain.btnSignClick(Sender: TObject);
 var
   oSigner: TsgcAuthenticodeSigner;
   oTSA: TsgcTSAClient;
+  oKeyOwner: TComponent;
   vKey: IsgcKeyProvider;
   vIn, vOut: string;
 begin
@@ -622,9 +640,10 @@ begin
 
   oSigner := nil;
   oTSA := nil;
+  oKeyOwner := nil;
   try
     try
-      vKey := CreateKeyProvider;
+      vKey := CreateKeyProvider(oKeyOwner);
 
       oSigner := TsgcAuthenticodeSigner.Create(nil);
       oSigner.KeyProvider := vKey;
@@ -640,7 +659,7 @@ begin
           raise Exception.Create('TSA URL is required for Authenticode-T');
         oTSA := TsgcTSAClient.Create(nil);
         oTSA.URL := edTSA.Text;
-        oSigner.TSAClient := oTSA as IsgcTSAClient;
+        oSigner.TSAClient := oTSA;
         Log('Using TSA: ' + edTSA.Text);
       end;
 
@@ -654,7 +673,9 @@ begin
   finally
     oSigner.Free;
     oTSA.Free;
+    // release the interface first, then free the provider object it points to
     vKey := nil;
+    oKeyOwner.Free;
   end;
 end;
 

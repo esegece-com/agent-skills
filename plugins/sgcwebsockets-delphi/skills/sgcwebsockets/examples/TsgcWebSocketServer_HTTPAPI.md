@@ -89,7 +89,9 @@ end;
 
 procedure TfrmHTTPAPIServerChat.FormCreate(Sender: TObject);
 begin
-
+  if not sgcIsAdmin then
+    raise Exception.Create
+      ('Your application does NOT have Administrator level privileges!');
 
   btnStart.Click;
 end;

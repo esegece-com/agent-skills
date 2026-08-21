@@ -1,7 +1,7 @@
 # TsgcWSIOHandler_Options
 
 kind: class
-unit: sgcWebSocket_Server
+unit: sgcServer_Indy_Base
 
 ## Properties
 
@@ -10,6 +10,8 @@ unit: sgcWebSocket_Server
 | `IOCP: TsgcWSIOHandler_IOCP_Options` | [TsgcWSIOHandler_IOCP_Options](./TsgcWSIOHandler_IOCP_Options.md) |
 | `EPOLL: TsgcWSIOHandler_EPOLL_Options` | [TsgcWSIOHandler_EPOLL_Options](./TsgcWSIOHandler_EPOLL_Options.md) |
 | `IOHandlerType: TwsIOHandler` | [TwsIOHandler](./TwsIOHandler.md) |
+| `KeepAliveTimeout: Integer` | `Integer` |
+| `KeepAliveSweepInterval: Integer` | `Integer` |
 
 ## Methods
 

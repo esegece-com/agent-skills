@@ -17,7 +17,7 @@ Add `IdNNTP` to your `uses` clause. Property and event types that link below are
 | `Mode: TIdModeType` | [TIdModeType](../types/TIdModeType.md) | `__property TIdModeType * Mode;` |
 | `Password: String` | `String` | `__property UnicodeString Password;` |
 | `Username: String` | `String` | `__property UnicodeString Username;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Host: String` | `String` | `__property UnicodeString Host;` |
 | `UseTLS: TIdUseTLS` | [TIdUseTLS](../types/TIdUseTLS.md) | `__property TIdUseTLS * UseTLS;` |
 | `ForceAuth: boolean` | `boolean` | `__property bool ForceAuth;` |

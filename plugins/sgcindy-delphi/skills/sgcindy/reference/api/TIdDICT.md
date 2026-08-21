@@ -14,7 +14,7 @@ Add `IdDICT` to your `uses` clause. Property and event types that link below are
 | `Client: String` | `String` | `__property UnicodeString Client;` |
 | `AuthType: TIdDICTAuthenticationType` | [TIdDICTAuthenticationType](../types/TIdDICTAuthenticationType.md) | `__property TIdDICTAuthenticationType * AuthType;` |
 | `SASLMechanisms: TIdSASLEntries` | [TIdSASLEntries](../types/TIdSASLEntries.md) | `__property TIdSASLEntries * SASLMechanisms;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
+| `Port` |  | `__property Port;` |
 | `Username: String` | `String` | `__property UnicodeString Username;` |
 | `Password: String` | `String` | `__property UnicodeString Password;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |

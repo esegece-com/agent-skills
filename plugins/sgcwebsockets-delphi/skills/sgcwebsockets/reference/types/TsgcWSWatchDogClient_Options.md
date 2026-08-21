@@ -8,8 +8,12 @@ unit: sgcWebSocket_Classes
 | Delphi | Type |
 | --- | --- |
 | `Attempts: Integer` | `Integer` |
+| `Backoff: TsgcWatchDogBackoff` | [TsgcWatchDogBackoff](./TsgcWatchDogBackoff.md) |
+| `BackoffMultiplier: Double` | `Double` |
 | `Enabled: Boolean` | `Boolean` |
 | `Interval: Integer` | `Integer` |
+| `Jitter: Double` | `Double` |
+| `MaxInterval: Integer` | `Integer` |
 
 ## Methods
 

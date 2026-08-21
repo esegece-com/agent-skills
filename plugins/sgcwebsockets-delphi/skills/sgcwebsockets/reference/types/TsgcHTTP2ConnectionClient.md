@@ -10,6 +10,9 @@ unit: sgcHTTP2_Client
 | `Response: TsgcHTTP2Response` | [TsgcHTTP2Response](./TsgcHTTP2Response.md) |
 | `TLS: Boolean` | `Boolean` |
 | `Host: String (read-only)` | `String` |
+| `Port: Integer (read-only)` | `Integer` |
+| `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` |
+| `NoInsecureRedirect: Boolean` | `Boolean` |
 | `ALPNProtocol: string (read-only)` | `string` |
 | `MsgReceived: String` | `String` |
 | `MsgBinaryReceived: TMemoryStream` | `TMemoryStream` |
@@ -20,7 +23,6 @@ unit: sgcHTTP2_Client
 | `IP: String (read-only)` | `String` |
 | `LocalIP: String (read-only)` | `String` |
 | `LocalPort: Integer (read-only)` | `Integer` |
-| `Port: Integer (read-only)` | `Integer` |
 | `IPVersion: TwsIPVersion (read-only)` | [TwsIPVersion](./TwsIPVersion.md) |
 | `RecBytes: Int64` | `Int64` |
 | `SendBytes: Int64` | `Int64` |
@@ -36,15 +38,15 @@ unit: sgcHTTP2_Client
 
 | Delphi | Type |
 | --- | --- |
-| `OnCommand: TsgcHTTP2ClientCommandEvent` | [TsgcHTTP2ClientCommandEvent](./TsgcHTTP2ClientCommandEvent.md) |
-| `OnConnect: TsgcHTTP2ClientConnectEvent` | [TsgcHTTP2ClientConnectEvent](./TsgcHTTP2ClientConnectEvent.md) |
-| `OnGoAway: TsgcHTTP2ClientGoAwayEvent` | [TsgcHTTP2ClientGoAwayEvent](./TsgcHTTP2ClientGoAwayEvent.md) |
-| `OnRSTStream: TsgcHTTP2ClientRSTStreamEvent` | [TsgcHTTP2ClientRSTStreamEvent](./TsgcHTTP2ClientRSTStreamEvent.md) |
-| `OnStreamResponse: TsgcHTTP2ClientStreamResponseEvent` | [TsgcHTTP2ClientStreamResponseEvent](./TsgcHTTP2ClientStreamResponseEvent.md) |
-| `OnStreamResponseFragment: TsgcHTTP2ClientStreamResponseFragmentEvent` | [TsgcHTTP2ClientStreamResponseFragmentEvent](./TsgcHTTP2ClientStreamResponseFragmentEvent.md) |
-| `OnPushPromise: TsgcHTTP2ClientPushPromiseEvent` | [TsgcHTTP2ClientPushPromiseEvent](./TsgcHTTP2ClientPushPromiseEvent.md) |
-| `OnException: TsgcHTTP2ClientExceptionEvent` | [TsgcHTTP2ClientExceptionEvent](./TsgcHTTP2ClientExceptionEvent.md) |
-| `OnBeforeRequest: TsgcHTTPClientBeforeRequestEvent` | [TsgcHTTPClientBeforeRequestEvent](./TsgcHTTPClientBeforeRequestEvent.md) |
+| `OnCommand: TsgcHTTP2ClientCommandEvent` | `TsgcHTTP2ClientCommandEvent` |
+| `OnConnect: TsgcHTTP2ClientConnectEvent` | `TsgcHTTP2ClientConnectEvent` |
+| `OnGoAway: TsgcHTTP2ClientGoAwayEvent` | `TsgcHTTP2ClientGoAwayEvent` |
+| `OnRSTStream: TsgcHTTP2ClientRSTStreamEvent` | `TsgcHTTP2ClientRSTStreamEvent` |
+| `OnStreamResponse: TsgcHTTP2ClientStreamResponseEvent` | `TsgcHTTP2ClientStreamResponseEvent` |
+| `OnStreamResponseFragment: TsgcHTTP2ClientStreamResponseFragmentEvent` | `TsgcHTTP2ClientStreamResponseFragmentEvent` |
+| `OnPushPromise: TsgcHTTP2ClientPushPromiseEvent` | `TsgcHTTP2ClientPushPromiseEvent` |
+| `OnException: TsgcHTTP2ClientExceptionEvent` | `TsgcHTTP2ClientExceptionEvent` |
+| `OnBeforeRequest: TsgcHTTPClientBeforeRequestEvent` | `TsgcHTTPClientBeforeRequestEvent` |
 | `OnBinary: TsgcTCPBinaryEvent` | [TsgcTCPBinaryEvent](./TsgcTCPBinaryEvent.md) |
 | `OnBeforeDisconnect: TNotifyEvent` | `TNotifyEvent` |
 
@@ -60,6 +62,7 @@ procedure Delete(const aPath: string; aResponseContent: TStream = nil; const aRe
 procedure Options(const aPath: string; aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
 procedure Get(const aPath: string; aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
 procedure Post(const aPath: string; const aSource: TStream; const aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
+procedure Query(const aPath: string; const aSource: TStream; const aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
 procedure Put(const aPath: string; const aSource: TStream; const aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
 procedure Patch(const aPath: string; const aSource: TStream; const aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
 procedure Trace(const aPath: string; aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);

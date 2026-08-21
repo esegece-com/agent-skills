@@ -8,13 +8,19 @@ Source demo: `02.WebSocket_Protocols/11.AMQP1_Client` (file `uClientAMQP1.pas`)
 ```pascal
 unit uClientAMQP1;
 
+{$I ..\..\..\Source\sgcVer.inc}
+
 interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ComCtrls, Menus, StdCtrls, ExtCtrls,
-  sgcWebSocket_Protocol_Base_Client, sgcWebSocket_Classes, sgcWebSocket_Client,
-  sgcWebSocket,
+  sgcWebSocket_Protocol_Base_Client, sgcWebSocket_Classes, 
+{$IFDEF SGC_WS_CLIENT}
+  sgcWebSocket, sgcWebSocket_Client,
+{$ELSE}
+  sgcTCP_Client_WS,
+{$ENDIF}
   sgcWebSocket_Protocols, sgcWebSocket_Types, sgcWebSocket_Classes_Indy,
   sgcWebSocket_Protocol_AMQP1_Client, sgcAMQP1_Classes, sgcBase_Classes,
   sgcSocket_Classes, sgcTCP_Classes, sgcWebSocket_Classes_SyncObjs,
@@ -23,7 +29,6 @@ uses
 type
   TfrmClientAMQP1 = class(TForm)
     pnlClient: TPanel;
-    WSClient: TsgcWebSocketClient;
     pnlClientActive: TPanel;
     btnStart: TButton;
     btnStop: TButton;
@@ -183,9 +188,15 @@ type
     procedure SessionClose1Click(Sender: TObject);
     procedure WSClientException(Connection: TsgcWSConnection; E: Exception);
   private
+{$IFDEF SGC_WS_CLIENT}
+    WSClient: TsgcWebSocketClient;
+{$ELSE}
+    WSClient: TsgcTCPClient;
+{$ENDIF}
     FSessions: TStringList;
     FSenderLinks: TStringList;
     FReceiverLinks: TStringList;
+    procedure DoCreateClient;
     procedure DoListSenderLinks(const aSession: string);
     procedure DoListSenderLinksDelete(const aSession: string);
     procedure DoListReceiverLinks(const aSession: string);
@@ -215,10 +226,96 @@ procedure TfrmClientAMQP1.FormCreate(Sender: TObject);
 var
   vAddress: string;
 begin
+  // ... the client is created at runtime, the class depends on the edition
+  DoCreateClient;
+
+{$IFNDEF SGC_WS_CLIENT}
+  // ... this edition has no WebSocket client, so AMQP can only run on plain TCP
+  chkWebSockets.Checked := False;
+  chkWebSockets.Enabled := False;
+  txtParameters.Enabled := False;
+  // ... "Azure (AMQP over WSS)" needs a WebSocket transport, remove the preset
+  if cboServer.Items.Count > 2 then
+  begin
+    cboServer.Items.Delete(2);
+    cboServer.ItemIndex := 0;
+  end;
+{$ENDIF}
   // ... random source/target for demo purposes
   vAddress := FormatDateTime('yyyymmsshhnnss', Now);
   txtSenderSource.Text := vAddress;
   txtReceiverTarget.Text := vAddress;
+end;
+
+procedure TfrmClientAMQP1.DoCreateClient;
+begin
+  // ... TsgcWebSocketClient can run AMQP on plain TCP and on WebSockets, but it
+  // only exists from the Standard edition, below use the plain TCP client
+{$IFDEF SGC_WS_CLIENT}
+  WSClient := TsgcWebSocketClient.Create(Self);
+{$ELSE}
+  WSClient := TsgcTCPClient.Create(Self);
+{$ENDIF}
+  // ... connection
+  WSClient.Host := 'www.esegece.com';
+  WSClient.Port := 5672;
+  WSClient.TLS := False;
+  WSClient.ConnectTimeout := 0;
+  WSClient.ReadTimeout := -1;
+  WSClient.WriteTimeout := 0;
+  WSClient.NotifyEvents := neAsynchronous;
+
+  // ... heartbeat
+  WSClient.HeartBeat.Enabled := True;
+  WSClient.HeartBeat.HeartBeatType := hbtAlways;
+  WSClient.HeartBeat.Interval := 30;
+  WSClient.HeartBeat.Timeout := 0;
+
+  // ... watchdog
+  WSClient.WatchDog.Enabled := False;
+  WSClient.WatchDog.Interval := 10;
+  WSClient.WatchDog.Attempts := 0;
+
+  // ... proxy
+  WSClient.Proxy.Enabled := False;
+  WSClient.Proxy.ProxyType := pxyHTTP;
+  WSClient.Proxy.Port := 8080;
+
+  // ... queues
+  WSClient.QueueOptions.Text.Level := qmNone;
+  WSClient.QueueOptions.Binary.Level := qmNone;
+  WSClient.QueueOptions.Ping.Level := qmNone;
+
+  // ... misc
+  WSClient.LogFile.Enabled := False;
+  WSClient.Throttle.Enabled := False;
+  WSClient.Throttle.BitsPerSec := 0;
+
+  // ... tls
+  WSClient.TLSOptions.VerifyCertificate := False;
+  WSClient.TLSOptions.VerifyDepth := 0;
+  WSClient.TLSOptions.Version := tlsUndefined;
+  WSClient.TLSOptions.IOHandler := iohOpenSSL;
+  WSClient.TLSOptions.OpenSSL_Options.APIVersion := oslAPI_1_0;
+  WSClient.TLSOptions.OpenSSL_Options.LibPath := oslpNone;
+  WSClient.TLSOptions.OpenSSL_Options.UnixSymLinks := oslsSymLinksDefault;
+
+{$IFDEF SGC_WS_CLIENT}
+  // ... websocket only
+  WSClient.Options.CleanDisconnect := False;
+  WSClient.Options.FragmentedMessages := frgOnlyBuffer;
+  WSClient.Options.Parameters := '/ws';
+  WSClient.Options.RaiseDisconnectExceptions := True;
+  WSClient.Options.ValidateUTF8 := False;
+  WSClient.Specifications.RFC6455 := True;
+  WSClient.Authentication.Enabled := False;
+  WSClient.Extensions.DeflateFrame.Enabled := False;
+  WSClient.Extensions.PerMessage_Deflate.Enabled := False;
+  WSClient.LoadBalancer.Enabled := False;
+{$ENDIF}
+  WSClient.OnException := WSClientException;
+
+  AMQP1.Client := WSClient;
 end;
 
 procedure TfrmClientAMQP1.AMQP1AMQPBeforeReadFrame(Sender: TObject;
@@ -276,8 +373,7 @@ begin
   vMode := aLink.Mode;
   DoLog('#link-close: ' + vLink);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     var
       i: Integer;
     begin
@@ -312,8 +408,7 @@ const aAttach: TsgcAMQP1FrameAttach);
 begin
   DoLog('#link-open: ' + aLink.Name);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       case aLink.Mode of
         amqp1lnkReceiver:
@@ -393,8 +488,7 @@ begin
   DoLog('#session-close: ' + aSession.ID + ' [' + IntToStr(aSession.Channel) +
     ']' + ' reason: ' + aEnd.Error.Condition);
 
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     var
       i: Integer;
     begin
@@ -418,8 +512,7 @@ end;
 procedure TfrmClientAMQP1.AMQP1AMQPSessionOpen(Sender: TObject;
 const aSession: TsgcAMQP1Session; const aBegin: TsgcAMQP1FrameBegin);
 begin
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       Sessions.Add(aSession.ID + Sessions.NameValueSeparator +
         IntToStr(aSession.Channel));
@@ -533,8 +626,9 @@ end;
 procedure TfrmClientAMQP1.btnStartClick(Sender: TObject);
 begin
   WSClient.NotifyEvents := neNoSync;
+{$IFDEF SGC_WS_CLIENT}
   WSClient.Specifications.RFC6455 := chkWebSockets.Checked;
-
+{$ENDIF}
   if txtUser.Text <> '' then
   begin
     AMQP1.AMQPOptions.Authentication.AuthType := amqp1authSASLPlain;
@@ -553,8 +647,9 @@ begin
   else
     WSClient.Port := StrToInt(txtDefaultPort.Text);
   WSClient.Host := txtHost.Text;
+{$IFDEF SGC_WS_CLIENT}
   WSClient.Options.Parameters := txtParameters.Text;
-
+{$ENDIF}
   WSClient.TLS := chkTLS.Checked;
 
   WSClient.Proxy.Enabled := chkProxy.Checked;
@@ -689,8 +784,7 @@ end;
 
 procedure TfrmClientAMQP1.DoLog(const aText: string);
 begin
-  TThread.Queue(nil,
-    procedure
+  TThread.Queue(nil, procedure
     begin
       memoLog.Lines.Add(aText);
     end);
