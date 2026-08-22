@@ -18,7 +18,15 @@ Add `sgcSign_KeyProvider_Certum` to your `uses` clause. Property and event types
 | `BaseURL: string` | `string` | `__property UnicodeString BaseURL;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
 | `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
+| `IssuerFiles: TStrings` | `TStrings` | `__property TStrings * IssuerFiles;` |
+| `HTTPOptions: TsgcSignHTTPOptions` | [TsgcSignHTTPOptions](../types/TsgcSignHTTPOptions.md) | `__property TsgcSignHTTPOptions * HTTPOptions;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnHTTPRequest: TsgcSignHTTPRequestEvent` | [TsgcSignHTTPRequestEvent](../types/TsgcSignHTTPRequestEvent.md) | `__property TsgcSignHTTPRequestEvent OnHTTPRequest;` |
 
 ## Methods
 

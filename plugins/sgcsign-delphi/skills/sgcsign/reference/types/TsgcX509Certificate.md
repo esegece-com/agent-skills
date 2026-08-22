@@ -1,26 +1,21 @@
 # TsgcX509Certificate
 
 kind: class
-unit: sgcSign_Types
+unit: sgcSign_X509
 
 ## Properties
 
 | Delphi | Type |
 | --- | --- |
-| `Subject: string` | `string` |
-| `Issuer: string` | `string` |
-| `SerialNumber: string` | `string` |
-| `Thumbprint: string` | `string` |
-| `NIF: string` | `string` |
-| `NotBefore: TDateTime` | `TDateTime` |
-| `NotAfter: TDateTime` | `TDateTime` |
-| `HasPrivateKey: Boolean` | `Boolean` |
-| `RawData: TBytes` | `TBytes` |
-| `SlotIndex: Integer` | `Integer` |
-| `TokenLabel: string` | `string` |
+| `RawData: TBytes (read-only)` | `TBytes` |
 | `TBSCertificate: TBytes (read-only)` | `TBytes` |
 | `SignatureValue: TBytes (read-only)` | `TBytes` |
 | `Version: Integer (read-only)` | `Integer` |
+| `SerialNumber: string (read-only)` | `string` |
+| `Issuer: string (read-only)` | `string` |
+| `Subject: string` | `string` |
+| `NotBefore: TDateTime (read-only)` | `TDateTime` |
+| `NotAfter: TDateTime (read-only)` | `TDateTime` |
 | `NotBeforeLocal: TDateTime (read-only)` | `TDateTime` |
 | `NotAfterLocal: TDateTime (read-only)` | `TDateTime` |
 | `PublicKeyAlgorithm: string (read-only)` | `string` |
@@ -73,7 +68,11 @@ unit: sgcSign_Types
 | `SPKISHA256Hex: string (read-only)` | `string` |
 | `SPKISHA256HexColon: string (read-only)` | `string` |
 | `SPKISHA256Base64: string (read-only)` | `string` |
-| `CertificateData: TBytes` | `TBytes` |
+| `Thumbprint: string (read-only)` | `string` |
+| `NIF: string (read-only)` | `string` |
+| `HasPrivateKey: Boolean` | `Boolean` |
+| `SlotIndex: Integer` | `Integer` |
+| `TokenLabel: string` | `string` |
 
 ## Methods
 
@@ -118,6 +117,5 @@ function GetSubjectAttribute(const aOID: string): string;
 function GetIssuerAttribute(const aOID: string): string;
 function HasKeyUsageDigitalSignature: Boolean;
 function HasKeyUsageNonRepudiation: Boolean;
-function GetBase64Encoded: string;
 ```
 

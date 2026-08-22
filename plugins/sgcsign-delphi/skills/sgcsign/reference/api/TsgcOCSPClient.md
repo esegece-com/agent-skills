@@ -9,7 +9,14 @@ Add `sgcSign_OCSP` to your `uses` clause. Property and event types that link bel
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Timeout: Integer` | `Integer` | `__property int Timeout;` |
+| `HTTPOptions: TsgcSignHTTPOptions` | [TsgcSignHTTPOptions](../types/TsgcSignHTTPOptions.md) | `__property TsgcSignHTTPOptions * HTTPOptions;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnHTTPRequest: TsgcSignHTTPRequestEvent` | [TsgcSignHTTPRequestEvent](../types/TsgcSignHTTPRequestEvent.md) | `__property TsgcSignHTTPRequestEvent OnHTTPRequest;` |
 
 ## Methods
 

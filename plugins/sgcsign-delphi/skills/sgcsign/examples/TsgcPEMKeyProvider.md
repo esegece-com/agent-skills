@@ -1,24 +1,11 @@
 # TsgcPEMKeyProvider - Example
 
-Full source of `frmMain.pas` from the **CAdES** demo, which uses `TsgcPEMKeyProvider`.
+Extracted from `frmMain.pas` in the **CAdES** demo: the interface `uses` clause, the `TsgcPEMKeyProvider` instance declarations and the routines that use them.
 
 API reference: [TsgcPEMKeyProvider](../reference/api/TsgcPEMKeyProvider.md)
 Source demo: `CAdES` (file `frmMain.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcSign component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit frmMain;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Classes,
   Graphics, Controls, Forms, Dialogs,
@@ -29,123 +16,7 @@ uses
   sgcSign_KeyProvider_PEM, sgcSign_KeyProvider_PFX,
   sgcSign_Base64;
 
-type
-  TFormMain = class(TForm)
-    memoData: TMemo;
-    memoSignature: TMemo;
-    memoLog: TMemo;
-    btnSign: TButton;
-    btnSaveP7S: TButton;
-    btnListCerts: TButton;
-    edCertFilter: TEdit;
-    lblCertFilter: TLabel;
-    lblData: TLabel;
-    lblSignature: TLabel;
-    lblLog: TLabel;
-    pnlTop: TPanel;
-    pnlClient: TPanel;
-    dlgSave: TSaveDialog;
-    rgCertSource: TRadioGroup;
-    lblCertFile: TLabel;
-    edCertFile: TEdit;
-    btnBrowseCert: TButton;
-    lblKeyFile: TLabel;
-    edKeyFile: TEdit;
-    btnBrowseKey: TButton;
-    lblKeyPassword: TLabel;
-    edKeyPassword: TEdit;
-    dlgOpen: TOpenDialog;
-    procedure btnSignClick(Sender: TObject);
-    procedure btnSaveP7SClick(Sender: TObject);
-    procedure btnListCertsClick(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
-    procedure rgCertSourceClick(Sender: TObject);
-    procedure btnBrowseCertClick(Sender: TObject);
-    procedure btnBrowseKeyClick(Sender: TObject);
-    procedure edCertFileChange(Sender: TObject);
-  private
-    FLastSignature: TBytes;
-    procedure Log(const aMsg: string);
-    function IsPFXExt(const aFileName: string): Boolean;
-    procedure UpdateCertSourceUI;
-  end;
-
-var
-  FormMain: TFormMain;
-
-implementation
-
-{$R *.dfm}
-
-procedure TFormMain.FormCreate(Sender: TObject);
-begin
-  UpdateCertSourceUI;
-  Log('CAdES demo ready. Choose certificate source and click Sign.');
-end;
-
-function TFormMain.IsPFXExt(const aFileName: string): Boolean;
-var
-  vExt: string;
-begin
-  vExt := LowerCase(ExtractFileExt(aFileName));
-  Result := (vExt = '.pfx') or (vExt = '.p12');
-end;
-
-procedure TFormMain.UpdateCertSourceUI;
-var
-  vStore: Boolean;
-  vKeyEnabled: Boolean;
-begin
-  vStore := rgCertSource.ItemIndex = 0;
-
-  lblCertFilter.Visible := vStore;
-  edCertFilter.Visible := vStore;
-  btnListCerts.Visible := vStore;
-
-  lblCertFile.Visible := not vStore;
-  edCertFile.Visible := not vStore;
-  btnBrowseCert.Visible := not vStore;
-  lblKeyFile.Visible := not vStore;
-  edKeyFile.Visible := not vStore;
-  btnBrowseKey.Visible := not vStore;
-  lblKeyPassword.Visible := not vStore;
-  edKeyPassword.Visible := not vStore;
-
-  if not vStore then
-  begin
-    vKeyEnabled := not IsPFXExt(edCertFile.Text);
-    lblKeyFile.Enabled := vKeyEnabled;
-    edKeyFile.Enabled := vKeyEnabled;
-    btnBrowseKey.Enabled := vKeyEnabled;
-  end;
-end;
-
-procedure TFormMain.rgCertSourceClick(Sender: TObject);
-begin
-  UpdateCertSourceUI;
-end;
-
-procedure TFormMain.edCertFileChange(Sender: TObject);
-begin
-  UpdateCertSourceUI;
-end;
-
-procedure TFormMain.btnBrowseCertClick(Sender: TObject);
-begin
-  dlgOpen.Filter := 'Certificate / Bundle (*.pem;*.crt;*.cer;*.pfx;*.p12)|' +
-    '*.pem;*.crt;*.cer;*.pfx;*.p12|All files (*.*)|*.*';
-  dlgOpen.FileName := edCertFile.Text;
-  if dlgOpen.Execute then
-    edCertFile.Text := dlgOpen.FileName;
-end;
-
-procedure TFormMain.btnBrowseKeyClick(Sender: TObject);
-begin
-  dlgOpen.Filter := 'PEM key (*.pem;*.key)|*.pem;*.key|All files (*.*)|*.*';
-  dlgOpen.FileName := edKeyFile.Text;
-  if dlgOpen.Execute then
-    edKeyFile.Text := dlgOpen.FileName;
-end;
+  oPEM: TsgcPEMKeyProvider;
 
 procedure TFormMain.btnSignClick(Sender: TObject);
 var
@@ -269,64 +140,5 @@ begin
   end;
 end;
 
-procedure TFormMain.btnSaveP7SClick(Sender: TObject);
-var
-  vStream: TFileStream;
-begin
-  if Length(FLastSignature) = 0 then
-  begin
-    Log('ERROR: No signature to save. Sign data first.');
-    Exit;
-  end;
-
-  dlgSave.FileName := 'signature.p7s';
-  if dlgSave.Execute then
-  begin
-    vStream := TFileStream.Create(dlgSave.FileName, fmCreate);
-    try
-      vStream.WriteBuffer(FLastSignature[0], Length(FLastSignature));
-      Log('Saved signature to: ' + dlgSave.FileName);
-    finally
-      vStream.Free;
-    end;
-  end;
-end;
-
-procedure TFormMain.btnListCertsClick(Sender: TObject);
-var
-  vProvider: TsgcWindowsCertStoreProvider;
-  vCerts: TStringList;
-  I: Integer;
-begin
-  Log('Listing certificates from Windows Certificate Store (MY)...');
-
-  vProvider := TsgcWindowsCertStoreProvider.Create(nil);
-  try
-    vCerts := vProvider.EnumerateCertificates;
-    try
-      if vCerts.Count = 0 then
-        Log('No certificates found in store.')
-      else
-      begin
-        Log('Found ' + IntToStr(vCerts.Count) + ' certificates:');
-        for I := 0 to vCerts.Count - 1 do
-          Log('  [' + IntToStr(I + 1) + '] ' + vCerts[I]);
-      end;
-    finally
-      vCerts.Free;
-    end;
-  except
-    on E: Exception do
-      Log('ERROR: ' + E.Message);
-  end;
-  vProvider.Free;
-end;
-
-procedure TFormMain.Log(const aMsg: string);
-begin
-  memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMsg);
-end;
-
-end.
 ```
 

@@ -1,24 +1,11 @@
 # TsgcHashiCorpVaultKeyProvider - Example
 
-Full source of `frmMain.pas` from the **KeyProvider_Vault** demo, which uses `TsgcHashiCorpVaultKeyProvider`.
+Extracted from `frmMain.pas` in the **KeyProvider_Vault** demo: the interface `uses` clause, the `TsgcHashiCorpVaultKeyProvider` instance declarations and the routines that use them.
 
 API reference: [TsgcHashiCorpVaultKeyProvider](../reference/api/TsgcHashiCorpVaultKeyProvider.md)
 Source demo: `KeyProvider_Vault` (file `frmMain.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcSign component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit frmMain;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Classes,
   Graphics, Controls, Forms, Dialogs,
@@ -27,45 +14,7 @@ uses
   sgcSign_Types, sgcSign_Interfaces, sgcSign_Classes,
   sgcSign_CAdES, sgcSign_KeyProvider_Vault;
 
-type
-  TFormMain = class(TForm)
-    pnlTop: TPanel;
-    lblAddress: TLabel;
-    edAddress: TEdit;
-    lblToken: TLabel;
-    edToken: TEdit;
-    lblMountPath: TLabel;
-    edMountPath: TEdit;
-    lblKeyName: TLabel;
-    edKeyName: TEdit;
-    lblCertFile: TLabel;
-    edCertFile: TEdit;
-    btnBrowseCert: TButton;
-    btnConnect: TButton;
-    pnlClient: TPanel;
-    lblData: TLabel;
-    memoData: TMemo;
-    lblSignature: TLabel;
-    memoSignature: TMemo;
-    btnSign: TButton;
-    lblLog: TLabel;
-    memoLog: TMemo;
-    dlgOpen: TOpenDialog;
-    procedure FormCreate(Sender: TObject);
-    procedure btnBrowseCertClick(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnSignClick(Sender: TObject);
-  private
     FProvider: TsgcHashiCorpVaultKeyProvider;
-    procedure Log(const aMsg: string);
-  end;
-
-var
-  FormMain: TFormMain;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
@@ -74,14 +23,6 @@ begin
   edMountPath.Text := 'transit';
   Log('HashiCorp Vault demo ready. Enter Vault details and connect.');
   Log('Note: Vault Transit does not store certificates. Provide one externally.');
-end;
-
-procedure TFormMain.btnBrowseCertClick(Sender: TObject);
-begin
-  dlgOpen.Filter :=
-    'Certificate Files (*.der;*.cer;*.crt;*.pem)|*.der;*.cer;*.crt;*.pem|All Files (*.*)|*.*';
-  if dlgOpen.Execute then
-    edCertFile.Text := dlgOpen.FileName;
 end;
 
 procedure TFormMain.btnConnectClick(Sender: TObject);
@@ -175,11 +116,5 @@ begin
   end;
 end;
 
-procedure TFormMain.Log(const aMsg: string);
-begin
-  memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMsg);
-end;
-
-end.
 ```
 

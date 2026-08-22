@@ -8,7 +8,7 @@ Add `sgcSign_XAdES` to your `uses` clause. Property and event types that link be
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Certificate: sgcSign_X509.TsgcX509Certificate (read-only)` | [TsgcX509Certificate](../types/TsgcX509Certificate.md) | `__property sgcSign_X509.TsgcX509Certificate Certificate /* read-only */;` |
+| `Certificate: TsgcX509Certificate (read-only)` | [TsgcX509Certificate](../types/TsgcX509Certificate.md) | `__property TsgcX509Certificate * Certificate /* read-only */;` |
 | `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property IsgcKeyProvider KeyProvider;` |
 | `Profile: TsgcSignProfileConfig` | [TsgcSignProfileConfig](../types/TsgcSignProfileConfig.md) | `__property TsgcSignProfileConfig * Profile;` |
 | `XAdESType: TsgcXAdESType` | [TsgcXAdESType](../types/TsgcXAdESType.md) | `__property TsgcXAdESType * XAdESType;` |

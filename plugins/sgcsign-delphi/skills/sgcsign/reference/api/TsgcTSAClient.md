@@ -19,6 +19,7 @@ Add `sgcSign_TSA` to your `uses` clause. Property and event types that link belo
 | `RequestFormat: TsgcTSARequestFormat` | [TsgcTSARequestFormat](../types/TsgcTSARequestFormat.md) | `__property TsgcTSARequestFormat * RequestFormat;` |
 | `SignOptions: TsgcTSASignOptions` | [TsgcTSASignOptions](../types/TsgcTSASignOptions.md) | `__property TsgcTSASignOptions * SignOptions;` |
 | `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property IsgcKeyProvider KeyProvider;` |
+| `HTTPOptions: TsgcSignHTTPOptions` | [TsgcSignHTTPOptions](../types/TsgcSignHTTPOptions.md) | `__property TsgcSignHTTPOptions * HTTPOptions;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
@@ -27,6 +28,7 @@ Add `sgcSign_TSA` to your `uses` clause. Property and event types that link belo
 | --- | --- | --- |
 | `OnBeforeSendRequest: TsgcTSARequestEvent` | [TsgcTSARequestEvent](../types/TsgcTSARequestEvent.md) | `__property TsgcTSARequestEvent OnBeforeSendRequest;` |
 | `OnAfterReceiveResponse: TsgcTSAResponseEvent` | [TsgcTSAResponseEvent](../types/TsgcTSAResponseEvent.md) | `__property TsgcTSAResponseEvent OnAfterReceiveResponse;` |
+| `OnHTTPRequest: TsgcSignHTTPRequestEvent` | [TsgcSignHTTPRequestEvent](../types/TsgcSignHTTPRequestEvent.md) | `__property TsgcSignHTTPRequestEvent OnHTTPRequest;` |
 
 ## Methods
 

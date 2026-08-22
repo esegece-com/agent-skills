@@ -15,7 +15,15 @@ Add `sgcSign_KeyProvider_WinCertStore` to your `uses` clause. Property and event
 | `StoreLocation: TsgcCertStoreLocation` | [TsgcCertStoreLocation](../types/TsgcCertStoreLocation.md) | `__property TsgcCertStoreLocation * StoreLocation;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
 | `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
+| `IssuerFiles: TStrings` | `TStrings` | `__property TStrings * IssuerFiles;` |
+| `HTTPOptions: TsgcSignHTTPOptions` | [TsgcSignHTTPOptions](../types/TsgcSignHTTPOptions.md) | `__property TsgcSignHTTPOptions * HTTPOptions;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnHTTPRequest: TsgcSignHTTPRequestEvent` | [TsgcSignHTTPRequestEvent](../types/TsgcSignHTTPRequestEvent.md) | `__property TsgcSignHTTPRequestEvent OnHTTPRequest;` |
 
 ## Methods
 

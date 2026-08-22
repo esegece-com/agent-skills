@@ -1,24 +1,11 @@
 # TsgcPKCS11Provider - Example
 
-Full source of `frmMain.pas` from the **KeyProvider_PKCS11** demo, which uses `TsgcPKCS11Provider`.
+Extracted from `frmMain.pas` in the **KeyProvider_PKCS11** demo: the interface `uses` clause, the `TsgcPKCS11Provider` instance declarations and the routines that use them.
 
 API reference: [TsgcPKCS11Provider](../reference/api/TsgcPKCS11Provider.md)
 Source demo: `KeyProvider_PKCS11` (file `frmMain.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcSign component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit frmMain;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Classes,
   Graphics, Controls, Forms, Dialogs,
@@ -27,59 +14,13 @@ uses
   sgcSign_Types, sgcSign_Interfaces, sgcSign_Classes,
   sgcSign_CAdES, sgcSign_KeyProvider_PKCS11;
 
-type
-  TFormMain = class(TForm)
-    pnlTop: TPanel;
-    lblLibrary: TLabel;
-    edLibrary: TEdit;
-    btnBrowse: TButton;
-    lblSlot: TLabel;
-    edSlot: TEdit;
-    lblPIN: TLabel;
-    edPIN: TEdit;
-    lblCertLabel: TLabel;
-    edCertLabel: TEdit;
-    btnConnect: TButton;
-    btnListSlots: TButton;
-    btnListCerts: TButton;
-    pnlClient: TPanel;
-    lblData: TLabel;
-    memoData: TMemo;
-    lblSignature: TLabel;
-    memoSignature: TMemo;
-    btnSign: TButton;
-    lblLog: TLabel;
-    memoLog: TMemo;
-    dlgOpen: TOpenDialog;
-    procedure FormCreate(Sender: TObject);
-    procedure btnBrowseClick(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnListSlotsClick(Sender: TObject);
-    procedure btnListCertsClick(Sender: TObject);
-    procedure btnSignClick(Sender: TObject);
-  private
     FProvider: TsgcPKCS11Provider;
-    procedure Log(const aMsg: string);
-  end;
-
-var
-  FormMain: TFormMain;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
   FProvider := nil;
   edSlot.Text := '0';
   Log('PKCS#11 Key Provider demo ready. Select PKCS#11 library DLL.');
-end;
-
-procedure TFormMain.btnBrowseClick(Sender: TObject);
-begin
-  if dlgOpen.Execute then
-    edLibrary.Text := dlgOpen.FileName;
 end;
 
 procedure TFormMain.btnConnectClick(Sender: TObject);
@@ -251,11 +192,5 @@ begin
   end;
 end;
 
-procedure TFormMain.Log(const aMsg: string);
-begin
-  memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMsg);
-end;
-
-end.
 ```
 

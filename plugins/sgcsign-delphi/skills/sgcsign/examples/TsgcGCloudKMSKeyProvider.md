@@ -1,24 +1,11 @@
 # TsgcGCloudKMSKeyProvider - Example
 
-Full source of `frmMain.pas` from the **KeyProvider_GCloud** demo, which uses `TsgcGCloudKMSKeyProvider`.
+Extracted from `frmMain.pas` in the **KeyProvider_GCloud** demo: the interface `uses` clause, the `TsgcGCloudKMSKeyProvider` instance declarations and the routines that use them.
 
 API reference: [TsgcGCloudKMSKeyProvider](../reference/api/TsgcGCloudKMSKeyProvider.md)
 Source demo: `KeyProvider_GCloud` (file `frmMain.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcSign component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit frmMain;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Classes,
   Graphics, Controls, Forms, Dialogs,
@@ -27,47 +14,7 @@ uses
   sgcSign_Types, sgcSign_Interfaces, sgcSign_Classes,
   sgcSign_CAdES, sgcSign_KeyProvider_GCloud;
 
-type
-  TFormMain = class(TForm)
-    pnlTop: TPanel;
-    lblProjectId: TLabel;
-    edProjectId: TEdit;
-    lblLocationId: TLabel;
-    edLocationId: TEdit;
-    lblKeyRingId: TLabel;
-    edKeyRingId: TEdit;
-    lblKeyId: TLabel;
-    edKeyId: TEdit;
-    lblKeyVersion: TLabel;
-    edKeyVersion: TEdit;
-    lblServiceAccount: TLabel;
-    memoServiceAccount: TMemo;
-    btnConnect: TButton;
-    btnLoadJSON: TButton;
-    pnlClient: TPanel;
-    lblData: TLabel;
-    memoData: TMemo;
-    lblSignature: TLabel;
-    memoSignature: TMemo;
-    btnSign: TButton;
-    lblLog: TLabel;
-    memoLog: TMemo;
-    dlgOpen: TOpenDialog;
-    procedure FormCreate(Sender: TObject);
-    procedure btnLoadJSONClick(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnSignClick(Sender: TObject);
-  private
     FProvider: TsgcGCloudKMSKeyProvider;
-    procedure Log(const aMsg: string);
-  end;
-
-var
-  FormMain: TFormMain;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
@@ -75,24 +22,6 @@ begin
   edLocationId.Text := 'us';
   edKeyVersion.Text := '1';
   Log('Google Cloud KMS demo ready. Enter project details and connect.');
-end;
-
-procedure TFormMain.btnLoadJSONClick(Sender: TObject);
-var
-  vList: TStringList;
-begin
-  dlgOpen.Filter := 'JSON Files (*.json)|*.json|All Files (*.*)|*.*';
-  if dlgOpen.Execute then
-  begin
-    vList := TStringList.Create;
-    try
-      vList.LoadFromFile(dlgOpen.FileName);
-      memoServiceAccount.Lines.Text := vList.Text;
-      Log('Service account JSON loaded from: ' + dlgOpen.FileName);
-    finally
-      vList.Free;
-    end;
-  end;
 end;
 
 procedure TFormMain.btnConnectClick(Sender: TObject);
@@ -187,11 +116,5 @@ begin
   end;
 end;
 
-procedure TFormMain.Log(const aMsg: string);
-begin
-  memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMsg);
-end;
-
-end.
 ```
 

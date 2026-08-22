@@ -1,24 +1,11 @@
 # TsgcCertumSimplySignProvider - Example
 
-Full source of `frmMain.pas` from the **KeyProvider_Certum** demo, which uses `TsgcCertumSimplySignProvider`.
+Extracted from `frmMain.pas` in the **KeyProvider_Certum** demo: the interface `uses` clause, the `TsgcCertumSimplySignProvider` instance declarations and the routines that use them.
 
 API reference: [TsgcCertumSimplySignProvider](../reference/api/TsgcCertumSimplySignProvider.md)
 Source demo: `KeyProvider_Certum` (file `frmMain.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcSign component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit frmMain;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Classes,
   Graphics, Controls, Forms, Dialogs,
@@ -27,46 +14,7 @@ uses
   sgcSign_Types, sgcSign_Interfaces, sgcSign_Classes,
   sgcSign_CAdES, sgcSign_KeyProvider_Certum;
 
-type
-  TFormMain = class(TForm)
-    pnlTop: TPanel;
-    lblClientId: TLabel;
-    edClientId: TEdit;
-    lblClientSecret: TLabel;
-    edClientSecret: TEdit;
-    lblUsername: TLabel;
-    edUsername: TEdit;
-    lblPassword: TLabel;
-    edPassword: TEdit;
-    lblPIN: TLabel;
-    edPIN: TEdit;
-    lblBaseURL: TLabel;
-    edBaseURL: TEdit;
-    btnConnect: TButton;
-    btnListCerts: TButton;
-    pnlClient: TPanel;
-    lblData: TLabel;
-    memoData: TMemo;
-    lblSignature: TLabel;
-    memoSignature: TMemo;
-    btnSign: TButton;
-    lblLog: TLabel;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnListCertsClick(Sender: TObject);
-    procedure btnSignClick(Sender: TObject);
-  private
     FProvider: TsgcCertumSimplySignProvider;
-    procedure Log(const aMsg: string);
-  end;
-
-var
-  FormMain: TFormMain;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
@@ -181,11 +129,5 @@ begin
   end;
 end;
 
-procedure TFormMain.Log(const aMsg: string);
-begin
-  memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMsg);
-end;
-
-end.
 ```
 

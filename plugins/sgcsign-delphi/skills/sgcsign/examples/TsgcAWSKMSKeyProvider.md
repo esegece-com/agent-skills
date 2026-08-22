@@ -1,24 +1,11 @@
 # TsgcAWSKMSKeyProvider - Example
 
-Full source of `frmMain.pas` from the **KeyProvider_AWS** demo, which uses `TsgcAWSKMSKeyProvider`.
+Extracted from `frmMain.pas` in the **KeyProvider_AWS** demo: the interface `uses` clause, the `TsgcAWSKMSKeyProvider` instance declarations and the routines that use them.
 
 API reference: [TsgcAWSKMSKeyProvider](../reference/api/TsgcAWSKMSKeyProvider.md)
 Source demo: `KeyProvider_AWS` (file `frmMain.pas`)
 
 ```pascal
-{ ***************************************************************************
-  sgcSign component
-
-  written by eSeGeCe
-  copyright © 2026
-  Email : info@esegece.com
-  Web : https://www.esegece.com
-  *************************************************************************** }
-
-unit frmMain;
-
-interface
-
 uses
   Windows, Messages, SysUtils, Classes,
   Graphics, Controls, Forms, Dialogs,
@@ -27,40 +14,7 @@ uses
   sgcSign_Types, sgcSign_Interfaces, sgcSign_Classes,
   sgcSign_CAdES, sgcSign_KeyProvider_AWS;
 
-type
-  TFormMain = class(TForm)
-    pnlTop: TPanel;
-    lblAccessKey: TLabel;
-    edAccessKey: TEdit;
-    lblSecretKey: TLabel;
-    edSecretKey: TEdit;
-    lblRegion: TLabel;
-    edRegion: TEdit;
-    lblKeyId: TLabel;
-    edKeyId: TEdit;
-    btnConnect: TButton;
-    pnlClient: TPanel;
-    lblData: TLabel;
-    memoData: TMemo;
-    lblSignature: TLabel;
-    memoSignature: TMemo;
-    btnSign: TButton;
-    lblLog: TLabel;
-    memoLog: TMemo;
-    procedure FormCreate(Sender: TObject);
-    procedure btnConnectClick(Sender: TObject);
-    procedure btnSignClick(Sender: TObject);
-  private
     FProvider: TsgcAWSKMSKeyProvider;
-    procedure Log(const aMsg: string);
-  end;
-
-var
-  FormMain: TFormMain;
-
-implementation
-
-{$R *.dfm}
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
@@ -153,11 +107,5 @@ begin
   end;
 end;
 
-procedure TFormMain.Log(const aMsg: string);
-begin
-  memoLog.Lines.Add(FormatDateTime('hh:nn:ss', Now) + ' ' + aMsg);
-end;
-
-end.
 ```
 

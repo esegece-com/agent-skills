@@ -14,7 +14,15 @@ Add `sgcSign_KeyProvider_PFX` to your `uses` clause. Property and event types th
 | `HashAlgorithm: TsgcHashAlgorithm` | [TsgcHashAlgorithm](../types/TsgcHashAlgorithm.md) | `__property TsgcHashAlgorithm * HashAlgorithm;` |
 | `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
 | `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
+| `IssuerFiles: TStrings` | `TStrings` | `__property TStrings * IssuerFiles;` |
+| `HTTPOptions: TsgcSignHTTPOptions` | [TsgcSignHTTPOptions](../types/TsgcSignHTTPOptions.md) | `__property TsgcSignHTTPOptions * HTTPOptions;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnHTTPRequest: TsgcSignHTTPRequestEvent` | [TsgcSignHTTPRequestEvent](../types/TsgcSignHTTPRequestEvent.md) | `__property TsgcSignHTTPRequestEvent OnHTTPRequest;` |
 
 ## Methods
 
@@ -25,7 +33,7 @@ procedure LoadFromFile;
 procedure LoadFromBytes(const aPFXData: TBytes; const aPassword: string);
 procedure SaveToP12(const aFileName: string; const aPassword: string);
 function SaveToP12Bytes(const aPassword: string): TBytes;
-function EnumerateCertificateList (aFilters: sgcSign_Types.TsgcCertificateFilters = []) : sgcSign_Types.TsgcX509CertificateList;
+function EnumerateCertificateList (aFilters: sgcSign_Types.TsgcCertificateFilters = []) : TsgcX509CertificateList;
 procedure SelectCertificateByThumbprint(const aThumbprint: string);
 function GetIssuerCertificate: TBytes;
 function GetCertificateChain: TsgcCertificateChain;
@@ -38,7 +46,7 @@ void __fastcall LoadFromFile();
 void __fastcall LoadFromBytes(const System::DynamicArray<System::Byte> aPFXData, const UnicodeString aPassword);
 void __fastcall SaveToP12(const UnicodeString aFileName, const UnicodeString aPassword);
 System::DynamicArray<System::Byte> __fastcall SaveToP12Bytes(const UnicodeString aPassword);
-sgcSign_Types.TsgcX509CertificateList __fastcall EnumerateCertificateList(sgcSign_Types.TsgcCertificateFilters aFilters = []);
+TsgcX509CertificateList * __fastcall EnumerateCertificateList(sgcSign_Types.TsgcCertificateFilters aFilters = []);
 void __fastcall SelectCertificateByThumbprint(const UnicodeString aThumbprint);
 System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
 TsgcCertificateChain * __fastcall GetCertificateChain();

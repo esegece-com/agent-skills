@@ -1,6 +1,11 @@
 ---
 name: sgcsign
 description: Use when writing Delphi or C++Builder code that uses the eSeGeCe sgcSign library (digital signatures: XAdES, PAdES, CAdES, Authenticode, ClickOnce, NuGet, VSIX; RFC 3161 timestamping; OCSP; and key providers for PFX, PEM, PKCS11/HSM, Azure Trusted Signing, AWS KMS, Google Cloud KMS, HashiCorp Vault, Certum). Provides the public component API (properties, methods, events), the unit/uses mapping, and full demo source examples, for developers who do not have the library source.
+compatibility: Requires Delphi 7 to Delphi 13, or C++Builder 2007 to 13. A valid eSeGeCe license is required.
+metadata:
+  author: eSeGeCe
+  version: "2026.9.0"
+  product: sgcSign
 ---
 
 # sgcSign
