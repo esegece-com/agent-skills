@@ -38,6 +38,12 @@
       "source": "./plugins/sgcindy-delphi",
       "description": "sgcIndy for Delphi and C++Builder: public API, uses mapping, examples.",
       "version": "2026.8.0"
+    },
+    {
+      "name": "sgcwebsockets-dotnet",
+      "source": "./plugins/sgcwebsockets-dotnet",
+      "description": "sgcWebSockets for C# and .NET: public API, using directive, examples.",
+      "version": "2026.9.0"
     }
   ]
 }

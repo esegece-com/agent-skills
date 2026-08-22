@@ -58,6 +58,7 @@ In Codex CLI:
 | `sgcopenapi-delphi` | 2026.8.0 | sgcOpenAPI for Delphi and C++Builder: public API, uses mapping, examples. |
 | `sgcbiometrics-delphi` | 2.4.0 | sgcBiometrics for Delphi and C++Builder: public API, uses mapping, examples. |
 | `sgcindy-delphi` | 2026.8.0 | sgcIndy for Delphi and C++Builder: public API, uses mapping, examples. |
+| `sgcwebsockets-dotnet` | 2026.9.0 | sgcWebSockets for C# and .NET: public API, using directive, examples. |
 
 In VS Code, open the Command Palette, run "Chat: Install Plugin From Source",
 and enter https://github.com/esegece-com/agent-skills

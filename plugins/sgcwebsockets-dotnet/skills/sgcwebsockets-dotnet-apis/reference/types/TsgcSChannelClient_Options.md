@@ -1,0 +1,15 @@
+# TsgcSChannelClient_Options
+
+namespace: esegece.sgcWebSockets
+assembly: esegece.sgcWebSockets
+
+## Properties
+
+| Property | Type |
+| --- | --- |
+| `string CertHash { get; set; }` | `string` |
+| `TsgcSChannelCertStoreName CertStoreName { get; set; }` | `TsgcSChannelCertStoreName` |
+| `TsgcSChannelCertStorePath CertStorePath { get; set; }` | `TsgcSChannelCertStorePath` |
+| `string CipherList { get; set; }` | `string` |
+| `bool UseLegacyCredentials { get; set; }` | `bool` |
+
