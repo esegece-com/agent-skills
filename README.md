@@ -1,5 +1,10 @@
 # eSeGeCe Agent Skills
 
+[![License](https://img.shields.io/github/license/esegece-com/agent-skills)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/esegece-com/agent-skills)](https://github.com/esegece-com/agent-skills/commits/main)
+![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Copilot%20%7C%20Cursor%20%7C%20Codex%20%7C%20Junie-5a67d8)
+![Languages](https://img.shields.io/badge/languages-Delphi%20%7C%20C%2B%2BBuilder%20%7C%20.NET-blue)
+
 This repository is the plugin marketplace for the eSeGeCe component libraries.
 Each plugin packages a skill that gives an AI coding agent the public API of a
 library (components, properties, events, methods, the unit/uses mapping, edition
