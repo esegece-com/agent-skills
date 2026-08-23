@@ -24,6 +24,8 @@ Add `sgcHTML_Component_DataTable` to your `uses` clause. Property and event type
 | `ShowExportXLSX: Boolean` | `Boolean` | `__property bool ShowExportXLSX;` |
 | `ExportXLSXURL: string` | `string` | `__property UnicodeString ExportXLSXURL;` |
 | `ExportXLSXText: string` | `string` | `__property UnicodeString ExportXLSXText;` |
+| `ShowExportPDF: Boolean` | `Boolean` | `__property bool ShowExportPDF;` |
+| `ExportPDFURL: string` | `string` | `__property UnicodeString ExportPDFURL;` |
 | `ShowColumnsMenu: Boolean` | `Boolean` | `__property bool ShowColumnsMenu;` |
 | `HTML: string (read-only)` | `string` | `__property UnicodeString HTML /* read-only */;` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](../types/TsgcHTMLPageBuilder.md) | `__property TsgcHTMLPageBuilder * PageBuilder;` |

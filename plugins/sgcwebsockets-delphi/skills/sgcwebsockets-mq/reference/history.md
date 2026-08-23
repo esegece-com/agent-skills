@@ -18,7 +18,8 @@ Versions
 
 ## 2026.9.0: 2026 September
 
- [+] : New sgcWebRTC package: a native WebRTC media engine for Delphi and C++ Builder, TsgcRTCPeerConnection, with audio and video calls, screen sharing and SCTP data channels. It runs as pure code, with no browser or WebView control, on Windows, Linux, macOS, iOS and Android. 
+ [+] : New sgcWebRTC package: a native WebRTC media engine for Delphi and C++ Builder, TsgcRTCPeerConnection, with audio and video calls, screen sharing and SCTP data channels. It runs as pure code, with no browser or WebView control, on Windows, Linux, macOS, iOS and Android.
+ [+] : Documented how to build sgcHTML pages at design-time with the Design Surface, dropping the same components on a VCL form instead of composing them in code, alongside the existing runtime approach. The new "Runtime vs Design-Time" help topic covers when to use each and the demos under Demos\60.HTML illustrate both, side by side, producing the same page.
  [+] : New sgcCrypto package: a general purpose cryptography library covering AES and ChaCha20/XChaCha20-Poly1305 AEAD, SHA-2/SHA-3, Argon2, scrypt, HKDF, Ed25519, Ed448, X25519, X448, secp256k1, RSA key generation, X.509 certificate and CSR generation, and the post-quantum ML-KEM, ML-DSA and SLH-DSA algorithms.
  [+] : New AllowUnsignedWebhooks option on the Cryptohopper client, False by default. The webhook signature is now always verified, and this option is the explicit way to accept an unsigned payload when no ClientSecret is configured.
  [+] : New Throttle.AsyncResubscribe option on the WebSocket API clients, True by default. The paced replay after a reconnect now runs on a background worker, so the connect notification returns straight away instead of waiting for the whole watchlist to be sent.

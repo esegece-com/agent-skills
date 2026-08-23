@@ -7,9 +7,9 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Returns the current version string of the sgcWebSockets library. |
 
 ## Events
 
@@ -31,4 +31,8 @@ C++Builder
 ```cpp
 void __fastcall Play(const UnicodeString aFileName);
 ```
+
+| Methods | Description |
+| --- | --- |
+| `Play` | Plays the specified audio file (wav or mp3) through MCI. |
 

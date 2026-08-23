@@ -7,45 +7,45 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `AMQPOptions: TsgcAMQP1Options` | [TsgcAMQP1Options](../types/TsgcAMQP1Options.md) | `__property TsgcAMQP1Options * AMQPOptions;` |
-| `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
-| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |
-| `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
-| `ConnectionState: TsgcAMQP1ConnectionState (read-only)` | [TsgcAMQP1ConnectionState](../types/TsgcAMQP1ConnectionState.md) | `__property TsgcAMQP1ConnectionState * ConnectionState /* read-only */;` |
-| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
-| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
-| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `AMQPOptions: TsgcAMQP1Options` | [TsgcAMQP1Options](../types/TsgcAMQP1Options.md) | `__property TsgcAMQP1Options * AMQPOptions;` | Container-level parameters negotiated with the peer during the AMQP 1.0 Open frame (container-id, channel-max, max-frame-size, idle-timeout and SASL/link windowing). |
+| `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` | References the TsgcWebSocketClient that carries AMQP 1.0 frames when tunnelling the protocol over WebSockets. |
+| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
+| `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier that binds this subprotocol instance to its WebSocket or broker connection. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string with the sgcWebSockets build version of the AMQP 1.0 subprotocol component. |
+| `ConnectionState: TsgcAMQP1ConnectionState (read-only)` | [TsgcAMQP1ConnectionState](../types/TsgcAMQP1ConnectionState.md) | `__property TsgcAMQP1ConnectionState * ConnectionState /* read-only */;` |  |
+| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnAMQPBeforeReadFrame: TsgcAMQP1BeforeReadFrameEvent` | [TsgcAMQP1BeforeReadFrameEvent](../types/TsgcAMQP1BeforeReadFrameEvent.md) | `__property TsgcAMQP1BeforeReadFrameEvent OnAMQPBeforeReadFrame;` |
-| `OnAMQPBeforeWriteFrame: TsgcAMQP1BeforeWriteFrameEvent` | [TsgcAMQP1BeforeWriteFrameEvent](../types/TsgcAMQP1BeforeWriteFrameEvent.md) | `__property TsgcAMQP1BeforeWriteFrameEvent OnAMQPBeforeWriteFrame;` |
-| `OnAMQPConnect: TsgcAMQP1ConnectEvent` | [TsgcAMQP1ConnectEvent](../types/TsgcAMQP1ConnectEvent.md) | `__property TsgcAMQP1ConnectEvent OnAMQPConnect;` |
-| `OnAMQPSASLAuthentication: TsgcAMQP1SASLAuthenticationEvent` | [TsgcAMQP1SASLAuthenticationEvent](../types/TsgcAMQP1SASLAuthenticationEvent.md) | `__property TsgcAMQP1SASLAuthenticationEvent OnAMQPSASLAuthentication;` |
-| `OnAMQPMessage: TsgcAMQP1MessagenEvent` | [TsgcAMQP1MessagenEvent](../types/TsgcAMQP1MessagenEvent.md) | `__property TsgcAMQP1MessagenEvent OnAMQPMessage;` |
-| `OnAMQPMessageSent: TsgcAMQP1MessageSentEvent` | [TsgcAMQP1MessageSentEvent](../types/TsgcAMQP1MessageSentEvent.md) | `__property TsgcAMQP1MessageSentEvent OnAMQPMessageSent;` |
-| `OnAMQPMessageSentAck: TsgcAMQP1MessageSentAckEvent` | [TsgcAMQP1MessageSentAckEvent](../types/TsgcAMQP1MessageSentAckEvent.md) | `__property TsgcAMQP1MessageSentAckEvent OnAMQPMessageSentAck;` |
-| `OnAMQPSessionOpen: TsgcAMQP1SessionOpenEvent` | [TsgcAMQP1SessionOpenEvent](../types/TsgcAMQP1SessionOpenEvent.md) | `__property TsgcAMQP1SessionOpenEvent OnAMQPSessionOpen;` |
-| `OnAMQPSessionClose: TsgcAMQP1SessionCloseEvent` | [TsgcAMQP1SessionCloseEvent](../types/TsgcAMQP1SessionCloseEvent.md) | `__property TsgcAMQP1SessionCloseEvent OnAMQPSessionClose;` |
-| `OnAMQPLinkOpen: TsgcAMQP1LinkOpenEvent` | [TsgcAMQP1LinkOpenEvent](../types/TsgcAMQP1LinkOpenEvent.md) | `__property TsgcAMQP1LinkOpenEvent OnAMQPLinkOpen;` |
-| `OnAMQPLinkClose: TsgcAMQP1LinkCloseEvent` | [TsgcAMQP1LinkCloseEvent](../types/TsgcAMQP1LinkCloseEvent.md) | `__property TsgcAMQP1LinkCloseEvent OnAMQPLinkClose;` |
-| `OnAMQPClose: TsgcAMQP1CloseEvent` | [TsgcAMQP1CloseEvent](../types/TsgcAMQP1CloseEvent.md) | `__property TsgcAMQP1CloseEvent OnAMQPClose;` |
-| `OnAMQPException: TsgcAMQP1ExceptionEvent` | [TsgcAMQP1ExceptionEvent](../types/TsgcAMQP1ExceptionEvent.md) | `__property TsgcAMQP1ExceptionEvent OnAMQPException;` |
-| `OnAMQPDisconnect: TsgcAMQP1DisconnectEvent` | [TsgcAMQP1DisconnectEvent](../types/TsgcAMQP1DisconnectEvent.md) | `__property TsgcAMQP1DisconnectEvent OnAMQPDisconnect;` |
-| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |
-| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |
-| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
-| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
-| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
-| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
-| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
-| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnAMQPBeforeReadFrame: TsgcAMQP1BeforeReadFrameEvent` | [TsgcAMQP1BeforeReadFrameEvent](../types/TsgcAMQP1BeforeReadFrameEvent.md) | `__property TsgcAMQP1BeforeReadFrameEvent OnAMQPBeforeReadFrame;` | Fires for every AMQP 1.0 frame received from the peer before the component dispatches it, allowing inspection or suppression. |
+| `OnAMQPBeforeWriteFrame: TsgcAMQP1BeforeWriteFrameEvent` | [TsgcAMQP1BeforeWriteFrameEvent](../types/TsgcAMQP1BeforeWriteFrameEvent.md) | `__property TsgcAMQP1BeforeWriteFrameEvent OnAMQPBeforeWriteFrame;` | Fires for every AMQP 1.0 frame the client is about to emit, allowing inspection, last-moment edits or suppression. |
+| `OnAMQPConnect: TsgcAMQP1ConnectEvent` | [TsgcAMQP1ConnectEvent](../types/TsgcAMQP1ConnectEvent.md) | `__property TsgcAMQP1ConnectEvent OnAMQPConnect;` | Fires after the peer answers with its Open frame, i.e. when the AMQP 1.0 container-level handshake has completed. |
+| `OnAMQPSASLAuthentication: TsgcAMQP1SASLAuthenticationEvent` | [TsgcAMQP1SASLAuthenticationEvent](../types/TsgcAMQP1SASLAuthenticationEvent.md) | `__property TsgcAMQP1SASLAuthenticationEvent OnAMQPSASLAuthentication;` | Fires with the SASL outcome returned by the peer during the AMQP 1.0 SASL layer, letting the handler decide whether to swallow a failure. |
+| `OnAMQPMessage: TsgcAMQP1MessagenEvent` | [TsgcAMQP1MessagenEvent](../types/TsgcAMQP1MessagenEvent.md) | `__property TsgcAMQP1MessagenEvent OnAMQPMessage;` | Fires when a complete message arrives on a receiver link; the handler chooses the terminal delivery state that is sent back to the peer. |
+| `OnAMQPMessageSent: TsgcAMQP1MessageSentEvent` | [TsgcAMQP1MessageSentEvent](../types/TsgcAMQP1MessageSentEvent.md) | `__property TsgcAMQP1MessageSentEvent OnAMQPMessageSent;` | Fires after the last Transfer frame of a message has been written to the transport on a sender link. |
+| `OnAMQPMessageSentAck: TsgcAMQP1MessageSentAckEvent` | [TsgcAMQP1MessageSentAckEvent](../types/TsgcAMQP1MessageSentAckEvent.md) | `__property TsgcAMQP1MessageSentAckEvent OnAMQPMessageSentAck;` | Fires when the peer returns the Disposition frame that settles a previously sent message, reporting its terminal delivery state. |
+| `OnAMQPSessionOpen: TsgcAMQP1SessionOpenEvent` | [TsgcAMQP1SessionOpenEvent](../types/TsgcAMQP1SessionOpenEvent.md) | `__property TsgcAMQP1SessionOpenEvent OnAMQPSessionOpen;` | Fires when the peer answers a session Begin frame, confirming the session has been opened on its channel. |
+| `OnAMQPSessionClose: TsgcAMQP1SessionCloseEvent` | [TsgcAMQP1SessionCloseEvent](../types/TsgcAMQP1SessionCloseEvent.md) | `__property TsgcAMQP1SessionCloseEvent OnAMQPSessionClose;` | Fires when the peer answers with an End frame, terminating an AMQP 1.0 session. |
+| `OnAMQPLinkOpen: TsgcAMQP1LinkOpenEvent` | [TsgcAMQP1LinkOpenEvent](../types/TsgcAMQP1LinkOpenEvent.md) | `__property TsgcAMQP1LinkOpenEvent OnAMQPLinkOpen;` | Fires when the peer answers with an Attach frame, confirming that a sender or receiver link is fully established. |
+| `OnAMQPLinkClose: TsgcAMQP1LinkCloseEvent` | [TsgcAMQP1LinkCloseEvent](../types/TsgcAMQP1LinkCloseEvent.md) | `__property TsgcAMQP1LinkCloseEvent OnAMQPLinkClose;` | Fires when the peer answers with a Detach frame, releasing a sender or receiver link. |
+| `OnAMQPClose: TsgcAMQP1CloseEvent` | [TsgcAMQP1CloseEvent](../types/TsgcAMQP1CloseEvent.md) | `__property TsgcAMQP1CloseEvent OnAMQPClose;` | Fires when an AMQP 1.0 Close frame is received from the peer, carrying the optional error that terminated the container. |
+| `OnAMQPException: TsgcAMQP1ExceptionEvent` | [TsgcAMQP1ExceptionEvent](../types/TsgcAMQP1ExceptionEvent.md) | `__property TsgcAMQP1ExceptionEvent OnAMQPException;` | Fires when an unhandled exception is raised while processing AMQP 1.0 frames. |
+| `OnAMQPDisconnect: TsgcAMQP1DisconnectEvent` | [TsgcAMQP1DisconnectEvent](../types/TsgcAMQP1DisconnectEvent.md) | `__property TsgcAMQP1DisconnectEvent OnAMQPDisconnect;` | Fires after the underlying transport (WebSocket or TCP) has closed, reporting the close code. |
+| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |  |
+| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |  |
+| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |  |
+| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |  |
+| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |  |
+| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
+| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
 
 ## Methods
 
@@ -118,4 +118,19 @@ void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `CreateSession` | Begins an AMQP 1.0 session on the container by sending a Begin frame and returns the resulting session object. |
+| `CloseSession` | Ends an AMQP 1.0 session by sending the End frame on its channel and releasing all links attached to it. |
+| `PutCBSToken` | Sends a Claims-Based Security (CBS) put-token request to the $cbs management link, authorising the given audience with the supplied token. |
+| `CreateCBSLink` | Attaches the pair of links to the reserved $cbs management node used by Azure Service Bus / Event Hubs for Claims-Based Security. |
+| `CreateAzureCbsSasToken` | Builds an Azure Service Bus SAS token from the given SAS key and pushes it via CBS to authorise the specified entity. |
+| `CreateAzureCbsJWT` | Performs an Azure Active Directory OAuth 2.0 authorisation-code flow and pushes the resulting JWT bearer token to $cbs. |
+| `CreateSenderLink` | Attaches an AMQP 1.0 sender link to an existing session and returns it, ready to publish messages to the supplied target address. |
+| `CreateReceiverLink` | Attaches an AMQP 1.0 receiver link to an existing session and returns it, ready to consume messages from the supplied source address. |
+| `CloseLink` | Detaches an AMQP 1.0 link (sender or receiver) from its session by sending the Detach frame. |
+| `Ping` | Sends an empty AMQP 1.0 frame as a keep-alive so the peer does not trip its idle-timeout. |
+| `Close` | Sends the AMQP 1.0 Close frame to the peer, ending the connection at the container level. |
+| `WriteData` | Low-level method that writes raw bytes straight onto the underlying WebSocket / broker transport, bypassing the AMQP 1.0 codec. Overloaded for string or stream input. |
 

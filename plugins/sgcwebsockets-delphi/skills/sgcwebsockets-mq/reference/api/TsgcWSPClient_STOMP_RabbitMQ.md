@@ -7,28 +7,28 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Client` |  | `__property Client;` |
-| `Broker` |  | `__property Broker;` |
-| `Authentication` |  | `__property Authentication;` |
-| `HeartBeat` |  | `__property HeartBeat;` |
-| `Versions: TsgcWSSTOMPVersion_Options` | [TsgcWSSTOMPVersion_Options](../types/TsgcWSSTOMPVersion_Options.md) | `__property TsgcWSSTOMPVersion_Options * Versions;` |
-| `Options` |  | `__property Options;` |
-| `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version` |  | `__property Version;` |
-| `Queue: TsgcWSRabbitMQSTOMP_Queue_Options` | [TsgcWSRabbitMQSTOMP_Queue_Options](../types/TsgcWSRabbitMQSTOMP_Queue_Options.md) | `__property TsgcWSRabbitMQSTOMP_Queue_Options * Queue;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Client` |  | `__property Client;` | References the TsgcWebSocketClient that carries STOMP frames to RabbitMQ's Web-STOMP plugin on port 15674. |
+| `Broker` |  | `__property Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
+| `Authentication` |  | `__property Authentication;` | Sends `login` and `passcode` headers in the STOMP CONNECT frame to authenticate the client against the RabbitMQ Web-STOMP plugin. |
+| `HeartBeat` |  | `__property HeartBeat;` | Negotiates the STOMP 1.1/1.2 `heart-beat` header so the client and RabbitMQ exchange keep-alive newlines and detect silent drops. |
+| `Versions: TsgcWSSTOMPVersion_Options` | [TsgcWSSTOMPVersion_Options](../types/TsgcWSSTOMPVersion_Options.md) | `__property TsgcWSSTOMPVersion_Options * Versions;` | Selects which STOMP wire versions (1.0, 1.1, 1.2) are offered to RabbitMQ in the WebSocket subprotocol list and the CONNECT `accept-version` header. |
+| `Options` |  | `__property Options;` | Extra STOMP-level settings sent in the CONNECT frame, such as the RabbitMQ virtual host used to select the broker logical namespace. |
+| `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier that binds this STOMP RabbitMQ subprotocol instance to its WebSocket or broker connection. |
+| `Version` |  | `__property Version;` | Read-only string with the sgcWebSockets build version of the STOMP RabbitMQ subprotocol component. |
+| `Queue: TsgcWSRabbitMQSTOMP_Queue_Options` | [TsgcWSRabbitMQSTOMP_Queue_Options](../types/TsgcWSRabbitMQSTOMP_Queue_Options.md) | `__property TsgcWSRabbitMQSTOMP_Queue_Options * Queue;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnRabbitMQConnected: TsgcWSRabbitMQSTOMPConnectedEvent` | [TsgcWSRabbitMQSTOMPConnectedEvent](../types/TsgcWSRabbitMQSTOMPConnectedEvent.md) | `__property TsgcWSRabbitMQSTOMPConnectedEvent OnRabbitMQConnected;` |
-| `OnRabbitMQMessage: TsgcWSRabbitMQSTOMPMessageEvent` | [TsgcWSRabbitMQSTOMPMessageEvent](../types/TsgcWSRabbitMQSTOMPMessageEvent.md) | `__property TsgcWSRabbitMQSTOMPMessageEvent OnRabbitMQMessage;` |
-| `OnRabbitMQReceipt: TsgcWSRabbitMQSTOMPReceiptEvent` | [TsgcWSRabbitMQSTOMPReceiptEvent](../types/TsgcWSRabbitMQSTOMPReceiptEvent.md) | `__property TsgcWSRabbitMQSTOMPReceiptEvent OnRabbitMQReceipt;` |
-| `OnRabbitMQError: TsgcWSRabbitMQSTOMPErrorEvent` | [TsgcWSRabbitMQSTOMPErrorEvent](../types/TsgcWSRabbitMQSTOMPErrorEvent.md) | `__property TsgcWSRabbitMQSTOMPErrorEvent OnRabbitMQError;` |
-| `OnRabbitMQDisconnected: TsgcWSRabbitMQDisconnectedEvent` | [TsgcWSRabbitMQDisconnectedEvent](../types/TsgcWSRabbitMQDisconnectedEvent.md) | `__property TsgcWSRabbitMQDisconnectedEvent OnRabbitMQDisconnected;` |
-| `OnRabbitMQPing: TsgcWSRabbitMQPingEvent` | [TsgcWSRabbitMQPingEvent](../types/TsgcWSRabbitMQPingEvent.md) | `__property TsgcWSRabbitMQPingEvent OnRabbitMQPing;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnRabbitMQConnected: TsgcWSRabbitMQSTOMPConnectedEvent` | [TsgcWSRabbitMQSTOMPConnectedEvent](../types/TsgcWSRabbitMQSTOMPConnectedEvent.md) | `__property TsgcWSRabbitMQSTOMPConnectedEvent OnRabbitMQConnected;` | Fires after the RabbitMQ broker answers the CONNECT frame with a CONNECTED frame; exposes the negotiated session via a typed Headers object. |
+| `OnRabbitMQMessage: TsgcWSRabbitMQSTOMPMessageEvent` | [TsgcWSRabbitMQSTOMPMessageEvent](../types/TsgcWSRabbitMQSTOMPMessageEvent.md) | `__property TsgcWSRabbitMQSTOMPMessageEvent OnRabbitMQMessage;` | Fires when a MESSAGE frame is received for an active RabbitMQ subscription; delivers the body, the typed Headers and the originating Subscription item. |
+| `OnRabbitMQReceipt: TsgcWSRabbitMQSTOMPReceiptEvent` | [TsgcWSRabbitMQSTOMPReceiptEvent](../types/TsgcWSRabbitMQSTOMPReceiptEvent.md) | `__property TsgcWSRabbitMQSTOMPReceiptEvent OnRabbitMQReceipt;` | Fires when a RECEIPT frame is received, confirming that a prior client frame requesting a receipt has been processed by RabbitMQ. |
+| `OnRabbitMQError: TsgcWSRabbitMQSTOMPErrorEvent` | [TsgcWSRabbitMQSTOMPErrorEvent](../types/TsgcWSRabbitMQSTOMPErrorEvent.md) | `__property TsgcWSRabbitMQSTOMPErrorEvent OnRabbitMQError;` | Fires when an ERROR frame is received from the RabbitMQ broker; delivers the error message and the full ERROR Headers. |
+| `OnRabbitMQDisconnected: TsgcWSRabbitMQDisconnectedEvent` | [TsgcWSRabbitMQDisconnectedEvent](../types/TsgcWSRabbitMQDisconnectedEvent.md) | `__property TsgcWSRabbitMQDisconnectedEvent OnRabbitMQDisconnected;` | Fires when the RabbitMQ STOMP session is closed; reports the underlying WebSocket close code. |
+| `OnRabbitMQPing: TsgcWSRabbitMQPingEvent` | [TsgcWSRabbitMQPingEvent](../types/TsgcWSRabbitMQPingEvent.md) | `__property TsgcWSRabbitMQPingEvent OnRabbitMQPing;` | Fires when a heart-beat (single newline) is exchanged with the RabbitMQ broker; reports direction and timestamps of the last exchange. |
 
 ## Methods
 
@@ -77,4 +77,25 @@ void __fastcall SubscribeExchange(const UnicodeString aName, const UnicodeString
 void __fastcall UnSubscribeExchange(const UnicodeString aName, const UnicodeString aPattern);
 void __fastcall PublishExchange(const UnicodeString aName, const UnicodeString aRoutingKey, const UnicodeString aText, const UnicodeString aContentType = CS_TEXT_PLAIN, const UnicodeString aTransaction = '', const TStrings * aHeaders = nil);
 ```
+
+| Methods | Description |
+| --- | --- |
+| `SubscribeEx` | Low-level SUBSCRIBE with a full RabbitMQ destination string supplied by the caller. |
+| `PublishEx` | Low-level SEND to a full RabbitMQ destination string supplied by the caller. |
+| `UnSubscribeEx` | Low-level UNSUBSCRIBE for a subscription registered with a raw destination string. |
+| `SubscribeTopic` | Subscribes to a RabbitMQ topic using the `/topic/name` destination prefix. |
+| `UnSubscribeTopic` | Cancels a previous topic subscription registered with SubscribeTopic. |
+| `PublishTopic` | Publishes a message to a RabbitMQ topic using the `/topic/name` destination prefix. |
+| `SubscribeQueue` | Subscribes to a shared queue auto-declared by the STOMP gateway using the `/queue/name` prefix. |
+| `UnSubscribeQueue` | Cancels a previous subscription registered with SubscribeQueue. |
+| `PublishQueue` | Publishes a message to a gateway-managed queue using the `/queue/name` prefix. |
+| `SubscribeQueueOutside` | Subscribes to a queue already declared outside STOMP (e.g. via AMQP) using the `/amq/queue/name` prefix. |
+| `UnSubscribeQueueOutside` | Cancels a previous subscription registered with SubscribeQueueOutside. |
+| `PublishQueueOutside` | Publishes a message to an externally declared queue using the `/amq/queue/name` prefix. |
+| `SubscribeTemporaryQueue` | Subscribes to a unique private reply-queue using the `/temp-queue/name` prefix. |
+| `UnSubscribeTemporaryQueue` | Cancels a previous subscription registered with SubscribeTemporaryQueue. |
+| `PublishTemporaryQueue` | Publishes a message to a queue and sets a `reply-to` header pointing at a `/temp-queue/name` destination. |
+| `SubscribeExchange` | Subscribes directly to an exchange with an optional binding pattern using the `/exchange/name[/pattern]` prefix. |
+| `UnSubscribeExchange` | Cancels a previous subscription registered with SubscribeExchange. |
+| `PublishExchange` | Publishes a message directly to an exchange with an optional routing key using the `/exchange/name[/routing-key]` prefix. |
 

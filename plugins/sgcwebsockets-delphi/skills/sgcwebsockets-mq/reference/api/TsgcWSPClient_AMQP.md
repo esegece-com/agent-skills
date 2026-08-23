@@ -7,58 +7,58 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `AMQPOptions: TsgcWSAMQP_Options` | [TsgcWSAMQP_Options](../types/TsgcWSAMQP_Options.md) | `__property TsgcWSAMQP_Options * AMQPOptions;` |
-| `HeartBeat: TsgcWSAMQPHeartBeat_Options` | [TsgcWSAMQPHeartBeat_Options](../types/TsgcWSAMQPHeartBeat_Options.md) | `__property TsgcWSAMQPHeartBeat_Options * HeartBeat;` |
-| `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
-| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |
-| `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
-| `Channels: TsgcAMQPChannelThreads (read-only)` | [TsgcAMQPChannelThreads](../types/TsgcAMQPChannelThreads.md) | `__property TsgcAMQPChannelThreads * Channels /* read-only */;` |
-| `Authentication: TsgcWSAMQPAuthentication_Options` | [TsgcWSAMQPAuthentication_Options](../types/TsgcWSAMQPAuthentication_Options.md) | `__property TsgcWSAMQPAuthentication_Options * Authentication;` |
-| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
-| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
-| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `AMQPOptions: TsgcWSAMQP_Options` | [TsgcWSAMQP_Options](../types/TsgcWSAMQP_Options.md) | `__property TsgcWSAMQP_Options * AMQPOptions;` | Negotiated AMQP 0-9-1 connection-tune parameters sent to the broker in Connection.StartOk / Connection.TuneOk. |
+| `HeartBeat: TsgcWSAMQPHeartBeat_Options` | [TsgcWSAMQPHeartBeat_Options](../types/TsgcWSAMQPHeartBeat_Options.md) | `__property TsgcWSAMQPHeartBeat_Options * HeartBeat;` | Sends AMQP heartbeat frames periodically to keep the connection alive and to detect silent broker drops. |
+| `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` | References the TsgcWebSocketClient that carries AMQP 0-9-1 frames when connecting over WebSockets. |
+| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
+| `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier that binds this subprotocol instance to its WebSocket or broker connection. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string with the sgcWebSockets build version of the AMQP subprotocol component. |
+| `Channels: TsgcAMQPChannelThreads (read-only)` | [TsgcAMQPChannelThreads](../types/TsgcAMQPChannelThreads.md) | `__property TsgcAMQPChannelThreads * Channels /* read-only */;` |  |
+| `Authentication: TsgcWSAMQPAuthentication_Options` | [TsgcWSAMQPAuthentication_Options](../types/TsgcWSAMQPAuthentication_Options.md) | `__property TsgcWSAMQPAuthentication_Options * Authentication;` |  |
+| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnAMQPConnect: TsgcAMQPConnectEvent` | [TsgcAMQPConnectEvent](../types/TsgcAMQPConnectEvent.md) | `__property TsgcAMQPConnectEvent OnAMQPConnect;` |
-| `OnAMQPAuthentication: TsgcAMQPAuthenticationEvent` | [TsgcAMQPAuthenticationEvent](../types/TsgcAMQPAuthenticationEvent.md) | `__property TsgcAMQPAuthenticationEvent OnAMQPAuthentication;` |
-| `OnAMQPChallenge: TsgcAMQPChallengeEvent` | [TsgcAMQPChallengeEvent](../types/TsgcAMQPChallengeEvent.md) | `__property TsgcAMQPChallengeEvent OnAMQPChallenge;` |
-| `OnAMQPHeartBeat: TsgcAMQPHeartBeatEvent` | [TsgcAMQPHeartBeatEvent](../types/TsgcAMQPHeartBeatEvent.md) | `__property TsgcAMQPHeartBeatEvent OnAMQPHeartBeat;` |
-| `OnAMQPChannelOpen: TsgcAMQPChannelOpenEvent` | [TsgcAMQPChannelOpenEvent](../types/TsgcAMQPChannelOpenEvent.md) | `__property TsgcAMQPChannelOpenEvent OnAMQPChannelOpen;` |
-| `OnAMQPChannelClose: TsgcAMQPChannelCloseEvent` | [TsgcAMQPChannelCloseEvent](../types/TsgcAMQPChannelCloseEvent.md) | `__property TsgcAMQPChannelCloseEvent OnAMQPChannelClose;` |
-| `OnAMQPChannelFlow: TsgcAMQPChannelFlowEvent` | [TsgcAMQPChannelFlowEvent](../types/TsgcAMQPChannelFlowEvent.md) | `__property TsgcAMQPChannelFlowEvent OnAMQPChannelFlow;` |
-| `OnAMQPExchangeDeclare: TsgcAMQPExchangeDeclareEvent` | [TsgcAMQPExchangeDeclareEvent](../types/TsgcAMQPExchangeDeclareEvent.md) | `__property TsgcAMQPExchangeDeclareEvent OnAMQPExchangeDeclare;` |
-| `OnAMQPExchangeDelete: TsgcAMQPExchangeDeleteEvent` | [TsgcAMQPExchangeDeleteEvent](../types/TsgcAMQPExchangeDeleteEvent.md) | `__property TsgcAMQPExchangeDeleteEvent OnAMQPExchangeDelete;` |
-| `OnAMQPQueueDeclare: TsgcAMQPQueueDeclareEvent` | [TsgcAMQPQueueDeclareEvent](../types/TsgcAMQPQueueDeclareEvent.md) | `__property TsgcAMQPQueueDeclareEvent OnAMQPQueueDeclare;` |
-| `OnAMQPQueueBind: TsgcAMQPQueueBindEvent` | [TsgcAMQPQueueBindEvent](../types/TsgcAMQPQueueBindEvent.md) | `__property TsgcAMQPQueueBindEvent OnAMQPQueueBind;` |
-| `OnAMQPQueueUnBind: TsgcAMQPQueueUnBindEvent` | [TsgcAMQPQueueUnBindEvent](../types/TsgcAMQPQueueUnBindEvent.md) | `__property TsgcAMQPQueueUnBindEvent OnAMQPQueueUnBind;` |
-| `OnAMQPQueuePurge: TsgcAMQPQueuePurgeEvent` | [TsgcAMQPQueuePurgeEvent](../types/TsgcAMQPQueuePurgeEvent.md) | `__property TsgcAMQPQueuePurgeEvent OnAMQPQueuePurge;` |
-| `OnAMQPQueueDelete: TsgcAMQPQueueDeleteEvent` | [TsgcAMQPQueueDeleteEvent](../types/TsgcAMQPQueueDeleteEvent.md) | `__property TsgcAMQPQueueDeleteEvent OnAMQPQueueDelete;` |
-| `OnAMQPBasicQoS: TsgcAMQPBasicQoSEvent` | [TsgcAMQPBasicQoSEvent](../types/TsgcAMQPBasicQoSEvent.md) | `__property TsgcAMQPBasicQoSEvent OnAMQPBasicQoS;` |
-| `OnAMQPBasicConsume: TsgcAMQPBasicConsumeEvent` | [TsgcAMQPBasicConsumeEvent](../types/TsgcAMQPBasicConsumeEvent.md) | `__property TsgcAMQPBasicConsumeEvent OnAMQPBasicConsume;` |
-| `OnAMQPBasicCancelConsume: TsgcAMQPBasicCancelConsumeEvent` | [TsgcAMQPBasicCancelConsumeEvent](../types/TsgcAMQPBasicCancelConsumeEvent.md) | `__property TsgcAMQPBasicCancelConsumeEvent OnAMQPBasicCancelConsume;` |
-| `OnAMQPBasicReturn: TsgcAMQPBasicReturnEvent` | [TsgcAMQPBasicReturnEvent](../types/TsgcAMQPBasicReturnEvent.md) | `__property TsgcAMQPBasicReturnEvent OnAMQPBasicReturn;` |
-| `OnAMQPBasicDeliver: TsgcAMQPBasicDeliverEvent` | [TsgcAMQPBasicDeliverEvent](../types/TsgcAMQPBasicDeliverEvent.md) | `__property TsgcAMQPBasicDeliverEvent OnAMQPBasicDeliver;` |
-| `OnAMQPBasicGetOk: TsgcAMQPBasicGetOkEvent` | [TsgcAMQPBasicGetOkEvent](../types/TsgcAMQPBasicGetOkEvent.md) | `__property TsgcAMQPBasicGetOkEvent OnAMQPBasicGetOk;` |
-| `OnAMQPBasicGetEmpty: TsgcAMQPBasicGetEmptyEvent` | [TsgcAMQPBasicGetEmptyEvent](../types/TsgcAMQPBasicGetEmptyEvent.md) | `__property TsgcAMQPBasicGetEmptyEvent OnAMQPBasicGetEmpty;` |
-| `OnAMQPBasicRecoverOk: TsgcAMQPBasicRecoverOkEvent` | [TsgcAMQPBasicRecoverOkEvent](../types/TsgcAMQPBasicRecoverOkEvent.md) | `__property TsgcAMQPBasicRecoverOkEvent OnAMQPBasicRecoverOk;` |
-| `OnAMQPTransactionOk: TsgcAMQPTransactionOkEvent` | [TsgcAMQPTransactionOkEvent](../types/TsgcAMQPTransactionOkEvent.md) | `__property TsgcAMQPTransactionOkEvent OnAMQPTransactionOk;` |
-| `OnAMQPDisconnect: TsgcAMQPDisconnectEvent` | [TsgcAMQPDisconnectEvent](../types/TsgcAMQPDisconnectEvent.md) | `__property TsgcAMQPDisconnectEvent OnAMQPDisconnect;` |
-| `OnAMQPException: TsgcAMQPExceptionEvent` | [TsgcAMQPExceptionEvent](../types/TsgcAMQPExceptionEvent.md) | `__property TsgcAMQPExceptionEvent OnAMQPException;` |
-| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |
-| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |
-| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
-| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
-| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
-| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
-| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
-| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnAMQPConnect: TsgcAMQPConnectEvent` | [TsgcAMQPConnectEvent](../types/TsgcAMQPConnectEvent.md) | `__property TsgcAMQPConnectEvent OnAMQPConnect;` | Fires after the AMQP connection handshake completes successfully (connection.open-ok). |
+| `OnAMQPAuthentication: TsgcAMQPAuthenticationEvent` | [TsgcAMQPAuthenticationEvent](../types/TsgcAMQPAuthenticationEvent.md) | `__property TsgcAMQPAuthenticationEvent OnAMQPAuthentication;` | Lets the application choose the SASL mechanism and supply the credentials during the AMQP login. |
+| `OnAMQPChallenge: TsgcAMQPChallengeEvent` | [TsgcAMQPChallengeEvent](../types/TsgcAMQPChallengeEvent.md) | `__property TsgcAMQPChallengeEvent OnAMQPChallenge;` | Fires when the broker sends a SASL challenge that the client must answer. |
+| `OnAMQPHeartBeat: TsgcAMQPHeartBeatEvent` | [TsgcAMQPHeartBeatEvent](../types/TsgcAMQPHeartBeatEvent.md) | `__property TsgcAMQPHeartBeatEvent OnAMQPHeartBeat;` | Fires every time a heartbeat frame is exchanged with the server. |
+| `OnAMQPChannelOpen: TsgcAMQPChannelOpenEvent` | [TsgcAMQPChannelOpenEvent](../types/TsgcAMQPChannelOpenEvent.md) | `__property TsgcAMQPChannelOpenEvent OnAMQPChannelOpen;` | Fires when the server confirms that a channel has been opened (channel.open-ok). |
+| `OnAMQPChannelClose: TsgcAMQPChannelCloseEvent` | [TsgcAMQPChannelCloseEvent](../types/TsgcAMQPChannelCloseEvent.md) | `__property TsgcAMQPChannelCloseEvent OnAMQPChannelClose;` | Fires when a channel is closed by either peer (channel.close). |
+| `OnAMQPChannelFlow: TsgcAMQPChannelFlowEvent` | [TsgcAMQPChannelFlowEvent](../types/TsgcAMQPChannelFlowEvent.md) | `__property TsgcAMQPChannelFlowEvent OnAMQPChannelFlow;` | Fires when the peer asks to pause or resume content traffic on a channel (channel.flow). |
+| `OnAMQPExchangeDeclare: TsgcAMQPExchangeDeclareEvent` | [TsgcAMQPExchangeDeclareEvent](../types/TsgcAMQPExchangeDeclareEvent.md) | `__property TsgcAMQPExchangeDeclareEvent OnAMQPExchangeDeclare;` | Fires when the server confirms that an exchange has been declared (exchange.declare-ok). |
+| `OnAMQPExchangeDelete: TsgcAMQPExchangeDeleteEvent` | [TsgcAMQPExchangeDeleteEvent](../types/TsgcAMQPExchangeDeleteEvent.md) | `__property TsgcAMQPExchangeDeleteEvent OnAMQPExchangeDelete;` | Fires when the server confirms that an exchange has been deleted (exchange.delete-ok). |
+| `OnAMQPQueueDeclare: TsgcAMQPQueueDeclareEvent` | [TsgcAMQPQueueDeclareEvent](../types/TsgcAMQPQueueDeclareEvent.md) | `__property TsgcAMQPQueueDeclareEvent OnAMQPQueueDeclare;` | Fires when the server confirms that a queue has been declared (queue.declare-ok). |
+| `OnAMQPQueueBind: TsgcAMQPQueueBindEvent` | [TsgcAMQPQueueBindEvent](../types/TsgcAMQPQueueBindEvent.md) | `__property TsgcAMQPQueueBindEvent OnAMQPQueueBind;` | Fires when the server confirms that a queue has been bound to an exchange (queue.bind-ok). |
+| `OnAMQPQueueUnBind: TsgcAMQPQueueUnBindEvent` | [TsgcAMQPQueueUnBindEvent](../types/TsgcAMQPQueueUnBindEvent.md) | `__property TsgcAMQPQueueUnBindEvent OnAMQPQueueUnBind;` | Fires when the server confirms that a queue has been unbound from an exchange (queue.unbind-ok). |
+| `OnAMQPQueuePurge: TsgcAMQPQueuePurgeEvent` | [TsgcAMQPQueuePurgeEvent](../types/TsgcAMQPQueuePurgeEvent.md) | `__property TsgcAMQPQueuePurgeEvent OnAMQPQueuePurge;` | Fires when the server confirms that a queue has been purged (queue.purge-ok). |
+| `OnAMQPQueueDelete: TsgcAMQPQueueDeleteEvent` | [TsgcAMQPQueueDeleteEvent](../types/TsgcAMQPQueueDeleteEvent.md) | `__property TsgcAMQPQueueDeleteEvent OnAMQPQueueDelete;` | Fires when the server confirms that a queue has been deleted (queue.delete-ok). |
+| `OnAMQPBasicQoS: TsgcAMQPBasicQoSEvent` | [TsgcAMQPBasicQoSEvent](../types/TsgcAMQPBasicQoSEvent.md) | `__property TsgcAMQPBasicQoSEvent OnAMQPBasicQoS;` | Fires when the server confirms that a QoS prefetch setting has been applied (basic.qos-ok). |
+| `OnAMQPBasicConsume: TsgcAMQPBasicConsumeEvent` | [TsgcAMQPBasicConsumeEvent](../types/TsgcAMQPBasicConsumeEvent.md) | `__property TsgcAMQPBasicConsumeEvent OnAMQPBasicConsume;` | Fires when the server confirms that a consumer has been registered (basic.consume-ok). |
+| `OnAMQPBasicCancelConsume: TsgcAMQPBasicCancelConsumeEvent` | [TsgcAMQPBasicCancelConsumeEvent](../types/TsgcAMQPBasicCancelConsumeEvent.md) | `__property TsgcAMQPBasicCancelConsumeEvent OnAMQPBasicCancelConsume;` | Fires when the server confirms that a consumer has been cancelled (basic.cancel-ok). |
+| `OnAMQPBasicReturn: TsgcAMQPBasicReturnEvent` | [TsgcAMQPBasicReturnEvent](../types/TsgcAMQPBasicReturnEvent.md) | `__property TsgcAMQPBasicReturnEvent OnAMQPBasicReturn;` | Fires when a published message is returned by the broker because it could not be routed (basic.return). |
+| `OnAMQPBasicDeliver: TsgcAMQPBasicDeliverEvent` | [TsgcAMQPBasicDeliverEvent](../types/TsgcAMQPBasicDeliverEvent.md) | `__property TsgcAMQPBasicDeliverEvent OnAMQPBasicDeliver;` | Fires when the broker pushes a message to an active consumer (basic.deliver). |
+| `OnAMQPBasicGetOk: TsgcAMQPBasicGetOkEvent` | [TsgcAMQPBasicGetOkEvent](../types/TsgcAMQPBasicGetOkEvent.md) | `__property TsgcAMQPBasicGetOkEvent OnAMQPBasicGetOk;` | Fires when a synchronous basic.get call returns a message (basic.get-ok). |
+| `OnAMQPBasicGetEmpty: TsgcAMQPBasicGetEmptyEvent` | [TsgcAMQPBasicGetEmptyEvent](../types/TsgcAMQPBasicGetEmptyEvent.md) | `__property TsgcAMQPBasicGetEmptyEvent OnAMQPBasicGetEmpty;` | Fires when a synchronous basic.get finds the queue empty (basic.get-empty). |
+| `OnAMQPBasicRecoverOk: TsgcAMQPBasicRecoverOkEvent` | [TsgcAMQPBasicRecoverOkEvent](../types/TsgcAMQPBasicRecoverOkEvent.md) | `__property TsgcAMQPBasicRecoverOkEvent OnAMQPBasicRecoverOk;` | Fires when the server confirms that unacknowledged messages have been redelivered (basic.recover-ok). |
+| `OnAMQPTransactionOk: TsgcAMQPTransactionOkEvent` | [TsgcAMQPTransactionOkEvent](../types/TsgcAMQPTransactionOkEvent.md) | `__property TsgcAMQPTransactionOkEvent OnAMQPTransactionOk;` | Fires when the server acknowledges a transaction method: tx.select-ok, tx.commit-ok or tx.rollback-ok. |
+| `OnAMQPDisconnect: TsgcAMQPDisconnectEvent` | [TsgcAMQPDisconnectEvent](../types/TsgcAMQPDisconnectEvent.md) | `__property TsgcAMQPDisconnectEvent OnAMQPDisconnect;` | Fires when the server or the client closes the AMQP connection (connection.close). |
+| `OnAMQPException: TsgcAMQPExceptionEvent` | [TsgcAMQPExceptionEvent](../types/TsgcAMQPExceptionEvent.md) | `__property TsgcAMQPExceptionEvent OnAMQPException;` | Fires when an unhandled exception is raised inside the AMQP protocol or reader thread. |
+| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |  |
+| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |  |
+| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |  |
+| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |  |
+| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |  |
+| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
+| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
 
 ## Methods
 
@@ -167,4 +167,48 @@ void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `Close` | Closes the AMQP connection. Overloaded: clean close with no arguments, or explicit close passing reply-code/text/class/method. |
+| `CloseEx` | Closes the AMQP connection synchronously and returns True when the broker acknowledged the close. |
+| `OpenChannel` | Opens a new AMQP channel with the specified name (channel.open). |
+| `OpenChannelEx` | Opens a new AMQP channel synchronously, waiting for channel.open-ok. |
+| `CloseChannel` | Closes an AMQP channel (channel.close). |
+| `CloseChannelEx` | Closes an AMQP channel synchronously and returns True when the broker acknowledged the close. |
+| `EnableChannel` | Resumes message flow on a previously-paused channel (channel.flow active=true). |
+| `EnableChannelEx` | Resumes message flow on a channel synchronously and returns True on broker confirmation. |
+| `DisableChannel` | Pauses message flow on a channel (channel.flow active=false). |
+| `DisableChannelEx` | Pauses message flow on a channel synchronously and returns True on broker confirmation. |
+| `DeclareExchange` | Declares an exchange on the broker (exchange.declare). |
+| `DeclareExchangeEx` | Declares an exchange synchronously, waiting for exchange.declare-ok. |
+| `DeleteExchange` | Deletes an exchange (exchange.delete). |
+| `DeleteExchangeEx` | Deletes an exchange synchronously and returns True on exchange.delete-ok. |
+| `DeclareQueue` | Declares a queue on the broker (queue.declare). |
+| `DeclareQueueEx` | Declares a queue synchronously, waiting for queue.declare-ok. |
+| `BindQueue` | Binds a queue to an exchange using a routing key (queue.bind). |
+| `BindQueueEx` | Binds a queue to an exchange and waits for the broker confirmation, returning success as a Boolean. |
+| `UnBindQueue` | Removes a binding between a queue and an exchange (queue.unbind). |
+| `UnBindQueueEx` | Removes a binding synchronously and returns True on queue.unbind-ok. |
+| `PurgeQueue` | Removes all pending messages from a queue (queue.purge). |
+| `PurgeQueueEx` | Purges a queue synchronously and returns True on queue.purge-ok. |
+| `DeleteQueue` | Deletes a queue (queue.delete). |
+| `DeleteQueueEx` | Deletes a queue synchronously and returns True on queue.delete-ok. |
+| `Consume` | Registers a consumer on a queue (basic.consume). |
+| `ConsumeEx` | Registers a consumer synchronously and returns True on basic.consume-ok. |
+| `CancelConsume` | Cancels a registered consumer (basic.cancel). |
+| `CancelConsumeEx` | Cancels a consumer synchronously and returns True on basic.cancel-ok. |
+| `PublishMessage` | Publishes a message to an exchange (basic.publish). Overloaded for string or stream bodies. |
+| `AckMessage` | Acknowledges receipt of one or more delivered messages (basic.ack). |
+| `RejectMessage` | Rejects a delivered message (basic.reject), optionally returning it to the queue. |
+| `RecoverAsync` | Asynchronous redeliver-all request (basic.recover-async), no broker confirmation. |
+| `Recover` | Asks the broker to redeliver all un-ACKed messages on the channel (basic.recover with synchronous reply). |
+| `RecoverEx` | Synchronous redeliver-all request that returns True when the broker confirms the recover. |
+| `SelectTransaction` | Starts a transaction on the channel (tx.select). |
+| `SelectTransactionEx` | Starts a transaction synchronously and returns True on tx.select-ok. |
+| `CommitTransaction` | Commits the current transaction on a channel (tx.commit). |
+| `CommitTransactionEx` | Commits the transaction synchronously and returns True on tx.commit-ok. |
+| `RollbackTransaction` | Rolls back the current transaction on a channel (tx.rollback). |
+| `RollbackTransactionEx` | Rolls back the transaction synchronously and returns True on tx.rollback-ok. |
+| `WriteData` | Low-level method that writes raw data straight onto the underlying WebSocket transport. Overloaded for string or stream input. |
 

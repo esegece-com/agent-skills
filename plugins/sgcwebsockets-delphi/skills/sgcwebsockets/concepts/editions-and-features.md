@@ -237,6 +237,10 @@ Available only in the All-Access edition.
 | `TsgcHTMLComponent_Splitter` | sgcHTML_Component_Splitter |
 | `TsgcHTMLComponent_QRCode` | sgcHTML_Component_QRCode |
 | `TsgcHTMLComponent_Barcode` | sgcHTML_Component_Barcode |
+| `TsgcHTMLComponent_CameraScanner` | sgcHTML_Component_CameraScanner |
+| `TsgcHTMLComponent_NumPad` | sgcHTML_Component_NumPad |
+| `TsgcHTMLComponent_CommandPalette` | sgcHTML_Component_CommandPalette |
+| `TsgcHTMLComponent_EmptyState` | sgcHTML_Component_EmptyState |
 | `TsgcHTMLComponent_SignaturePad` | sgcHTML_Component_SignaturePad |
 | `TsgcHTMLComponent_PivotTable` | sgcHTML_Component_PivotTable |
 | `TsgcHTMLComponent_TreeGrid` | sgcHTML_Component_TreeGrid |

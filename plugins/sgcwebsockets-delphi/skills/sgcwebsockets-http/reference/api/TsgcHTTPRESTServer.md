@@ -7,64 +7,64 @@ Add `sgcHTTP_REST_Server` to your `uses` clause. Property and event types that l
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Tenant: string (read-only)` | `string` | `__property UnicodeString Tenant /* read-only */;` |
-| `CORSOptions: TsgcHTTPServerCORS_Options` | [TsgcHTTPServerCORS_Options](../types/TsgcHTTPServerCORS_Options.md) | `__property TsgcHTTPServerCORS_Options * CORSOptions;` |
-| `ServerStats: TsgcHTTPServerStats` | [TsgcHTTPServerStats](../types/TsgcHTTPServerStats.md) | `__property TsgcHTTPServerStats * ServerStats;` |
-| `Tenancy: TsgcHTTPServer_Tenancy` | [TsgcHTTPServer_Tenancy](../types/TsgcHTTPServer_Tenancy.md) | `__property TsgcHTTPServer_Tenancy * Tenancy;` |
-| `Active: Boolean` | `Boolean` | `__property bool Active;` |
-| `Port: Integer` | `Integer` | `__property int Port;` |
-| `Authentication: TsgcWSAuthenticationServer_Options` | [TsgcWSAuthenticationServer_Options](../types/TsgcWSAuthenticationServer_Options.md) | `__property TsgcWSAuthenticationServer_Options * Authentication;` |
-| `AutoStartSession: Boolean` | `Boolean` | `__property bool AutoStartSession;` |
-| `Bindings: TIdSocketHandles` | [TIdSocketHandles](../types/TIdSocketHandles.md) | `__property TIdSocketHandles * Bindings;` |
-| `Charset: string` | `string` | `__property UnicodeString Charset;` |
-| `DocumentRoot: String` | `String` | `__property UnicodeString DocumentRoot;` |
-| `HTTPCompression: TsgcHTTPCompression_Options` | [TsgcHTTPCompression_Options](../types/TsgcHTTPCompression_Options.md) | `__property TsgcHTTPCompression_Options * HTTPCompression;` |
-| `KeepAlive: Boolean` | `Boolean` | `__property bool KeepAlive;` |
-| `MaxConnections: Integer` | `Integer` | `__property int MaxConnections;` |
-| `MaxRequestBodySize: Int64` | `Int64` | `__property long long MaxRequestBodySize;` |
-| `ParseParams: Boolean` | `Boolean` | `__property bool ParseParams;` |
-| `SessionState: Boolean` | `Boolean` | `__property bool SessionState;` |
-| `SessionTimeOut: Integer` | `Integer` | `__property int SessionTimeOut;` |
-| `StrictRequestParsing: Boolean` | `Boolean` | `__property bool StrictRequestParsing;` |
-| `SSL: Boolean` | `Boolean` | `__property bool SSL;` |
-| `SSLOptions: TsgcWSSSL_Options` | `TsgcWSSSL_Options` | `__property TsgcWSSSL_Options * SSLOptions;` |
-| `ThreadPool: Boolean` | `Boolean` | `__property bool ThreadPool;` |
-| `ThreadPoolOptions: TsgcWSThreadPool_Options` | [TsgcWSThreadPool_Options](../types/TsgcWSThreadPool_Options.md) | `__property TsgcWSThreadPool_Options * ThreadPoolOptions;` |
-| `FallBack: TsgcWSFallBack_Options` | [TsgcWSFallBack_Options](../types/TsgcWSFallBack_Options.md) | `__property TsgcWSFallBack_Options * FallBack;` |
-| `Options: TsgcWSOptionsServer` | [TsgcWSOptionsServer](../types/TsgcWSOptionsServer.md) | `__property TsgcWSOptionsServer * Options;` |
-| `SecurityOptions: TsgcWSSecurity_Options` | [TsgcWSSecurity_Options](../types/TsgcWSSecurity_Options.md) | `__property TsgcWSSecurity_Options * SecurityOptions;` |
-| `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` |
-| `LogFile: TsgcWSLogFile` | [TsgcWSLogFile](../types/TsgcWSLogFile.md) | `__property TsgcWSLogFile * LogFile;` |
-| `Throttle: TsgcWSThrottle` | [TsgcWSThrottle](../types/TsgcWSThrottle.md) | `__property TsgcWSThrottle * Throttle;` |
-| `WatchDog: TsgcWSWatchDogServer_Options` | [TsgcWSWatchDogServer_Options](../types/TsgcWSWatchDogServer_Options.md) | `__property TsgcWSWatchDogServer_Options * WatchDog;` |
-| `IOHandlerOptions: TsgcWSIOHandler_Options` | [TsgcWSIOHandler_Options](../types/TsgcWSIOHandler_Options.md) | `__property TsgcWSIOHandler_Options * IOHandlerOptions;` |
-| `HTTP2Options` |  | `__property HTTP2Options;` |
-| `HTTP3Options: TsgcWSHTTP3Server_Options` | [TsgcWSHTTP3Server_Options](../types/TsgcWSHTTP3Server_Options.md) | `__property TsgcWSHTTP3Server_Options * HTTP3Options;` |
-| `HTTPUploadFiles: TsgcHTTPUploadFilesServer` | [TsgcHTTPUploadFilesServer](../types/TsgcHTTPUploadFilesServer.md) | `__property TsgcHTTPUploadFilesServer * HTTPUploadFiles;` |
-| `Firewall: TsgcWSFirewall` | [TsgcWSFirewall](../types/TsgcWSFirewall.md) | `__property TsgcWSFirewall * Firewall;` |
-| `RateLimiter: TsgcWSRateLimiter` | [TsgcWSRateLimiter](../types/TsgcWSRateLimiter.md) | `__property TsgcWSRateLimiter * RateLimiter;` |
-| `APIKeyManager: TsgcWSAPIKeyManager` | [TsgcWSAPIKeyManager](../types/TsgcWSAPIKeyManager.md) | `__property TsgcWSAPIKeyManager * APIKeyManager;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
-| `SessionClass: TsgcIdHTTPSessionClass` | [TsgcIdHTTPSessionClass](../types/TsgcIdHTTPSessionClass.md) | `__property TsgcIdHTTPSessionClass * SessionClass;` |
-| `SessionList: TIdHTTPCustomSessionList` | [TIdHTTPCustomSessionList](../types/TIdHTTPCustomSessionList.md) | `__property TIdHTTPCustomSessionList * SessionList;` |
-| `QueueOptions: TsgcWSQueueServer_Options` | [TsgcWSQueueServer_Options](../types/TsgcWSQueueServer_Options.md) | `__property TsgcWSQueueServer_Options * QueueOptions;` |
-| `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
-| `MaxReadBufferSize: Int64` | `Int64` | `__property long long MaxReadBufferSize;` |
-| `MaxMessageSize: Int64` | `Int64` | `__property long long MaxMessageSize;` |
-| `ReadEmptySource: Integer` | `Integer` | `__property int ReadEmptySource;` |
-| `ReadStartSSL: Integer` | `Integer` | `__property int ReadStartSSL;` |
-| `ConnectionsByGUID[const[const Guid: String]: TsgcWSConnectionServer (read-only)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) | `__property TsgcWSConnectionServer * ConnectionsByGUID[const[const Guid: String] /* read-only */;` |
-| `Connections[Index[Index: Integer]: TsgcWSConnectionServer (read-only)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) | `__property TsgcWSConnectionServer * Connections[Index[Index: Integer] /* read-only */;` |
-| `Count: Integer (read-only)` | `Integer` | `__property int Count /* read-only */;` |
-| `Optimizations: TsgcWSOptimization_Options` | [TsgcWSOptimization_Options](../types/TsgcWSOptimization_Options.md) | `__property TsgcWSOptimization_Options * Optimizations;` |
-| `Specifications: TsgcWSSpecifications` | [TsgcWSSpecifications](../types/TsgcWSSpecifications.md) | `__property TsgcWSSpecifications * Specifications;` |
-| `HeartBeat: TsgcWSHeartBeat_Options` | [TsgcWSHeartBeat_Options](../types/TsgcWSHeartBeat_Options.md) | `__property TsgcWSHeartBeat_Options * HeartBeat;` |
-| `TCPKeepAlive: TsgcTCPKeepAlive` | [TsgcTCPKeepAlive](../types/TsgcTCPKeepAlive.md) | `__property TsgcTCPKeepAlive * TCPKeepAlive;` |
-| `Extensions: TsgcWSExtensions` | [TsgcWSExtensions](../types/TsgcWSExtensions.md) | `__property TsgcWSExtensions * Extensions;` |
-| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
-| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Tenant: string (read-only)` | `string` | `__property UnicodeString Tenant /* read-only */;` | Read-only tenant resolved for the request the calling thread is serving; empty when no tenant was resolved. |
+| `CORSOptions: TsgcHTTPServerCORS_Options` | [TsgcHTTPServerCORS_Options](../types/TsgcHTTPServerCORS_Options.md) | `__property TsgcHTTPServerCORS_Options * CORSOptions;` | Cross-Origin Resource Sharing policy of the server, disabled by default; when enabled it also answers the OPTIONS preflight. |
+| `ServerStats: TsgcHTTPServerStats` | [TsgcHTTPServerStats](../types/TsgcHTTPServerStats.md) | `__property TsgcHTTPServerStats * ServerStats;` | Optional statistics component that publishes the /metrics and /health endpoints behind the server authentication gate. |
+| `Tenancy: TsgcHTTPServer_Tenancy` | [TsgcHTTPServer_Tenancy](../types/TsgcHTTPServer_Tenancy.md) | `__property TsgcHTTPServer_Tenancy * Tenancy;` | Optional multi-tenancy component that resolves the tenant of every request from the host, the path, a header or a JWT claim. |
+| `Active: Boolean` | `Boolean` | `__property bool Active;` |  |
+| `Port: Integer` | `Integer` | `__property int Port;` |  |
+| `Authentication: TsgcWSAuthenticationServer_Options` | [TsgcWSAuthenticationServer_Options](../types/TsgcWSAuthenticationServer_Options.md) | `__property TsgcWSAuthenticationServer_Options * Authentication;` |  |
+| `AutoStartSession: Boolean` | `Boolean` | `__property bool AutoStartSession;` |  |
+| `Bindings: TIdSocketHandles` | [TIdSocketHandles](../types/TIdSocketHandles.md) | `__property TIdSocketHandles * Bindings;` |  |
+| `Charset: string` | `string` | `__property UnicodeString Charset;` |  |
+| `DocumentRoot: String` | `String` | `__property UnicodeString DocumentRoot;` |  |
+| `HTTPCompression: TsgcHTTPCompression_Options` | [TsgcHTTPCompression_Options](../types/TsgcHTTPCompression_Options.md) | `__property TsgcHTTPCompression_Options * HTTPCompression;` |  |
+| `KeepAlive: Boolean` | `Boolean` | `__property bool KeepAlive;` |  |
+| `MaxConnections: Integer` | `Integer` | `__property int MaxConnections;` |  |
+| `MaxRequestBodySize: Int64` | `Int64` | `__property long long MaxRequestBodySize;` |  |
+| `ParseParams: Boolean` | `Boolean` | `__property bool ParseParams;` |  |
+| `SessionState: Boolean` | `Boolean` | `__property bool SessionState;` |  |
+| `SessionTimeOut: Integer` | `Integer` | `__property int SessionTimeOut;` |  |
+| `StrictRequestParsing: Boolean` | `Boolean` | `__property bool StrictRequestParsing;` |  |
+| `SSL: Boolean` | `Boolean` | `__property bool SSL;` |  |
+| `SSLOptions: TsgcWSSSL_Options` | `TsgcWSSSL_Options` | `__property TsgcWSSSL_Options * SSLOptions;` |  |
+| `ThreadPool: Boolean` | `Boolean` | `__property bool ThreadPool;` |  |
+| `ThreadPoolOptions: TsgcWSThreadPool_Options` | [TsgcWSThreadPool_Options](../types/TsgcWSThreadPool_Options.md) | `__property TsgcWSThreadPool_Options * ThreadPoolOptions;` |  |
+| `FallBack: TsgcWSFallBack_Options` | [TsgcWSFallBack_Options](../types/TsgcWSFallBack_Options.md) | `__property TsgcWSFallBack_Options * FallBack;` |  |
+| `Options: TsgcWSOptionsServer` | [TsgcWSOptionsServer](../types/TsgcWSOptionsServer.md) | `__property TsgcWSOptionsServer * Options;` |  |
+| `SecurityOptions: TsgcWSSecurity_Options` | [TsgcWSSecurity_Options](../types/TsgcWSSecurity_Options.md) | `__property TsgcWSSecurity_Options * SecurityOptions;` |  |
+| `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` |  |
+| `LogFile: TsgcWSLogFile` | [TsgcWSLogFile](../types/TsgcWSLogFile.md) | `__property TsgcWSLogFile * LogFile;` |  |
+| `Throttle: TsgcWSThrottle` | [TsgcWSThrottle](../types/TsgcWSThrottle.md) | `__property TsgcWSThrottle * Throttle;` |  |
+| `WatchDog: TsgcWSWatchDogServer_Options` | [TsgcWSWatchDogServer_Options](../types/TsgcWSWatchDogServer_Options.md) | `__property TsgcWSWatchDogServer_Options * WatchDog;` |  |
+| `IOHandlerOptions: TsgcWSIOHandler_Options` | [TsgcWSIOHandler_Options](../types/TsgcWSIOHandler_Options.md) | `__property TsgcWSIOHandler_Options * IOHandlerOptions;` |  |
+| `HTTP2Options` |  | `__property HTTP2Options;` |  |
+| `HTTP3Options: TsgcWSHTTP3Server_Options` | [TsgcWSHTTP3Server_Options](../types/TsgcWSHTTP3Server_Options.md) | `__property TsgcWSHTTP3Server_Options * HTTP3Options;` |  |
+| `HTTPUploadFiles: TsgcHTTPUploadFilesServer` | [TsgcHTTPUploadFilesServer](../types/TsgcHTTPUploadFilesServer.md) | `__property TsgcHTTPUploadFilesServer * HTTPUploadFiles;` |  |
+| `Firewall: TsgcWSFirewall` | [TsgcWSFirewall](../types/TsgcWSFirewall.md) | `__property TsgcWSFirewall * Firewall;` |  |
+| `RateLimiter: TsgcWSRateLimiter` | [TsgcWSRateLimiter](../types/TsgcWSRateLimiter.md) | `__property TsgcWSRateLimiter * RateLimiter;` |  |
+| `APIKeyManager: TsgcWSAPIKeyManager` | [TsgcWSAPIKeyManager](../types/TsgcWSAPIKeyManager.md) | `__property TsgcWSAPIKeyManager * APIKeyManager;` |  |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
+| `SessionClass: TsgcIdHTTPSessionClass` | [TsgcIdHTTPSessionClass](../types/TsgcIdHTTPSessionClass.md) | `__property TsgcIdHTTPSessionClass * SessionClass;` |  |
+| `SessionList: TIdHTTPCustomSessionList` | [TIdHTTPCustomSessionList](../types/TIdHTTPCustomSessionList.md) | `__property TIdHTTPCustomSessionList * SessionList;` |  |
+| `QueueOptions: TsgcWSQueueServer_Options` | [TsgcWSQueueServer_Options](../types/TsgcWSQueueServer_Options.md) | `__property TsgcWSQueueServer_Options * QueueOptions;` |  |
+| `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |  |
+| `MaxReadBufferSize: Int64` | `Int64` | `__property long long MaxReadBufferSize;` |  |
+| `MaxMessageSize: Int64` | `Int64` | `__property long long MaxMessageSize;` |  |
+| `ReadEmptySource: Integer` | `Integer` | `__property int ReadEmptySource;` |  |
+| `ReadStartSSL: Integer` | `Integer` | `__property int ReadStartSSL;` |  |
+| `ConnectionsByGUID[const[const Guid: String]: TsgcWSConnectionServer (read-only)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) | `__property TsgcWSConnectionServer * ConnectionsByGUID[const[const Guid: String] /* read-only */;` |  |
+| `Connections[Index[Index: Integer]: TsgcWSConnectionServer (read-only)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) | `__property TsgcWSConnectionServer * Connections[Index[Index: Integer] /* read-only */;` |  |
+| `Count: Integer (read-only)` | `Integer` | `__property int Count /* read-only */;` |  |
+| `Optimizations: TsgcWSOptimization_Options` | [TsgcWSOptimization_Options](../types/TsgcWSOptimization_Options.md) | `__property TsgcWSOptimization_Options * Optimizations;` |  |
+| `Specifications: TsgcWSSpecifications` | [TsgcWSSpecifications](../types/TsgcWSSpecifications.md) | `__property TsgcWSSpecifications * Specifications;` |  |
+| `HeartBeat: TsgcWSHeartBeat_Options` | [TsgcWSHeartBeat_Options](../types/TsgcWSHeartBeat_Options.md) | `__property TsgcWSHeartBeat_Options * HeartBeat;` |  |
+| `TCPKeepAlive: TsgcTCPKeepAlive` | [TsgcTCPKeepAlive](../types/TsgcTCPKeepAlive.md) | `__property TsgcTCPKeepAlive * TCPKeepAlive;` |  |
+| `Extensions: TsgcWSExtensions` | [TsgcWSExtensions](../types/TsgcWSExtensions.md) | `__property TsgcWSExtensions * Extensions;` |  |
+| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
 ## Events
 

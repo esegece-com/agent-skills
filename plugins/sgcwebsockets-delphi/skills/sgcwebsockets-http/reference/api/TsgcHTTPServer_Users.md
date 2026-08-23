@@ -7,22 +7,22 @@ Add `sgcHTTP_REST_Server_Users` to your `uses` clause. Property and event types 
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `Storage: TsgcUserStorage` | [TsgcUserStorage](../types/TsgcUserStorage.md) | `__property TsgcUserStorage * Storage;` |
-| `Hashing: TsgcUserHashing` | [TsgcUserHashing](../types/TsgcUserHashing.md) | `__property TsgcUserHashing * Hashing;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Master switch of the user store; when False, ValidateCredentials rejects every credential without touching the accounts. |
+| `Storage: TsgcUserStorage` | [TsgcUserStorage](../types/TsgcUserStorage.md) | `__property TsgcUserStorage * Storage;` | Selects where the accounts live (memory, file or your own code) and how and when they are persisted. |
+| `Hashing: TsgcUserHashing` | [TsgcUserHashing](../types/TsgcUserHashing.md) | `__property TsgcUserHashing * Hashing;` | Password hash settings: algorithm, iteration count and the optional pepper mixed into every hash. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnLoadUsers: TsgcUserOnLoadUsers` | [TsgcUserOnLoadUsers](../types/TsgcUserOnLoadUsers.md) | `__property TsgcUserOnLoadUsers * OnLoadUsers;` |
-| `OnSaveUsers: TsgcUserOnSaveUsers` | [TsgcUserOnSaveUsers](../types/TsgcUserOnSaveUsers.md) | `__property TsgcUserOnSaveUsers * OnSaveUsers;` |
-| `OnValidateCredentials: TsgcUserOnValidateCredentials` | [TsgcUserOnValidateCredentials](../types/TsgcUserOnValidateCredentials.md) | `__property TsgcUserOnValidateCredentials * OnValidateCredentials;` |
-| `OnFindUser: TsgcUserOnFindUser` | [TsgcUserOnFindUser](../types/TsgcUserOnFindUser.md) | `__property TsgcUserOnFindUser * OnFindUser;` |
-| `OnException: TsgcUserOnException` | [TsgcUserOnException](../types/TsgcUserOnException.md) | `__property TsgcUserOnException * OnException;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnLoadUsers: TsgcUserOnLoadUsers` | [TsgcUserOnLoadUsers](../types/TsgcUserOnLoadUsers.md) | `__property TsgcUserOnLoadUsers * OnLoadUsers;` | Fires when a custom store is asked to load, so the application can supply the serialized accounts. |
+| `OnSaveUsers: TsgcUserOnSaveUsers` | [TsgcUserOnSaveUsers](../types/TsgcUserOnSaveUsers.md) | `__property TsgcUserOnSaveUsers * OnSaveUsers;` | Fires when a custom store is asked to save, so the application can persist the serialized accounts. |
+| `OnValidateCredentials: TsgcUserOnValidateCredentials` | [TsgcUserOnValidateCredentials](../types/TsgcUserOnValidateCredentials.md) | `__property TsgcUserOnValidateCredentials * OnValidateCredentials;` | Fires on a custom store so the application validates the username and password itself. |
+| `OnFindUser: TsgcUserOnFindUser` | [TsgcUserOnFindUser](../types/TsgcUserOnFindUser.md) | `__property TsgcUserOnFindUser * OnFindUser;` | Fires when an account is not found in the internal list, so the application can supply the record. |
+| `OnException: TsgcUserOnException` | [TsgcUserOnException](../types/TsgcUserOnException.md) | `__property TsgcUserOnException * OnException;` | Fires when persisting the store raises an exception, so the failure is not lost. |
 
 ## Methods
 
@@ -79,4 +79,23 @@ void __fastcall ExportUsers(TStream * aStream);
 void __fastcall ImportUsers(TStream * aStream);
 void __fastcall Clear();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `AddUser` | Creates an account with a hashed password and optional roles, and returns the generated user Id. |
+| `DeleteUser` | Removes an account from the store and persists the change. |
+| `FindUser` | Reads the stored record of an account into a TsgcUserInfo variable. |
+| `ValidateCredentials` | Checks a username and password against the store and stamps LastLoginAt when they match. |
+| `SetPassword` | Replaces the password of an account, generating a new per-user salt. |
+| `EnableUser` | Enables or disables an account without deleting it. |
+| `UserExists` | Returns True when the store holds an account with the given username. |
+| `AddRole` | Grants a role to an account. |
+| `RemoveRole` | Revokes a role from an account. |
+| `UserHasRole` | Returns True when an enabled account holds the given role. |
+| `GetUserRoles` | Returns the comma-separated role list of an account. |
+| `LoadUsers` | Loads the accounts from the configured storage, file or custom. |
+| `SaveUsers` | Writes the accounts to the configured storage, file or custom. |
+| `SaveToFile` | Writes the accounts to a file, encrypting them when Storage.EncryptAtRest is enabled. |
+| `LoadFromFile` | Reads the accounts from a file previously written by SaveToFile or ExportUsers. |
+| `Clear` | Removes every account from the in-memory store. |
 

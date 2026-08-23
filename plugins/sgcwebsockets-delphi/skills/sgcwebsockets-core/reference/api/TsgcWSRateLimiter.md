@@ -7,30 +7,30 @@ Add `sgcWebSocket_Server_RateLimiter` to your `uses` clause. Property and event 
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `StorageFile: string` | `string` | `__property UnicodeString StorageFile;` |
-| `TokenBucket: TsgcRateLimitTokenBucket` | [TsgcRateLimitTokenBucket](../types/TsgcRateLimitTokenBucket.md) | `__property TsgcRateLimitTokenBucket * TokenBucket;` |
-| `SlidingWindow: TsgcRateLimitSlidingWindow` | [TsgcRateLimitSlidingWindow](../types/TsgcRateLimitSlidingWindow.md) | `__property TsgcRateLimitSlidingWindow * SlidingWindow;` |
-| `FixedWindow: TsgcRateLimitFixedWindow` | [TsgcRateLimitFixedWindow](../types/TsgcRateLimitFixedWindow.md) | `__property TsgcRateLimitFixedWindow * FixedWindow;` |
-| `PerIP: TsgcRateLimitRule` | [TsgcRateLimitRule](../types/TsgcRateLimitRule.md) | `__property TsgcRateLimitRule * PerIP;` |
-| `PerAPIKey: TsgcRateLimitRule` | [TsgcRateLimitRule](../types/TsgcRateLimitRule.md) | `__property TsgcRateLimitRule * PerAPIKey;` |
-| `PerUser: TsgcRateLimitRule` | [TsgcRateLimitRule](../types/TsgcRateLimitRule.md) | `__property TsgcRateLimitRule * PerUser;` |
-| `PerEndpoint: TsgcRateLimitRuleList` | [TsgcRateLimitRuleList](../types/TsgcRateLimitRuleList.md) | `__property TsgcRateLimitRuleList * PerEndpoint;` |
-| `Quotas: TsgcRateLimitQuotaList` | [TsgcRateLimitQuotaList](../types/TsgcRateLimitQuotaList.md) | `__property TsgcRateLimitQuotaList * Quotas;` |
-| `BurstProtection: TsgcRateLimitBurst` | [TsgcRateLimitBurst](../types/TsgcRateLimitBurst.md) | `__property TsgcRateLimitBurst * BurstProtection;` |
-| `Response: TsgcRateLimitResponse` | [TsgcRateLimitResponse](../types/TsgcRateLimitResponse.md) | `__property TsgcRateLimitResponse * Response;` |
-| `Stats: TsgcRateLimitStats (read-only)` | [TsgcRateLimitStats](../types/TsgcRateLimitStats.md) | `__property TsgcRateLimitStats * Stats /* read-only */;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Master switch that turns the entire rate limiter on or off. |
+| `StorageFile: string` | `string` | `__property UnicodeString StorageFile;` | Optional file path used by the state-persistence methods. |
+| `TokenBucket: TsgcRateLimitTokenBucket` | [TsgcRateLimitTokenBucket](../types/TsgcRateLimitTokenBucket.md) | `__property TsgcRateLimitTokenBucket * TokenBucket;` | Token Bucket algorithm configuration: capacity plus refill rate for smooth bursts. |
+| `SlidingWindow: TsgcRateLimitSlidingWindow` | [TsgcRateLimitSlidingWindow](../types/TsgcRateLimitSlidingWindow.md) | `__property TsgcRateLimitSlidingWindow * SlidingWindow;` | Sliding Window algorithm configuration: MaxRequests over a rolling WindowSec. |
+| `FixedWindow: TsgcRateLimitFixedWindow` | [TsgcRateLimitFixedWindow](../types/TsgcRateLimitFixedWindow.md) | `__property TsgcRateLimitFixedWindow * FixedWindow;` | Fixed Window algorithm configuration: MaxRequests inside a clock-aligned WindowSec. |
+| `PerIP: TsgcRateLimitRule` | [TsgcRateLimitRule](../types/TsgcRateLimitRule.md) | `__property TsgcRateLimitRule * PerIP;` | Rate-limit rule scoped to the source IP address. |
+| `PerAPIKey: TsgcRateLimitRule` | [TsgcRateLimitRule](../types/TsgcRateLimitRule.md) | `__property TsgcRateLimitRule * PerAPIKey;` | Rate-limit rule scoped to an API-key identifier (keys prefixed `apikey:`). |
+| `PerUser: TsgcRateLimitRule` | [TsgcRateLimitRule](../types/TsgcRateLimitRule.md) | `__property TsgcRateLimitRule * PerUser;` | Rate-limit rule scoped to a user identifier (keys prefixed `user:`). |
+| `PerEndpoint: TsgcRateLimitRuleList` | [TsgcRateLimitRuleList](../types/TsgcRateLimitRuleList.md) | `__property TsgcRateLimitRuleList * PerEndpoint;` | Collection of pattern-based rules matched by wildcard against the request key. |
+| `Quotas: TsgcRateLimitQuotaList` | [TsgcRateLimitQuotaList](../types/TsgcRateLimitQuotaList.md) | `__property TsgcRateLimitQuotaList * Quotas;` | Long-term caps (hour/day/month) evaluated on top of the main strategy. |
+| `BurstProtection: TsgcRateLimitBurst` | [TsgcRateLimitBurst](../types/TsgcRateLimitBurst.md) | `__property TsgcRateLimitBurst * BurstProtection;` | Short-timescale spike detector that puts abusive keys into a cooldown. |
+| `Response: TsgcRateLimitResponse` | [TsgcRateLimitResponse](../types/TsgcRateLimitResponse.md) | `__property TsgcRateLimitResponse * Response;` | Shape of the HTTP response returned for throttled requests (status, body, headers). |
+| `Stats: TsgcRateLimitStats (read-only)` | [TsgcRateLimitStats](../types/TsgcRateLimitStats.md) | `__property TsgcRateLimitStats * Stats /* read-only */;` | Read-only counters with live statistics about evaluated and throttled requests. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnThrottled: TsgcRateLimitOnThrottled` | [TsgcRateLimitOnThrottled](../types/TsgcRateLimitOnThrottled.md) | `__property TsgcRateLimitOnThrottled * OnThrottled;` |
-| `OnQuotaExceeded: TsgcRateLimitOnQuotaExceeded` | [TsgcRateLimitOnQuotaExceeded](../types/TsgcRateLimitOnQuotaExceeded.md) | `__property TsgcRateLimitOnQuotaExceeded * OnQuotaExceeded;` |
-| `OnStateChange: TsgcRateLimitOnStateChange` | [TsgcRateLimitOnStateChange](../types/TsgcRateLimitOnStateChange.md) | `__property TsgcRateLimitOnStateChange * OnStateChange;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnThrottled: TsgcRateLimitOnThrottled` | [TsgcRateLimitOnThrottled](../types/TsgcRateLimitOnThrottled.md) | `__property TsgcRateLimitOnThrottled * OnThrottled;` | Fired when a request is rejected by the strategy or burst protection. |
+| `OnQuotaExceeded: TsgcRateLimitOnQuotaExceeded` | [TsgcRateLimitOnQuotaExceeded](../types/TsgcRateLimitOnQuotaExceeded.md) | `__property TsgcRateLimitOnQuotaExceeded * OnQuotaExceeded;` | Fired when a long-term quota is reached for a key. |
+| `OnStateChange: TsgcRateLimitOnStateChange` | [TsgcRateLimitOnStateChange](../types/TsgcRateLimitOnStateChange.md) | `__property TsgcRateLimitOnStateChange * OnStateChange;` | Fired when the Token Bucket size changes for a key. |
 
 ## Methods
 
@@ -71,4 +71,19 @@ bool __fastcall IsMessageAllowed(const UnicodeString aIP, const UnicodeString aM
 void __fastcall RegisterConnection(const UnicodeString aIP);
 void __fastcall UnregisterConnection(const UnicodeString aIP);
 ```
+
+| Methods | Description |
+| --- | --- |
+| `IsAllowed` | Returns True if a request of the given cost is allowed for the specified key. |
+| `Consume` | Consumes cost tokens and returns a detailed TsgcRateLimitResult. |
+| `Reset` | Clears the counters for a single key. |
+| `ResetAll` | Clears every internal counter and resets the Stats object. |
+| `SaveStateToFile` | Persists all buckets and counters to the given file. |
+| `LoadStateFromFile` | Restores buckets and counters previously saved to a file. |
+| `SaveStateToStream` | Persists the internal state to an arbitrary TStream. |
+| `LoadStateFromStream` | Restores the internal state from an arbitrary TStream. |
+| `IsConnectionAllowed` | Server hook: returns True if a new connection from IP passes rate limiting. |
+| `IsMessageAllowed` | Server hook: returns True if a message from IP passes rate limiting. |
+| `RegisterConnection` | Registers a new connection for tracking (called automatically by the server). |
+| `UnregisterConnection` | Removes a connection from tracking (called automatically on disconnect). |
 

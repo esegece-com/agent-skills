@@ -9,5 +9,6 @@ unit: sgcHTML_Component_Accordion
 | --- | --- |
 | `Title: string` | `string` |
 | `Content: string` | `string` |
+| `ContentIsHTML: Boolean` | `Boolean` |
 | `Expanded: Boolean` | `Boolean` |
 

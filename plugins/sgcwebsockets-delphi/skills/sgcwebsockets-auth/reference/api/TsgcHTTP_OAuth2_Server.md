@@ -7,31 +7,31 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OAuth2Options: TsgcHTTPOAuth2Server_Options` | [TsgcHTTPOAuth2Server_Options](../types/TsgcHTTPOAuth2Server_Options.md) | `__property TsgcHTTPOAuth2Server_Options * OAuth2Options;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
-| `Users: TsgcHTTPServer_Users` | [TsgcHTTPServer_Users](../types/TsgcHTTPServer_Users.md) | `__property TsgcHTTPServer_Users * Users;` |
-| `Apps: TsgcHTTPOAuthApps` | [TsgcHTTPOAuthApps](../types/TsgcHTTPOAuthApps.md) | `__property TsgcHTTPOAuthApps * Apps;` |
-| `Providers: TsgcHTTPOAuthProviders` | [TsgcHTTPOAuthProviders](../types/TsgcHTTPOAuthProviders.md) | `__property TsgcHTTPOAuthProviders * Providers;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OAuth2Options: TsgcHTTPOAuth2Server_Options` | [TsgcHTTPOAuth2Server_Options](../types/TsgcHTTPOAuth2Server_Options.md) | `__property TsgcHTTPOAuth2Server_Options * OAuth2Options;` | Authorization-server configuration: endpoint URLs, token lifetimes, PKCE, DPoP, revocation, introspection and device-code settings. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string exposing the sgcWebSockets library version. |
+| `Users: TsgcHTTPServer_Users` | [TsgcHTTPServer_Users](../types/TsgcHTTPServer_Users.md) | `__property TsgcHTTPServer_Users * Users;` |  |
+| `Apps: TsgcHTTPOAuthApps` | [TsgcHTTPOAuthApps](../types/TsgcHTTPOAuthApps.md) | `__property TsgcHTTPOAuthApps * Apps;` |  |
+| `Providers: TsgcHTTPOAuthProviders` | [TsgcHTTPOAuthProviders](../types/TsgcHTTPOAuthProviders.md) | `__property TsgcHTTPOAuthProviders * Providers;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnOAuth2BeforeRequest: TsgcHTTPOAuth2BeforeRequestEvent` | [TsgcHTTPOAuth2BeforeRequestEvent](../types/TsgcHTTPOAuth2BeforeRequestEvent.md) | `__property TsgcHTTPOAuth2BeforeRequestEvent OnOAuth2BeforeRequest;` |
-| `OnOAuth2BeforeDispatchPage: TsgcHTTPOAuth2BeforeDispatchPageEvent` | [TsgcHTTPOAuth2BeforeDispatchPageEvent](../types/TsgcHTTPOAuth2BeforeDispatchPageEvent.md) | `__property TsgcHTTPOAuth2BeforeDispatchPageEvent OnOAuth2BeforeDispatchPage;` |
-| `OnOAuth2Authentication: TsgcHTTPOAuth2AuthenticationEvent` | [TsgcHTTPOAuth2AuthenticationEvent](../types/TsgcHTTPOAuth2AuthenticationEvent.md) | `__property TsgcHTTPOAuth2AuthenticationEvent OnOAuth2Authentication;` |
-| `OnOAuth2AfterAccessToken: TsgcHTTPOAuth2AfterAccessTokenEvent` | [TsgcHTTPOAuth2AfterAccessTokenEvent](../types/TsgcHTTPOAuth2AfterAccessTokenEvent.md) | `__property TsgcHTTPOAuth2AfterAccessTokenEvent OnOAuth2AfterAccessToken;` |
-| `OnOAuth2AfterRefreshToken: TsgcHTTPOAuth2AfterRefreshTokenEvent` | [TsgcHTTPOAuth2AfterRefreshTokenEvent](../types/TsgcHTTPOAuth2AfterRefreshTokenEvent.md) | `__property TsgcHTTPOAuth2AfterRefreshTokenEvent OnOAuth2AfterRefreshToken;` |
-| `OnOAuth2AfterValidateAccessToken: TsgcHTTPOAuth2AfterValidateAccessTokenEvent` | [TsgcHTTPOAuth2AfterValidateAccessTokenEvent](../types/TsgcHTTPOAuth2AfterValidateAccessTokenEvent.md) | `__property TsgcHTTPOAuth2AfterValidateAccessTokenEvent OnOAuth2AfterValidateAccessToken;` |
-| `OnOAuth2Unauthorized: TsgcHTTPOAuth2UnauthorizedEvent` | [TsgcHTTPOAuth2UnauthorizedEvent](../types/TsgcHTTPOAuth2UnauthorizedEvent.md) | `__property TsgcHTTPOAuth2UnauthorizedEvent OnOAuth2Unauthorized;` |
-| `OnOAuth2ResponseError: TsgcHTTPOAuth2ResponseErrorEvent` | [TsgcHTTPOAuth2ResponseErrorEvent](../types/TsgcHTTPOAuth2ResponseErrorEvent.md) | `__property TsgcHTTPOAuth2ResponseErrorEvent OnOAuth2ResponseError;` |
-| `OnOAuth2AfterRevokeToken: TsgcHTTPOAuth2AfterRevokeTokenEvent` | [TsgcHTTPOAuth2AfterRevokeTokenEvent](../types/TsgcHTTPOAuth2AfterRevokeTokenEvent.md) | `__property TsgcHTTPOAuth2AfterRevokeTokenEvent OnOAuth2AfterRevokeToken;` |
-| `OnOAuth2AfterIntrospectToken: TsgcHTTPOAuth2AfterIntrospectTokenEvent` | [TsgcHTTPOAuth2AfterIntrospectTokenEvent](../types/TsgcHTTPOAuth2AfterIntrospectTokenEvent.md) | `__property TsgcHTTPOAuth2AfterIntrospectTokenEvent OnOAuth2AfterIntrospectToken;` |
-| `OnOAuth2DeviceAuthorization: TsgcHTTPOAuth2DeviceAuthorizationEvent` | [TsgcHTTPOAuth2DeviceAuthorizationEvent](../types/TsgcHTTPOAuth2DeviceAuthorizationEvent.md) | `__property TsgcHTTPOAuth2DeviceAuthorizationEvent OnOAuth2DeviceAuthorization;` |
-| `OnOAuth2DeviceCodeVerification: TsgcHTTPOAuth2DeviceCodeVerificationEvent` | [TsgcHTTPOAuth2DeviceCodeVerificationEvent](../types/TsgcHTTPOAuth2DeviceCodeVerificationEvent.md) | `__property TsgcHTTPOAuth2DeviceCodeVerificationEvent OnOAuth2DeviceCodeVerification;` |
-| `OnOAuth2ValidateDPoP: TsgcHTTPOAuth2ValidateDPoPEvent` | [TsgcHTTPOAuth2ValidateDPoPEvent](../types/TsgcHTTPOAuth2ValidateDPoPEvent.md) | `__property TsgcHTTPOAuth2ValidateDPoPEvent OnOAuth2ValidateDPoP;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnOAuth2BeforeRequest: TsgcHTTPOAuth2BeforeRequestEvent` | [TsgcHTTPOAuth2BeforeRequestEvent](../types/TsgcHTTPOAuth2BeforeRequestEvent.md) | `__property TsgcHTTPOAuth2BeforeRequestEvent OnOAuth2BeforeRequest;` | Fires before any OAuth2 endpoint processes an incoming HTTP request; lets the application inspect, rewrite or cancel the request. |
+| `OnOAuth2BeforeDispatchPage: TsgcHTTPOAuth2BeforeDispatchPageEvent` | [TsgcHTTPOAuth2BeforeDispatchPageEvent](../types/TsgcHTTPOAuth2BeforeDispatchPageEvent.md) | `__property TsgcHTTPOAuth2BeforeDispatchPageEvent OnOAuth2BeforeDispatchPage;` | Fires before an OAuth2 HTML page (sign-in, consent, device verification) is rendered so the application can customize the HTML. |
+| `OnOAuth2Authentication: TsgcHTTPOAuth2AuthenticationEvent` | [TsgcHTTPOAuth2AuthenticationEvent](../types/TsgcHTTPOAuth2AuthenticationEvent.md) | `__property TsgcHTTPOAuth2AuthenticationEvent OnOAuth2Authentication;` | Validates user credentials submitted on the sign-in page during the authorize flow. |
+| `OnOAuth2AfterAccessToken: TsgcHTTPOAuth2AfterAccessTokenEvent` | [TsgcHTTPOAuth2AfterAccessTokenEvent](../types/TsgcHTTPOAuth2AfterAccessTokenEvent.md) | `__property TsgcHTTPOAuth2AfterAccessTokenEvent OnOAuth2AfterAccessToken;` | Fires after the /token endpoint successfully issues an access token. |
+| `OnOAuth2AfterRefreshToken: TsgcHTTPOAuth2AfterRefreshTokenEvent` | [TsgcHTTPOAuth2AfterRefreshTokenEvent](../types/TsgcHTTPOAuth2AfterRefreshTokenEvent.md) | `__property TsgcHTTPOAuth2AfterRefreshTokenEvent OnOAuth2AfterRefreshToken;` | Fires after the /token endpoint successfully renews an access token using the refresh_token grant. |
+| `OnOAuth2AfterValidateAccessToken: TsgcHTTPOAuth2AfterValidateAccessTokenEvent` | [TsgcHTTPOAuth2AfterValidateAccessTokenEvent](../types/TsgcHTTPOAuth2AfterValidateAccessTokenEvent.md) | `__property TsgcHTTPOAuth2AfterValidateAccessTokenEvent OnOAuth2AfterValidateAccessToken;` | Fires after the server has validated an access token on a resource request and lets the application accept or override the result. |
+| `OnOAuth2Unauthorized: TsgcHTTPOAuth2UnauthorizedEvent` | [TsgcHTTPOAuth2UnauthorizedEvent](../types/TsgcHTTPOAuth2UnauthorizedEvent.md) | `__property TsgcHTTPOAuth2UnauthorizedEvent OnOAuth2Unauthorized;` | Fires when a protected endpoint rejects a request because the bearer token is missing, invalid or expired. |
+| `OnOAuth2ResponseError: TsgcHTTPOAuth2ResponseErrorEvent` | [TsgcHTTPOAuth2ResponseErrorEvent](../types/TsgcHTTPOAuth2ResponseErrorEvent.md) | `__property TsgcHTTPOAuth2ResponseErrorEvent OnOAuth2ResponseError;` | Fires when the server is about to return an OAuth2 error response (invalid_grant, invalid_client, access_denied, etc.) so the application can override status, body or headers. |
+| `OnOAuth2AfterRevokeToken: TsgcHTTPOAuth2AfterRevokeTokenEvent` | [TsgcHTTPOAuth2AfterRevokeTokenEvent](../types/TsgcHTTPOAuth2AfterRevokeTokenEvent.md) | `__property TsgcHTTPOAuth2AfterRevokeTokenEvent OnOAuth2AfterRevokeToken;` | Fires after the /revoke endpoint processes a token revocation request (RFC 7009). |
+| `OnOAuth2AfterIntrospectToken: TsgcHTTPOAuth2AfterIntrospectTokenEvent` | [TsgcHTTPOAuth2AfterIntrospectTokenEvent](../types/TsgcHTTPOAuth2AfterIntrospectTokenEvent.md) | `__property TsgcHTTPOAuth2AfterIntrospectTokenEvent OnOAuth2AfterIntrospectToken;` | Fires after the /introspect endpoint processes a token introspection request (RFC 7662). |
+| `OnOAuth2DeviceAuthorization: TsgcHTTPOAuth2DeviceAuthorizationEvent` | [TsgcHTTPOAuth2DeviceAuthorizationEvent](../types/TsgcHTTPOAuth2DeviceAuthorizationEvent.md) | `__property TsgcHTTPOAuth2DeviceAuthorizationEvent OnOAuth2DeviceAuthorization;` | Fires after the /device_authorization endpoint issues a device_code and user_code pair (RFC 8628). |
+| `OnOAuth2DeviceCodeVerification: TsgcHTTPOAuth2DeviceCodeVerificationEvent` | [TsgcHTTPOAuth2DeviceCodeVerificationEvent](../types/TsgcHTTPOAuth2DeviceCodeVerificationEvent.md) | `__property TsgcHTTPOAuth2DeviceCodeVerificationEvent OnOAuth2DeviceCodeVerification;` | Fires when the user submits a user_code on the device verification page (RFC 8628) so the application can authorize or deny the device. |
+| `OnOAuth2ValidateDPoP: TsgcHTTPOAuth2ValidateDPoPEvent` | [TsgcHTTPOAuth2ValidateDPoPEvent](../types/TsgcHTTPOAuth2ValidateDPoPEvent.md) | `__property TsgcHTTPOAuth2ValidateDPoPEvent OnOAuth2ValidateDPoP;` | Fires when a resource request carries a DPoP proof header so the application can verify the proof-of-possession (RFC 9449). |
 
 ## Methods
 
@@ -76,4 +76,18 @@ TsgcHTTPOAuthProvider * __fastcall GetProviderByLoginRequest(const TStringList *
 TsgcHTTPOAuthProvider * __fastcall GetProviderByCallbackRequest(const TStringList * aHeaders);
 void __fastcall ClearProviders();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `AddToken` | Pre-seeds an access/refresh token pair into the server token store for a registered application. |
+| `RemoveToken` | Revokes a specific access token previously issued by the server. |
+| `RemoveTokenByRefreshToken` | Revokes the token pair identified by its refresh token value. |
+| `DoProcessHTTP` | Main HTTP request pipeline hook that dispatches OAuth 2.0 protocol endpoints on the server. |
+| `IsOAuth2TokenValid` | Validates an incoming Bearer access token presented by the client, either by parsing the request headers or by taking the raw token string. |
+| `IsOAuth2Unauthorized` | Checks whether a request on the given connection must be rejected with an OAuth 2.0 unauthorized response. |
+| `RegisterApp` | Registers a new OAuth 2.0 client application on the server and returns its generated credentials. |
+| `UnRegisterApp` | Removes a previously registered OAuth 2.0 client application from the server. |
+| `RegisterProvider` | Registers an external identity provider (Google, GitHub, Microsoft, etc.) so the server can delegate federated sign-in to it. |
+| `UnRegisterProvider` | Removes a previously registered external identity provider from the server. |
+| `ClearProviders` | Removes every external identity provider registered in the server federation list. |
 

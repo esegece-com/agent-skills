@@ -174,6 +174,10 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcHTMLComponent_Splitter` | sgcHTML_Component_Splitter | All-Access | `sgcwebsockets-html-layout` |
 | `TsgcHTMLComponent_QRCode` | sgcHTML_Component_QRCode | All-Access | `sgcwebsockets-html-charts` |
 | `TsgcHTMLComponent_Barcode` | sgcHTML_Component_Barcode | All-Access | `sgcwebsockets-html-charts` |
+| `TsgcHTMLComponent_CameraScanner` | sgcHTML_Component_CameraScanner | All-Access | `` |
+| `TsgcHTMLComponent_NumPad` | sgcHTML_Component_NumPad | All-Access | `` |
+| `TsgcHTMLComponent_CommandPalette` | sgcHTML_Component_CommandPalette | All-Access | `` |
+| `TsgcHTMLComponent_EmptyState` | sgcHTML_Component_EmptyState | All-Access | `` |
 | `TsgcHTMLComponent_SignaturePad` | sgcHTML_Component_SignaturePad | All-Access | `sgcwebsockets-html-forms` |
 | `TsgcHTMLComponent_PivotTable` | sgcHTML_Component_PivotTable | All-Access | `sgcwebsockets-html-data` |
 | `TsgcHTMLComponent_TreeGrid` | sgcHTML_Component_TreeGrid | All-Access | `sgcwebsockets-html-data` |

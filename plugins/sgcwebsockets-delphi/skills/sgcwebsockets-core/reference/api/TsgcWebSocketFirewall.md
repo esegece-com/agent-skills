@@ -7,38 +7,38 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `Blacklist: TsgcFirewallIPList` | [TsgcFirewallIPList](../types/TsgcFirewallIPList.md) | `__property TsgcFirewallIPList * Blacklist;` |
-| `Whitelist: TsgcFirewallIPList` | [TsgcFirewallIPList](../types/TsgcFirewallIPList.md) | `__property TsgcFirewallIPList * Whitelist;` |
-| `BruteForce: TsgcFirewallBruteForce` | [TsgcFirewallBruteForce](../types/TsgcFirewallBruteForce.md) | `__property TsgcFirewallBruteForce * BruteForce;` |
-| `SQLInjection: TsgcFirewallSQLInjection` | [TsgcFirewallSQLInjection](../types/TsgcFirewallSQLInjection.md) | `__property TsgcFirewallSQLInjection * SQLInjection;` |
-| `XSS: TsgcFirewallXSS` | [TsgcFirewallXSS](../types/TsgcFirewallXSS.md) | `__property TsgcFirewallXSS * XSS;` |
-| `RateLimit: TsgcFirewallRateLimit` | [TsgcFirewallRateLimit](../types/TsgcFirewallRateLimit.md) | `__property TsgcFirewallRateLimit * RateLimit;` |
-| `FloodProtection: TsgcFirewallFloodProtection` | [TsgcFirewallFloodProtection](../types/TsgcFirewallFloodProtection.md) | `__property TsgcFirewallFloodProtection * FloodProtection;` |
-| `PayloadLimit: TsgcFirewallPayloadLimit` | [TsgcFirewallPayloadLimit](../types/TsgcFirewallPayloadLimit.md) | `__property TsgcFirewallPayloadLimit * PayloadLimit;` |
-| `PathTraversal: TsgcFirewallPathTraversal` | [TsgcFirewallPathTraversal](../types/TsgcFirewallPathTraversal.md) | `__property TsgcFirewallPathTraversal * PathTraversal;` |
-| `CommandInjection: TsgcFirewallCommandInjection` | [TsgcFirewallCommandInjection](../types/TsgcFirewallCommandInjection.md) | `__property TsgcFirewallCommandInjection * CommandInjection;` |
-| `ThreatScore: TsgcFirewallThreatScore` | [TsgcFirewallThreatScore](../types/TsgcFirewallThreatScore.md) | `__property TsgcFirewallThreatScore * ThreatScore;` |
-| `BanEscalation: TsgcFirewallBanEscalation` | [TsgcFirewallBanEscalation](../types/TsgcFirewallBanEscalation.md) | `__property TsgcFirewallBanEscalation * BanEscalation;` |
-| `GeoIP: TsgcFirewallGeoIP` | [TsgcFirewallGeoIP](../types/TsgcFirewallGeoIP.md) | `__property TsgcFirewallGeoIP * GeoIP;` |
-| `WebSocketProtection: TsgcFirewallWebSocketProtection` | [TsgcFirewallWebSocketProtection](../types/TsgcFirewallWebSocketProtection.md) | `__property TsgcFirewallWebSocketProtection * WebSocketProtection;` |
-| `CustomRules: TsgcFirewallRules` | [TsgcFirewallRules](../types/TsgcFirewallRules.md) | `__property TsgcFirewallRules * CustomRules;` |
-| `BotDetection: TsgcFirewallBotDetection` | [TsgcFirewallBotDetection](../types/TsgcFirewallBotDetection.md) | `__property TsgcFirewallBotDetection * BotDetection;` |
-| `Stats: TsgcFirewallStats (read-only)` | [TsgcFirewallStats](../types/TsgcFirewallStats.md) | `__property TsgcFirewallStats * Stats /* read-only */;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Master on/off switch for the whole firewall; when False every check is bypassed and all connections/messages are allowed. |
+| `Blacklist: TsgcFirewallIPList` | [TsgcFirewallIPList](../types/TsgcFirewallIPList.md) | `__property TsgcFirewallIPList * Blacklist;` | Deny list of IP addresses and CIDR ranges whose connections are rejected before any other check. |
+| `Whitelist: TsgcFirewallIPList` | [TsgcFirewallIPList](../types/TsgcFirewallIPList.md) | `__property TsgcFirewallIPList * Whitelist;` | Allow list of trusted IP addresses and CIDR ranges; whitelisted IPs bypass all other firewall checks. |
+| `BruteForce: TsgcFirewallBruteForce` | [TsgcFirewallBruteForce](../types/TsgcFirewallBruteForce.md) | `__property TsgcFirewallBruteForce * BruteForce;` | Tracks failed authentication attempts per IP and bans addresses that exceed a configurable threshold within a time window. |
+| `SQLInjection: TsgcFirewallSQLInjection` | [TsgcFirewallSQLInjection](../types/TsgcFirewallSQLInjection.md) | `__property TsgcFirewallSQLInjection * SQLInjection;` | Scans inbound messages for SQL injection patterns and denies, allows or logs them according to Action. |
+| `XSS: TsgcFirewallXSS` | [TsgcFirewallXSS](../types/TsgcFirewallXSS.md) | `__property TsgcFirewallXSS * XSS;` | Scans inbound messages for cross-site scripting patterns and denies, allows or logs them according to Action. |
+| `RateLimit: TsgcFirewallRateLimit` | [TsgcFirewallRateLimit](../types/TsgcFirewallRateLimit.md) | `__property TsgcFirewallRateLimit * RateLimit;` | Caps the number of concurrent connections a single IP may open within a sliding time window. |
+| `FloodProtection: TsgcFirewallFloodProtection` | [TsgcFirewallFloodProtection](../types/TsgcFirewallFloodProtection.md) | `__property TsgcFirewallFloodProtection * FloodProtection;` | Caps the number of messages per second a single IP may send to protect against message-flood attacks. |
+| `PayloadLimit: TsgcFirewallPayloadLimit` | [TsgcFirewallPayloadLimit](../types/TsgcFirewallPayloadLimit.md) | `__property TsgcFirewallPayloadLimit * PayloadLimit;` | Rejects inbound messages whose size exceeds MaxSizeBytes to protect against oversized payload attacks. |
+| `PathTraversal: TsgcFirewallPathTraversal` | [TsgcFirewallPathTraversal](../types/TsgcFirewallPathTraversal.md) | `__property TsgcFirewallPathTraversal * PathTraversal;` | Scans inbound messages for directory traversal patterns and denies, allows or logs them according to Action. |
+| `CommandInjection: TsgcFirewallCommandInjection` | [TsgcFirewallCommandInjection](../types/TsgcFirewallCommandInjection.md) | `__property TsgcFirewallCommandInjection * CommandInjection;` | Scans inbound messages for shell command injection patterns and denies, allows or logs them according to Action. |
+| `ThreatScore: TsgcFirewallThreatScore` | [TsgcFirewallThreatScore](../types/TsgcFirewallThreatScore.md) | `__property TsgcFirewallThreatScore * ThreatScore;` | Per-IP cumulative risk score that auto-bans addresses once they cross AutoBanThreshold. |
+| `BanEscalation: TsgcFirewallBanEscalation` | [TsgcFirewallBanEscalation](../types/TsgcFirewallBanEscalation.md) | `__property TsgcFirewallBanEscalation * BanEscalation;` | Progressive ban duration that grows per repeated offence by stepping through the Levels list. |
+| `GeoIP: TsgcFirewallGeoIP` | [TsgcFirewallGeoIP](../types/TsgcFirewallGeoIP.md) | `__property TsgcFirewallGeoIP * GeoIP;` | Country-based filter that accepts or rejects connections using ISO country codes resolved from a GeoIP database. |
+| `WebSocketProtection: TsgcFirewallWebSocketProtection` | [TsgcFirewallWebSocketProtection](../types/TsgcFirewallWebSocketProtection.md) | `__property TsgcFirewallWebSocketProtection * WebSocketProtection;` | WebSocket-specific validation for allowed origins, maximum frame size and allowed subprotocols. |
+| `CustomRules: TsgcFirewallRules` | [TsgcFirewallRules](../types/TsgcFirewallRules.md) | `__property TsgcFirewallRules * CustomRules;` | User-defined rule engine that combines IP, country, message and violation-count conditions with a configurable action. |
+| `BotDetection: TsgcFirewallBotDetection` | [TsgcFirewallBotDetection](../types/TsgcFirewallBotDetection.md) | `__property TsgcFirewallBotDetection * BotDetection;` | IP-based bot detection that classifies connections as verified crawlers, datacenter hosts, suspected bots, blocklisted or human. |
+| `Stats: TsgcFirewallStats (read-only)` | [TsgcFirewallStats](../types/TsgcFirewallStats.md) | `__property TsgcFirewallStats * Stats /* read-only */;` |  |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnFiltered: TsgcFirewallOnFiltered` | [TsgcFirewallOnFiltered](../types/TsgcFirewallOnFiltered.md) | `__property TsgcFirewallOnFiltered * OnFiltered;` |
-| `OnViolation: TsgcFirewallOnViolation` | [TsgcFirewallOnViolation](../types/TsgcFirewallOnViolation.md) | `__property TsgcFirewallOnViolation * OnViolation;` |
-| `OnResolveCountry: TsgcFirewallOnResolveCountry` | [TsgcFirewallOnResolveCountry](../types/TsgcFirewallOnResolveCountry.md) | `__property TsgcFirewallOnResolveCountry * OnResolveCountry;` |
-| `OnThreatScoreChanged: TsgcFirewallOnThreatScoreChanged` | [TsgcFirewallOnThreatScoreChanged](../types/TsgcFirewallOnThreatScoreChanged.md) | `__property TsgcFirewallOnThreatScoreChanged * OnThreatScoreChanged;` |
-| `OnBotDetected: TsgcFirewallOnBotDetected` | [TsgcFirewallOnBotDetected](../types/TsgcFirewallOnBotDetected.md) | `__property TsgcFirewallOnBotDetected * OnBotDetected;` |
-| `OnResolveBot: TsgcFirewallOnResolveBot` | [TsgcFirewallOnResolveBot](../types/TsgcFirewallOnResolveBot.md) | `__property TsgcFirewallOnResolveBot * OnResolveBot;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnFiltered: TsgcFirewallOnFiltered` | [TsgcFirewallOnFiltered](../types/TsgcFirewallOnFiltered.md) | `__property TsgcFirewallOnFiltered * OnFiltered;` | Fires when the firewall makes a filtering decision on a connection or message. |
+| `OnViolation: TsgcFirewallOnViolation` | [TsgcFirewallOnViolation](../types/TsgcFirewallOnViolation.md) | `__property TsgcFirewallOnViolation * OnViolation;` | Fires when the firewall detects a specific security violation. |
+| `OnResolveCountry: TsgcFirewallOnResolveCountry` | [TsgcFirewallOnResolveCountry](../types/TsgcFirewallOnResolveCountry.md) | `__property TsgcFirewallOnResolveCountry * OnResolveCountry;` | Fires during GeoIP evaluation so the application can supply a custom country code for an IP. |
+| `OnThreatScoreChanged: TsgcFirewallOnThreatScoreChanged` | [TsgcFirewallOnThreatScoreChanged](../types/TsgcFirewallOnThreatScoreChanged.md) | `__property TsgcFirewallOnThreatScoreChanged * OnThreatScoreChanged;` | Fires when the cumulative threat score of an IP is updated. |
+| `OnBotDetected: TsgcFirewallOnBotDetected` | [TsgcFirewallOnBotDetected](../types/TsgcFirewallOnBotDetected.md) | `__property TsgcFirewallOnBotDetected * OnBotDetected;` | Fires when bot detection classifies an IP, reporting the verdict and the matched bot name. |
+| `OnResolveBot: TsgcFirewallOnResolveBot` | [TsgcFirewallOnResolveBot](../types/TsgcFirewallOnResolveBot.md) | `__property TsgcFirewallOnResolveBot * OnResolveBot;` | Fires during bot detection so the application can supply a custom classification for an IP, overriding the built-in resolver. |
 
 ## Methods
 
@@ -97,4 +97,28 @@ void __fastcall ResetThreatScore(const UnicodeString aIP);
 TStringList * __fastcall GetTopThreats(int aCount);
 TsgcBotClassification * __fastcall GetBotClassification(const UnicodeString aIP);
 ```
+
+| Methods | Description |
+| --- | --- |
+| `IsConnectionAllowed` | Core handshake filter. Evaluates every enabled connection-time protection module (bans, whitelist, blacklist, rate limit, GeoIP, custom rules) and returns whether the connection should be accepted. |
+| `IsMessageAllowed` | Core per-message filter. Runs the enabled content-inspection modules (SQL injection, XSS, path traversal, command injection, payload limit, flood protection, custom rules) and returns whether the message should be delivered. |
+| `RegisterConnection` | Records a new accepted connection for the given IP, incrementing the per-IP counters used by RateLimit and feeding the ThreatScore decay window. |
+| `UnregisterConnection` | Decrements the per-IP connection counter when a previously registered connection closes, freeing capacity for RateLimit. |
+| `RegisterFailedAttempt` | Application-level hook that records a failed authentication attempt from the given IP, feeding the BruteForce tracker and potentially triggering an automatic ban. |
+| `BanIP` | Manually bans an IP address for the specified duration, adding it to the active ban list so all subsequent connections from that IP are rejected. |
+| `UnbanIP` | Removes the active ban record for a single IP address so the client can reconnect on its next attempt. |
+| `IsBanned` | Returns True when the given IP address is currently banned, taking into account both manual and automatic bans and their remaining duration. |
+| `ClearBans` | Removes every active ban from the firewall, immediately allowing previously blocked IPs to reconnect (subject to the other firewall checks). |
+| `ClearTracking` | Resets all internal tracking state: per-IP connection counts, brute-force attempt logs, flood-protection message counters and threat scores. |
+| `SaveBansToFile` | Writes the current ban list, including expiry timestamps and escalation levels, to the specified file so it can be restored with LoadBansFromFile. |
+| `LoadBansFromFile` | Restores the active ban list from a file previously written by SaveBansToFile, so bans survive process restarts. |
+| `SaveBansToStream` | Serializes the active ban list into any writable TStream, useful for persistence backends that are not file-based (databases, network sync, encrypted archives). |
+| `LoadBansFromStream` | Reads ban records from any TStream (memory, network, resource) in the same format produced by SaveBansToStream. |
+| `LoadGeoIPDatabase` | Loads a MaxMind GeoIP CSV database into memory so subsequent LookupCountry calls and GeoIP country-based filtering can resolve client IPs offline. |
+| `LookupCountry` | Returns the ISO 3166-1 alpha-2 country code for an IP address, using the loaded GeoIP database or the OnResolveCountry event handler. |
+| `IsOriginAllowed` | Checks a WebSocket Origin header against WebSocketProtection.AllowedOrigins (with wildcard support) and returns whether it is accepted. |
+| `IsFrameSizeAllowed` | Checks a single WebSocket frame size against WebSocketProtection.MaxFrameSize and returns whether it is within the configured limit. |
+| `IsSubprotocolAllowed` | Checks the requested WebSocket subprotocol name against WebSocketProtection.AllowedSubprotocols and returns whether it is accepted. |
+| `ResetThreatScore` | Clears the accumulated threat score for a single IP, giving it a clean slate against AutoBanThreshold without affecting other IPs. |
+| `GetBotClassification` | Returns the bot classification for an IP address, using the result cache or triggering an asynchronous lookup on a cache miss. |
 

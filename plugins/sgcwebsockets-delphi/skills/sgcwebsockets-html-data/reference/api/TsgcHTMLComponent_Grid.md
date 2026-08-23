@@ -40,6 +40,8 @@ Add `sgcHTML_Component_Grid` to your `uses` clause. Property and event types tha
 | `ExportURL: string` | `string` | `__property UnicodeString ExportURL;` |
 | `ExportXLSXText: string` | `string` | `__property UnicodeString ExportXLSXText;` |
 | `ExportSheetName: string` | `string` | `__property UnicodeString ExportSheetName;` |
+| `ExportPDF: Boolean` | `Boolean` | `__property bool ExportPDF;` |
+| `ExportPDFURL: string` | `string` | `__property UnicodeString ExportPDFURL;` |
 | `TreeMode: Boolean` | `Boolean` | `__property bool TreeMode;` |
 | `TreeIdField: string` | `string` | `__property UnicodeString TreeIdField;` |
 | `TreeParentIdField: string` | `string` | `__property UnicodeString TreeParentIdField;` |
@@ -100,6 +102,7 @@ procedure LoadFromDataSet(aDataSet: TDataSet);
 procedure LoadFromDataSetTree(aDataSet: TDataSet; const aIdField, aParentIdField: string);
 procedure ProcessAIQuery(const aQuery: string);
 procedure SaveToXLSXStream(aStream: TStream);
+procedure SaveToPDFStream(aStream: TStream);
 ```
 
 C++Builder
@@ -111,5 +114,6 @@ void __fastcall LoadFromDataSet(TDataSet * aDataSet);
 void __fastcall LoadFromDataSetTree(TDataSet * aDataSet, const UnicodeString aIdField, const UnicodeString aParentIdField);
 void __fastcall ProcessAIQuery(const UnicodeString aQuery);
 void __fastcall SaveToXLSXStream(TStream * aStream);
+void __fastcall SaveToPDFStream(TStream * aStream);
 ```
 

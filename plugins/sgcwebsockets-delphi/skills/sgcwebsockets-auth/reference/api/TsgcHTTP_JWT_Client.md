@@ -7,10 +7,10 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `JWTOptions: TsgcHTTP_JWT_Client_Options` | [TsgcHTTP_JWT_Client_Options](../types/TsgcHTTP_JWT_Client_Options.md) | `__property TsgcHTTP_JWT_Client_Options * JWTOptions;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `JWTOptions: TsgcHTTP_JWT_Client_Options` | [TsgcHTTP_JWT_Client_Options](../types/TsgcHTTP_JWT_Client_Options.md) | `__property TsgcHTTP_JWT_Client_Options * JWTOptions;` | Token configuration: algorithm, signing key material, standard claims and custom header/payload entries. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string exposing the sgcWebSockets library version. |
 
 ## Events
 
@@ -34,4 +34,9 @@ C++Builder
 void __fastcall Start();
 UnicodeString __fastcall Sign();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `Start` | Signs the configured JWT and delivers it as a Bearer token to the host HTTP / WebSocket client. |
+| `Sign` | Builds, signs and returns the encoded JWT (header.payload.signature) as a single compact-serialization string. |
 

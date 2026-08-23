@@ -7,37 +7,37 @@ Add `sgcQUIC` to your `uses` clause. Property and event types that link below ar
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Host: string (read-only)` | `string` | `__property UnicodeString Host /* read-only */;` |
-| `Port: Integer (read-only)` | `Integer` | `__property int Port /* read-only */;` |
-| `UserAgent: string` | `string` | `__property UnicodeString UserAgent;` |
-| `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
-| `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
-| `MaxResponseSize: Int64` | `Int64` | `__property long long MaxResponseSize;` |
-| `TLSOptions: TsgcHTTP3SSLOptions` | [TsgcHTTP3SSLOptions](../types/TsgcHTTP3SSLOptions.md) | `__property TsgcHTTP3SSLOptions * TLSOptions;` |
-| `Settings: TsgcHTTP3Settings` | [TsgcHTTP3Settings](../types/TsgcHTTP3Settings.md) | `__property TsgcHTTP3Settings * Settings;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
-| `PeerSettings: TsgcHTTP3Settings (read-only)` | [TsgcHTTP3Settings](../types/TsgcHTTP3Settings.md) | `__property TsgcHTTP3Settings * PeerSettings /* read-only */;` |
-| `WebTransportSessions: TsgcWebTransportSessions (read-only)` | [TsgcWebTransportSessions](../types/TsgcWebTransportSessions.md) | `__property TsgcWebTransportSessions * WebTransportSessions /* read-only */;` |
-| `NextStreamId: Int64 (read-only)` | `Int64` | `__property long long NextStreamId /* read-only */;` |
-| `PeerControlStreamId: Int64 (read-only)` | `Int64` | `__property long long PeerControlStreamId /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Host: string (read-only)` | `string` | `__property UnicodeString Host /* read-only */;` | IP address or DNS name of the HTTP/3 server the client is connected to. |
+| `Port: Integer (read-only)` | `Integer` | `__property int Port /* read-only */;` | UDP port of the HTTP/3 (QUIC) server the client is connected to. |
+| `UserAgent: string` | `string` | `__property UnicodeString UserAgent;` | Value sent in the user-agent header of every HTTP/3 request. |
+| `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` | Maximum time in milliseconds the client waits for the QUIC connection to be established. |
+| `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` | Maximum time in milliseconds the client waits for a response to arrive. |
+| `MaxResponseSize: Int64` | `Int64` | `__property long long MaxResponseSize;` | Maximum number of response body bytes accepted per request, or 0 for no limit. |
+| `TLSOptions: TsgcHTTP3SSLOptions` | [TsgcHTTP3SSLOptions](../types/TsgcHTTP3SSLOptions.md) | `__property TsgcHTTP3SSLOptions * TLSOptions;` | TLS 1.3 parameters used by the QUIC connection. |
+| `Settings: TsgcHTTP3Settings` | [TsgcHTTP3Settings](../types/TsgcHTTP3Settings.md) | `__property TsgcHTTP3Settings * Settings;` | HTTP/3 SETTINGS parameters the client announces to the server. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Version of the sgcWebSockets library. |
+| `PeerSettings: TsgcHTTP3Settings (read-only)` | [TsgcHTTP3Settings](../types/TsgcHTTP3Settings.md) | `__property TsgcHTTP3Settings * PeerSettings /* read-only */;` | HTTP/3 SETTINGS parameters received from the server. |
+| `WebTransportSessions: TsgcWebTransportSessions (read-only)` | [TsgcWebTransportSessions](../types/TsgcWebTransportSessions.md) | `__property TsgcWebTransportSessions * WebTransportSessions /* read-only */;` | Collection of WebTransport sessions currently established on this client. |
+| `NextStreamId: Int64 (read-only)` | `Int64` | `__property long long NextStreamId /* read-only */;` | QUIC stream ID that will be assigned to the next request. |
+| `PeerControlStreamId: Int64 (read-only)` | `Int64` | `__property long long PeerControlStreamId /* read-only */;` | Stream ID of the unidirectional control stream opened by the server. |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnResponse: TsgcHTTP3ResponseEvent` | [TsgcHTTP3ResponseEvent](../types/TsgcHTTP3ResponseEvent.md) | `__property TsgcHTTP3ResponseEvent OnResponse;` |
-| `OnError: TsgcHTTP3ErrorEvent` | [TsgcHTTP3ErrorEvent](../types/TsgcHTTP3ErrorEvent.md) | `__property TsgcHTTP3ErrorEvent OnError;` |
-| `OnConnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnConnect;` |
-| `OnDisconnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDisconnect;` |
-| `OnGoAway: TsgcHTTP3GoAwayEvent` | [TsgcHTTP3GoAwayEvent](../types/TsgcHTTP3GoAwayEvent.md) | `__property TsgcHTTP3GoAwayEvent OnGoAway;` |
-| `OnPushPromise: TsgcHTTP3PushPromiseEvent` | [TsgcHTTP3PushPromiseEvent](../types/TsgcHTTP3PushPromiseEvent.md) | `__property TsgcHTTP3PushPromiseEvent OnPushPromise;` |
-| `OnHTTP3Exception: TsgcHTTP3ExceptionEvent` | [TsgcHTTP3ExceptionEvent](../types/TsgcHTTP3ExceptionEvent.md) | `__property TsgcHTTP3ExceptionEvent OnHTTP3Exception;` |
-| `OnHTTP3BeforeRequest: TsgcHTTP3BeforeRequestEvent` | [TsgcHTTP3BeforeRequestEvent](../types/TsgcHTTP3BeforeRequestEvent.md) | `__property TsgcHTTP3BeforeRequestEvent OnHTTP3BeforeRequest;` |
-| `OnAltSvc: TsgcAltSvcEvent` | [TsgcAltSvcEvent](../types/TsgcAltSvcEvent.md) | `__property TsgcAltSvcEvent OnAltSvc;` |
-| `OnPush: TsgcHTTP3PushEvent` | [TsgcHTTP3PushEvent](../types/TsgcHTTP3PushEvent.md) | `__property TsgcHTTP3PushEvent OnPush;` |
-| `OnTunnelData: TsgcHTTP3TunnelDataEvent` | [TsgcHTTP3TunnelDataEvent](../types/TsgcHTTP3TunnelDataEvent.md) | `__property TsgcHTTP3TunnelDataEvent OnTunnelData;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnResponse: TsgcHTTP3ResponseEvent` | [TsgcHTTP3ResponseEvent](../types/TsgcHTTP3ResponseEvent.md) | `__property TsgcHTTP3ResponseEvent OnResponse;` | Fires when a complete HTTP/3 response has been received. |
+| `OnError: TsgcHTTP3ErrorEvent` | [TsgcHTTP3ErrorEvent](../types/TsgcHTTP3ErrorEvent.md) | `__property TsgcHTTP3ErrorEvent OnError;` | Fires when a request or connection error occurs. |
+| `OnConnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnConnect;` | Fires after the HTTP/3 connection has been established. |
+| `OnDisconnect: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDisconnect;` | Fires after the HTTP/3 connection has been closed. |
+| `OnGoAway: TsgcHTTP3GoAwayEvent` | [TsgcHTTP3GoAwayEvent](../types/TsgcHTTP3GoAwayEvent.md) | `__property TsgcHTTP3GoAwayEvent OnGoAway;` | Fires when the server sends a GOAWAY frame announcing a graceful shutdown. |
+| `OnPushPromise: TsgcHTTP3PushPromiseEvent` | [TsgcHTTP3PushPromiseEvent](../types/TsgcHTTP3PushPromiseEvent.md) | `__property TsgcHTTP3PushPromiseEvent OnPushPromise;` | Fires when the server promises to push a resource, before the pushed response arrives. |
+| `OnHTTP3Exception: TsgcHTTP3ExceptionEvent` | [TsgcHTTP3ExceptionEvent](../types/TsgcHTTP3ExceptionEvent.md) | `__property TsgcHTTP3ExceptionEvent OnHTTP3Exception;` | Fires when an exception is raised while processing the HTTP/3 connection. |
+| `OnHTTP3BeforeRequest: TsgcHTTP3BeforeRequestEvent` | [TsgcHTTP3BeforeRequestEvent](../types/TsgcHTTP3BeforeRequestEvent.md) | `__property TsgcHTTP3BeforeRequestEvent OnHTTP3BeforeRequest;` | Fires before a request is sent, allowing the header list to be inspected or modified. |
+| `OnAltSvc: TsgcAltSvcEvent` | [TsgcAltSvcEvent](../types/TsgcAltSvcEvent.md) | `__property TsgcAltSvcEvent OnAltSvc;` | Fires when the server advertises alternative services through the alt-svc header. |
+| `OnPush: TsgcHTTP3PushEvent` | [TsgcHTTP3PushEvent](../types/TsgcHTTP3PushEvent.md) | `__property TsgcHTTP3PushEvent OnPush;` | Fires when a complete pushed response has been received from the server. |
+| `OnTunnelData: TsgcHTTP3TunnelDataEvent` | [TsgcHTTP3TunnelDataEvent](../types/TsgcHTTP3TunnelDataEvent.md) | `__property TsgcHTTP3TunnelDataEvent OnTunnelData;` | Fires for every DATA frame that arrives on an established Extended CONNECT tunnel. |
 
 ## Methods
 
@@ -112,4 +112,38 @@ int __fastcall BlockedThenResumedCount();
 TsgcWebTransportSession * __fastcall WebTransportConnect(const UnicodeString aURL);
 void __fastcall WebTransportProcessEvents();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `Connect` | Opens the QUIC connection to a host, or sends an HTTP/3 CONNECT request to establish a tunnel. |
+| `Disconnect` | Closes the HTTP/3 connection and the underlying QUIC transport. |
+| `Connected` | Returns True when the HTTP/3 connection is currently open. |
+| `Get` | Sends a synchronous HTTP/3 GET request, returning the response body as a string or writing it to a stream. |
+| `Post` | Sends a synchronous HTTP/3 POST request with a request body. |
+| `Put` | Sends a synchronous HTTP/3 PUT request with a request body. |
+| `Delete` | Sends a synchronous HTTP/3 DELETE request to remove the target resource. |
+| `Head` | Sends a synchronous HTTP/3 HEAD request and returns the response object with the status and headers. |
+| `Patch` | Sends a synchronous HTTP/3 PATCH request carrying a partial-update payload. |
+| `RequestOptions` | Sends a synchronous HTTP/3 OPTIONS request to inspect the communication options of a resource. |
+| `Trace` | Sends a synchronous HTTP/3 TRACE request used as an application-layer loop-back test. |
+| `Query` | Sends a synchronous HTTP/3 QUERY request, a safe and idempotent verb that carries a request body. |
+| `GetAsync` | Sends a non-blocking HTTP/3 GET request; the reply arrives on OnResponse. |
+| `PostAsync` | Sends a non-blocking HTTP/3 POST request; the reply arrives on OnResponse. |
+| `PutAsync` | Sends a non-blocking HTTP/3 PUT request; the reply arrives on OnResponse. |
+| `DeleteAsync` | Sends a non-blocking HTTP/3 DELETE request; the reply arrives on OnResponse. |
+| `PatchAsync` | Sends a non-blocking HTTP/3 PATCH request; the reply arrives on OnResponse. |
+| `OptionsAsync` | Sends a non-blocking HTTP/3 OPTIONS request; the reply arrives on OnResponse. |
+| `TraceAsync` | Sends a non-blocking HTTP/3 TRACE request; the reply arrives on OnResponse. |
+| `ConnectAsync` | Sends a non-blocking HTTP/3 CONNECT request; the reply arrives on OnResponse. |
+| `QueryAsync` | Sends a non-blocking HTTP/3 QUERY request; the reply arrives on OnResponse. |
+| `CancelPush` | Sends a CANCEL_PUSH frame that refuses a server push identified by its push ID. |
+| `SetMaxPushId` | Sends a MAX_PUSH_ID frame that raises the highest push ID the client will accept. |
+| `ExtendedConnect` | Performs an Extended CONNECT handshake (RFC 9220) and keeps the request stream open as a tunnel. |
+| `TunnelSend` | Sends raw bytes as an HTTP/3 DATA frame on an open Extended CONNECT tunnel. |
+| `TunnelPump` | Pumps the QUIC event loop so tunnel data is read and delivered on OnTunnelData. |
+| `ServerSupportsWebTransport` | Returns True when the server SETTINGS advertised WebTransport support. |
+| `QPACKDynamicInserts` | Returns how many QPACK dynamic-table insertions the request encoder has performed. |
+| `BlockedThenResumedCount` | Returns how many response header sections were blocked on QPACK inserts and later resumed. |
+| `WebTransportConnect` | Establishes a WebTransport session over an Extended CONNECT request. |
+| `WebTransportProcessEvents` | Pumps the QUIC connection once so peer-opened WebTransport streams are harvested. |
 

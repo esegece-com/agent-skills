@@ -7,29 +7,29 @@ Add `sgcWebSocket_Cluster` to your `uses` clause. Property and event types that 
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Active: Boolean (read-only)` | `Boolean` | `__property bool Active /* read-only */;` |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `EngineType: TsgcWSClusterEngineType` | [TsgcWSClusterEngineType](../types/TsgcWSClusterEngineType.md) | `__property TsgcWSClusterEngineType * EngineType;` |
-| `NodeId: string` | `string` | `__property UnicodeString NodeId;` |
-| `ClusterPort: Integer` | `Integer` | `__property int ClusterPort;` |
-| `Peers: TStringList` | `TStringList` | `__property TStringList * Peers;` |
-| `RedisHost: string` | `string` | `__property UnicodeString RedisHost;` |
-| `RedisPort: Integer` | `Integer` | `__property int RedisPort;` |
-| `RedisPassword: string` | `string` | `__property UnicodeString RedisPassword;` |
-| `RedisChannel: string` | `string` | `__property UnicodeString RedisChannel;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Active: Boolean (read-only)` | `Boolean` | `__property bool Active /* read-only */;` | Read-only flag that is True while the backplane is started. |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Master switch that turns the whole cluster on or off. |
+| `EngineType: TsgcWSClusterEngineType` | [TsgcWSClusterEngineType](../types/TsgcWSClusterEngineType.md) | `__property TsgcWSClusterEngineType * EngineType;` | Backplane engine: mesh (zero infrastructure) or Redis (Delphi only). |
+| `NodeId: string` | `string` | `__property UnicodeString NodeId;` | Unique node identifier, auto-generated as a GUID on Start when empty. |
+| `ClusterPort: Integer` | `Integer` | `__property int ClusterPort;` | Mesh listener port for this node. |
+| `Peers: TStringList` | `TStringList` | `__property TStringList * Peers;` | Peer nodes as "host:port" lines. |
+| `RedisHost: string` | `string` | `__property UnicodeString RedisHost;` | Redis server host (Delphi only). |
+| `RedisPort: Integer` | `Integer` | `__property int RedisPort;` | Redis server port (Delphi only). |
+| `RedisPassword: string` | `string` | `__property UnicodeString RedisPassword;` | Optional Redis AUTH password (Delphi only). |
+| `RedisChannel: string` | `string` | `__property UnicodeString RedisChannel;` | Shared Redis Pub/Sub channel name (Delphi only). |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnConnect: TsgcWSClusterNotifyEvent` | [TsgcWSClusterNotifyEvent](../types/TsgcWSClusterNotifyEvent.md) | `__property TsgcWSClusterNotifyEvent OnConnect;` |
-| `OnDisconnect: TsgcWSClusterNotifyEvent` | [TsgcWSClusterNotifyEvent](../types/TsgcWSClusterNotifyEvent.md) | `__property TsgcWSClusterNotifyEvent OnDisconnect;` |
-| `OnClusterMessage: TsgcWSClusterOnClusterMessage` | [TsgcWSClusterOnClusterMessage](../types/TsgcWSClusterOnClusterMessage.md) | `__property TsgcWSClusterOnClusterMessage * OnClusterMessage;` |
-| `OnPeerConnected: TsgcWSClusterPeerEvent` | [TsgcWSClusterPeerEvent](../types/TsgcWSClusterPeerEvent.md) | `__property TsgcWSClusterPeerEvent OnPeerConnected;` |
-| `OnPeerDisconnected: TsgcWSClusterPeerEvent` | [TsgcWSClusterPeerEvent](../types/TsgcWSClusterPeerEvent.md) | `__property TsgcWSClusterPeerEvent OnPeerDisconnected;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnConnect: TsgcWSClusterNotifyEvent` | [TsgcWSClusterNotifyEvent](../types/TsgcWSClusterNotifyEvent.md) | `__property TsgcWSClusterNotifyEvent OnConnect;` | Fired when the cluster backplane has started. |
+| `OnDisconnect: TsgcWSClusterNotifyEvent` | [TsgcWSClusterNotifyEvent](../types/TsgcWSClusterNotifyEvent.md) | `__property TsgcWSClusterNotifyEvent OnDisconnect;` | Fired when the cluster backplane has stopped. |
+| `OnClusterMessage: TsgcWSClusterOnClusterMessage` | [TsgcWSClusterOnClusterMessage](../types/TsgcWSClusterOnClusterMessage.md) | `__property TsgcWSClusterOnClusterMessage * OnClusterMessage;` | Fired when a message arrives from another node. |
+| `OnPeerConnected: TsgcWSClusterPeerEvent` | [TsgcWSClusterPeerEvent](../types/TsgcWSClusterPeerEvent.md) | `__property TsgcWSClusterPeerEvent OnPeerConnected;` | Fired when a peer link comes up. |
+| `OnPeerDisconnected: TsgcWSClusterPeerEvent` | [TsgcWSClusterPeerEvent](../types/TsgcWSClusterPeerEvent.md) | `__property TsgcWSClusterPeerEvent OnPeerDisconnected;` | Fired when a peer link goes down. |
 
 ## Methods
 
@@ -60,4 +60,13 @@ void __fastcall Detach(const IsgcWSClusterRoutable aRoutable);
 int __fastcall ConnectedPeerCount();
 bool __fastcall Ready();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `Start` | Starts the cluster backplane. |
+| `Stop` | Stops the cluster backplane and drops every peer link. |
+| `Attach` | Attaches a server-side pub/sub protocol so its publishes are clustered. |
+| `Detach` | Detaches a protocol previously attached with Attach. |
+| `ConnectedPeerCount` | Read-only count of currently connected peer links. |
+| `Ready` | Read-only flag that is True when the configured peers are connected. |
 

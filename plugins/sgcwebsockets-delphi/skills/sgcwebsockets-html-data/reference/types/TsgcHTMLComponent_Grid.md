@@ -38,6 +38,8 @@ unit: sgcHTML_Component_Grid
 | `ExportURL: string` | `string` |
 | `ExportXLSXText: string` | `string` |
 | `ExportSheetName: string` | `string` |
+| `ExportPDF: Boolean` | `Boolean` |
+| `ExportPDFURL: string` | `string` |
 | `TreeMode: Boolean` | `Boolean` |
 | `TreeIdField: string` | `string` |
 | `TreeParentIdField: string` | `string` |
@@ -96,5 +98,6 @@ procedure LoadFromDataSet(aDataSet: TDataSet);
 procedure LoadFromDataSetTree(aDataSet: TDataSet; const aIdField, aParentIdField: string);
 procedure ProcessAIQuery(const aQuery: string);
 procedure SaveToXLSXStream(aStream: TStream);
+procedure SaveToPDFStream(aStream: TStream);
 ```
 

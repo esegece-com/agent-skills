@@ -7,36 +7,36 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `KafkaOptions: TsgcKafka_Options` | [TsgcKafka_Options](../types/TsgcKafka_Options.md) | `__property TsgcKafka_Options * KafkaOptions;` |
-| `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
-| `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
-| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |
-| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
-| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
-| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `KafkaOptions: TsgcKafka_Options` | [TsgcKafka_Options](../types/TsgcKafka_Options.md) | `__property TsgcKafka_Options * KafkaOptions;` | Producer and consumer configuration. |
+| `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` | The TsgcWebSocketClient used as the transport. |
+| `Guid: String` | `String` | `__property UnicodeString Guid;` |  |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | The component version (read-only). |
+| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |  |
+| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnKafkaConnect: TsgcKafkaConnectEvent` | [TsgcKafkaConnectEvent](../types/TsgcKafkaConnectEvent.md) | `__property TsgcKafkaConnectEvent OnKafkaConnect;` |
-| `OnKafkaDisconnect: TsgcKafkaDisconnectEvent` | [TsgcKafkaDisconnectEvent](../types/TsgcKafkaDisconnectEvent.md) | `__property TsgcKafkaDisconnectEvent OnKafkaDisconnect;` |
-| `OnKafkaMessage: TsgcKafkaMessageEvent` | [TsgcKafkaMessageEvent](../types/TsgcKafkaMessageEvent.md) | `__property TsgcKafkaMessageEvent OnKafkaMessage;` |
-| `OnKafkaError: TsgcKafkaErrorEvent` | [TsgcKafkaErrorEvent](../types/TsgcKafkaErrorEvent.md) | `__property TsgcKafkaErrorEvent OnKafkaError;` |
-| `OnKafkaRebalance: TsgcKafkaRebalanceEvent` | [TsgcKafkaRebalanceEvent](../types/TsgcKafkaRebalanceEvent.md) | `__property TsgcKafkaRebalanceEvent OnKafkaRebalance;` |
-| `OnKafkaProduce: TsgcKafkaProduceEvent` | [TsgcKafkaProduceEvent](../types/TsgcKafkaProduceEvent.md) | `__property TsgcKafkaProduceEvent OnKafkaProduce;` |
-| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |
-| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |
-| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
-| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
-| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
-| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
-| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
-| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnKafkaConnect: TsgcKafkaConnectEvent` | [TsgcKafkaConnectEvent](../types/TsgcKafkaConnectEvent.md) | `__property TsgcKafkaConnectEvent OnKafkaConnect;` | Fires after the client connects to the broker. |
+| `OnKafkaDisconnect: TsgcKafkaDisconnectEvent` | [TsgcKafkaDisconnectEvent](../types/TsgcKafkaDisconnectEvent.md) | `__property TsgcKafkaDisconnectEvent OnKafkaDisconnect;` | Fires when the connection to the broker is closed. |
+| `OnKafkaMessage: TsgcKafkaMessageEvent` | [TsgcKafkaMessageEvent](../types/TsgcKafkaMessageEvent.md) | `__property TsgcKafkaMessageEvent OnKafkaMessage;` | Fires for each record returned while consuming. |
+| `OnKafkaError: TsgcKafkaErrorEvent` | [TsgcKafkaErrorEvent](../types/TsgcKafkaErrorEvent.md) | `__property TsgcKafkaErrorEvent OnKafkaError;` | Fires when the broker returns an error. |
+| `OnKafkaRebalance: TsgcKafkaRebalanceEvent` | [TsgcKafkaRebalanceEvent](../types/TsgcKafkaRebalanceEvent.md) | `__property TsgcKafkaRebalanceEvent OnKafkaRebalance;` | Fires when the consumer group is (re)assigned. |
+| `OnKafkaProduce: TsgcKafkaProduceEvent` | [TsgcKafkaProduceEvent](../types/TsgcKafkaProduceEvent.md) | `__property TsgcKafkaProduceEvent OnKafkaProduce;` | Fires after a record is produced. |
+| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |  |
+| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |  |
+| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |  |
+| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |  |
+| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |  |
+| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
+| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
 
 ## Methods
 
@@ -105,4 +105,25 @@ void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();
 ```
+
+| Methods | Description |
+| --- | --- |
+| `Produce` | Publishes a string record to a topic. |
+| `ProduceBytes` | Publishes a binary (TBytes) record to a topic. |
+| `ProduceMessages` | Publishes a batch of records to a partition. |
+| `Subscribe` | Subscribes to one or more topics. |
+| `Unsubscribe` | Leaves the group and stops consuming the subscribed topics. |
+| `Poll` | Fetches available records, waiting up to a timeout. |
+| `CommitSync` | Synchronously commits the current consumed offsets for the consumer group. |
+| `CommitOffset` | Commits a specific offset for a topic/partition in the consumer group. |
+| `FetchMessages` | Reads records from a topic/partition starting at an offset, without a consumer group. |
+| `GetCommittedOffset` | Returns the last committed offset for the current consumer group on a topic/partition, or -1 if none. |
+| `GetLatestOffset` | Returns the latest (next) offset of a topic/partition (the high watermark). |
+| `GetEarliestOffset` | Returns the earliest (oldest) available offset of a topic/partition. |
+| `CreateTopic` | Creates a topic on the Kafka cluster. |
+| `DeleteTopic` | Deletes a topic from the Kafka cluster. |
+| `GetMetadata` | Requests cluster and topic metadata (brokers, partitions, leaders). |
+| `ListGroups` | Lists the consumer groups known to the broker. |
+| `DescribeGroups` | Returns detailed information about the given consumer groups. |
+| `GetApiVersions` | Returns the API versions supported by the broker. |
 

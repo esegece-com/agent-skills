@@ -7,11 +7,11 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `AudioPlayer: TsgcAudioPlayer` | [TsgcAudioPlayer](../types/TsgcAudioPlayer.md) | `__property TsgcAudioPlayer * AudioPlayer;` |
-| `AmazonOptions: TsgcTextToSpeechAmazonOptions` | [TsgcTextToSpeechAmazonOptions](../types/TsgcTextToSpeechAmazonOptions.md) | `__property TsgcTextToSpeechAmazonOptions * AmazonOptions;` |
-| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `AudioPlayer: TsgcAudioPlayer` | [TsgcAudioPlayer](../types/TsgcAudioPlayer.md) | `__property TsgcAudioPlayer * AudioPlayer;` | Optional TsgcAudioPlayer used to play back the audio file returned by Amazon Polly. |
+| `AmazonOptions: TsgcTextToSpeechAmazonOptions` | [TsgcTextToSpeechAmazonOptions](../types/TsgcTextToSpeechAmazonOptions.md) | `__property TsgcTextToSpeechAmazonOptions * AmazonOptions;` | Amazon Polly configuration: AWS credentials, audio output format and voice selection. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string with the sgcWebSockets library version. |
 
 ## Events
 
@@ -33,4 +33,8 @@ C++Builder
 ```cpp
 void __fastcall TextToSpeech(const UnicodeString aText);
 ```
+
+| Methods | Description |
+| --- | --- |
+| `TextToSpeech` | Sends the text to Amazon Polly and stores the synthesized audio in AmazonOptions.FileName. |
 

@@ -22,6 +22,7 @@ Add `sgcHTML_Component_RolesPermissions` to your `uses` clause. Property and eve
 | `EmptyText: string` | `string` | `__property UnicodeString EmptyText;` |
 | `PermissionCaption: string` | `string` | `__property UnicodeString PermissionCaption;` |
 | `MaxHeight: string` | `string` | `__property UnicodeString MaxHeight;` |
+| `FieldName: string` | `string` | `__property UnicodeString FieldName;` |
 | `GrantRoleField: string` | `string` | `__property UnicodeString GrantRoleField;` |
 | `GrantPermissionField: string` | `string` | `__property UnicodeString GrantPermissionField;` |
 | `GrantGrantedField: string` | `string` | `__property UnicodeString GrantGrantedField;` |

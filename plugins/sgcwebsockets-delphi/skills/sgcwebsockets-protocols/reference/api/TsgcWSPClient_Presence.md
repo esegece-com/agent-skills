@@ -7,36 +7,36 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Presence: TsgcWSPresenceMember_Options` | [TsgcWSPresenceMember_Options](../types/TsgcWSPresenceMember_Options.md) | `__property TsgcWSPresenceMember_Options * Presence;` |
-| `Acknowledgment` |  | `__property Acknowledgment;` |
-| `EncodeBase64: Boolean` | `Boolean` | `__property bool EncodeBase64;` |
-| `Client` |  | `__property Client;` |
-| `Broker` |  | `__property Broker;` |
-| `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version` |  | `__property Version;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Presence: TsgcWSPresenceMember_Options` | [TsgcWSPresenceMember_Options](../types/TsgcWSPresenceMember_Options.md) | `__property TsgcWSPresenceMember_Options * Presence;` | Local member identity (name and arbitrary info) published to the server on join. |
+| `Acknowledgment` |  | `__property Acknowledgment;` | Enables per-message acknowledgments for Presence traffic and configures retry behavior. |
+| `EncodeBase64: Boolean` | `Boolean` | `__property bool EncodeBase64;` | Base64-encodes the message payload before sending to keep binary-safe transport. |
+| `Client` |  | `__property Client;` | WebSocket client component used as transport for the Presence subprotocol. |
+| `Broker` |  | `__property Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
+| `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier used to route messages to a specific Presence protocol instance. |
+| `Version` |  | `__property Version;` | Read-only Presence subprotocol version string. |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnConnect` |  | `__property OnConnect;` |
-| `OnDisconnect` |  | `__property OnDisconnect;` |
-| `OnError` |  | `__property OnError;` |
-| `OnRawMessage` |  | `__property OnRawMessage;` |
-| `OnException` |  | `__property OnException;` |
-| `OnSession: TsgcWSPresenceSessionEvent` | [TsgcWSPresenceSessionEvent](../types/TsgcWSPresenceSessionEvent.md) | `__property TsgcWSPresenceSessionEvent OnSession;` |
-| `OnNewMember: TsgcWSPresenceNewMemberEvent` | [TsgcWSPresenceNewMemberEvent](../types/TsgcWSPresenceNewMemberEvent.md) | `__property TsgcWSPresenceNewMemberEvent OnNewMember;` |
-| `OnRemoveMember: TsgcWSPresenceRemoveMemberEvent` | [TsgcWSPresenceRemoveMemberEvent](../types/TsgcWSPresenceRemoveMemberEvent.md) | `__property TsgcWSPresenceRemoveMemberEvent OnRemoveMember;` |
-| `OnNewChannelMember: TsgcWSPresenceNewMemberChannelEvent` | [TsgcWSPresenceNewMemberChannelEvent](../types/TsgcWSPresenceNewMemberChannelEvent.md) | `__property TsgcWSPresenceNewMemberChannelEvent OnNewChannelMember;` |
-| `OnRemoveChannelMember: TsgcWSPresenceRemoveMemberChannelEvent` | [TsgcWSPresenceRemoveMemberChannelEvent](../types/TsgcWSPresenceRemoveMemberChannelEvent.md) | `__property TsgcWSPresenceRemoveMemberChannelEvent OnRemoveChannelMember;` |
-| `OnPublishMsg: TsgcWSPresencePublishMsgEvent` | [TsgcWSPresencePublishMsgEvent](../types/TsgcWSPresencePublishMsgEvent.md) | `__property TsgcWSPresencePublishMsgEvent OnPublishMsg;` |
-| `OnGetMembers: TsgcWSPresenceGetMembersEvent` | [TsgcWSPresenceGetMembersEvent](../types/TsgcWSPresenceGetMembersEvent.md) | `__property TsgcWSPresenceGetMembersEvent OnGetMembers;` |
-| `OnErrorMemberChannel: TsgcWSPresenceMemberChannelErrorEvent` | [TsgcWSPresenceMemberChannelErrorEvent](../types/TsgcWSPresenceMemberChannelErrorEvent.md) | `__property TsgcWSPresenceMemberChannelErrorEvent OnErrorMemberChannel;` |
-| `OnErrorPublishMsg: TsgcWSPresencePublishMsgErrorEvent` | [TsgcWSPresencePublishMsgErrorEvent](../types/TsgcWSPresencePublishMsgErrorEvent.md) | `__property TsgcWSPresencePublishMsgErrorEvent OnErrorPublishMsg;` |
-| `OnChannelInvitation: TsgcWSPresenceChannelInvitationEvent` | [TsgcWSPresenceChannelInvitationEvent](../types/TsgcWSPresenceChannelInvitationEvent.md) | `__property TsgcWSPresenceChannelInvitationEvent OnChannelInvitation;` |
-| `OnChannelInvitationResponse: TsgcWSPresenceChannelResultEvent` | [TsgcWSPresenceChannelResultEvent](../types/TsgcWSPresenceChannelResultEvent.md) | `__property TsgcWSPresenceChannelResultEvent OnChannelInvitationResponse;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnConnect` |  | `__property OnConnect;` | Fires when the underlying WebSocket transport has connected to the server. |
+| `OnDisconnect` |  | `__property OnDisconnect;` | Fires after the WebSocket transport has been disconnected. |
+| `OnError` |  | `__property OnError;` | Fires when the transport reports a protocol-level error string. |
+| `OnRawMessage` |  | `__property OnRawMessage;` | Fires for every incoming frame before Presence parsing; set Handled to skip default handling. |
+| `OnException` |  | `__property OnException;` | Fires when an unhandled exception is raised while processing a Presence message. |
+| `OnSession: TsgcWSPresenceSessionEvent` | [TsgcWSPresenceSessionEvent](../types/TsgcWSPresenceSessionEvent.md) | `__property TsgcWSPresenceSessionEvent OnSession;` | Fires when the server returns the session id assigned to this member. |
+| `OnNewMember: TsgcWSPresenceNewMemberEvent` | [TsgcWSPresenceNewMemberEvent](../types/TsgcWSPresenceNewMemberEvent.md) | `__property TsgcWSPresenceNewMemberEvent OnNewMember;` | Fires when a new member joins the server. |
+| `OnRemoveMember: TsgcWSPresenceRemoveMemberEvent` | [TsgcWSPresenceRemoveMemberEvent](../types/TsgcWSPresenceRemoveMemberEvent.md) | `__property TsgcWSPresenceRemoveMemberEvent OnRemoveMember;` | Fires when an existing member disconnects from the server. |
+| `OnNewChannelMember: TsgcWSPresenceNewMemberChannelEvent` | [TsgcWSPresenceNewMemberChannelEvent](../types/TsgcWSPresenceNewMemberChannelEvent.md) | `__property TsgcWSPresenceNewMemberChannelEvent OnNewChannelMember;` | Fires when a member subscribes to a channel. |
+| `OnRemoveChannelMember: TsgcWSPresenceRemoveMemberChannelEvent` | [TsgcWSPresenceRemoveMemberChannelEvent](../types/TsgcWSPresenceRemoveMemberChannelEvent.md) | `__property TsgcWSPresenceRemoveMemberChannelEvent OnRemoveChannelMember;` | Fires when a member unsubscribes from a channel. |
+| `OnPublishMsg: TsgcWSPresencePublishMsgEvent` | [TsgcWSPresencePublishMsgEvent](../types/TsgcWSPresencePublishMsgEvent.md) | `__property TsgcWSPresencePublishMsgEvent OnPublishMsg;` | Fires when a Publish message is received on a channel. |
+| `OnGetMembers: TsgcWSPresenceGetMembersEvent` | [TsgcWSPresenceGetMembersEvent](../types/TsgcWSPresenceGetMembersEvent.md) | `__property TsgcWSPresenceGetMembersEvent OnGetMembers;` | Fires with the list of members returned by a GetMembers request. |
+| `OnErrorMemberChannel: TsgcWSPresenceMemberChannelErrorEvent` | [TsgcWSPresenceMemberChannelErrorEvent](../types/TsgcWSPresenceMemberChannelErrorEvent.md) | `__property TsgcWSPresenceMemberChannelErrorEvent OnErrorMemberChannel;` | Fires when a subscription or member-related operation fails on the server. |
+| `OnErrorPublishMsg: TsgcWSPresencePublishMsgErrorEvent` | [TsgcWSPresencePublishMsgErrorEvent](../types/TsgcWSPresencePublishMsgErrorEvent.md) | `__property TsgcWSPresencePublishMsgErrorEvent OnErrorPublishMsg;` | Fires when the server rejects a publication with an error. |
+| `OnChannelInvitation: TsgcWSPresenceChannelInvitationEvent` | [TsgcWSPresenceChannelInvitationEvent](../types/TsgcWSPresenceChannelInvitationEvent.md) | `__property TsgcWSPresenceChannelInvitationEvent OnChannelInvitation;` | Fires when this member is invited to a channel; set Accept to join. |
+| `OnChannelInvitationResponse: TsgcWSPresenceChannelResultEvent` | [TsgcWSPresenceChannelResultEvent](../types/TsgcWSPresenceChannelResultEvent.md) | `__property TsgcWSPresenceChannelResultEvent OnChannelInvitationResponse;` | Fires on the inviter with the response returned by the invited member. |
 
 ## Methods
 
@@ -61,4 +61,12 @@ void __fastcall Invite(const UnicodeString aChannel, const UnicodeString aMember
 void __fastcall GetMembers();
 void __fastcall Publish(const UnicodeString aText, const UnicodeString aChannel = '');
 ```
+
+| Methods | Description |
+| --- | --- |
+| `WriteData` | Low-level raw write hook; disabled on the Presence client and kept only for API compatibility. |
+| `Subscribe` | Joins the local member to the given channel. |
+| `UnSubscribe` | Removes the local member from the given channel. |
+| `Invite` | Invites another member by id to join a channel. |
+| `Publish` | Publishes a text message to every member of a channel. |
 

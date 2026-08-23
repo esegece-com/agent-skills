@@ -7,29 +7,29 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Client` |  | `__property Client;` |
-| `Broker` |  | `__property Broker;` |
-| `Authentication` |  | `__property Authentication;` |
-| `HeartBeat` |  | `__property HeartBeat;` |
-| `Versions: TsgcWSSTOMPVersion_Options` | [TsgcWSSTOMPVersion_Options](../types/TsgcWSSTOMPVersion_Options.md) | `__property TsgcWSSTOMPVersion_Options * Versions;` |
-| `Options` |  | `__property Options;` |
-| `ActiveMQ_Options: TsgcWSActiveMQSTOMP_Options` | [TsgcWSActiveMQSTOMP_Options](../types/TsgcWSActiveMQSTOMP_Options.md) | `__property TsgcWSActiveMQSTOMP_Options * ActiveMQ_Options;` |
-| `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `Version` |  | `__property Version;` |
-| `Queue: TsgcWSActiveMQSTOMP_Queue_Options` | [TsgcWSActiveMQSTOMP_Queue_Options](../types/TsgcWSActiveMQSTOMP_Queue_Options.md) | `__property TsgcWSActiveMQSTOMP_Queue_Options * Queue;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Client` |  | `__property Client;` | References the TsgcWebSocketClient that carries STOMP frames to the ActiveMQ broker when connecting over WebSockets. |
+| `Broker` |  | `__property Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
+| `Authentication` |  | `__property Authentication;` | Sends `login` and `passcode` headers in the STOMP CONNECT frame to authenticate the client against the ActiveMQ broker. |
+| `HeartBeat` |  | `__property HeartBeat;` | Negotiates the STOMP 1.1/1.2 `heart-beat` header so the client and the ActiveMQ broker exchange keep-alive newlines and detect silent drops. |
+| `Versions: TsgcWSSTOMPVersion_Options` | [TsgcWSSTOMPVersion_Options](../types/TsgcWSSTOMPVersion_Options.md) | `__property TsgcWSSTOMPVersion_Options * Versions;` | Selects which STOMP wire versions (1.0, 1.1, 1.2) are offered to the ActiveMQ broker in the WebSocket subprotocol list and the CONNECT `accept-version` header. |
+| `Options` |  | `__property Options;` | Generic STOMP-level settings sent in the CONNECT frame, such as the virtual host header. For ActiveMQ-specific JMS extensions use ActiveMQ_Options. |
+| `ActiveMQ_Options: TsgcWSActiveMQSTOMP_Options` | [TsgcWSActiveMQSTOMP_Options](../types/TsgcWSActiveMQSTOMP_Options.md) | `__property TsgcWSActiveMQSTOMP_Options * ActiveMQ_Options;` | ActiveMQ-specific STOMP extensions added to the CONNECT frame, such as the durable `activemq.client-id` required to resume durable topic subscriptions. |
+| `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier that binds this ActiveMQ STOMP subprotocol instance to its WebSocket or broker connection. |
+| `Version` |  | `__property Version;` | Read-only string with the sgcWebSockets build version of the ActiveMQ STOMP subprotocol component. |
+| `Queue: TsgcWSActiveMQSTOMP_Queue_Options` | [TsgcWSActiveMQSTOMP_Queue_Options](../types/TsgcWSActiveMQSTOMP_Queue_Options.md) | `__property TsgcWSActiveMQSTOMP_Queue_Options * Queue;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnActiveMQConnected: TsgcWSActiveMQSTOMPConnectedEvent` | [TsgcWSActiveMQSTOMPConnectedEvent](../types/TsgcWSActiveMQSTOMPConnectedEvent.md) | `__property TsgcWSActiveMQSTOMPConnectedEvent OnActiveMQConnected;` |
-| `OnActiveMQMessage: TsgcWSActiveMQSTOMPMessageEvent` | [TsgcWSActiveMQSTOMPMessageEvent](../types/TsgcWSActiveMQSTOMPMessageEvent.md) | `__property TsgcWSActiveMQSTOMPMessageEvent OnActiveMQMessage;` |
-| `OnActiveMQReceipt: TsgcWSActiveMQSTOMPReceiptEvent` | [TsgcWSActiveMQSTOMPReceiptEvent](../types/TsgcWSActiveMQSTOMPReceiptEvent.md) | `__property TsgcWSActiveMQSTOMPReceiptEvent OnActiveMQReceipt;` |
-| `OnActiveMQError: TsgcWSActiveMQSTOMPErrorEvent` | [TsgcWSActiveMQSTOMPErrorEvent](../types/TsgcWSActiveMQSTOMPErrorEvent.md) | `__property TsgcWSActiveMQSTOMPErrorEvent OnActiveMQError;` |
-| `OnActiveMQDisconnected: TsgcWSActiveMQDisconnectedEvent` | [TsgcWSActiveMQDisconnectedEvent](../types/TsgcWSActiveMQDisconnectedEvent.md) | `__property TsgcWSActiveMQDisconnectedEvent OnActiveMQDisconnected;` |
-| `OnActiveMQPing: TsgcWSActiveMQPingEvent` | [TsgcWSActiveMQPingEvent](../types/TsgcWSActiveMQPingEvent.md) | `__property TsgcWSActiveMQPingEvent OnActiveMQPing;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnActiveMQConnected: TsgcWSActiveMQSTOMPConnectedEvent` | [TsgcWSActiveMQSTOMPConnectedEvent](../types/TsgcWSActiveMQSTOMPConnectedEvent.md) | `__property TsgcWSActiveMQSTOMPConnectedEvent OnActiveMQConnected;` | Fires after the ActiveMQ broker answers the CONNECT frame with a CONNECTED frame; exposes the negotiated session via a typed Headers object. |
+| `OnActiveMQMessage: TsgcWSActiveMQSTOMPMessageEvent` | [TsgcWSActiveMQSTOMPMessageEvent](../types/TsgcWSActiveMQSTOMPMessageEvent.md) | `__property TsgcWSActiveMQSTOMPMessageEvent OnActiveMQMessage;` | Fires when a MESSAGE frame is received for an active ActiveMQ subscription; delivers the body, the typed Headers and the originating Subscription item. |
+| `OnActiveMQReceipt: TsgcWSActiveMQSTOMPReceiptEvent` | [TsgcWSActiveMQSTOMPReceiptEvent](../types/TsgcWSActiveMQSTOMPReceiptEvent.md) | `__property TsgcWSActiveMQSTOMPReceiptEvent OnActiveMQReceipt;` | Fires when a RECEIPT frame is received, confirming that a prior client frame requesting a receipt has been processed by ActiveMQ. |
+| `OnActiveMQError: TsgcWSActiveMQSTOMPErrorEvent` | [TsgcWSActiveMQSTOMPErrorEvent](../types/TsgcWSActiveMQSTOMPErrorEvent.md) | `__property TsgcWSActiveMQSTOMPErrorEvent OnActiveMQError;` | Fires when an ERROR frame is received from the ActiveMQ broker; delivers the error message and the full ERROR Headers. |
+| `OnActiveMQDisconnected: TsgcWSActiveMQDisconnectedEvent` | [TsgcWSActiveMQDisconnectedEvent](../types/TsgcWSActiveMQDisconnectedEvent.md) | `__property TsgcWSActiveMQDisconnectedEvent OnActiveMQDisconnected;` | Fires when the ActiveMQ STOMP session is closed; reports the underlying WebSocket close code. |
+| `OnActiveMQPing: TsgcWSActiveMQPingEvent` | [TsgcWSActiveMQPingEvent](../types/TsgcWSActiveMQPingEvent.md) | `__property TsgcWSActiveMQPingEvent OnActiveMQPing;` | Fires when a heart-beat (single newline) is exchanged with the ActiveMQ broker; reports direction and timestamps of the last exchange. |
 
 ## Methods
 
@@ -60,4 +60,16 @@ void __fastcall SubscribeQueue(const UnicodeString aQueue, const bool aDurable =
 void __fastcall UnSubscribeQueue(const UnicodeString aQueue);
 void __fastcall PublishQueue(const UnicodeString aQueue, const UnicodeString aText, const UnicodeString aContentType = CS_TEXT_PLAIN, const UnicodeString aTransaction = '', const TsgcWSActiveMQSTOMP_Message_Options * aOptions = nil);
 ```
+
+| Methods | Description |
+| --- | --- |
+| `SubscribeEx` | Subscribes to an arbitrary STOMP destination using a full ActiveMQ header collection. |
+| `PublishEx` | Sends a message to an arbitrary STOMP destination using a full ActiveMQ header collection. |
+| `UnSubscribeEx` | Removes a subscription previously opened with SubscribeEx. |
+| `SubscribeTopic` | Subscribes to an ActiveMQ topic, prefixing the destination with /topic/. |
+| `UnSubscribeTopic` | Removes a previous topic subscription. |
+| `PublishTopic` | Publishes a message to an ActiveMQ topic. |
+| `SubscribeQueue` | Subscribes to an ActiveMQ queue, prefixing the destination with /queue/. |
+| `UnSubscribeQueue` | Removes a previous queue subscription. |
+| `PublishQueue` | Publishes a message to an ActiveMQ queue. |
 
