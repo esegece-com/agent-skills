@@ -1,0 +1,24 @@
+{
+  "name": "sgcui-delphi",
+  "displayName": "sgcUI (Delphi)",
+  "description": "Use when writing Delphi or C++Builder code that uses the eSeGeCe sgcUI visual component suite (VCL and FireMonkey): grid, editors, navigation, toolbar and ribbon, charts, gauges, dashboard, pivot grid, planner (scheduler, Gantt, Kanban), diagram, wizard, maps, PDF, reports and rich text editor, plus the sgcUICore themes, AI and validation layer. Provides the public component API (properties, methods, events), the unit/uses mapping, and demo source examples, for developers who do not have the library source.",
+  "version": "2026.11.0",
+  "author": {
+    "name": "eSeGeCe",
+    "email": "info@esegece.com",
+    "url": "https://www.esegece.com"
+  },
+  "homepage": "https://www.esegece.com/products/sgcui/",
+  "repository": "https://github.com/esegece-com/agent-skills",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "delphi",
+    "cbuilder",
+    "sgcui",
+    "components",
+    "esegece",
+    "skills",
+    "ai-agent"
+  ]
+}

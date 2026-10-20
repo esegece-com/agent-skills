@@ -1,0 +1,116 @@
+# TsgcFMXRangeSlider
+
+unit: sgcEditors_FMX_Value
+
+Add `sgcEditors_FMX_Value` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
+
+## Properties
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `SliderModel: TsgcSliderModel (read-only)` | [TsgcSliderModel](../types/TsgcSliderModel.md) | `__property TsgcSliderModel * SliderModel /* read-only */;` |
+| `Min: Double` | `Double` | `__property double Min;` |
+| `Max: Double` | `Double` | `__property double Max;` |
+| `RangeMode: Boolean` | `Boolean` | `__property bool RangeMode;` |
+| `MinRange: Double` | `Double` | `__property double MinRange;` |
+| `Step: Double` | `Double` | `__property double Step;` |
+| `LargeStep: Double` | `Double` | `__property double LargeStep;` |
+| `Value: Double` | `Double` | `__property double Value;` |
+| `EndValue: Double` | `Double` | `__property double EndValue;` |
+| `Orientation: TsgcEditorOrientation` | [TsgcEditorOrientation](../types/TsgcEditorOrientation.md) | `__property TsgcEditorOrientation Orientation;` |
+| `TickInterval: Double` | `Double` | `__property double TickInterval;` |
+| `TickPlacement: TsgcEditorTickPlacement` | [TsgcEditorTickPlacement](../types/TsgcEditorTickPlacement.md) | `__property TsgcEditorTickPlacement TickPlacement;` |
+| `ShowLabels: Boolean` | `Boolean` | `__property bool ShowLabels;` |
+| `LabelFormat: string` | `string` | `__property UnicodeString LabelFormat;` |
+| `ShowValueTip: Boolean` | `Boolean` | `__property bool ShowValueTip;` |
+| `DroppedDown: Boolean` | `Boolean` | `__property bool DroppedDown;` |
+| `FormatSettings: TFormatSettings` | `TFormatSettings` | `__property TFormatSettings FormatSettings;` |
+| `Model: TsgcEditorModel (read-only)` | [TsgcEditorModel](../types/TsgcEditorModel.md) | `__property TsgcEditorModel * Model /* read-only */;` |
+| `InnerEdit: TsgcFMXEditorInnerEdit (read-only)` | [TsgcFMXEditorInnerEdit](../types/TsgcFMXEditorInnerEdit.md) | `__property TsgcFMXEditorInnerEdit * InnerEdit /* read-only */;` |
+| `Popup: TsgcFMXEditorPopup (read-only)` | [TsgcFMXEditorPopup](../types/TsgcFMXEditorPopup.md) | `__property TsgcFMXEditorPopup * Popup /* read-only */;` |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |
+| `TextStyle: TsgcUITextStyle` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | `__property TsgcUITextStyle * TextStyle;` |
+| `ReadOnly: Boolean` | `Boolean` | `__property bool ReadOnly;` |
+| `Align` |  | `__property Align;` |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
+| `CanFocus` |  | `__property CanFocus;` |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
+| `Height` |  | `__property Height;` |
+| `HitTest` |  | `__property HitTest;` |
+| `Margins` |  | `__property Margins;` |
+| `Opacity` |  | `__property Opacity;` |
+| `PopupMenu` |  | `__property PopupMenu;` |
+| `Position` |  | `__property Position;` |
+| `Size` |  | `__property Size;` |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` |
+| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
+| `Width` |  | `__property Width;` |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
+| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
+| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |
+| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |
+| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnChangeComplete: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChangeComplete;` |
+| `OnFormatLabel: TsgcSliderFormatLabelEvent` | [TsgcSliderFormatLabelEvent](../types/TsgcSliderFormatLabelEvent.md) | `__property TsgcSliderFormatLabelEvent OnFormatLabel;` |
+| `OnChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChange;` |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |
+
+## Methods
+
+Delphi
+
+```pascal
+procedure DropDown;
+procedure CloseUp(aAccept: Boolean);
+function ValidationCheck(out aMessage: string): Boolean;
+procedure ValidationSetState(const aMessage: string; aRequired: Boolean);
+function ValidationGetValue: string;
+procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
+procedure ContentChanged;
+procedure OverlayChanged;
+function ResolvedBiDiMode: TBiDiMode;
+function LogicalPoint(X, Y: Single): TPointF;
+function GetAccRoot: TsgcUIAccElement;
+```
+
+C++Builder
+
+```cpp
+void __fastcall DropDown();
+void __fastcall CloseUp(bool aAccept);
+bool __fastcall ValidationCheck(UnicodeString &aMessage);
+void __fastcall ValidationSetState(const UnicodeString aMessage, bool aRequired);
+UnicodeString __fastcall ValidationGetValue();
+void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+static TsgcUIFMXPixelOrder __fastcall DetectPixelOrder(TBitmapData &aData);
+static void __fastcall CopyToBitmapData(TsgcUIRasterizer * aRasterizer, TBitmapData &aData);
+void __fastcall ContentChanged();
+void __fastcall OverlayChanged();
+TBiDiMode __fastcall ResolvedBiDiMode();
+TPointF __fastcall LogicalPoint(float X, float Y);
+TsgcUIAccElement * __fastcall GetAccRoot();
+```
+

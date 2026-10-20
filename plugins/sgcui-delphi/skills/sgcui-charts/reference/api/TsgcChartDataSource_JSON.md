@@ -1,0 +1,50 @@
+# TsgcChartDataSource_JSON
+
+unit: sgcCharts_DataSource_JSON
+
+Add `sgcCharts_DataSource_JSON` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
+
+## Properties
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `ArrayPath: string` | `string` | `__property UnicodeString ArrayPath;` |
+| `Buffer: TsgcChartBuffer` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer;` |
+| `OHLCBuffer: TsgcChartOHLCBuffer` | [TsgcChartOHLCBuffer](../types/TsgcChartOHLCBuffer.md) | `__property TsgcChartOHLCBuffer * OHLCBuffer;` |
+| `Active: Boolean` | `Boolean` | `__property bool Active;` |
+| `Mapping: TsgcChartDataMapping` | [TsgcChartDataMapping](../types/TsgcChartDataMapping.md) | `__property TsgcChartDataMapping * Mapping;` |
+| `Throttle: Integer` | `Integer` | `__property int Throttle;` |
+| `Series: TsgcChartSeries` | [TsgcChartSeries](../types/TsgcChartSeries.md) | `__property TsgcChartSeries * Series;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnBeforeAppend: TsgcChartBeforeAppendEvent` | [TsgcChartBeforeAppendEvent](../types/TsgcChartBeforeAppendEvent.md) | `__property TsgcChartBeforeAppendEvent OnBeforeAppend;` |
+| `OnBeforeAppendOHLC: TsgcChartBeforeAppendOHLCEvent` | [TsgcChartBeforeAppendOHLCEvent](../types/TsgcChartBeforeAppendOHLCEvent.md) | `__property TsgcChartBeforeAppendOHLCEvent OnBeforeAppendOHLC;` |
+| `OnDataChanged: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDataChanged;` |
+
+## Methods
+
+Delphi
+
+```pascal
+procedure LoadFromString(const aJSON: string);
+procedure LoadFromStream(aStream: TStream);
+procedure LoadFromFile(const aFileName: string);
+procedure BeginUpdate;
+procedure EndUpdate;
+procedure Clear;
+```
+
+C++Builder
+
+```cpp
+void __fastcall LoadFromString(const UnicodeString aJSON);
+void __fastcall LoadFromStream(TStream * aStream);
+void __fastcall LoadFromFile(const UnicodeString aFileName);
+void __fastcall BeginUpdate();
+void __fastcall EndUpdate();
+void __fastcall Clear();
+```
+

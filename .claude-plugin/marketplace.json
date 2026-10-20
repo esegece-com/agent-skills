@@ -41,6 +41,18 @@
       "source": "./plugins/sgcwebsockets-dotnet",
       "description": "sgcWebSockets for C# and .NET: public API, using directive, examples.",
       "version": "2026.9.0"
+    },
+    {
+      "name": "sgcui-delphi",
+      "source": "./plugins/sgcui-delphi",
+      "description": "sgcUI for Delphi and C++Builder: public API, uses mapping, examples.",
+      "version": "2026.11.0"
+    },
+    {
+      "name": "sgcui-dotnet",
+      "source": "./plugins/sgcui-dotnet",
+      "description": "sgcUI .NET for C# and .NET: public API, using directive, examples.",
+      "version": "2026.11.0"
     }
   ]
 }

@@ -1,0 +1,108 @@
+# TsgcChartSeries_Waterfall
+
+unit: sgcCharts_Series_Business
+
+Add `sgcCharts_Series_Business` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
+
+## Properties
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |
+| `UpColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor UpColor;` |
+| `DownColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor DownColor;` |
+| `TotalColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor TotalColor;` |
+| `ShowConnectors: Boolean` | `Boolean` | `__property bool ShowConnectors;` |
+| `BarWidthPercent: Integer` | `Integer` | `__property int BarWidthPercent;` |
+| `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |
+| `Capacity: Integer` | `Integer` | `__property int Capacity;` |
+| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |
+| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |
+| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |
+| `Index: Integer` | `Integer` | `__property int Index;` |
+| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |
+| `Title: string` | `string` | `__property UnicodeString Title;` |
+| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
+| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |
+| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |
+| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |
+| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |
+| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |
+
+## Methods
+
+Delphi
+
+```pascal
+procedure AddStep(const aY: Double);
+procedure AddSubtotal;
+procedure AddTotal;
+function PointKind(aIndex: Integer): TsgcChartWaterfallKind;
+function RunningTotal(aIndex: Integer): Double;
+function UpColorValue: TsgcUIColor;
+function DownColorValue: TsgcUIColor;
+function TotalColorValue: TsgcUIColor;
+procedure Draw(aCanvas: TsgcUICanvas; aXAxis, aYAxis: TsgcChartAxis; const aPlot: TsgcUIRect; aScale: Double);
+procedure DrawLegendSymbol(aCanvas: TsgcUICanvas; const aRect: TsgcUIRect; aScale: Double);
+function GetDataRange(var aXMin, aXMax, aYMin, aYMax: Double) : Boolean;
+procedure AddXY(const aX, aY: Double);
+procedure AddY(const aY: Double);
+procedure Clear;
+procedure RegisterDataSource(aSource: TComponent);
+procedure UnregisterDataSource(aSource: TComponent);
+procedure Changed;
+function EffectiveColor: TsgcUIColor;
+function XAxis: TsgcChartAxis;
+function YAxis: TsgcChartAxis;
+procedure GetPlotMargin(out aXLow, aXHigh, aYLow, aYHigh: Double);
+function LegendText: string;
+function PlotMode: TsgcChartPlotMode;
+procedure DrawArea(aCanvas: TsgcUICanvas; const aRect: TsgcUIRect; const aSeries: TsgcChartSeriesArray; aCount: Integer; aScale: Double);
+function HitTestArea(const aRect: TsgcUIRect; const aSeries: TsgcChartSeriesArray; aCount: Integer; X, Y: Double; var aHit: TsgcChartHitInfo): Boolean;
+function HitTestPoint(const aPlot: TsgcUIRect; X, Y: Double; var aHit: TsgcChartHitInfo): Boolean;
+function TooltipText(const aHit: TsgcChartHitInfo): string;
+procedure AreaClick(const aHit: TsgcChartHitInfo);
+function LegendItemCount: Integer;
+procedure MeasureLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aFont: TsgcUIFontStyle; aScale: Double; out aWidth, aHeight: Double);
+procedure DrawLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aRect: TsgcUIRect; const aFont: TsgcUIFontStyle; aScale: Double);
+function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings) : Boolean;
+```
+
+C++Builder
+
+```cpp
+void __fastcall AddStep(const double aY);
+void __fastcall AddSubtotal();
+void __fastcall AddTotal();
+TsgcChartWaterfallKind __fastcall PointKind(int aIndex);
+double __fastcall RunningTotal(int aIndex);
+TsgcUIColor __fastcall UpColorValue();
+TsgcUIColor __fastcall DownColorValue();
+TsgcUIColor __fastcall TotalColorValue();
+void __fastcall Draw(TsgcUICanvas * aCanvas, TsgcChartAxis * aXAxis, TsgcChartAxis * aYAxis, const TsgcUIRect &aPlot, double aScale);
+void __fastcall DrawLegendSymbol(TsgcUICanvas * aCanvas, const TsgcUIRect &aRect, double aScale);
+bool __fastcall GetDataRange(double &aXMin, double &aXMax, double &aYMin, double &aYMax);
+void __fastcall AddXY(const double aX, const double aY);
+void __fastcall AddY(const double aY);
+void __fastcall Clear();
+void __fastcall RegisterDataSource(TComponent * aSource);
+void __fastcall UnregisterDataSource(TComponent * aSource);
+void __fastcall Changed();
+TsgcUIColor __fastcall EffectiveColor();
+TsgcChartAxis * __fastcall XAxis();
+TsgcChartAxis * __fastcall YAxis();
+void __fastcall GetPlotMargin(double &aXLow, double &aXHigh, double &aYLow, double &aYHigh);
+UnicodeString __fastcall LegendText();
+TsgcChartPlotMode __fastcall PlotMode();
+void __fastcall DrawArea(TsgcUICanvas * aCanvas, const TsgcUIRect &aRect, const TsgcChartSeriesArray aSeries, int aCount, double aScale);
+bool __fastcall HitTestArea(const TsgcUIRect &aRect, const TsgcChartSeriesArray aSeries, int aCount, double X, double Y, TsgcChartHitInfo &aHit);
+bool __fastcall HitTestPoint(const TsgcUIRect &aPlot, double X, double Y, TsgcChartHitInfo &aHit);
+UnicodeString __fastcall TooltipText(const TsgcChartHitInfo &aHit);
+void __fastcall AreaClick(const TsgcChartHitInfo &aHit);
+int __fastcall LegendItemCount();
+void __fastcall MeasureLegendItem(TsgcUICanvas * aCanvas, int aItem, const TsgcUIFontStyle &aFont, double aScale, double &aWidth, double &aHeight);
+void __fastcall DrawLegendItem(TsgcUICanvas * aCanvas, int aItem, const TsgcUIRect &aRect, const TsgcUIFontStyle &aFont, double aScale);
+bool __fastcall GetDataCategories(TsgcChartAxis * aAxis, TStrings * aList);
+```
+

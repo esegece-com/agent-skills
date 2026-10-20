@@ -1,0 +1,18 @@
+# TsgcPlannerGraphConflictEvent
+
+namespace: esegece.sgcPlanner
+assembly: esegece.sgcPlanner.sgcWebSockets
+
+Delegate. Assign a method with this signature to the matching event.
+
+```csharp
+delegate void TsgcPlannerGraphConflictEvent(object Sender, TsgcPlannerItem aItem, string aEventJSON, ref TsgcPlannerGraphResolution aResolution);
+```
+
+| Parameter | Type |
+| --- | --- |
+| `Sender` | `object` |
+| `aItem` | [TsgcPlannerItem](TsgcPlannerItem.md) |
+| `aEventJSON` | `string` |
+| `aResolution` | [TsgcPlannerGraphResolution](TsgcPlannerGraphResolution.md) |
+

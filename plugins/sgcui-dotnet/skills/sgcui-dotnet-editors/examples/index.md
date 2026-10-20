@@ -1,0 +1,54 @@
+# Examples Catalog
+
+Every demo below ships with the product. The path is relative to the
+`demos` folder of your sgcUI .NET installation.
+
+- `TsgcAvaloniaButtonEdit` -> `Suite\ThemeGallery\Avalonia\TGallerySample.cs`
+- `TsgcAvaloniaCheckGroup` -> `Suite\ThemeGallery\Avalonia\TGallerySample.cs`
+- `TsgcAvaloniaColorPicker` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaCurrencyEdit` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaDateTimePicker` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaLookupEdit` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaMaskEdit` -> `Suite\ThemeGallery\Avalonia\TGallerySample.cs`
+- `TsgcAvaloniaMemo` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaRadioGroup` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaRangeSlider` -> `Suite\ThemeGallery\Avalonia\TGallerySample.cs`
+- `TsgcAvaloniaSearchEdit` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaSpinEdit` -> `Suite\ThemeGallery\Avalonia\TGallerySample.cs`
+- `TsgcAvaloniaTimePicker` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcAvaloniaTokenEdit` -> `Editors\GalleryAvalonia\Program.cs`
+- `TsgcWinFormsButtonEdit` -> `Suite\ThemeGallery\WinForms\TgForm.cs`
+- `TsgcWinFormsCheckGroup` -> `Editors\DataAwareWinForms\Program.cs`
+- `TsgcWinFormsColorPicker` -> `Grid\Editing\Program.cs`
+- `TsgcWinFormsCurrencyEdit` -> `Editors\Validation\Program.cs`
+- `TsgcWinFormsCustomEditor` -> `Editors\Gallery\Program.cs`
+- `TsgcWinFormsDatePicker` -> `Grid\Editing\Program.cs`
+- `TsgcWinFormsDateTimePicker` -> `Suite\Fleet\FltWizardShipment.cs`
+- `TsgcWinFormsLookupEdit` -> `Editors\Validation\Program.cs`
+- `TsgcWinFormsMaskEdit` -> `Editors\Gallery\Program.cs`
+- `TsgcWinFormsMemo` -> `Editors\DataAwareWinForms\Program.cs`
+- `TsgcWinFormsRadioGroup` -> `Editors\DataAwareWinForms\Program.cs`
+- `TsgcWinFormsRangeSlider` -> `Suite\ERP\Modules\ErpModProviders.cs`
+- `TsgcWinFormsRating` -> `Suite\ERP\Modules\ErpModProviders.cs`
+- `TsgcWinFormsSearchEdit` -> `Editors\Gallery\Program.cs`
+- `TsgcWinFormsSpinEdit` -> `Grid\Editing\Program.cs`
+- `TsgcWinFormsTimePicker` -> `Editors\BookingForm\Program.cs`
+- `TsgcWinFormsTokenEdit` -> `Grid\Editing\Program.cs`
+- `TsgcWpfButtonEdit` -> `Suite\ThemeGallery\Wpf\TGallerySample.cs`
+- `TsgcWpfCheckGroup` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfColorPicker` -> `Editors\GalleryWpf\Program.cs`
+- `TsgcWpfCurrencyEdit` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfCustomCurrencyEdit` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfCustomDatePicker` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfCustomLookupEdit` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfDateTimePicker` -> `Editors\GalleryWpf\Program.cs`
+- `TsgcWpfLookupEdit` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfMaskEdit` -> `Suite\ThemeGallery\Wpf\TGallerySample.cs`
+- `TsgcWpfMemo` -> `Editors\GalleryWpf\Program.cs`
+- `TsgcWpfRadioGroup` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfRangeSlider` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfRating` -> `Editors\BindingWpf\Program.cs`
+- `TsgcWpfSearchEdit` -> `Editors\GalleryWpf\Program.cs`
+- `TsgcWpfSpinEdit` -> `Suite\ThemeGallery\Wpf\TGallerySample.cs`
+- `TsgcWpfTimePicker` -> `Editors\GalleryWpf\Program.cs`
+- `TsgcWpfTokenEdit` -> `Editors\GalleryWpf\Program.cs`

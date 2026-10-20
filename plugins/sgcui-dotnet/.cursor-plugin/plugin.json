@@ -1,0 +1,24 @@
+{
+  "name": "sgcui-dotnet",
+  "displayName": "sgcUI .NET (.NET)",
+  "description": "Use when writing C# or .NET code that uses the eSeGeCe sgcUI visual component suite (WinForms, WPF and Avalonia): grid, editors, navigation, toolbar and ribbon, charts, gauges, dashboard, pivot grid, planner (scheduler, Gantt, Kanban), diagram, wizard, maps, PDF, reports and rich text editor, plus the sgcUICore themes, AI and validation layer. Provides the public API of every component the shipping assemblies expose, the namespaces, the XAML declarations, and which Delphi components have no .NET class.",
+  "version": "2026.11.0",
+  "author": {
+    "name": "eSeGeCe",
+    "email": "info@esegece.com",
+    "url": "https://www.esegece.com"
+  },
+  "homepage": "https://www.esegece.com/products/sgcui/",
+  "repository": "https://github.com/esegece-com/agent-skills",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "sgcui .net",
+    "components",
+    "esegece",
+    "skills",
+    "ai-agent"
+  ]
+}

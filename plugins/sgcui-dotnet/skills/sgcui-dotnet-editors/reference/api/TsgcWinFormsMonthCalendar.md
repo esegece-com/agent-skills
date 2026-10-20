@@ -1,0 +1,85 @@
+# TsgcWinFormsMonthCalendar
+
+namespace: esegece.sgcEditors
+assembly: esegece.sgcEditors.WinForms
+host: WinForms
+delphi: TsgcVCLMonthCalendar, TsgcFMXMonthCalendar (unit sgcEditors_VCL_Date)
+
+Add `using esegece.sgcEditors;` to the top of your file. Property and
+event types that link below are documented under `reference/types/`.
+
+## Properties
+
+| Property | Type |
+| --- | --- |
+| `uint AccentColor { get; set; }` | `uint` |
+| `TsgcCalendarModel CalendarModel { get; }` | [TsgcCalendarModel](../types/TsgcCalendarModel.md) |
+| `double Date { get; set; }` | `double` |
+| `TsgcEditorStrings DisabledDates { get; }` | [TsgcEditorStrings](../types/TsgcEditorStrings.md) |
+| `TsgcEditorWeekDays DisabledWeekDays { get; set; }` | [TsgcEditorWeekDays](../types/TsgcEditorWeekDays.md) |
+| `double DisplayMonth { get; set; }` | `double` |
+| `bool DroppedDown { get; set; }` | `bool` |
+| `TsgcEditorFirstDayOfWeek FirstDayOfWeek { get; set; }` | [TsgcEditorFirstDayOfWeek](../types/TsgcEditorFirstDayOfWeek.md) |
+| `TsgcEditorFormatSettings FormatSettings { get; set; }` | [TsgcEditorFormatSettings](../types/TsgcEditorFormatSettings.md) |
+| `uint FrameCount { get; }` | `uint` |
+| `TsgcWinFormsEditorInnerEdit InnerEdit { get; }` | `TsgcWinFormsEditorInnerEdit` |
+| `double MaxDate { get; set; }` | `double` |
+| `int MaxFPS { get; set; }` | `int` |
+| `int MaxRangeDays { get; set; }` | `int` |
+| `double MinDate { get; set; }` | `double` |
+| `TsgcEditorModel Model { get; }` | [TsgcEditorModel](../types/TsgcEditorModel.md) |
+| `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) |
+| `TsgcUINotifyEvent OnDisplayMonthChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) |
+| `TsgcCalendarIsDateDisabledEvent OnIsDateDisabled { get; set; }` | [TsgcCalendarIsDateDisabledEvent](../types/TsgcCalendarIsDateDisabledEvent.md) |
+| `TsgcUINotifyEvent OnRangeSelect { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) |
+| `TsgcUINotifyEvent OnSelect { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) |
+| `TsgcUINotifyEvent OnViewChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) |
+| `uint OverlayFrameCount { get; }` | `uint` |
+| `TsgcWinFormsEditorPopup Popup { get; }` | `TsgcWinFormsEditorPopup` |
+| `double RangeEnd { get; set; }` | `double` |
+| `double RangeStart { get; set; }` | `double` |
+| `bool ReadOnly { get; set; }` | `bool` |
+| `TsgcEditorSelectionMode SelectionMode { get; set; }` | [TsgcEditorSelectionMode](../types/TsgcEditorSelectionMode.md) |
+| `bool ShowOtherMonthDays { get; set; }` | `bool` |
+| `bool ShowToday { get; set; }` | `bool` |
+| `bool ShowWeekNumbers { get; set; }` | `bool` |
+| `TsgcUISmartPasteFieldType SmartPasteFieldType { get; }` | [TsgcUISmartPasteFieldType](../types/TsgcUISmartPasteFieldType.md) |
+| `TsgcUITextStyle TextStyle { get; set; }` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) |
+| `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
+| `TsgcEditorCalendarView View { get; set; }` | [TsgcEditorCalendarView](../types/TsgcEditorCalendarView.md) |
+| `TsgcEditorWeekNumbering WeekNumbering { get; set; }` | [TsgcEditorWeekNumbering](../types/TsgcEditorWeekNumbering.md) |
+
+## Events
+
+| Event | Handler |
+| --- | --- |
+| `PropertyChanged` | `PropertyChangedEventHandler` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `Point ClientToLogical(Point aPoint)` | `Point` |
+| `void CloseUp(bool aAccept)` | `void` |
+| `void ContentChanged()` | `void` |
+| `void DropDown()` | `void` |
+| `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) |
+| `double GetScale()` | `double` |
+| `void GoToDate(double aDate)` | `void` |
+| `bool IsDateEnabled(double aDate)` | `bool` |
+| `int LogicalHeight()` | `int` |
+| `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` |
+| `int LogicalWidth()` | `int` |
+| `void OverlayChanged()` | `void` |
+| `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` |
+| `void SaveToPNG(Stream aStream, double aScale)` | `void` |
+| `void SaveToPNG(string aFileName, double aScale)` | `void` |
+| `void SaveToSVG(Stream aStream, double aScale)` | `void` |
+| `void SaveToSVG(string aFileName, double aScale)` | `void` |
+| `void SmartPasteAllowedValues(IList<string> aList)` | `void` |
+| `string SmartPasteGetValue()` | `string` |
+| `bool SmartPasteSetValue(string aValue)` | `bool` |
+| `bool ValidationCheck(out string aMessage)` | `bool` |
+| `string ValidationGetValue()` | `string` |
+| `void ValidationSetState(string aMessage, bool aRequired)` | `void` |
+

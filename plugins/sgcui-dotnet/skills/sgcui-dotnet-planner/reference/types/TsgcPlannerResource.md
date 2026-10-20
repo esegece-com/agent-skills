@@ -1,0 +1,23 @@
+# TsgcPlannerResource
+
+namespace: esegece.sgcPlanner
+assembly: esegece.sgcPlanner
+
+## Properties
+
+| Property | Type |
+| --- | --- |
+| `uint Color { get; set; }` | `uint` |
+| `string DisplayName { get; }` | `string` |
+| `string Id { get; set; }` | `string` |
+| `int Index { get; set; }` | `int` |
+| `string Initials { get; set; }` | `string` |
+| `bool IsInitialsStored { get; }` | `bool` |
+| `string Name { get; set; }` | `string` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcPlannerResource aSource)` | `void` |
+

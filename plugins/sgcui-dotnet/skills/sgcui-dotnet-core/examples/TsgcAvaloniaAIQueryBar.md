@@ -1,0 +1,115 @@
+# TsgcAvaloniaAIQueryBar - Example
+
+From the shipped demo `Dashboard\BasicAvalonia\Program.cs`, trimmed to the parts that touch
+`TsgcAvaloniaAIQueryBar`. Open the demo for the whole program.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Themes.Fluent;
+using Avalonia.Threading;
+using esegece.sgcDashboard;
+using esegece.sgcGrid;
+using esegece.sgcUICore;
+
+        private readonly TsgcAvaloniaAIQueryBar QueryBar;
+        public TFRMBasic(string aTestFile)
+        {
+            FTestFile = aTestFile;
+            Title = "sgcDashboard Avalonia - Basic: KPI cards, a log and a list on a tile grid";
+            Width = 1100;
+            Height = 680;
+
+            cbTheme = new ComboBox { Width = 110, Margin = new Thickness(0, 8), ItemsSource = new[] { "Light", "Dark" },
+                SelectedIndex = 0 };
+            cbTheme.SelectionChanged += (s, e) => DoThemeChange();
+            pnlTop = new StackPanel { Orientation = Orientation.Horizontal };
+            pnlTop.Children.Add(new TextBlock { Text = "Theme:", VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(8, 8, 6, 8) });
+            pnlTop.Children.Add(cbTheme);
+
+            Dashboard = new TsgcAvaloniaDashboard();
+            Dashboard.Columns = 12;
+            Dashboard.RowHeight = 110;
+            kpiRevenue = DoAddKPI("Revenue", 0, "Revenue", "$", "Today, USD", 0xFF0969DA);
+            kpiUsers = DoAddKPI("Users", 3, "Active users", "U", "Signed in now", 0xFF1A7F37);
+            tileUsers = (TsgcAvaloniaDashboardTile)Dashboard.Tiles[1];
+            kpiCPU = DoAddKPI("CPU", 6, "CPU load", "%", "Cluster average", 0xFFBF8700);
+            kpiOrders = DoAddKPI("Orders", 9, "Open orders", "#", "Waiting for shipment", 0xFF8250DF);
+            memoLog = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap };
+            DoAddTile("Event log", 0, 2, 8, 3, memoLog);
+            lstServers = new ListBox { ItemsSource = new[] { "web-01   online", "web-02   online", "db-01    online",
+                "cache-01 degraded", "queue-01 online", "backup   offline" } };
+            DoAddTile("Servers", 8, 2, 4, 3, lstServers);
+            // the orders grid sits below the other tiles, so the dashboard scrolls
+            // and a grid question brings the tile into view
+            gridOrders = new TsgcAvaloniaGrid();
+            gridOrders.Columns.Add("order", "Order").Width = 90;
+            gridOrders.Columns.Add("region", "Region").Width = 110;
+            gridOrders.Columns.Add("product", "Product").Width = 120;
+            gridOrders.Columns.Add("quantity", "Quantity", TsgcGridDataType.gdtInteger).Width = 90;
+            TsgcGridColumn oAmount = gridOrders.Columns.Add("amount", "Amount", TsgcGridDataType.gdtFloat);
+            oAmount.Width = 110;
+            oAmount.DisplayFormat = "#,##0.00";
+            tileOrders = DoAddTile("Order lines", 0, 5, 12, 3, gridOrders);
+            DoLoadOrders();
+
+            // the AI query bar: DashboardAI routes the question to a tile, GridAI
+            // answers the grid questions; neither has a Provider, so the rule based
+            // router and parser answer. Assign a TsgcUIAIEventProvider (OnRequest
+            // calls the LLM of your choice) to both to let an LLM answer
+            GridAI = new TsgcGridAI { Grid = gridOrders };
+            DashboardAI = new TsgcAvaloniaDashboardAI { Dashboard = Dashboard };
+            DashboardAI.Engines.Add(GridAI);
+            QueryBar = new TsgcAvaloniaAIQueryBar
+            {
+                Margin = new Thickness(8, 0, 8, 6),
+                Target = DashboardAI,
+                TextPrompt = "Ask the dashboard, for example: " + CS_KPI_QUESTION
+            };
+            foreach (string vSuggestion in CS_SUGGESTIONS)
+                QueryBar.Suggestions.Add(vSuggestion);
+            QueryBar.OnAnswered += (s, e) =>
+            {
+                if (DashboardAI.LastTile != null)
+                    DoLog("Asked the " + DashboardAI.LastTile.Title + " tile: " + QueryBar.Explanation);
+            };
+            Closed += (s, e) =>
+            {
+                DashboardAI.Dispose();
+                GridAI.Dispose();
+            };
+
+            DockPanel oRoot = new DockPanel();
+            DockPanel.SetDock(pnlTop, Dock.Top);
+            DockPanel.SetDock(QueryBar, Dock.Top);
+            oRoot.Children.Add(pnlTop);
+            oRoot.Children.Add(QueryBar);
+            oRoot.Children.Add(Dashboard);
+            Content = oRoot;
+
+            // a first batch of values so the sparklines are not empty at start
+            for (int i = 1; i <= 30; i++)
+                DoFeedAll(false);
+            tmrFeed = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            tmrFeed.Tick += (s, e) => DoFeedAll(true);
+            DoLog("Dashboard started, 7 tiles on a 12 column grid");
+
+            if (FTestFile != null)
+            {
+                WindowStartupLocation = WindowStartupLocation.Manual;
+                Position = new PixelPoint(-32000, -32000);
+                ShowInTaskbar = false;
+                Opened += (s, e) => Dispatcher.UIThread.Post(DoRunTest, DispatcherPriority.Background);
+            }
+            else
+                tmrFeed.Start();
+        }
+```

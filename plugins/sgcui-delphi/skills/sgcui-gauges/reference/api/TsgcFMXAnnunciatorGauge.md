@@ -1,0 +1,121 @@
+# TsgcFMXAnnunciatorGauge
+
+unit: sgcGauges_FMX
+
+Add `sgcGauges_FMX` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
+
+## Properties
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `HoverTile: Integer (read-only)` | `Integer` | `__property int HoverTile /* read-only */;` |
+| `Title: string` | `string` | `__property UnicodeString Title;` |
+| `TitleFont: TsgcUITextStyle` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | `__property TsgcUITextStyle * TitleFont;` |
+| `ValueFont: TsgcUITextStyle` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | `__property TsgcUITextStyle * ValueFont;` |
+| `BackgroundColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor BackgroundColor;` |
+| `FaceColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor FaceColor;` |
+| `Tiles: TsgcGaugeAnnunciatorTiles` | [TsgcGaugeAnnunciatorTiles](../types/TsgcGaugeAnnunciatorTiles.md) | `__property TsgcGaugeAnnunciatorTiles * Tiles;` |
+| `Columns: Integer` | `Integer` | `__property int Columns;` |
+| `FlashInterval: Integer` | `Integer` | `__property int FlashInterval;` |
+| `NormalColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor NormalColor;` |
+| `AdvisoryColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AdvisoryColor;` |
+| `WarningColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor WarningColor;` |
+| `AlarmColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AlarmColor;` |
+| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |
+| `Align` |  | `__property Align;` |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
+| `ClipChildren: Boolean` | `Boolean` | `__property bool ClipChildren;` |
+| `ClipParent: Boolean` | `Boolean` | `__property bool ClipParent;` |
+| `Cursor: TCursor` | `TCursor` | `__property TCursor Cursor;` |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
+| `Locked: Boolean` | `Boolean` | `__property bool Locked;` |
+| `Height` |  | `__property Height;` |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` |
+| `HitTest` |  | `__property HitTest;` |
+| `Padding` |  | `__property Padding;` |
+| `Opacity` |  | `__property Opacity;` |
+| `Margins` |  | `__property Margins;` |
+| `PopupMenu` |  | `__property PopupMenu;` |
+| `Position` |  | `__property Position;` |
+| `RotationAngle` |  | `__property RotationAngle;` |
+| `RotationCenter` |  | `__property RotationCenter;` |
+| `Scale` |  | `__property Scale;` |
+| `Size` |  | `__property Size;` |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
+| `Width` |  | `__property Width;` |
+| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |
+| `Gauge: TsgcCustomGauge (read-only)` | [TsgcCustomGauge](../types/TsgcCustomGauge.md) | `__property TsgcCustomGauge * Gauge /* read-only */;` |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
+| `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) | `__property TsgcUIPageSettings * PrintSettings;` |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
+| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |
+| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |
+| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |
+
+## Events
+
+| Delphi | Type | C++Builder |
+| --- | --- | --- |
+| `OnTileClick: TsgcGaugeTileClickEvent` | [TsgcGaugeTileClickEvent](../types/TsgcGaugeTileClickEvent.md) | `__property TsgcGaugeTileClickEvent OnTileClick;` |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |
+| `OnMouseEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnMouseEnter;` |
+| `OnMouseLeave: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnMouseLeave;` |
+| `OnPainting` |  | `__property OnPainting;` |
+| `OnPaint` |  | `__property OnPaint;` |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |
+| `OnResized` |  | `__property OnResized;` |
+| `OnThreshold: TsgcGaugeThresholdEvent` | [TsgcGaugeThresholdEvent](../types/TsgcGaugeThresholdEvent.md) | `__property TsgcGaugeThresholdEvent OnThreshold;` |
+
+## Methods
+
+Delphi
+
+```pascal
+procedure Acknowledge(aIndex: Integer);
+procedure AcknowledgeAll;
+function TileAt(X, Y: Single): Integer;
+function GetGauge: TsgcCustomGauge;
+procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+function CreatePrintSource: TsgcUIPageSource;
+procedure Print(aShowDialog: Boolean = True);
+function ShowPrintPreview: Boolean;
+procedure ExportToPDF(const aFileName: string);
+class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
+procedure ContentChanged;
+procedure OverlayChanged;
+function ResolvedBiDiMode: TBiDiMode;
+function LogicalPoint(X, Y: Single): TPointF;
+function GetAccRoot: TsgcUIAccElement;
+```
+
+C++Builder
+
+```cpp
+void __fastcall Acknowledge(int aIndex);
+void __fastcall AcknowledgeAll();
+int __fastcall TileAt(float X, float Y);
+TsgcCustomGauge * __fastcall GetGauge();
+void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+TsgcUIPageSource * __fastcall CreatePrintSource();
+void __fastcall Print(bool aShowDialog = True);
+bool __fastcall ShowPrintPreview();
+void __fastcall ExportToPDF(const UnicodeString aFileName);
+static TsgcUIFMXPixelOrder __fastcall DetectPixelOrder(TBitmapData &aData);
+static void __fastcall CopyToBitmapData(TsgcUIRasterizer * aRasterizer, TBitmapData &aData);
+void __fastcall ContentChanged();
+void __fastcall OverlayChanged();
+TBiDiMode __fastcall ResolvedBiDiMode();
+TPointF __fastcall LogicalPoint(float X, float Y);
+TsgcUIAccElement * __fastcall GetAccRoot();
+```
+
