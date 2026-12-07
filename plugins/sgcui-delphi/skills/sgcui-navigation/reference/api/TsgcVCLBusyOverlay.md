@@ -70,12 +70,12 @@ For C++Builder and Delphi 7 to 2009 pass a method of type TsgcBusyWorkEvent, see
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Controller: TsgcBusyOverlayController (read-only)` | [TsgcBusyOverlayController](../types/TsgcBusyOverlayController.md) | `__property TsgcBusyOverlayController * Controller /* read-only */;` |  |
-| `Message: string` | `string` | `__property UnicodeString Message;` |  |
-| `Progress: Integer` | `Integer` | `__property int Progress;` |  |
-| `Cancelled: Boolean (read-only)` | `Boolean` | `__property bool Cancelled /* read-only */;` |  |
-| `DimWindow: TsgcVCLBusyDimWindow (read-only)` | [TsgcVCLBusyDimWindow](../types/TsgcVCLBusyDimWindow.md) | `__property TsgcVCLBusyDimWindow * DimWindow /* read-only */;` |  |
-| `CardWindow: TsgcVCLBusyCardWindow (read-only)` | [TsgcVCLBusyCardWindow](../types/TsgcVCLBusyCardWindow.md) | `__property TsgcVCLBusyCardWindow * CardWindow /* read-only */;` |  |
+| `Controller: TsgcBusyOverlayController (read-only)` | [TsgcBusyOverlayController](../types/TsgcBusyOverlayController.md) | `__property TsgcBusyOverlayController * Controller /* read-only */;` | Public, read only. The framework neutral controller and the two windows of the overlay. |
+| `Message: string` | `string` | `__property UnicodeString Message;` | Public and thread safe. The message, -1 for the spinner or 0 to 100 for the ring, and whether the user cancelled. |
+| `Progress: Integer` | `Integer` | `__property int Progress;` | Public and thread safe. The message, -1 for the spinner or 0 to 100 for the ring, and whether the user cancelled. |
+| `Cancelled: Boolean (read-only)` | `Boolean` | `__property bool Cancelled /* read-only */;` | Public and thread safe. The message, -1 for the spinner or 0 to 100 for the ring, and whether the user cancelled. |
+| `DimWindow: TsgcVCLBusyDimWindow (read-only)` | [TsgcVCLBusyDimWindow](../types/TsgcVCLBusyDimWindow.md) | `__property TsgcVCLBusyDimWindow * DimWindow /* read-only */;` | Public, read only. The framework neutral controller and the two windows of the overlay. |
+| `CardWindow: TsgcVCLBusyCardWindow (read-only)` | [TsgcVCLBusyCardWindow](../types/TsgcVCLBusyCardWindow.md) | `__property TsgcVCLBusyCardWindow * CardWindow /* read-only */;` | Public, read only. The framework neutral controller and the two windows of the overlay. |
 | `Animate: Boolean` | `Boolean` | `__property bool Animate;` | Fades in and out and turns the spinner. True by default. |
 | `Control: TWinControl` | `TWinControl` | `__property TWinControl * Control;` | The control to cover. nil (default) covers the owner form. |
 | `Delay: Integer` | `Integer` | `__property int Delay;` | Milliseconds before the overlay appears, 400 by default, 0 at once. |
@@ -88,8 +88,8 @@ For C++Builder and Delphi 7 to 2009 pass a method of type TsgcBusyWorkEvent, see
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `OnCancel: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnCancel;` | TNotifyEvent. The user clicked Cancel or pressed Esc. |
-| `OnHide: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnHide;` |  |
-| `OnShow: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShow;` |  |
+| `OnHide: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnHide;` | TNotifyEvent. The overlay appeared after its delay, or hid. |
+| `OnShow: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShow;` | TNotifyEvent. The overlay appeared after its delay, or hid. |
 
 ## Methods
 

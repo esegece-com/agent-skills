@@ -80,7 +80,7 @@ __finally
 | `LineHeight: Double` | `Double` | `__property double LineHeight;` | Points per row (6 lines per inch). |
 | `Columns: Integer` | `Integer` | `__property int Columns;` | Above 0: the number of columns across the page width, which sets CharWidth per page. |
 | `PageFrom: Integer` | `Integer` | `__property int PageFrom;` | 1-based page range; 0 means all pages. |
-| `PageTo: Integer` | `Integer` | `__property int PageTo;` |  |
+| `PageTo: Integer` | `Integer` | `__property int PageTo;` | 1-based page range; 0 means all pages. |
 | `FormFeed: Boolean` | `Boolean` | `__property bool FormFeed;` | Separates the pages with a form feed character instead of an empty line. |
 | `LineBreak: string` | `string` | `__property UnicodeString LineBreak;` | The end of every line. |
 | `WriteBOM: Boolean` | `Boolean` | `__property bool WriteBOM;` | Writes a UTF-8 byte order mark at the start of the stream or file. |

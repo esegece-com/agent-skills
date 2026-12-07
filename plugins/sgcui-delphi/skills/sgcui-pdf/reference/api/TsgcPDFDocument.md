@@ -161,7 +161,7 @@ void CreateHelloPDF(const String AFileName)
 | --- | --- | --- | --- |
 | `Info: TsgcPDFDocumentInfo (read-only)` | [TsgcPDFDocumentInfo](../types/TsgcPDFDocumentInfo.md) | `__property TsgcPDFDocumentInfo * Info /* read-only */;` | Title, Author, Subject, Keywords, Creator, Producer and custom properties. See Custom Properties. |
 | `ViewerPreferences: TsgcPDFViewerPreferences (read-only)` | [TsgcPDFViewerPreferences](../types/TsgcPDFViewerPreferences.md) | `__property TsgcPDFViewerPreferences * ViewerPreferences /* read-only */;` |  |
-| `Pages[AIndex: Integer]: TsgcPDFPage (read-only)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | `__property TsgcPDFPage * Pages[AIndex: Integer] /* read-only */;` |  |
+| `Pages[AIndex: Integer]: TsgcPDFPage (read-only)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | `__property TsgcPDFPage * Pages[AIndex: Integer] /* read-only */;` | Returns a page (default property). |
 | `IsLoaded: Boolean (read-only)` | `Boolean` | `__property bool IsLoaded /* read-only */;` | True after a document was loaded. |
 | `Parser: TsgcPDFParser (read-only)` | [TsgcPDFParser](../types/TsgcPDFParser.md) | `__property TsgcPDFParser * Parser /* read-only */;` | The parser of a loaded document, used by the text extractor, the validator and the renderer. |
 | `MemoryThreshold: Int64` | `Int64` | `__property long long MemoryThreshold;` |  |
@@ -318,6 +318,443 @@ double __fastcall TextHeightTT(int AFontIndex, double AFontSize);
 bool __fastcall FindText(int APageIndex, const TsgcPDFWideString AText);
 TsgcPDFArray * __fastcall BuildPageAnnotations(int APageIndex);
 void __fastcall SetOutputIntent(const UnicodeString AOutputConditionIdentifier, const UnicodeString AInfo, const UnicodeString ARegistryName, TStream * AICCProfile = nil, const UnicodeString ASubtype = 'GTS_PDFX');
+void __fastcall ClearOutputIntent();
+```
+
+| Methods | Description |
+| --- | --- |
+| `LoadFromFile` | Loads a PDF file. Call SetPassword first for encrypted files. |
+| `LoadFromStream` | Loads a PDF from a stream. |
+| `LoadFromBytes` | Loads a PDF from memory. |
+| `SaveToFile` | Writes the document to a file. |
+| `SaveToStream` | Writes the document to a stream. |
+| `AddPage` | Adds an A4 page (595 x 842 points). |
+| `GetPage` | Returns a page (default property). |
+| `PageCount` | Number of pages. |
+| `DeletePage` | Removes a page. |
+| `InsertPage` | Inserts a page at a position. |
+| `ClonePage` | Duplicates a page as an editable page: content, resources, page boxes, Rotate, UserUnit and annotations (not form field widgets). AInsertAt -1 appends. Returns the new index. |
+| `ClonePages` | Clones the pages of a 1 based page range, such as '1,3,5-9', in the given order. Returns the index of the first clone, -1 when none. |
+| `DeletePages` | Deletes the pages of a 1 based page range, such as '2-3,7'. |
+| `AppendDocument` | Appends the pages of another document. |
+| `AddPageAsForm` | Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition. |
+| `GetFormBBox` | Bounding box of a form in its own space, after the /Rotate of the source page. |
+| `FormCount` | Number of forms added with AddPageAsForm. |
+| `ExtractText` | Text of a page as AnsiString. |
+| `GetPageContentStream` | The decoded content stream of a page. |
+| `SetEncryption` | Encrypts the document when it is saved. |
+| `SetPassword` | Password used to open an encrypted file. Call it before LoadFromFile. |
+| `SetPDFALevel` | Saves the document as PDF/A-1b, PDF/A-2b or PDF/A-3b. |
+| `AddImage` | Loads a JPEG, PNG or BMP file and returns its image index. |
+| `AddImageFromStream` | Same as AddImage, from a stream. |
+| `AddTrueTypeFont` | Loads an installed TrueType font and returns its font index for TsgcPDFPage.DrawTextTT. |
+| `ExtractTextW` | Text of a page as Unicode. |
+| `TextWidthTT` | Width in points of a text drawn with a TrueType font. |
+| `GetFontMetricsTT` | Metrics of a TrueType font at a size. See Text and Fonts. |
+| `TextHeightTT` | Height in points of a TrueType font at a size: Ascender minus Descender. |
+| `FindText` | True when the page contains the text. |
+| `SetOutputIntent` | Sets the PDF/X output intent of the catalog, with an optional embedded ICC profile. See PDF/X Output Intent. |
+| `ClearOutputIntent` | Removes the output intent set with SetOutputIntent and, on the next full save, the output intents loaded from the source file. SetOutputIntent called afterwards works as before. |
+
+## Method details
+
+### LoadFromFile
+
+Loads a PDF file. Call SetPassword first for encrypted files.
+
+```pascal
+procedure LoadFromFile(const AFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString AFileName);
+```
+
+### LoadFromStream
+
+Loads a PDF from a stream.
+
+```pascal
+procedure LoadFromStream(AStream: TStream);
+```
+
+```cpp
+void __fastcall LoadFromStream(TStream * AStream);
+```
+
+### LoadFromBytes
+
+Loads a PDF from memory.
+
+```pascal
+procedure LoadFromBytes(const AData: TBytes);
+```
+
+```cpp
+void __fastcall LoadFromBytes(const System::DynamicArray<System::Byte> AData);
+```
+
+### SaveToFile
+
+Writes the document to a file.
+
+```pascal
+procedure SaveToFile(const AFileName: string);
+```
+
+```cpp
+void __fastcall SaveToFile(const UnicodeString AFileName);
+```
+
+### SaveToStream
+
+Writes the document to a stream.
+
+```pascal
+procedure SaveToStream(AStream: TStream);
+```
+
+```cpp
+void __fastcall SaveToStream(TStream * AStream);
+```
+
+### AddPage
+
+Adds an A4 page (595 x 842 points).
+
+```pascal
+function AddPage: TsgcPDFPage;
+function AddPage(AWidth, AHeight: Double): TsgcPDFPage;
+```
+
+```cpp
+TsgcPDFPage * __fastcall AddPage();
+TsgcPDFPage * __fastcall AddPage(double AWidth, double AHeight);
+```
+
+### GetPage
+
+Returns a page (default property).
+
+```pascal
+function GetPage(AIndex: Integer): TsgcPDFPage;
+```
+
+```cpp
+TsgcPDFPage * __fastcall GetPage(int AIndex);
+```
+
+### PageCount
+
+Number of pages.
+
+```pascal
+function PageCount: Integer;
+```
+
+```cpp
+int __fastcall PageCount();
+```
+
+### DeletePage
+
+Removes a page.
+
+```pascal
+procedure DeletePage(AIndex: Integer);
+```
+
+```cpp
+void __fastcall DeletePage(int AIndex);
+```
+
+### InsertPage
+
+Inserts a page at a position.
+
+```pascal
+function InsertPage(AIndex: Integer; AWidth, AHeight: Double): TsgcPDFPage;
+```
+
+```cpp
+TsgcPDFPage * __fastcall InsertPage(int AIndex, double AWidth, double AHeight);
+```
+
+### ClonePage
+
+Duplicates a page as an editable page: content, resources, page boxes, Rotate, UserUnit and annotations (not form field widgets). AInsertAt -1 appends. Returns the new index.
+
+```pascal
+function ClonePage(AIndex: Integer; AInsertAt: Integer = -1): Integer;
+```
+
+```cpp
+int __fastcall ClonePage(int AIndex, int AInsertAt = -1);
+```
+
+### ClonePages
+
+Clones the pages of a 1 based page range, such as '1,3,5-9', in the given order. Returns the index of the first clone, -1 when none.
+
+```pascal
+function ClonePages(const ARange: string; AInsertAt: Integer = -1): Integer;
+```
+
+```cpp
+int __fastcall ClonePages(const UnicodeString ARange, int AInsertAt = -1);
+```
+
+### DeletePages
+
+Deletes the pages of a 1 based page range, such as '2-3,7'.
+
+```pascal
+procedure DeletePages(const ARange: string);
+```
+
+```cpp
+void __fastcall DeletePages(const UnicodeString ARange);
+```
+
+### AppendDocument
+
+Appends the pages of another document.
+
+```pascal
+procedure AppendDocument(ADoc: TsgcPDFDocument);
+```
+
+```cpp
+void __fastcall AppendDocument(TsgcPDFDocument * ADoc);
+```
+
+### AddPageAsForm
+
+Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition.
+
+```pascal
+function AddPageAsForm(ASource: TsgcPDFDocument; APageIndex: Integer): Integer;
+function AddPageAsForm(ASource: TsgcPDFDocument; APageIndex: Integer; AIncludeAnnotations: Boolean): Integer;
+function AddPageAsForm(ASource: TsgcPDFDocument; APageIndex: Integer; ABox: TsgcPDFPageBox): Integer;
+function AddPageAsForm(ASource: TsgcPDFDocument; APageIndex: Integer; ABox: TsgcPDFPageBox; AIncludeAnnotations: Boolean): Integer;
+function AddPageAsForm(ASource: TsgcPDFDocument; APageIndex: Integer; const ARect: TsgcPDFRect): Integer;
+function AddPageAsForm(ASource: TsgcPDFDocument; APageIndex: Integer; const ARect: TsgcPDFRect; AIncludeAnnotations: Boolean): Integer;
+```
+
+```cpp
+int __fastcall AddPageAsForm(TsgcPDFDocument * ASource, int APageIndex);
+int __fastcall AddPageAsForm(TsgcPDFDocument * ASource, int APageIndex, bool AIncludeAnnotations);
+int __fastcall AddPageAsForm(TsgcPDFDocument * ASource, int APageIndex, TsgcPDFPageBox ABox);
+int __fastcall AddPageAsForm(TsgcPDFDocument * ASource, int APageIndex, TsgcPDFPageBox ABox, bool AIncludeAnnotations);
+int __fastcall AddPageAsForm(TsgcPDFDocument * ASource, int APageIndex, const TsgcPDFRect &ARect);
+int __fastcall AddPageAsForm(TsgcPDFDocument * ASource, int APageIndex, const TsgcPDFRect &ARect, bool AIncludeAnnotations);
+```
+
+### GetFormBBox
+
+Bounding box of a form in its own space, after the /Rotate of the source page.
+
+```pascal
+function GetFormBBox(AFormIndex: Integer): TsgcPDFRect;
+```
+
+```cpp
+TsgcPDFRect __fastcall GetFormBBox(int AFormIndex);
+```
+
+### FormCount
+
+Number of forms added with AddPageAsForm.
+
+```pascal
+function FormCount: Integer;
+```
+
+```cpp
+int __fastcall FormCount();
+```
+
+### ExtractText
+
+Text of a page as AnsiString.
+
+```pascal
+function ExtractText(APageIndex: Integer): TsgcPDFAnsiString;
+```
+
+```cpp
+TsgcPDFAnsiString __fastcall ExtractText(int APageIndex);
+```
+
+### GetPageContentStream
+
+The decoded content stream of a page.
+
+```pascal
+function GetPageContentStream(APageIndex: Integer): TBytes;
+```
+
+```cpp
+System::DynamicArray<System::Byte> __fastcall GetPageContentStream(int APageIndex);
+```
+
+### SetEncryption
+
+Encrypts the document when it is saved.
+
+```pascal
+procedure SetEncryption(AMethod: TsgcPDFEncryptionMethod; const AUserPassword, AOwnerPassword: TsgcPDFAnsiString);
+procedure SetEncryption(AMethod: TsgcPDFEncryptionMethod; const AUserPassword, AOwnerPassword: TsgcPDFAnsiString; APermissions: TsgcPDFPermissions);
+```
+
+```cpp
+void __fastcall SetEncryption(TsgcPDFEncryptionMethod AMethod, const TsgcPDFAnsiString AUserPassword, const TsgcPDFAnsiString AOwnerPassword);
+void __fastcall SetEncryption(TsgcPDFEncryptionMethod AMethod, const TsgcPDFAnsiString AUserPassword, const TsgcPDFAnsiString AOwnerPassword, TsgcPDFPermissions APermissions);
+```
+
+### SetPassword
+
+Password used to open an encrypted file. Call it before LoadFromFile.
+
+```pascal
+procedure SetPassword(const APassword: TsgcPDFAnsiString);
+```
+
+```cpp
+void __fastcall SetPassword(const TsgcPDFAnsiString APassword);
+```
+
+### SetPDFALevel
+
+Saves the document as PDF/A-1b, PDF/A-2b or PDF/A-3b.
+
+```pascal
+procedure SetPDFALevel(ALevel: TsgcPDFALevel);
+```
+
+```cpp
+void __fastcall SetPDFALevel(TsgcPDFALevel ALevel);
+```
+
+### AddImage
+
+Loads a JPEG, PNG or BMP file and returns its image index.
+
+```pascal
+function AddImage(const AFileName: string): Integer;
+function AddImage(const AFileName: string; APageIndex: Integer): Integer;
+```
+
+```cpp
+int __fastcall AddImage(const UnicodeString AFileName);
+int __fastcall AddImage(const UnicodeString AFileName, int APageIndex);
+```
+
+### AddImageFromStream
+
+Same as AddImage, from a stream.
+
+```pascal
+function AddImageFromStream(AStream: TStream): Integer;
+```
+
+```cpp
+int __fastcall AddImageFromStream(TStream * AStream);
+```
+
+### AddTrueTypeFont
+
+Loads an installed TrueType font and returns its font index for TsgcPDFPage.DrawTextTT.
+
+```pascal
+function AddTrueTypeFont(const AFontName: TsgcPDFWideString; ABold, AItalic: Boolean): Integer;
+```
+
+```cpp
+int __fastcall AddTrueTypeFont(const TsgcPDFWideString AFontName, bool ABold, bool AItalic);
+```
+
+### ExtractTextW
+
+Text of a page as Unicode.
+
+```pascal
+function ExtractTextW(APageIndex: Integer): TsgcPDFWideString;
+```
+
+```cpp
+TsgcPDFWideString __fastcall ExtractTextW(int APageIndex);
+```
+
+### TextWidthTT
+
+Width in points of a text drawn with a TrueType font.
+
+```pascal
+function TextWidthTT(const AText: TsgcPDFWideString; AFontIndex: Integer; AFontSize: Double; ADirection: TsgcPDFTextDirection = ptdAuto): Double;
+```
+
+```cpp
+double __fastcall TextWidthTT(const TsgcPDFWideString AText, int AFontIndex, double AFontSize, TsgcPDFTextDirection ADirection = ptdAuto);
+```
+
+### GetFontMetricsTT
+
+Metrics of a TrueType font at a size. See Text and Fonts.
+
+```pascal
+function GetFontMetricsTT(AFontIndex: Integer; AFontSize: Double): TsgcPDFFontMetrics;
+```
+
+```cpp
+TsgcPDFFontMetrics __fastcall GetFontMetricsTT(int AFontIndex, double AFontSize);
+```
+
+### TextHeightTT
+
+Height in points of a TrueType font at a size: Ascender minus Descender.
+
+```pascal
+function TextHeightTT(AFontIndex: Integer; AFontSize: Double): Double;
+```
+
+```cpp
+double __fastcall TextHeightTT(int AFontIndex, double AFontSize);
+```
+
+### FindText
+
+True when the page contains the text.
+
+```pascal
+function FindText(APageIndex: Integer; const AText: TsgcPDFWideString): Boolean;
+```
+
+```cpp
+bool __fastcall FindText(int APageIndex, const TsgcPDFWideString AText);
+```
+
+### SetOutputIntent
+
+Sets the PDF/X output intent of the catalog, with an optional embedded ICC profile. See PDF/X Output Intent.
+
+```pascal
+procedure SetOutputIntent(const AOutputConditionIdentifier, AInfo, ARegistryName: string; AICCProfile: TStream = nil; const ASubtype: string = 'GTS_PDFX');
+```
+
+```cpp
+void __fastcall SetOutputIntent(const UnicodeString AOutputConditionIdentifier, const UnicodeString AInfo, const UnicodeString ARegistryName, TStream * AICCProfile = nil, const UnicodeString ASubtype = 'GTS_PDFX');
+```
+
+### ClearOutputIntent
+
+Removes the output intent set with SetOutputIntent and, on the next full save, the output intents loaded from the source file. SetOutputIntent called afterwards works as before.
+
+```pascal
+procedure ClearOutputIntent;
+```
+
+```cpp
 void __fastcall ClearOutputIntent();
 ```
 

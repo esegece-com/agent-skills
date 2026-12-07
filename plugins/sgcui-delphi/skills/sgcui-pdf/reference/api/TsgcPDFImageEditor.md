@@ -238,31 +238,31 @@ SaveEditsToFile writes the transform and the annotations, not the image, so a ph
 | `BackgroundColor: TColor` | `TColor` | `__property TColor BackgroundColor;` | The colour around the image. Default clBtnFace. |
 | `BorderStyle: TBorderStyle` | `TBorderStyle` | `__property TBorderStyle BorderStyle;` | bsSingle (default) or bsNone. |
 | `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` | Takes the background and accent colours from the registered sgcUI theme. Default False. |
-| `Align` |  | `__property Align;` |  |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
-| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |  |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
-| `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
+| `Align` |  | `__property Align;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
+| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
 | `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
-| `PopupMenu` |  | `__property PopupMenu;` |  |
+| `PopupMenu` |  | `__property PopupMenu;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
 | `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Standard VCL properties. TabStop is True by default, so the control takes the keyboard. |
 
 ## Events
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
-| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |  |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |  |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |  |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |  |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` | Standard VCL events. |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` | Standard VCL events. |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` | Standard VCL events. |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` | Standard VCL events. |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` | Standard VCL events. |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` | Standard VCL events. |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` | Standard VCL events. |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` | Standard VCL events. |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` | Standard VCL events. |
 | `OnChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChange;` | An edit changed the image or the annotations. |
 | `OnZoomChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnZoomChange;` | Zoom changed, by the user, by code or by a fit mode. |
 | `OnToolChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnToolChange;` | Tool changed. |
@@ -339,13 +339,29 @@ void __fastcall LoadEditsFromFile(const UnicodeString aFileName);
 | --- | --- |
 | `Assign` | Copies a TGraphic or a TPicture. |
 | `LoadFromFile` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
+| `LoadFromStream` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
 | `Clear` | Removes the image and the edits. |
+| `RotateLeft` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `RotateRight` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `FlipH` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `FlipV` | Rotates by 90 degrees or mirrors the image, with the annotations. |
 | `ResetEdits` | Removes the crop, the flips, the rotation and the annotations (undoable). |
+| `DeleteSelected` | Deletes or selects annotations. |
+| `SelectAll` | Deletes or selects annotations. |
+| `ApplyCrop` | Applies or discards the rectangle of the itCrop tool. |
+| `CancelCrop` | Applies or discards the rectangle of the itCrop tool. |
+| `ZoomIn` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
+| `ZoomOut` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
+| `Undo` | The undo history. |
+| `Redo` | The undo history. |
+| `CanUndo` | The undo history. |
+| `CanRedo` | The undo history. |
 | `GetResultBitmap` | A new bitmap with the edited image and the annotations at the output size. The caller frees it. |
 | `SaveToStream` | Saves the edited image as isfPNG, isfJPEG or isfBMP. PNG keeps the transparency of the image, JPEG and BMP are painted on white. |
 | `SaveToFile` | Saves the edited image. The format follows the extension: .jpg or .jpeg is JPEG (quality 90), .bmp is BMP, any other extension is PNG. |
 | `ExportToPDF` | Saves a PDF file with one page, or adds a page to a document and returns it. See Export to PDF. |
 | `SaveEditsToFile` | Saves or loads the edits as JSON. See The Edits as JSON. |
+| `LoadEditsFromFile` | Saves or loads the edits as JSON. See The Edits as JSON. |
 
 ## Method details
 
@@ -373,6 +389,18 @@ procedure LoadFromFile(const aFileName: string);
 void __fastcall LoadFromFile(const UnicodeString aFileName);
 ```
 
+### LoadFromStream
+
+Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history.
+
+```pascal
+procedure LoadFromStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall LoadFromStream(TStream * aStream);
+```
+
 ### Clear
 
 Removes the image and the edits.
@@ -385,6 +413,54 @@ procedure Clear;
 void __fastcall Clear();
 ```
 
+### RotateLeft
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure RotateLeft;
+```
+
+```cpp
+void __fastcall RotateLeft();
+```
+
+### RotateRight
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure RotateRight;
+```
+
+```cpp
+void __fastcall RotateRight();
+```
+
+### FlipH
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure FlipH;
+```
+
+```cpp
+void __fastcall FlipH();
+```
+
+### FlipV
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure FlipV;
+```
+
+```cpp
+void __fastcall FlipV();
+```
+
 ### ResetEdits
 
 Removes the crop, the flips, the rotation and the annotations (undoable).
@@ -395,6 +471,126 @@ procedure ResetEdits;
 
 ```cpp
 void __fastcall ResetEdits();
+```
+
+### DeleteSelected
+
+Deletes or selects annotations.
+
+```pascal
+procedure DeleteSelected;
+```
+
+```cpp
+void __fastcall DeleteSelected();
+```
+
+### SelectAll
+
+Deletes or selects annotations.
+
+```pascal
+procedure SelectAll;
+```
+
+```cpp
+void __fastcall SelectAll();
+```
+
+### ApplyCrop
+
+Applies or discards the rectangle of the itCrop tool.
+
+```pascal
+procedure ApplyCrop;
+```
+
+```cpp
+void __fastcall ApplyCrop();
+```
+
+### CancelCrop
+
+Applies or discards the rectangle of the itCrop tool.
+
+```pascal
+procedure CancelCrop;
+```
+
+```cpp
+void __fastcall CancelCrop();
+```
+
+### ZoomIn
+
+Multiplies or divides the zoom by 1.25 at the centre of the view.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Multiplies or divides the zoom by 1.25 at the centre of the view.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
+
+### Undo
+
+The undo history.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+The undo history.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
+### CanUndo
+
+The undo history.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
+```
+
+### CanRedo
+
+The undo history.
+
+```pascal
+function CanRedo: Boolean;
+```
+
+```cpp
+bool __fastcall CanRedo();
 ```
 
 ### GetResultBitmap
@@ -457,5 +653,17 @@ procedure SaveEditsToFile(const aFileName: string);
 
 ```cpp
 void __fastcall SaveEditsToFile(const UnicodeString aFileName);
+```
+
+### LoadEditsFromFile
+
+Saves or loads the edits as JSON. See The Edits as JSON.
+
+```pascal
+procedure LoadEditsFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall LoadEditsFromFile(const UnicodeString aFileName);
 ```
 

@@ -22,7 +22,7 @@ This feature is part of the sgcGridWS bridge: the units need the sgcWebSockets s
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `int CurrentPage { get; }` | `int` | |
+| `int CurrentPage { get; }` | `int` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
 | `TsgcGridFormatRules FormatRules { get; }` | [TsgcGridFormatRules](../types/TsgcGridFormatRules.md) | Public. The rules used when the source has no FormatRules of its own, such as a headless GridData. |
 | `object Grid { get; set; }` | `object` | The source: a TsgcVCLGrid, a TsgcFMXGrid or any component that owns a TsgcGridData. |
 | `TsgcGridData GridData { get; set; }` | [TsgcGridData](../types/TsgcGridData.md) | Public. A data to show instead of a grid; it wins over Grid. Clear it before the data is freed. |
@@ -34,11 +34,11 @@ This feature is part of the sgcGridWS bridge: the units need the sgcWebSockets s
 | `TsgcGridHTMLPushEvent OnLivePush { get; set; }` | [TsgcGridHTMLPushEvent](../types/TsgcGridHTMLPushEvent.md) | (Sender, aHTML, aFullGrid). Out of band htmx markup to send to the browsers, for example with BroadcastFragment of a TsgcHTMX_Engine_Server. aFullGrid is True when it replaces the whole grid and False when it replaces the changed rows only. |
 | `int PageCount { get; }` | `int` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
 | `int PageSize { get; set; }` | `int` | The rows per page sent to the browser, at least 1. 50 by default. |
-| `int PushCount { get; }` | `int` | |
+| `int PushCount { get; }` | `int` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
 | `List<string> Report { get; }` | `List<string>` | Public, read only. One line per item that the HTML grid cannot show. |
 | `string RequestURL { get; set; }` | `string` | Set: the pager and the sort headers send their requests to this URL, and the rows are paged and sorted on the server. Empty (default): one static page sorted in the browser. |
 | `bool RightToLeft { get; set; }` | `bool` | Shows the grid right to left. A source grid whose BiDiMode is not bdLeftToRight is shown right to left too. False by default. |
-| `int TotalRows { get; }` | `int` | |
+| `int TotalRows { get; }` | `int` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
 
 ## Methods
 

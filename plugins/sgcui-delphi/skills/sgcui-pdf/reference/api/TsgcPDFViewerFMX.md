@@ -539,7 +539,7 @@ A stamp placed by code, like the automatic one in FormCreate, is just another re
 | `SelectedText: TsgcPDFWideString (read-only)` | `TsgcPDFWideString` | `__property TsgcPDFWideString SelectedText /* read-only */;` |  |
 | `HasSelection: Boolean (read-only)` | `Boolean` | `__property bool HasSelection /* read-only */;` |  |
 | `SelectedAnnotation: TsgcPDFAnnotation` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | `__property TsgcPDFAnnotation * SelectedAnnotation;` |  |
-| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` |  |
+| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` | Number of pages. |
 | `ScrollX: Single (read-only)` | `Single` | `__property float ScrollX /* read-only */;` |  |
 | `ScrollY: Single (read-only)` | `Single` | `__property float ScrollY /* read-only */;` |  |
 | `ContentWidth: Single (read-only)` | `Single` | `__property float ContentWidth /* read-only */;` |  |
@@ -555,7 +555,7 @@ A stamp placed by code, like the automatic one in FormCreate, is just another re
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
 | `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
 | `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
-| `DragMode: TDragMode` | `TDragMode` | `__property TDragMode DragMode;` |  |
+| `DragMode: TDragMode` | `TDragMode` | `__property TDragMode DragMode;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
 | `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
 | `Height` |  | `__property Height;` |  |
 | `Margins` |  | `__property Margins;` |  |
@@ -575,20 +575,20 @@ A stamp placed by code, like the automatic one in FormCreate, is just another re
 | `BackgroundColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor BackgroundColor;` | Colour around the pages. Default $FF808080. |
 | `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` | Paints the area around the pages, the annotation pop up and the selection with the sgcUI application theme, with the unit sgcUIPDF_Theme in the uses. TsgcPDFCommentsViewFMX has the same property. Default False. See Theme in TsgcPDFViewerControl. |
 | `PageBox: TsgcPDFPageBox` | [TsgcPDFPageBox](../types/TsgcPDFPageBox.md) | `__property TsgcPDFPageBox PageBox;` | The page boundary shown (default ppbCropBox) and the boxes outlined over the pages, as in TsgcPDFViewerControl. See Page Boxes. |
-| `ShowPageBoxes: TsgcPDFPageBoxes` | `TsgcPDFPageBoxes` | `__property TsgcPDFPageBoxes ShowPageBoxes;` |  |
+| `ShowPageBoxes: TsgcPDFPageBoxes` | `TsgcPDFPageBoxes` | `__property TsgcPDFPageBoxes ShowPageBoxes;` | The page boundary shown (default ppbCropBox) and the boxes outlined over the pages, as in TsgcPDFViewerControl. See Page Boxes. |
 | `OverprintPreview: Boolean` | `Boolean` | `__property bool OverprintPreview;` | Simulates overprint. Default False. |
-| `MediaBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor MediaBoxColor;` |  |
-| `CropBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor CropBoxColor;` |  |
-| `BleedBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor BleedBoxColor;` |  |
-| `TrimBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor TrimBoxColor;` |  |
-| `ArtBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor ArtBoxColor;` |  |
+| `MediaBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor MediaBoxColor;` | Colours of the box outlines: gray, black, blue, green and red by default. |
+| `CropBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor CropBoxColor;` | Colours of the box outlines: gray, black, blue, green and red by default. |
+| `BleedBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor BleedBoxColor;` | Colours of the box outlines: gray, black, blue, green and red by default. |
+| `TrimBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor TrimBoxColor;` | Colours of the box outlines: gray, black, blue, green and red by default. |
+| `ArtBoxColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor ArtBoxColor;` | Colours of the box outlines: gray, black, blue, green and red by default. |
 | `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
 | `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
-| `MeasureUnit: TsgcPDFMeasureUnit` | [TsgcPDFMeasureUnit](../types/TsgcPDFMeasureUnit.md) | `__property TsgcPDFMeasureUnit MeasureUnit;` |  |
+| `MeasureUnit: TsgcPDFMeasureUnit` | [TsgcPDFMeasureUnit](../types/TsgcPDFMeasureUnit.md) | `__property TsgcPDFMeasureUnit MeasureUnit;` | A left button drag on a page measures a distance, shown in MeasureUnit (default pmuMillimeters). It takes priority over panning; a click on a link or annotation still activates it. See Viewer Inspection Tools. |
 | `MeasureMode: Boolean` | `Boolean` | `__property bool MeasureMode;` | A left button drag on a page measures a distance, shown in MeasureUnit (default pmuMillimeters). It takes priority over panning; a click on a link or annotation still activates it. See Viewer Inspection Tools. |
 | `SelectionMode: TsgcPDFViewerSelectionMode` | [TsgcPDFViewerSelectionMode](../types/TsgcPDFViewerSelectionMode.md) | `__property TsgcPDFViewerSelectionMode SelectionMode;` | What a drag on a page does. psmText (default) and psmHand pan the pages, because the FireMonkey viewer has no text selection. psmZoom zooms to an area: drag a rectangle over a page to fit it in the control, or click to zoom in one step (1.25 times) keeping the clicked point under the pointer. The rectangle stays on the page where the drag started. Esc, a pinch or a change of SelectionMode during the drag cancels it. For touch devices see Touch, Mouse and Keyboard. The type and its values are the same as for SelectionMode of TsgcPDFViewerControl. |
-| `SearchColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor SearchColor;` |  |
-| `SearchCurrentColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor SearchCurrentColor;` |  |
+| `SearchColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor SearchColor;` | Colours of all search matches and of the current match, with alpha. Defaults $60FFFF80 and $80FFA040. |
+| `SearchCurrentColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor SearchCurrentColor;` | Colours of all search matches and of the current match, with alpha. Defaults $60FFFF80 and $80FFA040. |
 | `SelectionColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor SelectionColor;` |  |
 | `TextSelection: Boolean` | `Boolean` | `__property bool TextSelection;` |  |
 | `ShowPageBoxHints: Boolean` | `Boolean` | `__property bool ShowPageBoxHints;` | The boxes that contain the cursor, with their size, go to OnPageBoxHint and, from Delphi 10 Seattle, to Hint. Default False. |
@@ -604,26 +604,26 @@ A stamp placed by code, like the automatic one in FormCreate, is just another re
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnDragEnter` |  | `__property OnDragEnter;` |  |
-| `OnDragLeave` |  | `__property OnDragLeave;` |  |
-| `OnDragOver: TDragOverEvent` | `TDragOverEvent` | `__property TDragOverEvent OnDragOver;` |  |
-| `OnDragDrop: TDragDropEvent` | `TDragDropEvent` | `__property TDragDropEvent OnDragDrop;` |  |
-| `OnDragEnd` |  | `__property OnDragEnd;` |  |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |  |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |  |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
+| `OnDragEnter` |  | `__property OnDragEnter;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
+| `OnDragLeave` |  | `__property OnDragLeave;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
+| `OnDragOver: TDragOverEvent` | `TDragOverEvent` | `__property TDragOverEvent OnDragOver;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
+| `OnDragDrop: TDragDropEvent` | `TDragDropEvent` | `__property TDragDropEvent OnDragDrop;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
+| `OnDragEnd` |  | `__property OnDragEnd;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` | Standard FireMonkey drag and drop and mouse members, published so that the Object Inspector shows them. Point, X and Y are local coordinates of the control, and DeviceToPage converts them to a page index and PDF user space. Keep DragMode dmManual when the viewer is a drop target. See Example: Signature Placement. |
 | `OnMarqueeZoom: TsgcPDFViewerMarqueeZoomEvent` | [TsgcPDFViewerMarqueeZoomEvent](../types/TsgcPDFViewerMarqueeZoomEvent.md) | `__property TsgcPDFViewerMarqueeZoomEvent OnMarqueeZoom;` | Fired after the user zooms with SelectionMode psmZoom. ARect is the dragged area in PDF user space, or an empty rectangle at the clicked point for a click. A cancelled drag does not fire it, and neither does ZoomToRect called in code. Use it, for example, to switch back to panning after one zoom. |
 | `OnSearchProgress: TsgcPDFViewerSearchProgressEvent` | [TsgcPDFViewerSearchProgressEvent](../types/TsgcPDFViewerSearchProgressEvent.md) | `__property TsgcPDFViewerSearchProgressEvent OnSearchProgress;` | Called for every page while FindText searches. Set ACancel to stop. |
 | `OnPageMouseDown: TsgcPDFViewerPageMouseDownEvent` | [TsgcPDFViewerPageMouseDownEvent](../types/TsgcPDFViewerPageMouseDownEvent.md) | `__property TsgcPDFViewerPageMouseDownEvent OnPageMouseDown;` | A mouse button was pressed over a page. X and Y are in PDF user space. Set AHandled to True to take over the press: the viewer skips its own handling (pan, zoom, measure, links, annotation tools and annotation editing) until the button is released. OnMouseMove and OnMouseUp still fire. See Touch, Mouse and Keyboard. |
-| `OnPageMouseMove: TsgcPDFViewerPageMouseMoveEvent` | [TsgcPDFViewerPageMouseMoveEvent](../types/TsgcPDFViewerPageMouseMoveEvent.md) | `__property TsgcPDFViewerPageMouseMoveEvent OnPageMouseMove;` |  |
+| `OnPageMouseMove: TsgcPDFViewerPageMouseMoveEvent` | [TsgcPDFViewerPageMouseMoveEvent](../types/TsgcPDFViewerPageMouseMoveEvent.md) | `__property TsgcPDFViewerPageMouseMoveEvent OnPageMouseMove;` | Cursor position in PDF user space, the result of a measure drag, and the box hint text, as in TsgcPDFViewerControl. |
 | `OnPaintPage: TsgcPDFViewerPaintPageEvent` | [TsgcPDFViewerPaintPageEvent](../types/TsgcPDFViewerPaintPageEvent.md) | `__property TsgcPDFViewerPaintPageEvent OnPaintPage;` | Fired for each visible page after the viewer has drawn the page and its overlays (annotations, tool preview), and before the measure line and the zoom rectangle. ARect is the page rectangle in local coordinates of the control. Draw on top of the page, mapping PDF user space to local coordinates with PageToDevice. The canvas state is saved before the event and restored after it. FireMonkey paints MakeScreenshot and PaintTo through Paint, so the event fires there too. |
-| `OnMeasure: TsgcPDFViewerMeasureEvent` | [TsgcPDFViewerMeasureEvent](../types/TsgcPDFViewerMeasureEvent.md) | `__property TsgcPDFViewerMeasureEvent OnMeasure;` |  |
-| `OnPageBoxHint: TsgcPDFViewerPageBoxHintEvent` | [TsgcPDFViewerPageBoxHintEvent](../types/TsgcPDFViewerPageBoxHintEvent.md) | `__property TsgcPDFViewerPageBoxHintEvent OnPageBoxHint;` |  |
-| `OnPageChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnPageChange;` |  |
+| `OnMeasure: TsgcPDFViewerMeasureEvent` | [TsgcPDFViewerMeasureEvent](../types/TsgcPDFViewerMeasureEvent.md) | `__property TsgcPDFViewerMeasureEvent OnMeasure;` | Cursor position in PDF user space, the result of a measure drag, and the box hint text, as in TsgcPDFViewerControl. |
+| `OnPageBoxHint: TsgcPDFViewerPageBoxHintEvent` | [TsgcPDFViewerPageBoxHintEvent](../types/TsgcPDFViewerPageBoxHintEvent.md) | `__property TsgcPDFViewerPageBoxHintEvent OnPageBoxHint;` | Cursor position in PDF user space, the result of a measure drag, and the box hint text, as in TsgcPDFViewerControl. |
+| `OnPageChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnPageChange;` | Page, zoom and layer visibility notifications. |
 | `OnLoadProgress: TsgcPDFLoadProgressEvent` | [TsgcPDFLoadProgressEvent](../types/TsgcPDFLoadProgressEvent.md) | `__property TsgcPDFLoadProgressEvent OnLoadProgress;` | Passed to the document that LoadFromFile and LoadFromStream create, see TsgcPDFDocument.OnLoadProgress. Set ACancel to True to stop the load: EAbort is raised and the document shown before stays in the viewer. |
 | `OnRenderProgress: TsgcPDFViewerRenderProgressEvent` | [TsgcPDFViewerRenderProgressEvent](../types/TsgcPDFViewerRenderProgressEvent.md) | `__property TsgcPDFViewerRenderProgressEvent OnRenderProgress;` | Called while a page is rendered for display: APosition drawing operators of ATotal have been executed, about 100 calls per page at most. Set ACancel to True to stop drawing the page; the page is not kept in the page cache and is drawn again on the next paint. |
-| `OnLayerChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnLayerChange;` |  |
-| `OnZoomChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnZoomChange;` |  |
+| `OnLayerChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnLayerChange;` | Page, zoom and layer visibility notifications. |
+| `OnZoomChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnZoomChange;` | Page, zoom and layer visibility notifications. |
 | `OnLinkClick: TsgcPDFViewerFMXLinkClickEvent` | [TsgcPDFViewerFMXLinkClickEvent](../types/TsgcPDFViewerFMXLinkClickEvent.md) | `__property TsgcPDFViewerFMXLinkClickEvent OnLinkClick;` | A link was tapped or clicked. Links to pages of the document are followed unless AHandled is set. |
 | `OnAnnotationClick: TsgcPDFViewerAnnotationClickEvent` | [TsgcPDFViewerAnnotationClickEvent](../types/TsgcPDFViewerAnnotationClickEvent.md) | `__property TsgcPDFViewerAnnotationClickEvent OnAnnotationClick;` | An annotation with contents or replies was tapped or clicked. Set AHandled to True to skip the popup. While AnnotationEditing is True, it fires on a double click on any annotation. |
 | `OnAnnotationSelect: TsgcPDFViewerAnnotationEvent` | [TsgcPDFViewerAnnotationEvent](../types/TsgcPDFViewerAnnotationEvent.md) | `__property TsgcPDFViewerAnnotationEvent OnAnnotationSelect;` | The selected annotation changed. AAnnotation is nil when the selection was cleared. |
@@ -743,5 +743,192 @@ void __fastcall SelectPage(int APageIndex);
 void __fastcall SelectAll();
 void __fastcall ClearSelection();
 void __fastcall CopyToClipboard();
+```
+
+| Methods | Description |
+| --- | --- |
+| `LoadFromFile` | Opens a PDF file. |
+| `GotoPage` | Navigation. |
+| `NextPage` | Navigation. |
+| `PrevPage` | Navigation. |
+| `FirstPage` | Navigation. |
+| `LastPage` | Navigation. |
+| `ZoomIn` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `ZoomOut` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `Print` | Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves. |
+| `RotateLeft` | Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed. |
+| `RotateRight` | Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed. |
+| `FindText` | Text search. |
+| `FindNext` | Text search. |
+| `ClearSearch` | Text search. |
+
+## Method details
+
+### LoadFromFile
+
+Opens a PDF file.
+
+```pascal
+procedure LoadFromFile(const AFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString AFileName);
+```
+
+### GotoPage
+
+Navigation.
+
+```pascal
+procedure GotoPage(APageIndex: Integer);
+```
+
+```cpp
+void __fastcall GotoPage(int APageIndex);
+```
+
+### NextPage
+
+Navigation.
+
+```pascal
+procedure NextPage;
+```
+
+```cpp
+void __fastcall NextPage();
+```
+
+### PrevPage
+
+Navigation.
+
+```pascal
+procedure PrevPage;
+```
+
+```cpp
+void __fastcall PrevPage();
+```
+
+### FirstPage
+
+Navigation.
+
+```pascal
+procedure FirstPage;
+```
+
+```cpp
+void __fastcall FirstPage();
+```
+
+### LastPage
+
+Navigation.
+
+```pascal
+procedure LastPage;
+```
+
+```cpp
+void __fastcall LastPage();
+```
+
+### ZoomIn
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
+
+### Print
+
+Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves.
+
+```pascal
+procedure Print(AFromPage: Integer = 0; AToPage: Integer = -1; const ATitle: string = '');
+```
+
+```cpp
+void __fastcall Print(int AFromPage = 0, int AToPage = -1, const UnicodeString ATitle = '');
+```
+
+### RotateLeft
+
+Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed.
+
+```pascal
+procedure RotateLeft;
+```
+
+```cpp
+void __fastcall RotateLeft();
+```
+
+### RotateRight
+
+Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed.
+
+```pascal
+procedure RotateRight;
+```
+
+```cpp
+void __fastcall RotateRight();
+```
+
+### FindText
+
+Text search.
+
+```pascal
+function FindText(const AText: TsgcPDFWideString; ACaseSensitive: Boolean = False; AWholeWord: Boolean = False; ABackward: Boolean = False): Boolean;
+```
+
+```cpp
+bool __fastcall FindText(const TsgcPDFWideString AText, bool ACaseSensitive = False, bool AWholeWord = False, bool ABackward = False);
+```
+
+### FindNext
+
+Text search.
+
+```pascal
+function FindNext: Boolean;
+```
+
+```cpp
+bool __fastcall FindNext();
+```
+
+### ClearSearch
+
+Text search.
+
+```pascal
+procedure ClearSearch;
+```
+
+```cpp
+void __fastcall ClearSearch();
 ```
 

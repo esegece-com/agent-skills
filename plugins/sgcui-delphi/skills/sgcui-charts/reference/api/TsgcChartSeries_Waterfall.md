@@ -153,6 +153,9 @@ bool __fastcall GetDataCategories(TsgcChartAxis * aAxis, TStrings * aList);
 | `AddTotal` | Appends a total bar showing the running total. |
 | `PointKind` | The kind of point aIndex of **Buffer**. |
 | `RunningTotal` | The running total after point aIndex of **Buffer**. |
+| `UpColorValue` | The colours actually drawn, with the automatic colour resolved when the property is 0. |
+| `DownColorValue` | The colours actually drawn, with the automatic colour resolved when the property is 0. |
+| `TotalColorValue` | The colours actually drawn, with the automatic colour resolved when the property is 0. |
 
 ## Method details
 
@@ -219,4 +222,46 @@ double __fastcall RunningTotal(int aIndex);
 ```
 
 **Returns:** Double
+
+### UpColorValue
+
+The colours actually drawn, with the automatic colour resolved when the property is 0.
+
+```pascal
+function UpColorValue: TsgcUIColor;
+```
+
+```cpp
+TsgcUIColor __fastcall UpColorValue();
+```
+
+**Returns:** TsgcUIColor
+
+### DownColorValue
+
+The colours actually drawn, with the automatic colour resolved when the property is 0.
+
+```pascal
+function DownColorValue: TsgcUIColor;
+```
+
+```cpp
+TsgcUIColor __fastcall DownColorValue();
+```
+
+**Returns:** TsgcUIColor
+
+### TotalColorValue
+
+The colours actually drawn, with the automatic colour resolved when the property is 0.
+
+```pascal
+function TotalColorValue: TsgcUIColor;
+```
+
+```cpp
+TsgcUIColor __fastcall TotalColorValue();
+```
+
+**Returns:** TsgcUIColor
 

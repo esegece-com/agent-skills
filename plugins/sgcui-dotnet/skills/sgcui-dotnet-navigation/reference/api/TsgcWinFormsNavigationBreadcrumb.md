@@ -18,12 +18,12 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `uint AccentColor { get; set; }` | `uint` | |
+| `uint AccentColor { get; set; }` | `uint` | The theme of the bar. AccentColor 0 (default) uses the accent of the theme. |
 | `bool AutoTruncate { get; set; }` | `bool` | A click on a segment removes the segments after it, default True. Not used while linked to a bar, where the click selects the item of the segment. |
-| `TsgcNavigationBreadcrumbController Controller { get; }` | [TsgcNavigationBreadcrumbController](../types/TsgcNavigationBreadcrumbController.md) | |
+| `TsgcNavigationBreadcrumbController Controller { get; }` | [TsgcNavigationBreadcrumbController](../types/TsgcNavigationBreadcrumbController.md) | Public. The breadcrumb model, also usable for the headless PNG and SVG output, and the controller with the mouse, keyboard and edit rules. |
 | `DockStyle Dock { get; set; }` | `DockStyle` | |
 | `bool EditReadOnly { get; set; }` | `bool` | When True the edit mode (click on the empty area, F4 or Ctrl+L) still opens so the full path can be selected and copied, but it cannot be edited. Enter or Esc close the editor without firing OnPathEdit. Default False. Registered edition. |
-| `TsgcWinFormsNavigationBreadcrumbEdit Editor { get; }` | `TsgcWinFormsNavigationBreadcrumbEdit` | |
+| `TsgcWinFormsNavigationBreadcrumbEdit Editor { get; }` | `TsgcWinFormsNavigationBreadcrumbEdit` | Public. The popup menu of the last list and the in-place TEdit of the edit mode, nil until first used. |
 | `uint FrameCount { get; }` | `uint` | |
 | `ImageList Images { get; set; }` | `ImageList` | The image list of the ImageIndex of the segments. |
 | `ContextMenuStrip ListMenu { get; }` | `ContextMenuStrip` | Public. The popup menu of the last list and the in-place TEdit of the edit mode, nil until first used. |

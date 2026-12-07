@@ -179,9 +179,14 @@ void __fastcall SaveToFile(const UnicodeString aFileName);
 
 | Methods | Description |
 | --- | --- |
+| `BeginUpdate` | Group changes. The listeners and OnChange are raised once after the outermost EndUpdate. |
+| `EndUpdate` | Group changes. The listeners and OnChange are raised once after the outermost EndUpdate. |
+| `AddListener` | Register a TsgcPlannerChangeEvent that is told about every change. The views use it. A listener must not change the data. |
+| `RemoveListener` | Register a TsgcPlannerChangeEvent that is told about every change. The views use it. A listener must not change the data. |
 | `ItemChanging` | Raises OnItemChanging and returns aAccept. A custom view calls it before it commits an edit. |
 | `AddItem` | Adds an item with that Id. |
 | `FindItem` | Finds an item by Id through a sorted index. nil or -1 when there is none. |
+| `IndexOfItem` | Finds an item by Id through a sorted index. nil or -1 when there is none. |
 | `DeleteItem` | Deletes an item, its modified occurrences and its links. Its children move to its parent and the selection is cleared when it was selected. False for an unknown Id. |
 | `MoveItem` | Moves a card to a status and a position, and renumbers the ranks of both columns. This is what a Kanban drop does. |
 | `ChildrenOf` | The children of an item, or the root items for an empty Id. |
@@ -189,8 +194,60 @@ void __fastcall SaveToFile(const UnicodeString aFileName);
 | `GetOccurrences` | The occurrences in the half open window [aStart, aFinish) as TsgcPlannerTime, sorted by start. In the Registered edition a recurring item gives one occurrence per date of its rule, less its exceptions and its modified occurrences. |
 | `GetRange` | The earliest start and the latest finish of the items. False when there are none. |
 | `Clear` | Deletes the items, resources, statuses and dependencies. The calendar and ProjectStart are kept. |
+| `LoadFromJSON` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
+| `SaveToJSON` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
+| `LoadFromFile` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
+| `SaveToFile` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
 
 ## Method details
+
+### BeginUpdate
+
+Group changes. The listeners and OnChange are raised once after the outermost EndUpdate.
+
+```pascal
+procedure BeginUpdate;
+```
+
+```cpp
+void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+Group changes. The listeners and OnChange are raised once after the outermost EndUpdate.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
+```
+
+### AddListener
+
+Register a TsgcPlannerChangeEvent that is told about every change. The views use it. A listener must not change the data.
+
+```pascal
+procedure AddListener(aListener: TsgcPlannerChangeEvent);
+```
+
+```cpp
+void __fastcall AddListener(TsgcPlannerChangeEvent aListener);
+```
+
+### RemoveListener
+
+Register a TsgcPlannerChangeEvent that is told about every change. The views use it. A listener must not change the data.
+
+```pascal
+procedure RemoveListener(aListener: TsgcPlannerChangeEvent);
+```
+
+```cpp
+void __fastcall RemoveListener(TsgcPlannerChangeEvent aListener);
+```
 
 ### ItemChanging
 
@@ -230,6 +287,20 @@ function FindItem(const aId: string): TsgcPlannerItem;
 
 ```cpp
 TsgcPlannerItem * __fastcall FindItem(const UnicodeString aId);
+```
+
+**Returns:** TsgcPlannerItem, Integer
+
+### IndexOfItem
+
+Finds an item by Id through a sorted index. nil or -1 when there is none.
+
+```pascal
+function IndexOfItem(const aId: string): Integer;
+```
+
+```cpp
+int __fastcall IndexOfItem(const UnicodeString aId);
 ```
 
 **Returns:** TsgcPlannerItem, Integer
@@ -326,5 +397,53 @@ procedure Clear;
 
 ```cpp
 void __fastcall Clear();
+```
+
+### LoadFromJSON
+
+The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged.
+
+```pascal
+procedure LoadFromJSON(const aText: string);
+```
+
+```cpp
+void __fastcall LoadFromJSON(const UnicodeString aText);
+```
+
+### SaveToJSON
+
+The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged.
+
+```pascal
+function SaveToJSON: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveToJSON();
+```
+
+### LoadFromFile
+
+The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged.
+
+```pascal
+procedure LoadFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString aFileName);
+```
+
+### SaveToFile
+
+The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged.
+
+```pascal
+procedure SaveToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveToFile(const UnicodeString aFileName);
 ```
 

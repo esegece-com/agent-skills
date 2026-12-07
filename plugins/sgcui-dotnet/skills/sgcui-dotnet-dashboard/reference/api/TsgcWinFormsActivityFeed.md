@@ -47,8 +47,8 @@ The .NET classes are **TsgcWinFormsActivityFeed**, **TsgcWpfActivityFeed** and *
 | `TsgcDashboardActivityItemEvent OnActorClick { get; set; }` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | TsgcDashboardActivityItemEvent. A click on the avatar or name of the actor, or on the object name. |
 | `TsgcDashboardActivityFilterEvent OnFilterItem { get; set; }` | [TsgcDashboardActivityFilterEvent](../types/TsgcDashboardActivityFilterEvent.md) | TsgcDashboardActivityFilterEvent(Sender, aItem, var aAccept). Runs after the filter properties for every item they accept; set aAccept to False to hide it. |
 | `TsgcDashboardActivityItemEvent OnItemClick { get; set; }` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | TsgcDashboardActivityItemEvent(Sender, aItem). A click on an item, or Enter on the selected item. |
-| `TsgcDashboardActivityItemEvent OnItemDblClick { get; set; }` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | |
-| `TsgcDashboardActivityItemEvent OnObjectClick { get; set; }` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | |
+| `TsgcDashboardActivityItemEvent OnItemDblClick { get; set; }` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | TsgcDashboardActivityItemEvent(Sender, aItem). A click on an item, or Enter on the selected item. |
+| `TsgcDashboardActivityItemEvent OnObjectClick { get; set; }` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | TsgcDashboardActivityItemEvent. A click on the avatar or name of the actor, or on the object name. |
 | `TsgcUINotifyEvent OnSelectionChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | TNotifyEvent. The selected item changed. |
 | `uint OverlayFrameCount { get; }` | `uint` | |
 | `int RelativeDays { get; set; }` | `int` | Items older than this many days show the absolute time. 0 is always relative. Default 7. |
@@ -66,7 +66,7 @@ The .NET classes are **TsgcWinFormsActivityFeed**, **TsgcWpfActivityFeed** and *
 | Method | Returns | Description |
 | --- | --- | --- |
 | `Point ClientToLogical(Point aPoint)` | `Point` | |
-| `void CollapseAll()` | `void` | |
+| `void CollapseAll()` | `void` | Shows or hides the changed fields of the rows of an audit trail. |
 | `void ContentChanged()` | `void` | |
 | `void CopyToClipboard()` | `void` | Copies the accessible text of the selected item, as Ctrl+C does. |
 | `void ExpandAll()` | `void` | Shows or hides the changed fields of the rows of an audit trail. |

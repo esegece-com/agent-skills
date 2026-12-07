@@ -204,13 +204,35 @@ bool __fastcall ApplyLiveMessage(TsgcUIJSONNode * aNode);
 | `Append` | Adds a line and returns its Seq. Any thread. aTime 0 takes GetTime. |
 | `AppendEntry` | Adds a TsgcGridLogEntry and returns its Seq. The Seq of aEntry is ignored and a Time of 0 takes GetTime. |
 | `Clear` | Removes every line and starts Seq and DroppedCount again. |
+| `BeginUpdate` | Nest a batch: one change notice for the outermost EndUpdate. |
+| `EndUpdate` | Nest a batch: one change notice for the outermost EndUpdate. |
+| `Count` | The retained lines, 0 is the oldest. An index out of range returns an entry with Seq 0. |
+| `Entries` | The retained lines, 0 is the oldest. An index out of range returns an entry with Seq 0. |
+| `FirstSeq` | The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring. |
+| `NextSeq` | The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring. |
+| `FindSeq` | The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring. |
+| `ViewCount` | The filtered view, 0 is the oldest. This is what the link shows. |
+| `ViewEntry` | The filtered view, 0 is the oldest. This is what the link shows. |
+| `ViewSeq` | The filtered view, 0 is the oldest. This is what the link shows. |
 | `Matches` | True when a line passes the current filter. |
 | `SetMinLevel` | Sets FilterLevels to aLevel and every level above it. |
 | `LevelCount` | The retained lines of a level, for counters on a toolbar, and the lines that left the ring since Clear. |
+| `DroppedCount` | The retained lines of a level, for counters on a toolbar, and the lines that left the ring since Clear. |
 | `GetProperty` | Class function: the value of the property aName of a line (name not case sensitive), empty when absent. |
 | `GetTime` | OnGetTime, else Now. Virtual. No other code of the model reads the clock. |
 | `DispatchChanges` | Main thread: sends the totals since the previous notice to the listeners, then OnChange. The ticker calls it; a test or a console program may call it too. |
+| `AddListener` | Register a TsgcGridLogChangeEvent that runs before OnChange. The link uses them. |
+| `RemoveListener` | Register a TsgcGridLogChangeEvent that runs before OnChange. The link uses them. |
+| `Lock` | Hold the lock of the model for several reads that must see the same lines. |
+| `Unlock` | Hold the lock of the model for several reads that must see the same lines. |
+| `SaveToText` | The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer. |
+| `SaveToTextFile` | The same, written to a file as UTF-8 without a BOM. |
+| `SaveToJSON` | The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer. |
+| `SaveToJSONFile` | The same, written to a file as UTF-8 without a BOM. |
+| `SaveToCSV` | The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer. |
+| `SaveToCSVFile` | The same, written to a file as UTF-8 without a BOM. |
 | `ApplyMessage` | Registered edition only. Applies one live JSON message (text, or a node already parsed with sgcUICore_JSON) from any thread. Returns the lines added, 0 for clear or a message of another type, -1 for an invalid message. |
+| `ApplyMessageNode` | Registered edition only. Applies one live JSON message (text, or a node already parsed with sgcUICore_JSON) from any thread. Returns the lines added, 0 for clear or a message of another type, -1 for an invalid message. |
 
 ## Method details
 
@@ -254,6 +276,126 @@ procedure Clear;
 void __fastcall Clear();
 ```
 
+### BeginUpdate
+
+Nest a batch: one change notice for the outermost EndUpdate.
+
+```pascal
+procedure BeginUpdate;
+```
+
+```cpp
+void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+Nest a batch: one change notice for the outermost EndUpdate.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
+```
+
+### Count
+
+The retained lines, 0 is the oldest. An index out of range returns an entry with Seq 0.
+
+```pascal
+function Count: Integer;
+```
+
+```cpp
+int __fastcall Count();
+```
+
+### Entries
+
+The retained lines, 0 is the oldest. An index out of range returns an entry with Seq 0.
+
+```pascal
+function Entries(aIndex: Integer): TsgcGridLogEntry;
+```
+
+```cpp
+TsgcGridLogEntry __fastcall Entries(int aIndex);
+```
+
+### FirstSeq
+
+The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring.
+
+```pascal
+function FirstSeq: Int64;
+```
+
+```cpp
+long long __fastcall FirstSeq();
+```
+
+### NextSeq
+
+The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring.
+
+```pascal
+function NextSeq: Int64;
+```
+
+```cpp
+long long __fastcall NextSeq();
+```
+
+### FindSeq
+
+The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring.
+
+```pascal
+function FindSeq(aSeq: Int64; out aEntry: TsgcGridLogEntry): Boolean;
+```
+
+```cpp
+bool __fastcall FindSeq(long long aSeq, TsgcGridLogEntry &aEntry);
+```
+
+### ViewCount
+
+The filtered view, 0 is the oldest. This is what the link shows.
+
+```pascal
+function ViewCount: Integer;
+```
+
+```cpp
+int __fastcall ViewCount();
+```
+
+### ViewEntry
+
+The filtered view, 0 is the oldest. This is what the link shows.
+
+```pascal
+function ViewEntry(aIndex: Integer): TsgcGridLogEntry;
+```
+
+```cpp
+TsgcGridLogEntry __fastcall ViewEntry(int aIndex);
+```
+
+### ViewSeq
+
+The filtered view, 0 is the oldest. This is what the link shows.
+
+```pascal
+function ViewSeq(aIndex: Integer): Int64;
+```
+
+```cpp
+long long __fastcall ViewSeq(int aIndex);
+```
+
 ### Matches
 
 True when a line passes the current filter.
@@ -288,6 +430,18 @@ function LevelCount(aLevel: TsgcGridLogLevel): Integer;
 
 ```cpp
 int __fastcall LevelCount(TsgcGridLogLevel aLevel);
+```
+
+### DroppedCount
+
+The retained lines of a level, for counters on a toolbar, and the lines that left the ring since Clear.
+
+```pascal
+function DroppedCount: Int64;
+```
+
+```cpp
+long long __fastcall DroppedCount();
 ```
 
 ### GetProperty
@@ -326,6 +480,126 @@ procedure DispatchChanges;
 void __fastcall DispatchChanges();
 ```
 
+### AddListener
+
+Register a TsgcGridLogChangeEvent that runs before OnChange. The link uses them.
+
+```pascal
+procedure AddListener(aListener: TsgcGridLogChangeEvent);
+```
+
+```cpp
+void __fastcall AddListener(TsgcGridLogChangeEvent aListener);
+```
+
+### RemoveListener
+
+Register a TsgcGridLogChangeEvent that runs before OnChange. The link uses them.
+
+```pascal
+procedure RemoveListener(aListener: TsgcGridLogChangeEvent);
+```
+
+```cpp
+void __fastcall RemoveListener(TsgcGridLogChangeEvent aListener);
+```
+
+### Lock
+
+Hold the lock of the model for several reads that must see the same lines.
+
+```pascal
+procedure Lock;
+```
+
+```cpp
+void __fastcall Lock();
+```
+
+### Unlock
+
+Hold the lock of the model for several reads that must see the same lines.
+
+```pascal
+procedure Unlock;
+```
+
+```cpp
+void __fastcall Unlock();
+```
+
+### SaveToText
+
+The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer.
+
+```pascal
+function SaveToText(aFilteredOnly: Boolean = False): string;
+```
+
+```cpp
+UnicodeString __fastcall SaveToText(bool aFilteredOnly = False);
+```
+
+### SaveToTextFile
+
+The same, written to a file as UTF-8 without a BOM.
+
+```pascal
+procedure SaveToTextFile(const aFileName: string; aFilteredOnly: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToTextFile(const UnicodeString aFileName, bool aFilteredOnly = False);
+```
+
+### SaveToJSON
+
+The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer.
+
+```pascal
+function SaveToJSON(aFilteredOnly: Boolean = False): string;
+```
+
+```cpp
+UnicodeString __fastcall SaveToJSON(bool aFilteredOnly = False);
+```
+
+### SaveToJSONFile
+
+The same, written to a file as UTF-8 without a BOM.
+
+```pascal
+procedure SaveToJSONFile(const aFileName: string; aFilteredOnly: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToJSONFile(const UnicodeString aFileName, bool aFilteredOnly = False);
+```
+
+### SaveToCSV
+
+The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer.
+
+```pascal
+function SaveToCSV(aFilteredOnly: Boolean = False; aDelimiter: Char = ','): string;
+```
+
+```cpp
+UnicodeString __fastcall SaveToCSV(bool aFilteredOnly = False, wchar_t aDelimiter = ',');
+```
+
+### SaveToCSVFile
+
+The same, written to a file as UTF-8 without a BOM.
+
+```pascal
+procedure SaveToCSVFile(const aFileName: string; aFilteredOnly: Boolean = False; aDelimiter: Char = ',');
+```
+
+```cpp
+void __fastcall SaveToCSVFile(const UnicodeString aFileName, bool aFilteredOnly = False, wchar_t aDelimiter = ',');
+```
+
 ### ApplyMessage
 
 Registered edition only. Applies one live JSON message (text, or a node already parsed with sgcUICore_JSON) from any thread. Returns the lines added, 0 for clear or a message of another type, -1 for an invalid message.
@@ -336,5 +610,17 @@ function ApplyMessage(const aText: string): Integer;
 
 ```cpp
 int __fastcall ApplyMessage(const UnicodeString aText);
+```
+
+### ApplyMessageNode
+
+Registered edition only. Applies one live JSON message (text, or a node already parsed with sgcUICore_JSON) from any thread. Returns the lines added, 0 for clear or a message of another type, -1 for an invalid message.
+
+```pascal
+function ApplyMessageNode(aNode: TsgcUIJSONNode): Integer;
+```
+
+```cpp
+int __fastcall ApplyMessageNode(TsgcUIJSONNode * aNode);
 ```
 

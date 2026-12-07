@@ -55,8 +55,8 @@ end;
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` | Error of the last failed call. Read only. |
-| `VertexCount: Integer (read-only)` | `Integer` | `__property int VertexCount /* read-only */;` |  |
-| `EdgeCount: Integer (read-only)` | `Integer` | `__property int EdgeCount /* read-only */;` |  |
+| `VertexCount: Integer (read-only)` | `Integer` | `__property int VertexCount /* read-only */;` | Size of the loaded graph. Read only. |
+| `EdgeCount: Integer (read-only)` | `Integer` | `__property int EdgeCount /* read-only */;` | Size of the loaded graph. Read only. |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | Opens or closes the graph. |
 | `GraphFile: string` | `string` | `__property UnicodeString GraphFile;` | The .sgcgraph file. |
 | `Profile: TsgcMapOfflineRouterProfile` | [TsgcMapOfflineRouterProfile](../types/TsgcMapOfflineRouterProfile.md) | `__property TsgcMapOfflineRouterProfile Profile;` | morCar, morBike or morFoot. |
@@ -81,9 +81,35 @@ bool __fastcall GetRoute(const TsgcMapCoord *aWaypoints, const NativeInt aWaypoi
 
 | Methods | Description |
 | --- | --- |
+| `Open` | Loads or releases the graph. |
+| `Close` | Loads or releases the graph. |
 | `GetRoute` | Calculates the route. False when no route was found, with the reason in LastError. |
 
 ## Method details
+
+### Open
+
+Loads or releases the graph.
+
+```pascal
+procedure Open;
+```
+
+```cpp
+void __fastcall Open();
+```
+
+### Close
+
+Loads or releases the graph.
+
+```pascal
+procedure Close;
+```
+
+```cpp
+void __fastcall Close();
+```
 
 ### GetRoute
 

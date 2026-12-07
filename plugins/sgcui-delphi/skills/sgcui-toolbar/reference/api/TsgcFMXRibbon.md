@@ -69,14 +69,14 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `QATMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * QATMenu /* read-only */;` |  |
+| `QATMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * QATMenu /* read-only */;` | The QAT customize menu, nil before the first one. |
 | `Model: TsgcRibbonModel (read-only)` | [TsgcRibbonModel](../types/TsgcRibbonModel.md) | `__property TsgcRibbonModel * Model /* read-only */;` | The model of the ribbon. See TsgcRibbonModel. |
 | `Controller: TsgcRibbonController (read-only)` | [TsgcRibbonController](../types/TsgcRibbonController.md) | `__property TsgcRibbonController * Controller /* read-only */;` | The neutral input state machine (KeyTip mode, hot, pressed and focused element). |
 | `QATHost: TControl` | `TControl` | `__property TControl * QATHost;` | The control that shows the QAT outside the ribbon, set by TsgcFMXRibbonForm to its title bar QAT. While it is assigned and the QAT is above, the ribbon lays the QAT out in the rectangle of the host (Model.QATExternalRect), does not reserve the QAT row and repaints the host with itself. Used by the ribbon form, you do not set it yourself. |
-| `Popup: TsgcFMXRibbonPopup (read-only)` | [TsgcFMXRibbonPopup](../types/TsgcFMXRibbonPopup.md) | `__property TsgcFMXRibbonPopup * Popup /* read-only */;` |  |
-| `SubPopup: TsgcFMXRibbonPopup (read-only)` | [TsgcFMXRibbonPopup](../types/TsgcFMXRibbonPopup.md) | `__property TsgcFMXRibbonPopup * SubPopup /* read-only */;` |  |
-| `InPlaceEdit: TEdit (read-only)` | `TEdit` | `__property TEdit * InPlaceEdit /* read-only */;` |  |
-| `EditItem: TsgcRibbonItem (read-only)` | [TsgcRibbonItem](../types/TsgcRibbonItem.md) | `__property TsgcRibbonItem * EditItem /* read-only */;` |  |
+| `Popup: TsgcFMXRibbonPopup (read-only)` | [TsgcFMXRibbonPopup](../types/TsgcFMXRibbonPopup.md) | `__property TsgcFMXRibbonPopup * Popup /* read-only */;` | The first and the second level popup, nil until used. |
+| `SubPopup: TsgcFMXRibbonPopup (read-only)` | [TsgcFMXRibbonPopup](../types/TsgcFMXRibbonPopup.md) | `__property TsgcFMXRibbonPopup * SubPopup /* read-only */;` | The first and the second level popup, nil until used. |
+| `InPlaceEdit: TEdit (read-only)` | `TEdit` | `__property TEdit * InPlaceEdit /* read-only */;` | The in-place editor and the item it edits. |
+| `EditItem: TsgcRibbonItem (read-only)` | [TsgcRibbonItem](../types/TsgcRibbonItem.md) | `__property TsgcRibbonItem * EditItem /* read-only */;` | The in-place editor and the item it edits. |
 | `ComboMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * ComboMenu /* read-only */;` | The list of a read only combo box, rebuilt on every show. |
 | `FormHooked: Boolean (read-only)` | `Boolean` | `__property bool FormHooked /* read-only */;` | True while the key events of the form are chained. |
 | `Tabs: TsgcRibbonTabs` | [TsgcRibbonTabs](../types/TsgcRibbonTabs.md) | `__property TsgcRibbonTabs * Tabs;` | The tabs, in display order. See TsgcRibbonTab. |
@@ -210,6 +210,12 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `HandleFormKeyUp` | The release of a bare Alt, from the form OnKeyUp. |
 | `HitAt` | The element under a local point. |
 | `ClosePopups` | Closes the popup and the in-place editor. |
+| `ShowBackstage` | Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu. |
+| `HideBackstage` | Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu. |
+| `BuildQATMenu` | Fills the QAT customize menu. aItem nil lists the items that have a Name, checked when they are in the QAT; otherwise Add to or Remove from Quick Access Toolbar for aItem. Then Show below (above) the Ribbon and Minimize the Ribbon. |
+| `SaveLayout` | The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence. |
+| `LoadLayout` | The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence. |
+| `EndEdit` | Ends the in-place editor; aCommit sets the item Text and fires OnItemTextChange. |
 
 ## Method details
 
@@ -271,5 +277,77 @@ procedure ClosePopups;
 
 ```cpp
 void __fastcall ClosePopups();
+```
+
+### ShowBackstage
+
+Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu.
+
+```pascal
+procedure ShowBackstage;
+```
+
+```cpp
+void __fastcall ShowBackstage();
+```
+
+### HideBackstage
+
+Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu.
+
+```pascal
+procedure HideBackstage;
+```
+
+```cpp
+void __fastcall HideBackstage();
+```
+
+### BuildQATMenu
+
+Fills the QAT customize menu. aItem nil lists the items that have a Name, checked when they are in the QAT; otherwise Add to or Remove from Quick Access Toolbar for aItem. Then Show below (above) the Ribbon and Minimize the Ribbon.
+
+```pascal
+function BuildQATMenu(aItem: TsgcRibbonItem): TPopupMenu;
+```
+
+```cpp
+TPopupMenu * __fastcall BuildQATMenu(TsgcRibbonItem * aItem);
+```
+
+### SaveLayout
+
+The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence.
+
+```pascal
+function SaveLayout: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveLayout();
+```
+
+### LoadLayout
+
+The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence.
+
+```pascal
+procedure LoadLayout(const aJSON: string);
+```
+
+```cpp
+void __fastcall LoadLayout(const UnicodeString aJSON);
+```
+
+### EndEdit
+
+Ends the in-place editor; aCommit sets the item Text and fires OnItemTextChange.
+
+```pascal
+procedure EndEdit(aCommit: Boolean);
+```
+
+```cpp
+void __fastcall EndEdit(bool aCommit);
 ```
 

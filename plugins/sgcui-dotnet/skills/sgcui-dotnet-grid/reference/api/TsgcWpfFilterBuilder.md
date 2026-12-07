@@ -80,7 +80,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | Method | Returns | Description |
 | --- | --- | --- |
 | `TsgcUIFilterCondition AddCondition()` | [TsgcUIFilterCondition](../types/TsgcUIFilterCondition.md) | Add a condition or a group at the focused node, like Insert and Ctrl+Insert. |
-| `TsgcUIFilterGroup AddGroup()` | [TsgcUIFilterGroup](../types/TsgcUIFilterGroup.md) | |
+| `TsgcUIFilterGroup AddGroup()` | [TsgcUIFilterGroup](../types/TsgcUIFilterGroup.md) | Add a condition or a group at the focused node, like Insert and Ctrl+Insert. |
 | `bool Apply()` | `bool` | Validates the tree and writes it to the grid in ApplyMode. False with LastError and OnApplyError, else OnApply. |
 | `string AsText()` | `string` | The readable, localized text form of the tree. |
 | `void Clear()` | `void` | Empties the tree. |

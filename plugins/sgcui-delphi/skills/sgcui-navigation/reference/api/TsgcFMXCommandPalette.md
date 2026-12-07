@@ -61,36 +61,36 @@ end;
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Visible: Boolean (read-only)` | `Boolean` | `__property bool Visible /* read-only */;` |
-| `Model: TsgcCommandPaletteModel (read-only)` | [TsgcCommandPaletteModel](../types/TsgcCommandPaletteModel.md) | `__property TsgcCommandPaletteModel * Model /* read-only */;` |
-| `Controller: TsgcCommandPaletteController (read-only)` | [TsgcCommandPaletteController](../types/TsgcCommandPaletteController.md) | `__property TsgcCommandPaletteController * Controller /* read-only */;` |
-| `Popup: TsgcFMXCommandPalettePopup (read-only)` | [TsgcFMXCommandPalettePopup](../types/TsgcFMXCommandPalettePopup.md) | `__property TsgcFMXCommandPalettePopup * Popup /* read-only */;` |
-| `Recent: TStrings` | `TStrings` | `__property TStrings * Recent;` |
-| `Commands: TsgcCommandPaletteCommands` | [TsgcCommandPaletteCommands](../types/TsgcCommandPaletteCommands.md) | `__property TsgcCommandPaletteCommands * Commands;` |
-| `Sources: TsgcCommandPaletteSources` | [TsgcCommandPaletteSources](../types/TsgcCommandPaletteSources.md) | `__property TsgcCommandPaletteSources * Sources;` |
-| `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` |
-| `MaxRecent: Integer` | `Integer` | `__property int MaxRecent;` |
-| `ShowDisabled: Boolean` | `Boolean` | `__property bool ShowDisabled;` |
-| `ShowCategory: Boolean` | `Boolean` | `__property bool ShowCategory;` |
-| `ShowIcons: Boolean` | `Boolean` | `__property bool ShowIcons;` |
-| `Placeholder: string` | `string` | `__property UnicodeString Placeholder;` |
-| `ShortCut: TShortCut` | `TShortCut` | `__property TShortCut ShortCut;` |
-| `Active: Boolean` | `Boolean` | `__property bool Active;` |
-| `Width: Integer` | `Integer` | `__property int Width;` |
-| `MaxVisibleRows: Integer` | `Integer` | `__property int MaxVisibleRows;` |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Visible: Boolean (read-only)` | `Boolean` | `__property bool Visible /* read-only */;` | Public, read only. The popup is shown. |
+| `Model: TsgcCommandPaletteModel (read-only)` | [TsgcCommandPaletteModel](../types/TsgcCommandPaletteModel.md) | `__property TsgcCommandPaletteModel * Model /* read-only */;` | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
+| `Controller: TsgcCommandPaletteController (read-only)` | [TsgcCommandPaletteController](../types/TsgcCommandPaletteController.md) | `__property TsgcCommandPaletteController * Controller /* read-only */;` | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
+| `Popup: TsgcFMXCommandPalettePopup (read-only)` | [TsgcFMXCommandPalettePopup](../types/TsgcFMXCommandPalettePopup.md) | `__property TsgcFMXCommandPalettePopup * Popup /* read-only */;` | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
+| `Recent: TStrings` | `TStrings` | `__property TStrings * Recent;` | Public. The ids of the last executed commands, most recent first. |
+| `Commands: TsgcCommandPaletteCommands` | [TsgcCommandPaletteCommands](../types/TsgcCommandPaletteCommands.md) | `__property TsgcCommandPaletteCommands * Commands;` | The own commands of the palette, a collection of TsgcCommandPaletteCommand: Caption, Category, Keywords, ShortCutText, ImageIndex, Hint, Enabled, Visible, Name (the stable id), Action and OnExecute. Commands.AddCommand(aCaption, aCategory, aShortCutText) adds one and returns it. |
+| `Sources: TsgcCommandPaletteSources` | [TsgcCommandPaletteSources](../types/TsgcCommandPaletteSources.md) | `__property TsgcCommandPaletteSources * Sources;` | The components that add their commands, a collection with one **Source** per item. Sources.AddSource(aComponent) adds one. A freed source is cleared from its item. |
+| `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The image list of the ImageIndex of the own commands. The commands of a source use its GetCommandImage. |
+| `MaxRecent: Integer` | `Integer` | `__property int MaxRecent;` | The number of recently used commands kept, 8 by default. |
+| `ShowDisabled: Boolean` | `Boolean` | `__property bool ShowDisabled;` | Lists the disabled commands too, default False. |
+| `ShowCategory: Boolean` | `Boolean` | `__property bool ShowCategory;` | Shows the section headers and the muted category or path of the rows, default True. |
+| `ShowIcons: Boolean` | `Boolean` | `__property bool ShowIcons;` | Reserves the icon slot of the rows, default True. |
+| `Placeholder: string` | `string` | `__property UnicodeString Placeholder;` | The cue text of the empty query, 'Type a command' by default. |
+| `ShortCut: TShortCut` | `TShortCut` | `__property TShortCut ShortCut;` | The shortcut that opens the palette, Ctrl+Shift+P by default. |
+| `Active: Boolean` | `Boolean` | `__property bool Active;` | The shortcut opens the palette, default True. |
+| `Width: Integer` | `Integer` | `__property int Width;` | The width of the popup in logical pixels, 600 by default, multiplied by the PPI of the form / 96. A narrower form aligns the popup to its left edge, or to the right edge in right to left. |
+| `MaxVisibleRows: Integer` | `Integer` | `__property int MaxVisibleRows;` | The rows shown before the list scrolls, 10 by default. |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The theme of the popup. AccentColor 0 (default) uses the accent of the theme. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | The theme of the popup. AccentColor 0 (default) uses the accent of the theme. |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnExecute: TsgcCommandPaletteExecuteEvent` | [TsgcCommandPaletteExecuteEvent](../types/TsgcCommandPaletteExecuteEvent.md) | `__property TsgcCommandPaletteExecuteEvent OnExecute;` |
-| `OnFilter: TsgcCommandPaletteFilterEvent` | [TsgcCommandPaletteFilterEvent](../types/TsgcCommandPaletteFilterEvent.md) | `__property TsgcCommandPaletteFilterEvent OnFilter;` |
-| `OnShow: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShow;` |
-| `OnClose: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClose;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnExecute: TsgcCommandPaletteExecuteEvent` | [TsgcCommandPaletteExecuteEvent](../types/TsgcCommandPaletteExecuteEvent.md) | `__property TsgcCommandPaletteExecuteEvent OnExecute;` | A command ran, after its own OnExecute, its Action or the ExecuteCommand of its source. |
+| `OnFilter: TsgcCommandPaletteFilterEvent` | [TsgcCommandPaletteFilterEvent](../types/TsgcCommandPaletteFilterEvent.md) | `__property TsgcCommandPaletteFilterEvent OnFilter;` | Custom scoring: change aScore, or set aAccept to False to hide the command. |
+| `OnShow: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShow;` | The palette opened or closed. |
+| `OnClose: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClose;` | The palette opened or closed. |
 
 ## Methods
 
@@ -111,6 +111,63 @@ void __fastcall Show();
 void __fastcall Close();
 bool __fastcall HandleFormKey(unsigned short &Key, System.WideChar &KeyChar, TShiftState Shift);
 UnicodeString __fastcall SaveRecent();
+bool __fastcall LoadRecent(const UnicodeString aJSON);
+```
+
+| Methods | Description |
+| --- | --- |
+| `Show` | Opens the palette with an empty query. |
+| `Close` | Closes the palette and gives the focus back to the control that had it. |
+| `SaveRecent` | Recent as JSON, an object with the array "recent" of the ids. |
+| `LoadRecent` | Replaces Recent, False when the text is not valid. |
+
+## Method details
+
+### Show
+
+Opens the palette with an empty query.
+
+```pascal
+procedure Show;
+```
+
+```cpp
+void __fastcall Show();
+```
+
+### Close
+
+Closes the palette and gives the focus back to the control that had it.
+
+```pascal
+procedure Close;
+```
+
+```cpp
+void __fastcall Close();
+```
+
+### SaveRecent
+
+Recent as JSON, an object with the array "recent" of the ids.
+
+```pascal
+function SaveRecent: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveRecent();
+```
+
+### LoadRecent
+
+Replaces Recent, False when the text is not valid.
+
+```pascal
+function LoadRecent(const aJSON: string): Boolean;
+```
+
+```cpp
 bool __fastcall LoadRecent(const UnicodeString aJSON);
 ```
 

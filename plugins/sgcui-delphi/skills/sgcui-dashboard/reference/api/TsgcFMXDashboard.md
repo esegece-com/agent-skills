@@ -56,8 +56,8 @@ end;
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `FilterBar: TsgcFMXDashboardFilterBar (read-only)` | [TsgcFMXDashboardFilterBar](../types/TsgcFMXDashboardFilterBar.md) | `__property TsgcFMXDashboardFilterBar * FilterBar /* read-only */;` | Read only. The filter bar, nil until a filter was shown once. Registered edition. |
-| `CanUndo: Boolean (read-only)` | `Boolean` | `__property bool CanUndo /* read-only */;` |  |
-| `CanRedo: Boolean (read-only)` | `Boolean` | `__property bool CanRedo /* read-only */;` |  |
+| `CanUndo: Boolean (read-only)` | `Boolean` | `__property bool CanUndo /* read-only */;` | Read only. An undo or a redo step is available. Registered edition. |
+| `CanRedo: Boolean (read-only)` | `Boolean` | `__property bool CanRedo /* read-only */;` | Read only. An undo or a redo step is available. Registered edition. |
 | `SelectedTile: TsgcFMXDashboardTile` | [TsgcFMXDashboardTile](../types/TsgcFMXDashboardTile.md) | `__property TsgcFMXDashboardTile * SelectedTile;` | The tile selected in EditMode, nil when none. Registered edition. |
 | `ActiveBreakpoint: TsgcDashboardBreakpoint (read-only)` | [TsgcDashboardBreakpoint](../types/TsgcDashboardBreakpoint.md) | `__property TsgcDashboardBreakpoint ActiveBreakpoint /* read-only */;` | Read only. dbpCompact, dbpMedium or dbpWide; dbpWide while Breakpoints is disabled. |
 | `Layout: TsgcDashboardLayout (read-only)` | [TsgcDashboardLayout](../types/TsgcDashboardLayout.md) | `__property TsgcDashboardLayout * Layout /* read-only */;` | The grid layout engine of the dashboard. See Layout. |
@@ -155,6 +155,8 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `AddTile` | Adds a tile of a registered kind ('chart', 'gauge', 'grid', 'pivot', 'map'; '' or 'tile' for a plain tile) in the first free slot, owned by the Owner of the dashboard. nil when the kind is not registered. Registered edition. |
 | `RemoveTile` | Removes a tile after OnTileRemoving: a tile created at runtime is freed, a tile of the form is hidden. Registered edition. |
 | `ClearFilters` | Removes every cross-filter condition of the data sources of the tiles. Registered edition. |
+| `Undo` | Restores the layout before the last edit, or applies it again. Registered edition. |
+| `Redo` | Restores the layout before the last edit, or applies it again. Registered edition. |
 | `NotifyDesignChange` | Call it before a designer changes a tile setting: the current layout becomes an undo step. Registered edition. |
 | `SaveLayout` | The grid metrics and the cell and visibility of every named tile as JSON. Not in the Community edition. |
 | `LoadLayout` | Applies a SaveLayout text. Tiles are matched by Name, unknown names are ignored and tiles missing from the text keep their cells. One arrange, then OnLayoutChanged. Not in the Community edition. |
@@ -221,6 +223,30 @@ procedure ClearFilters;
 
 ```cpp
 void __fastcall ClearFilters();
+```
+
+### Undo
+
+Restores the layout before the last edit, or applies it again. Registered edition.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+Restores the layout before the last edit, or applies it again. Registered edition.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
 ```
 
 ### NotifyDesignChange

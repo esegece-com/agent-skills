@@ -90,21 +90,21 @@ In the Registered edition every Acknowledge, Shelve, Unshelve, Suppress and Unsu
 | `void BeginUpdate()` | `void` | Group many changes: OnSound and OnChange fire once at the last EndUpdate. |
 | `int CheckExpiry()` | `int` | Unshelves every shelved alarm whose ShelveExpiry has passed and returns how many. TsgcGridAlarmLink.Tick calls it; without a link the application calls it from a timer. |
 | `bool ClearAlarm(string aTag)` | `bool` | The condition of aTag returned to normal: gasUnackActive becomes gasUnackRTN and gasAckActive becomes gasNormal. A shelved or suppressed alarm keeps its state and only records Active False. Returns False when the tag is unknown or nothing changed. |
-| `int Count()` | `int` | |
-| `void EndUpdate()` | `void` | |
+| `int Count()` | `int` | The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown). |
+| `void EndUpdate()` | `void` | Group many changes: OnSound and OnChange fire once at the last EndUpdate. |
 | `TsgcGridAlarm Find(string aTag)` | [TsgcGridAlarm](../types/TsgcGridAlarm.md) | The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown). |
 | `DateTime GetTime()` | `DateTime` | The clock of the model: OnGetTime when assigned, else Now. Virtual. |
 | `int HighestUnackPriority()` | `int` | The highest priority (lowest number) of the alarms in gasUnackActive, 0 when there is none. |
-| `int IndexOf(string aTag)` | `int` | |
+| `int IndexOf(string aTag)` | `int` | The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown). |
 | `bool Matches(TsgcGridAlarm aAlarm)` | `bool` | True when the alarm passes FilterPriorities, FilterStates and FilterText. |
 | `TsgcGridAlarm RaiseAlarm(string aTag, string aMessage, int aPriority)` | [TsgcGridAlarm](../types/TsgcGridAlarm.md) | Raises or updates the alarm of aTag and returns it. A new alarm, or one in gasNormal or gasUnackRTN, becomes gasUnackActive with a new Time (GetTime when aTime is not given). An alarm in any other state keeps it and only takes the new message and priority. Returns nil only when an OnStateChange handler removed the alarm. |
 | `TsgcGridAlarm RaiseAlarm(string aTag, string aMessage, int aPriority, DateTime aTime)` | [TsgcGridAlarm](../types/TsgcGridAlarm.md) | Raises or updates the alarm of aTag and returns it. A new alarm, or one in gasNormal or gasUnackRTN, becomes gasUnackActive with a new Time (GetTime when aTime is not given). An alarm in any other state keeps it and only takes the new message and priority. Returns nil only when an OnStateChange handler removed the alarm. |
 | `void RemoveAll()` | `void` | Removes every alarm without logging. |
-| `void RemoveListener(TsgcGridAlarmListenerEvent aEvent)` | `void` | |
+| `void RemoveListener(TsgcGridAlarmListenerEvent aEvent)` | `void` | Register a TsgcGridAlarmListenerEvent that is told about every added, changed or removed alarm. TsgcGridAlarmLink uses it, an application normally uses the events below. |
 | `string SaveToCSV(bool aFilteredOnly, char aDelimiter)` | `string` | The alarms as CSV, comma separated by default. |
-| `void SaveToCSVFile(string aFileName, bool aFilteredOnly, char aDelimiter)` | `void` | |
+| `void SaveToCSVFile(string aFileName, bool aFilteredOnly, char aDelimiter)` | `void` | The alarms as CSV, comma separated by default. |
 | `string SaveToJSON(bool aFilteredOnly)` | `string` | The alarms as JSON. aFilteredOnly True writes only the alarms that pass the filter. |
-| `void SaveToJSONFile(string aFileName, bool aFilteredOnly)` | `void` | |
+| `void SaveToJSONFile(string aFileName, bool aFilteredOnly)` | `void` | The alarms as JSON. aFilteredOnly True writes only the alarms that pass the filter. |
 | `bool Shelve(string aTag, int aSeconds)` | `bool` | Shelves the alarm for aSeconds: the state becomes gasShelved and ShelveExpiry is GetTime plus aSeconds. Shelving a shelved alarm again sets a new expiry. Returns False when aSeconds is not positive, the tag is unknown or the alarm is suppressed. |
 | `bool Shelve(string aTag, int aSeconds, string aUser)` | `bool` | Shelves the alarm for aSeconds: the state becomes gasShelved and ShelveExpiry is GetTime plus aSeconds. Shelving a shelved alarm again sets a new expiry. Returns False when aSeconds is not positive, the tag is unknown or the alarm is suppressed. |
 | `bool Suppress(string aTag)` | `bool` | Suppress puts any alarm that is not suppressed in gasSuppressed, with no expiry. Unsuppress brings it back like Unshelve. The alarm menu does not offer them, they are code only. |
@@ -112,6 +112,6 @@ In the Registered edition every Acknowledge, Shelve, Unshelve, Suppress and Unsu
 | `int UnackCount()` | `int` | The number of alarms in gasUnackActive or gasUnackRTN, filter ignored. |
 | `bool Unshelve(string aTag)` | `bool` | Brings a shelved alarm back: an active condition returns as a new gasUnackActive occurrence (new Time, AckBy cleared), an inactive one as gasNormal. Returns False when the alarm is not shelved. |
 | `bool Unshelve(string aTag, string aUser)` | `bool` | Brings a shelved alarm back: an active condition returns as a new gasUnackActive occurrence (new Time, AckBy cleared), an inactive one as gasNormal. Returns False when the alarm is not shelved. |
-| `bool Unsuppress(string aTag)` | `bool` | |
-| `bool Unsuppress(string aTag, string aUser)` | `bool` | |
+| `bool Unsuppress(string aTag)` | `bool` | Suppress puts any alarm that is not suppressed in gasSuppressed, with no expiry. Unsuppress brings it back like Unshelve. The alarm menu does not offer them, they are code only. |
+| `bool Unsuppress(string aTag, string aUser)` | `bool` | Suppress puts any alarm that is not suppressed in gasSuppressed, with no expiry. Unsuppress brings it back like Unshelve. The alarm menu does not offer them, they are code only. |
 

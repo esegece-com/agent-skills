@@ -202,3 +202,103 @@ System::DynamicArray<System::Byte> __fastcall ApplyToBytes(const System::Dynamic
 TStringList * __fastcall GetLog();
 ```
 
+| Methods | Description |
+| --- | --- |
+| `AddArea` | A rectangle in points, in the default user space of the page (origin at the bottom left, before the page /Rotate). |
+| `AddQuad` | Any convex quadrilateral, for rotated text. sgcPDFRedactionQuadFromRect converts a rectangle. |
+| `AddText` | Every occurrence of AText on a page, or on all pages when APageIndex is -1. Matches are searched within a text line, and runs of white space match any white space. |
+| `Clear` | Removes every mark. |
+| `Apply` | Redacts a loaded document: it is saved, redacted and reloaded from the redacted bytes. |
+| `ApplyToStream` | Redacts a stream or a byte array. |
+| `ApplyToBytes` | Redacts a stream or a byte array. |
+
+## Method details
+
+### AddArea
+
+A rectangle in points, in the default user space of the page (origin at the bottom left, before the page /Rotate).
+
+```pascal
+procedure AddArea(APageIndex: Integer; const ARect: TsgcPDFRect);
+procedure AddArea(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double);
+```
+
+```cpp
+void __fastcall AddArea(int APageIndex, const TsgcPDFRect &ARect);
+void __fastcall AddArea(int APageIndex, double ALeft, double ABottom, double ARight, double ATop);
+```
+
+### AddQuad
+
+Any convex quadrilateral, for rotated text. sgcPDFRedactionQuadFromRect converts a rectangle.
+
+```pascal
+procedure AddQuad(APageIndex: Integer; const AQuad: TsgcPDFRedactionQuad);
+```
+
+```cpp
+void __fastcall AddQuad(int APageIndex, const TsgcPDFRedactionQuad &AQuad);
+```
+
+### AddText
+
+Every occurrence of AText on a page, or on all pages when APageIndex is -1. Matches are searched within a text line, and runs of white space match any white space.
+
+```pascal
+procedure AddText(const AText: TsgcPDFWideString; ACaseSensitive: Boolean = False; AWholeWord: Boolean = False; APageIndex: Integer = -1);
+```
+
+```cpp
+void __fastcall AddText(const TsgcPDFWideString AText, bool ACaseSensitive = False, bool AWholeWord = False, int APageIndex = -1);
+```
+
+### Clear
+
+Removes every mark.
+
+```pascal
+procedure Clear;
+```
+
+```cpp
+void __fastcall Clear();
+```
+
+### Apply
+
+Redacts a loaded document: it is saved, redacted and reloaded from the redacted bytes.
+
+```pascal
+procedure Apply(ADocument: TsgcPDFDocument);
+procedure Apply(const AInputFile, AOutputFile: string);
+```
+
+```cpp
+void __fastcall Apply(TsgcPDFDocument * ADocument);
+void __fastcall Apply(const UnicodeString AInputFile, const UnicodeString AOutputFile);
+```
+
+### ApplyToStream
+
+Redacts a stream or a byte array.
+
+```pascal
+procedure ApplyToStream(AInput, AOutput: TStream);
+```
+
+```cpp
+void __fastcall ApplyToStream(TStream * AInput, TStream * AOutput);
+```
+
+### ApplyToBytes
+
+Redacts a stream or a byte array.
+
+```pascal
+function ApplyToBytes(const AData: TBytes): TBytes;
+```
+
+```cpp
+System::DynamicArray<System::Byte> __fastcall ApplyToBytes(const System::DynamicArray<System::Byte> AData);
+```
+

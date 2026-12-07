@@ -159,8 +159,8 @@ The encoders are also available as functions: `sgcPDFEncodePNG` and `sgcPDFEncod
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Count: Integer (read-only)` | `Integer` | `__property int Count /* read-only */;` |  |
-| `Items[AIndex: Integer]: TsgcPDFImageItem (read-only)` | [TsgcPDFImageItem](../types/TsgcPDFImageItem.md) | `__property TsgcPDFImageItem * Items[AIndex: Integer] /* read-only */;` |  |
+| `Count: Integer (read-only)` | `Integer` | `__property int Count /* read-only */;` | The images found. Scanning runs on demand. |
+| `Items[AIndex: Integer]: TsgcPDFImageItem (read-only)` | [TsgcPDFImageItem](../types/TsgcPDFImageItem.md) | `__property TsgcPDFImageItem * Items[AIndex: Integer] /* read-only */;` | The images found. Scanning runs on demand. |
 | `Errors: TStringList (read-only)` | `TStringList` | `__property TStringList * Errors /* read-only */;` | Images that ExtractAll could not save. |
 | `Parser: TsgcPDFParser` | [TsgcPDFParser](../types/TsgcPDFParser.md) | `__property TsgcPDFParser * Parser;` | An explicit parser. It takes precedence over Document. |
 | `Document: TsgcPDFDocument` | [TsgcPDFDocument](../types/TsgcPDFDocument.md) | `__property TsgcPDFDocument * Document;` | A loaded document. |
@@ -218,11 +218,71 @@ int __fastcall ExtractAll(const UnicodeString AFolder, TsgcPDFImageFormat AForma
 
 | Methods | Description |
 | --- | --- |
+| `Clear` | Lists the images of all pages or of one page. |
+| `Scan` | Lists the images of all pages or of one page. |
+| `ScanPage` | Lists the images of all pages or of one page. |
+| `GetRawBytes` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
 | `GetPixels` | Decoded 8 bit pixels, top-down: 1 Gray, 2 Gray and alpha, 3 RGB, 4 RGBA. |
+| `CanSaveAsJPEG` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
+| `GetJPEGBytes` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
+| `GetPNGBytes` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
+| `GetBMPBytes` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
+| `SaveAsPNG` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
+| `SaveAsJPEG` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
+| `SaveAsBMP` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
 | `SaveToFile` | Chooses the format from the extension: .png, .jpg, .jpeg, .bmp. The extensions .jp2, .jpx, .j2k, .jb2, .bin and .raw save the stream data as stored. |
+| `SaveToStream` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
 | `ExtractAll` | Saves every listed image and returns the number of files written. |
 
 ## Method details
+
+### Clear
+
+Lists the images of all pages or of one page.
+
+```pascal
+procedure Clear;
+```
+
+```cpp
+void __fastcall Clear();
+```
+
+### Scan
+
+Lists the images of all pages or of one page.
+
+```pascal
+procedure Scan;
+```
+
+```cpp
+void __fastcall Scan();
+```
+
+### ScanPage
+
+Lists the images of all pages or of one page.
+
+```pascal
+procedure ScanPage(APageIndex: Integer);
+```
+
+```cpp
+void __fastcall ScanPage(int APageIndex);
+```
+
+### GetRawBytes
+
+Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression.
+
+```pascal
+function GetRawBytes(AIndex: Integer): TBytes;
+```
+
+```cpp
+System::DynamicArray<System::Byte> __fastcall GetRawBytes(int AIndex);
+```
 
 ### GetPixels
 
@@ -236,6 +296,90 @@ function GetPixels(AIndex: Integer; out AWidth, AHeight, AChannels: Integer): TB
 System::DynamicArray<System::Byte> __fastcall GetPixels(int AIndex, int &AWidth, int &AHeight, int &AChannels);
 ```
 
+### CanSaveAsJPEG
+
+Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression.
+
+```pascal
+function CanSaveAsJPEG(AIndex: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall CanSaveAsJPEG(int AIndex);
+```
+
+### GetJPEGBytes
+
+Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression.
+
+```pascal
+function GetJPEGBytes(AIndex: Integer): TBytes;
+```
+
+```cpp
+System::DynamicArray<System::Byte> __fastcall GetJPEGBytes(int AIndex);
+```
+
+### GetPNGBytes
+
+Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression.
+
+```pascal
+function GetPNGBytes(AIndex: Integer): TBytes;
+```
+
+```cpp
+System::DynamicArray<System::Byte> __fastcall GetPNGBytes(int AIndex);
+```
+
+### GetBMPBytes
+
+Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression.
+
+```pascal
+function GetBMPBytes(AIndex: Integer): TBytes;
+```
+
+```cpp
+System::DynamicArray<System::Byte> __fastcall GetBMPBytes(int AIndex);
+```
+
+### SaveAsPNG
+
+Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw.
+
+```pascal
+procedure SaveAsPNG(AIndex: Integer; const AFileName: string);
+```
+
+```cpp
+void __fastcall SaveAsPNG(int AIndex, const UnicodeString AFileName);
+```
+
+### SaveAsJPEG
+
+Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw.
+
+```pascal
+procedure SaveAsJPEG(AIndex: Integer; const AFileName: string);
+```
+
+```cpp
+void __fastcall SaveAsJPEG(int AIndex, const UnicodeString AFileName);
+```
+
+### SaveAsBMP
+
+Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw.
+
+```pascal
+procedure SaveAsBMP(AIndex: Integer; const AFileName: string);
+```
+
+```cpp
+void __fastcall SaveAsBMP(int AIndex, const UnicodeString AFileName);
+```
+
 ### SaveToFile
 
 Chooses the format from the extension: .png, .jpg, .jpeg, .bmp. The extensions .jp2, .jpx, .j2k, .jb2, .bin and .raw save the stream data as stored.
@@ -246,6 +390,18 @@ procedure SaveToFile(AIndex: Integer; const AFileName: string);
 
 ```cpp
 void __fastcall SaveToFile(int AIndex, const UnicodeString AFileName);
+```
+
+### SaveToStream
+
+Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw.
+
+```pascal
+procedure SaveToStream(AIndex: Integer; AStream: TStream; AFormat: TsgcPDFImageFormat = pifAuto);
+```
+
+```cpp
+void __fastcall SaveToStream(int AIndex, TStream * AStream, TsgcPDFImageFormat AFormat = pifAuto);
 ```
 
 ### ExtractAll

@@ -63,7 +63,7 @@ In .NET the class is TsgcReportSVGExport (namespace esegece.sgcReports), part of
 | `int ImageDPI { get; set; }` | `int` | Pixels per inch of the PNG pictures of custom items whose renderer gives no SVG. |
 | `Component Owner { get; }` | `Component` | |
 | `int PageFrom { get; set; }` | `int` | 1-based page range for SaveToFiles and PageCount; 0 means the first / last page. |
-| `int PageTo { get; set; }` | `int` | |
+| `int PageTo { get; set; }` | `int` | 1-based page range for SaveToFiles and PageCount; 0 means the first / last page. |
 | `string Title { get; set; }` | `string` | The title element of every document; an empty Title writes none. |
 | `TsgcStringList Warnings { get; }` | [TsgcStringList](../types/TsgcStringList.md) | Public, read-only. Messages of the last export, for example pictures that cannot be read. |
 

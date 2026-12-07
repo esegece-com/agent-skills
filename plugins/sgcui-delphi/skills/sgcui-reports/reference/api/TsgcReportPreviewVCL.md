@@ -196,7 +196,13 @@ void __fastcall ClearSearch();
 | `LoadPrepared` | Shows pages prepared elsewhere, rendered with FontManager, else Engine.FontManager, else an internal manager with the system fonts; pass the manager the pages were prepared with. With aOwnsPages False (the default) the caller keeps aPages and the Export menu offers PDF only. With True the preview owns aPages from then on, keeps them for the Export menu (PreparedPages) and frees them, also when the render raises. |
 | `Clear` | Clears the preview. |
 | `FirstPage` | Navigation. |
+| `PriorPage` | Navigation. |
+| `NextPage` | Navigation. |
+| `LastPage` | Navigation. |
 | `ZoomIn` | Zoom control. |
+| `ZoomOut` | Zoom control. |
+| `FitWidth` | Zoom control. |
+| `FitPage` | Zoom control. |
 | `Print` | Prints the shown document. |
 | `SaveToPDF` | Writes the PDF shown by the preview. |
 | `ExportToFile` | Creates the export component of aFormat with its defaults, fires OnExport and writes aFileName only after the export succeeded, so a failed export leaves no partial file. PNG and SVG write the current page. Returns False when OnExport cancelled and while Prepare runs. |
@@ -204,6 +210,7 @@ void __fastcall ClearSearch();
 | `PromptParameters` | Asks for the report parameters now: OnPromptParameters first, else the parameters dialog. True when the values were accepted, which are then in Engine.ParameterValues; it does not call Prepare. True at once when the report has no parameters. False when the user cancelled and while Prepare runs. It asks also with ParameterPrompt rppNever. Raises EsgcReportPreview when Engine is not assigned, like Prepare. |
 | `SearchText` | Searches the shown report, highlights every match and shows the first match at or after the current page. The text and the options are put into the find bar, which stays hidden. True when the text was found. An empty aText clears the search. Returns False while Prepare runs. |
 | `SearchNext` | Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page. |
+| `SearchPrevious` | Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page. |
 | `ClearSearch` | Removes the matches and empties the result of the find bar. Prepare, LoadPrepared and Clear clear the search too. |
 
 ## Method details
@@ -256,6 +263,42 @@ procedure FirstPage;
 void __fastcall FirstPage();
 ```
 
+### PriorPage
+
+Navigation.
+
+```pascal
+procedure PriorPage;
+```
+
+```cpp
+void __fastcall PriorPage();
+```
+
+### NextPage
+
+Navigation.
+
+```pascal
+procedure NextPage;
+```
+
+```cpp
+void __fastcall NextPage();
+```
+
+### LastPage
+
+Navigation.
+
+```pascal
+procedure LastPage;
+```
+
+```cpp
+void __fastcall LastPage();
+```
+
 ### ZoomIn
 
 Zoom control.
@@ -266,6 +309,42 @@ procedure ZoomIn;
 
 ```cpp
 void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Zoom control.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
+
+### FitWidth
+
+Zoom control.
+
+```pascal
+procedure FitWidth;
+```
+
+```cpp
+void __fastcall FitWidth();
+```
+
+### FitPage
+
+Zoom control.
+
+```pascal
+procedure FitPage;
+```
+
+```cpp
+void __fastcall FitPage();
 ```
 
 ### Print
@@ -350,6 +429,18 @@ function SearchNext: Boolean;
 
 ```cpp
 bool __fastcall SearchNext();
+```
+
+### SearchPrevious
+
+Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page.
+
+```pascal
+function SearchPrevious: Boolean;
+```
+
+```cpp
+bool __fastcall SearchPrevious();
 ```
 
 ### ClearSearch

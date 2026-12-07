@@ -3,6 +3,10 @@
 namespace: esegece.sgcDiagram
 assembly: esegece.sgcDiagram
 
+## Overview
+
+Every node and connector has a Style, and the document has a NodeStyle and a ConnectorStyle. A colour or a size left at 0 comes from the document style, and a colour still 0 there comes from the theme, so a diagram follows a theme change unless its colours are set.
+
 ## Properties
 
 | Property | Type |

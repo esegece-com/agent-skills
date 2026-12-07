@@ -65,7 +65,7 @@ The state is JSON (UTF-8 without BOM, a BOM is accepted on load): the format nam
 | `TsgcPlannerCalDAVFilterItemEvent OnFilterItem { get; set; }` | [TsgcPlannerCalDAVFilterItemEvent](../types/TsgcPlannerCalDAVFilterItemEvent.md) | Called for each local item before it is pushed. Set aSync to False to keep the item off the server. |
 | `TsgcPlannerCalDAVSyncDoneEvent OnSyncDone { get; set; }` | [TsgcPlannerCalDAVSyncDoneEvent](../types/TsgcPlannerCalDAVSyncDoneEvent.md) | A sync ended without error: aPulled resources applied here, aPushed written to the server, aDeleted deleted on the server and aConflicts conflicts found. |
 | `string Password { get; set; }` | `string` | The password of Basic authentication. |
-| `DateTime RangeEnd { get; set; }` | `DateTime` | |
+| `DateTime RangeEnd { get; set; }` | `DateTime` | Local times that limit a full listing (the time range of calendar-query). 0 (default) leaves that side open. |
 | `DateTime RangeStart { get; set; }` | `DateTime` | Local times that limit a full listing (the time range of calendar-query). 0 (default) leaves that side open. |
 | `TsgcPlannerCalDAVSyncState State { get; }` | [TsgcPlannerCalDAVSyncState](../types/TsgcPlannerCalDAVSyncState.md) | Public, read only. The sync state: calendar URL, sync token and one entry per synced UID (LocalId, Href, ETag, Fingerprint, DirtyTime). Change it only while not Busy. |
 | `string StateFileName { get; set; }` | `string` | The JSON file of the sync state. It is loaded before the first sync and saved after each one. Empty (default) keeps the state in memory only. |

@@ -170,19 +170,19 @@ See Digital Signatures for the appearance fields and for a signature that is loa
 | `BorderStyle: TBorderStyle` | `TBorderStyle` | `__property TBorderStyle BorderStyle;` | bsSingle (default) draws a thin frame, bsNone draws no frame. |
 | `ReadOnly: Boolean` | `Boolean` | `__property bool ReadOnly;` | Ignores mouse, pen and keyboard input. Default False. The methods keep working, so a signature loaded with LoadFromJSON can be shown without being changed. |
 | `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` | True takes the background, guide and border colours from the application theme when the sgcUIPDF bridge (unit sgcUIPDF_Theme) is linked, and follows its changes. Default False. The colour properties keep their values. |
-| `Align` |  | `__property Align;` |  |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
-| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |  |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
-| `Font: TFont` | `TFont` | `__property TFont * Font;` |  |
-| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` |  |
+| `Align` |  | `__property Align;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `Font: TFont` | `TFont` | `__property TFont * Font;` | The font of GuideText. Its colour is GuideColor. |
+| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` | The font of GuideText. Its colour is GuideColor. |
 | `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
-| `PopupMenu` |  | `__property PopupMenu;` |  |
-| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
-| `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `PopupMenu` |  | `__property PopupMenu;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Standard VCL properties. TabStop is True by default, so the keyboard shortcuts work after the pad gets the focus. |
 
 ## Events
 
@@ -191,16 +191,16 @@ See Digital Signatures for the appearance fields and for a signature that is loa
 | `OnChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChange;` | The signature changed: a stroke ended, or Undo, Redo, Clear, LoadFromJSON or a pen property changed it. It is not called for every point while a stroke is drawn. |
 | `OnStrokeBegin: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStrokeBegin;` | The user started a stroke. |
 | `OnStrokeEnd: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStrokeEnd;` | The user finished a stroke. |
-| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
-| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |  |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |  |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |  |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |  |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
-| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |  |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` | Standard VCL events. |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` | Standard VCL events. |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` | Standard VCL events. |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` | Standard VCL events. |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` | Standard VCL events. |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` | Standard VCL events. |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` | Standard VCL events. |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` | Standard VCL events. |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` | Standard VCL events. |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` | Standard VCL events. |
 
 ## Methods
 
@@ -251,7 +251,10 @@ void __fastcall DrawToPDF(TsgcPDFCanvas * aCanvas, double aX, double aY, double 
 | Methods | Description |
 | --- | --- |
 | `Clear` | Removes every stroke. Clear cannot be undone. |
+| `Undo` | Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone. |
+| `Redo` | Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone. |
 | `CanUndo` | True when Undo or Redo has something to do, to enable the buttons of a form. |
+| `CanRedo` | True when Undo or Redo has something to do, to enable the buttons of a form. |
 | `IsEmpty` | True when the pad has no stroke. |
 | `SaveToPNG` | Saves an 8 bit RGBA PNG with aScale image pixels per pad pixel. By default the image is cropped to the ink, and it is transparent unless Model.BackgroundColor has an alpha. |
 | `SaveToSVG` | Saves an SVG with one stroked path per segment and round caps. The viewBox is the whole pad, or the ink rectangle when aCropToInk is True. |
@@ -275,6 +278,30 @@ procedure Clear;
 void __fastcall Clear();
 ```
 
+### Undo
+
+Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
 ### CanUndo
 
 True when Undo or Redo has something to do, to enable the buttons of a form.
@@ -285,6 +312,18 @@ function CanUndo: Boolean;
 
 ```cpp
 bool __fastcall CanUndo();
+```
+
+### CanRedo
+
+True when Undo or Redo has something to do, to enable the buttons of a form.
+
+```pascal
+function CanRedo: Boolean;
+```
+
+```cpp
+bool __fastcall CanRedo();
 ```
 
 ### IsEmpty

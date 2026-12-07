@@ -42,25 +42,105 @@ begin
 end;
 ```
 
+## Properties
+
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Active: Boolean` | `Boolean` | `__property bool Active;` | Opens or closes the index. |
+| `DatabaseFile: string` | `string` | `__property UnicodeString DatabaseFile;` | The SQLite index file. |
+| `MaxResults: Integer` | `Integer` | `__property int MaxResults;` | Maximum number of results. |
+| `CountryCodes: string` | `string` | `__property UnicodeString CountryCodes;` | Comma separated ISO alpha-2 codes that restrict every search. |
+| `Language: string` | `string` | `__property UnicodeString Language;` | Language hint. The GeoNames dumps carry no language per alternate name, so the value is currently ignored. |
+
 ## Methods
 
 Delphi
 
 ```pascal
-procedure AddOrSetValue(const aKey, aValue: string);
-procedure Clear;
-function ContainsKey(const aKey: string): Boolean;
-function Count: Integer;
-function TryGetValue(const aKey: string; out aValue: string): Boolean;
+procedure Open;
+procedure Close;
+function Geocode(const aQuery: string; aResults: TsgcMapGeocodingResults): Boolean;
+function ReverseGeocode(aLatitude, aLongitude: Double; aResults: TsgcMapGeocodingResults): Boolean;
+function ReverseGeocodeCountry(aLatitude, aLongitude: Double): string;
 ```
 
 C++Builder
 
 ```cpp
-void __fastcall AddOrSetValue(const UnicodeString aKey, const UnicodeString aValue);
-void __fastcall Clear();
-bool __fastcall ContainsKey(const UnicodeString aKey);
-int __fastcall Count();
-bool __fastcall TryGetValue(const UnicodeString aKey, UnicodeString &aValue);
+void __fastcall Open();
+void __fastcall Close();
+bool __fastcall Geocode(const UnicodeString aQuery, TsgcMapGeocodingResults * aResults);
+bool __fastcall ReverseGeocode(double aLatitude, double aLongitude, TsgcMapGeocodingResults * aResults);
+UnicodeString __fastcall ReverseGeocodeCountry(double aLatitude, double aLongitude);
+```
+
+| Methods | Description |
+| --- | --- |
+| `Open` | Opens or closes the index. |
+| `Close` | Opens or closes the index. |
+| `Geocode` | Forward search. True when at least one place was found. |
+| `ReverseGeocode` | The nearest places within 50 km. |
+| `ReverseGeocodeCountry` | ISO code of the country of the nearest place, empty when there is none within 50 km. |
+
+## Method details
+
+### Open
+
+Opens or closes the index.
+
+```pascal
+procedure Open;
+```
+
+```cpp
+void __fastcall Open();
+```
+
+### Close
+
+Opens or closes the index.
+
+```pascal
+procedure Close;
+```
+
+```cpp
+void __fastcall Close();
+```
+
+### Geocode
+
+Forward search. True when at least one place was found.
+
+```pascal
+function Geocode(const aQuery: string; aResults: TsgcMapGeocodingResults): Boolean;
+```
+
+```cpp
+bool __fastcall Geocode(const UnicodeString aQuery, TsgcMapGeocodingResults * aResults);
+```
+
+### ReverseGeocode
+
+The nearest places within 50 km.
+
+```pascal
+function ReverseGeocode(aLatitude, aLongitude: Double; aResults: TsgcMapGeocodingResults): Boolean;
+```
+
+```cpp
+bool __fastcall ReverseGeocode(double aLatitude, double aLongitude, TsgcMapGeocodingResults * aResults);
+```
+
+### ReverseGeocodeCountry
+
+ISO code of the country of the nearest place, empty when there is none within 50 km.
+
+```pascal
+function ReverseGeocodeCountry(aLatitude, aLongitude: Double): string;
+```
+
+```cpp
+UnicodeString __fastcall ReverseGeocodeCountry(double aLatitude, double aLongitude);
 ```
 

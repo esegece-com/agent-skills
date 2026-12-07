@@ -127,10 +127,10 @@ __finally {
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `CodePage: Integer` | `Integer` | `__property int CodePage;` |
-| `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `CodePage: Integer` | `Integer` | `__property int CodePage;` | The code page a script that carries no byte order mark is read in, with the same meaning, the same default and the same `1200` declaration as TsgcPowerShellSigner.CodePage. It has to be the value the script was signed under, or a sound signature is reported as broken. It is consulted for a script and for nothing else: a PE image, a package and a catalog are digested over bytes and no text encoding takes part in it. |
+| `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |  |
 
 ## Methods
 

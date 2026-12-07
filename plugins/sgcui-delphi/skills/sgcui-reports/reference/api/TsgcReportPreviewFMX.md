@@ -163,7 +163,7 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `FontManager: TsgcReportFontManager` | [TsgcReportFontManager](../types/TsgcReportFontManager.md) | `__property TsgcReportFontManager * FontManager;` |  |
+| `FontManager: TsgcReportFontManager` | [TsgcReportFontManager](../types/TsgcReportFontManager.md) | `__property TsgcReportFontManager * FontManager;` | Not published (public). See LoadPrepared. |
 | `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` | Not published (public), read-only. |
 | `CurrentPage: Integer` | `Integer` | `__property int CurrentPage;` | Not published (public). 1-based. |
 | `Zoom: Double` | `Double` | `__property double Zoom;` | Not published (public). Percent, 100 is actual size. |
@@ -257,15 +257,42 @@ void __fastcall ClearSearch();
 
 | Methods | Description |
 | --- | --- |
+| `Prepare` | Runs Engine.Prepare and shows the result. While it runs, the toolbar shows the page and record counts and a Cancel button (Esc does the same), which calls Engine.Cancel. A cancelled Prepare returns without an error and keeps the pages shown before, and Engine.Cancelled is True. A Prepare called while one runs is ignored. When ParameterPrompt asks for the report parameters, they are asked first, and a cancelled prompt returns before anything changes. See How To: Show Progress and Cancel a Long Report. |
 | `PromptParameters` | Windows and macOS: OnPromptParameters first, else the parameters dialog, as in TsgcReportPreviewVCL; it does not call Prepare. iOS and Android: OnPromptParameters only, False when the handler does not handle the prompt. On every platform True at once without parameters, False while Prepare runs, and it asks also with ParameterPrompt rppNever. |
+| `LoadPrepared` | Shows pages prepared elsewhere, rendered with FontManager, else Engine.FontManager, else an internal manager with the system fonts; pass the manager the pages were prepared with. With aOwnsPages False (the default) the caller keeps aPages and the Export menu offers PDF only. With True the preview owns aPages from then on, keeps them for the Export menu (PreparedPages) and frees them, also when the render raises. |
+| `Clear` | Clears the preview. |
+| `FirstPage` | Navigation. |
+| `PriorPage` | Navigation. |
+| `NextPage` | Navigation. |
+| `LastPage` | Navigation. |
+| `ZoomIn` | Zoom control. |
+| `ZoomOut` | Zoom control. |
+| `FitWidth` | Zoom control. |
+| `FitPage` | Zoom control. |
 | `Print` | Windows and macOS: prints every page through FMX.Printer. iOS and Android: calls SharePDF. Elsewhere it does nothing. |
 | `SaveToPDF` | Writes the PDF shown by the preview, on every platform. |
 | `ExportToFile` | Exports the shown report in aFormat after OnExport, on every platform. False when OnExport cancelled and while Prepare runs. |
 | `ExportWithDialog` | Windows and macOS: shows a save dialog for the format, then calls ExportToFile; False when the dialog or OnExport cancelled. iOS and Android: runs the checks of ExportToFile and returns False without a dialog. |
 | `SharePDF` | iOS and Android: writes the PDF to aFileName and opens the share sheet of the system (print, mail, files and the other apps that accept a PDF). An empty aFileName writes `report.pdf` to `TPath.GetTempPath` on iOS and to `TPath.GetPublicPath` on Android. On an iPad the popover is anchored to the root view. Returns False on the other platforms, where nothing is written. |
 | `RenderPage` | Renders the page aPageIndex (0 based) of the shown PDF at aWidth x aHeight pixels on white into aBitmap, with the renderer of the viewer. It works on every platform and is the path Print uses. Raises EsgcReportPreviewFMX when the index is out of range. |
+| `SearchText` | Searches the shown report, highlights every match and shows the first match at or after the current page. The text and the options are put into the find bar, which stays hidden. True when the text was found. An empty aText clears the search. Returns False while Prepare runs. |
+| `SearchNext` | Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page. |
+| `SearchPrevious` | Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page. |
+| `ClearSearch` | Removes the matches and empties the result of the find bar. Prepare, LoadPrepared and Clear clear the search too. |
 
 ## Method details
+
+### Prepare
+
+Runs Engine.Prepare and shows the result. While it runs, the toolbar shows the page and record counts and a Cancel button (Esc does the same), which calls Engine.Cancel. A cancelled Prepare returns without an error and keeps the pages shown before, and Engine.Cancelled is True. A Prepare called while one runs is ignored. When ParameterPrompt asks for the report parameters, they are asked first, and a cancelled prompt returns before anything changes. See How To: Show Progress and Cancel a Long Report.
+
+```pascal
+procedure Prepare;
+```
+
+```cpp
+void __fastcall Prepare();
+```
 
 ### PromptParameters
 
@@ -280,6 +307,126 @@ bool __fastcall PromptParameters();
 ```
 
 **Returns:** Boolean
+
+### LoadPrepared
+
+Shows pages prepared elsewhere, rendered with FontManager, else Engine.FontManager, else an internal manager with the system fonts; pass the manager the pages were prepared with. With aOwnsPages False (the default) the caller keeps aPages and the Export menu offers PDF only. With True the preview owns aPages from then on, keeps them for the Export menu (PreparedPages) and frees them, also when the render raises.
+
+```pascal
+procedure LoadPrepared(aPages: TsgcReportPreparedPages; aOwnsPages: Boolean = False);
+```
+
+```cpp
+void __fastcall LoadPrepared(TsgcReportPreparedPages * aPages, bool aOwnsPages = False);
+```
+
+### Clear
+
+Clears the preview.
+
+```pascal
+procedure Clear;
+```
+
+```cpp
+void __fastcall Clear();
+```
+
+### FirstPage
+
+Navigation.
+
+```pascal
+procedure FirstPage;
+```
+
+```cpp
+void __fastcall FirstPage();
+```
+
+### PriorPage
+
+Navigation.
+
+```pascal
+procedure PriorPage;
+```
+
+```cpp
+void __fastcall PriorPage();
+```
+
+### NextPage
+
+Navigation.
+
+```pascal
+procedure NextPage;
+```
+
+```cpp
+void __fastcall NextPage();
+```
+
+### LastPage
+
+Navigation.
+
+```pascal
+procedure LastPage;
+```
+
+```cpp
+void __fastcall LastPage();
+```
+
+### ZoomIn
+
+Zoom control.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Zoom control.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
+
+### FitWidth
+
+Zoom control.
+
+```pascal
+procedure FitWidth;
+```
+
+```cpp
+void __fastcall FitWidth();
+```
+
+### FitPage
+
+Zoom control.
+
+```pascal
+procedure FitPage;
+```
+
+```cpp
+void __fastcall FitPage();
+```
 
 ### Print
 
@@ -357,5 +504,53 @@ procedure RenderPage(aPageIndex, aWidth, aHeight: Integer; aBitmap: TBitmap);
 
 ```cpp
 void __fastcall RenderPage(int aPageIndex, int aWidth, int aHeight, TBitmap * aBitmap);
+```
+
+### SearchText
+
+Searches the shown report, highlights every match and shows the first match at or after the current page. The text and the options are put into the find bar, which stays hidden. True when the text was found. An empty aText clears the search. Returns False while Prepare runs.
+
+```pascal
+function SearchText(const aText: string; aMatchCase: Boolean = False; aWholeWord: Boolean = False): Boolean;
+```
+
+```cpp
+bool __fastcall SearchText(const UnicodeString aText, bool aMatchCase = False, bool aWholeWord = False);
+```
+
+### SearchNext
+
+Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page.
+
+```pascal
+function SearchNext: Boolean;
+```
+
+```cpp
+bool __fastcall SearchNext();
+```
+
+### SearchPrevious
+
+Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page.
+
+```pascal
+function SearchPrevious: Boolean;
+```
+
+```cpp
+bool __fastcall SearchPrevious();
+```
+
+### ClearSearch
+
+Removes the matches and empties the result of the find bar. Prepare, LoadPrepared and Clear clear the search too.
+
+```pascal
+procedure ClearSearch;
+```
+
+```cpp
+void __fastcall ClearSearch();
 ```
 

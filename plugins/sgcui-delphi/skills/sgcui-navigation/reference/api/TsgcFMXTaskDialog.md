@@ -47,13 +47,13 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Controller: TsgcTaskDialogController (read-only)` | [TsgcTaskDialogController](../types/TsgcTaskDialogController.md) | `__property TsgcTaskDialogController * Controller /* read-only */;` |  |
-| `Model: TsgcTaskDialogModel (read-only)` | [TsgcTaskDialogModel](../types/TsgcTaskDialogModel.md) | `__property TsgcTaskDialogModel * Model /* read-only */;` |  |
-| `Overlay: TsgcFMXTaskDialogOverlay (read-only)` | [TsgcFMXTaskDialogOverlay](../types/TsgcFMXTaskDialogOverlay.md) | `__property TsgcFMXTaskDialogOverlay * Overlay /* read-only */;` |  |
-| `ModalResult: Integer (read-only)` | `Integer` | `__property int ModalResult /* read-only */;` |  |
-| `RadioIndex: Integer (read-only)` | `Integer` | `__property int RadioIndex /* read-only */;` |  |
-| `Verified: Boolean (read-only)` | `Boolean` | `__property bool Verified /* read-only */;` |  |
-| `InputValues[aIndex: Integer]: string (read-only)` | `string` | `__property UnicodeString InputValues[aIndex: Integer] /* read-only */;` |  |
+| `Controller: TsgcTaskDialogController (read-only)` | [TsgcTaskDialogController](../types/TsgcTaskDialogController.md) | `__property TsgcTaskDialogController * Controller /* read-only */;` | Public, read only. The controller, its model and the overlay while the dialog shows. |
+| `Model: TsgcTaskDialogModel (read-only)` | [TsgcTaskDialogModel](../types/TsgcTaskDialogModel.md) | `__property TsgcTaskDialogModel * Model /* read-only */;` | Public, read only. The controller, its model and the overlay while the dialog shows. |
+| `Overlay: TsgcFMXTaskDialogOverlay (read-only)` | [TsgcFMXTaskDialogOverlay](../types/TsgcFMXTaskDialogOverlay.md) | `__property TsgcFMXTaskDialogOverlay * Overlay /* read-only */;` | Public, read only. The controller, its model and the overlay while the dialog shows. |
+| `ModalResult: Integer (read-only)` | `Integer` | `__property int ModalResult /* read-only */;` | Public. The result as a System.UITypes.mr* value, the chosen radio button, the check box and the values of the input fields. |
+| `RadioIndex: Integer (read-only)` | `Integer` | `__property int RadioIndex /* read-only */;` | Public. The result as a System.UITypes.mr* value, the chosen radio button, the check box and the values of the input fields. |
+| `Verified: Boolean (read-only)` | `Boolean` | `__property bool Verified /* read-only */;` | Public. The result as a System.UITypes.mr* value, the chosen radio button, the check box and the values of the input fields. |
+| `InputValues[aIndex: Integer]: string (read-only)` | `string` | `__property UnicodeString InputValues[aIndex: Integer] /* read-only */;` | Public. The result as a System.UITypes.mr* value, the chosen radio button, the check box and the values of the input fields. |
 | `Caption: string` | `string` | `__property UnicodeString Caption;` |  |
 | `Title: string` | `string` | `__property UnicodeString Title;` |  |
 | `Text: string` | `string` | `__property UnicodeString Text;` |  |
@@ -84,19 +84,19 @@ end;
 | `Placement: TsgcTaskDialogPlacement` | [TsgcTaskDialogPlacement](../types/TsgcTaskDialogPlacement.md) | `__property TsgcTaskDialogPlacement Placement;` |  |
 | `HelpContext: Integer` | `Integer` | `__property int HelpContext;` |  |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault (default) follows the application theme and preset. |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
-| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` | The direction. With ParentBiDiMode True (the default) the dialog takes the resolved direction of its form. |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` | The direction. With ParentBiDiMode True (the default) the dialog takes the resolved direction of its form. |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnButtonClicked: TsgcTaskDialogButtonEvent` | [TsgcTaskDialogButtonEvent](../types/TsgcTaskDialogButtonEvent.md) | `__property TsgcTaskDialogButtonEvent OnButtonClicked;` |
-| `OnRadioClicked: TsgcTaskDialogIndexEvent` | [TsgcTaskDialogIndexEvent](../types/TsgcTaskDialogIndexEvent.md) | `__property TsgcTaskDialogIndexEvent OnRadioClicked;` |
-| `OnVerificationClicked: TsgcTaskDialogCheckEvent` | [TsgcTaskDialogCheckEvent](../types/TsgcTaskDialogCheckEvent.md) | `__property TsgcTaskDialogCheckEvent OnVerificationClicked;` |
-| `OnExpanded: TsgcTaskDialogCheckEvent` | [TsgcTaskDialogCheckEvent](../types/TsgcTaskDialogCheckEvent.md) | `__property TsgcTaskDialogCheckEvent OnExpanded;` |
-| `OnHelp: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnHelp;` |
-| `OnClose: TsgcTaskDialogCloseEvent` | [TsgcTaskDialogCloseEvent](../types/TsgcTaskDialogCloseEvent.md) | `__property TsgcTaskDialogCloseEvent OnClose;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnButtonClicked: TsgcTaskDialogButtonEvent` | [TsgcTaskDialogButtonEvent](../types/TsgcTaskDialogButtonEvent.md) | `__property TsgcTaskDialogButtonEvent OnButtonClicked;` | TsgcTaskDialogButtonEvent(Sender, aModalResult, var aCanClose). A button or a command link was clicked. Set aCanClose to False to keep the dialog open. |
+| `OnRadioClicked: TsgcTaskDialogIndexEvent` | [TsgcTaskDialogIndexEvent](../types/TsgcTaskDialogIndexEvent.md) | `__property TsgcTaskDialogIndexEvent OnRadioClicked;` | TsgcTaskDialogIndexEvent(Sender, aIndex). A radio button was selected. |
+| `OnVerificationClicked: TsgcTaskDialogCheckEvent` | [TsgcTaskDialogCheckEvent](../types/TsgcTaskDialogCheckEvent.md) | `__property TsgcTaskDialogCheckEvent OnVerificationClicked;` | TsgcTaskDialogCheckEvent(Sender, aChecked). The verification check box changed. |
+| `OnExpanded: TsgcTaskDialogCheckEvent` | [TsgcTaskDialogCheckEvent](../types/TsgcTaskDialogCheckEvent.md) | `__property TsgcTaskDialogCheckEvent OnExpanded;` | TsgcTaskDialogCheckEvent(Sender, aChecked). The details were shown or hidden. |
+| `OnHelp: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnHelp;` | TNotifyEvent. F1 or the Help button. Application.HelpContext(HelpContext) runs too. |
+| `OnClose: TsgcTaskDialogCloseEvent` | [TsgcTaskDialogCloseEvent](../types/TsgcTaskDialogCloseEvent.md) | `__property TsgcTaskDialogCloseEvent OnClose;` | TsgcTaskDialogCloseEvent(Sender, aModalResult, aReason). The dialog closed, with ndrButton, ndrCancel, ndrTimeout or ndrCode. |
 
 ## Methods
 

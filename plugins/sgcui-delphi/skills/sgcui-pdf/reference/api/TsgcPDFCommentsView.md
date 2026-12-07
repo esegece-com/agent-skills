@@ -87,34 +87,34 @@ void __fastcall TMainForm::OnCommentChangeEvent(TObject *Sender, TTreeNode *Node
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `SelectedAnnotation: TsgcPDFAnnotation (read-only)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | `__property TsgcPDFAnnotation * SelectedAnnotation /* read-only */;` |
-| `Align` |  | `__property Align;` |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |
-| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |
-| `BorderStyle` |  | `__property BorderStyle;` |
-| `Color` |  | `__property Color;` |
-| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `Font: TFont` | `TFont` | `__property TFont * Font;` |
-| `HideSelection` |  | `__property HideSelection;` |
-| `Indent` |  | `__property Indent;` |
-| `Items` |  | `__property Items;` |
-| `ParentColor: Boolean` | `Boolean` | `__property bool ParentColor;` |
-| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` |
-| `PopupMenu` |  | `__property PopupMenu;` |
-| `ShowButtons` |  | `__property ShowButtons;` |
-| `ShowLines` |  | `__property ShowLines;` |
-| `ShowRoot` |  | `__property ShowRoot;` |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `Viewer: TsgcPDFViewerControl` | [TsgcPDFViewerControl](../types/TsgcPDFViewerControl.md) | `__property TsgcPDFViewerControl * Viewer;` |
-| `GroupByPage: Boolean` | `Boolean` | `__property bool GroupByPage;` |
-| `ShowReplies: Boolean` | `Boolean` | `__property bool ShowReplies;` |
-| `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `SelectedAnnotation: TsgcPDFAnnotation (read-only)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | `__property TsgcPDFAnnotation * SelectedAnnotation /* read-only */;` | Read only. The annotation of the selected node, nil when no node or a page node is selected. |
+| `Align` |  | `__property Align;` |  |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
+| `BorderStyle` |  | `__property BorderStyle;` |  |
+| `Color` |  | `__property Color;` |  |
+| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |  |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
+| `Font: TFont` | `TFont` | `__property TFont * Font;` |  |
+| `HideSelection` |  | `__property HideSelection;` |  |
+| `Indent` |  | `__property Indent;` |  |
+| `Items` |  | `__property Items;` |  |
+| `ParentColor: Boolean` | `Boolean` | `__property bool ParentColor;` |  |
+| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` |  |
+| `PopupMenu` |  | `__property PopupMenu;` |  |
+| `ShowButtons` |  | `__property ShowButtons;` |  |
+| `ShowLines` |  | `__property ShowLines;` |  |
+| `ShowRoot` |  | `__property ShowRoot;` |  |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `Viewer: TsgcPDFViewerControl` | [TsgcPDFViewerControl](../types/TsgcPDFViewerControl.md) | `__property TsgcPDFViewerControl * Viewer;` | The viewer to follow. The list is rebuilt when the viewer loads or closes a document and when its annotations change. |
+| `GroupByPage: Boolean` | `Boolean` | `__property bool GroupByPage;` | Lists the comments under one node per page, with the text Page N (count). When False, the comments form one flat list in page order. Default True. |
+| `ShowReplies: Boolean` | `Boolean` | `__property bool ShowReplies;` | Shows the replies of a comment as its child nodes. When False, only the top level comments are listed. Default True. |
+| `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` |  |
 
 ## Events
 
@@ -132,6 +132,24 @@ procedure RebuildComments;
 ```
 
 C++Builder
+
+```cpp
+void __fastcall RebuildComments();
+```
+
+| Methods | Description |
+| --- | --- |
+| `RebuildComments` | Reloads the list from the document of the viewer. The list already follows the viewer, and after changing Document.Annotations in code the AnnotationsChanged method of the viewer rebuilds it too. |
+
+## Method details
+
+### RebuildComments
+
+Reloads the list from the document of the viewer. The list already follows the viewer, and after changing Document.Annotations in code the AnnotationsChanged method of the viewer rebuilds it too.
+
+```pascal
+procedure RebuildComments;
+```
 
 ```cpp
 void __fastcall RebuildComments();

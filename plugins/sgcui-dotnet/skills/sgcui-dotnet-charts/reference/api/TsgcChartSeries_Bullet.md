@@ -40,7 +40,7 @@ Every render copies the items under the series lock, so **AddItem**, **SetValueA
 | `string AxisY { get; set; }` | `string` | |
 | `TsgcChartBidAskBand BidAskBand { get; set; }` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | |
 | `TsgcChart Chart { get; set; }` | `TsgcChart` | |
-| `uint Color { get; set; }` | `uint` | |
+| `uint Color { get; set; }` | `uint` | Colour of the measure bar; 0 (default) is the series colour. |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | |
 | `int DrawnCount { get; }` | `int` | Rows drawn by the last render, in item order. |
 | `CultureInfo FormatCulture { get; }` | `CultureInfo` | |

@@ -51,31 +51,31 @@ The model is in every edition, Community included. ApplyMessage and ApplyMessage
 | `long AppendEntry(TsgcGridLogEntry aEntry)` | `long` | Adds a TsgcGridLogEntry and returns its Seq. The Seq of aEntry is ignored and a Time of 0 takes GetTime. |
 | `bool ApplyLiveMessage(TsgcUIJSONNode aNode)` | `bool` | |
 | `int ApplyMessage(string aText)` | `int` | Registered edition only. Applies one live JSON message (text, or a node already parsed with sgcUICore_JSON) from any thread. Returns the lines added, 0 for clear or a message of another type, -1 for an invalid message. |
-| `int ApplyMessageNode(TsgcUIJSONNode aNode)` | `int` | |
+| `int ApplyMessageNode(TsgcUIJSONNode aNode)` | `int` | Registered edition only. Applies one live JSON message (text, or a node already parsed with sgcUICore_JSON) from any thread. Returns the lines added, 0 for clear or a message of another type, -1 for an invalid message. |
 | `void BeginUpdate()` | `void` | Nest a batch: one change notice for the outermost EndUpdate. |
 | `void Clear()` | `void` | Removes every line and starts Seq and DroppedCount again. |
-| `int Count()` | `int` | |
+| `int Count()` | `int` | The retained lines, 0 is the oldest. An index out of range returns an entry with Seq 0. |
 | `void DispatchChanges()` | `void` | Main thread: sends the totals since the previous notice to the listeners, then OnChange. The ticker calls it; a test or a console program may call it too. |
-| `long DroppedCount()` | `long` | |
-| `void EndUpdate()` | `void` | |
+| `long DroppedCount()` | `long` | The retained lines of a level, for counters on a toolbar, and the lines that left the ring since Clear. |
+| `void EndUpdate()` | `void` | Nest a batch: one change notice for the outermost EndUpdate. |
 | `TsgcGridLogEntry Entries(int aIndex)` | [TsgcGridLogEntry](../types/TsgcGridLogEntry.md) | The retained lines, 0 is the oldest. An index out of range returns an entry with Seq 0. |
 | `bool FindSeq(long aSeq, out TsgcGridLogEntry aEntry)` | `bool` | The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring. |
-| `long FirstSeq()` | `long` | |
+| `long FirstSeq()` | `long` | The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring. |
 | `DateTime GetTime()` | `DateTime` | OnGetTime, else Now. Virtual. No other code of the model reads the clock. |
 | `int LevelCount(TsgcGridLogLevel aLevel)` | `int` | The retained lines of a level, for counters on a toolbar, and the lines that left the ring since Clear. |
 | `void Lock()` | `void` | Hold the lock of the model for several reads that must see the same lines. |
 | `bool Matches(TsgcGridLogEntry aEntry)` | `bool` | True when a line passes the current filter. |
-| `long NextSeq()` | `long` | |
-| `void RemoveListener(TsgcGridLogChangeEvent aListener)` | `void` | |
+| `long NextSeq()` | `long` | The Seq of the oldest retained line (NextSeq when the model is empty), the Seq of the next line, and the line of a Seq while it is still in the ring. |
+| `void RemoveListener(TsgcGridLogChangeEvent aListener)` | `void` | Register a TsgcGridLogChangeEvent that runs before OnChange. The link uses them. |
 | `string SaveToCSV(bool aFilteredOnly, char aDelimiter)` | `string` | The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer. |
-| `void SaveToCSVFile(string aFileName, bool aFilteredOnly, char aDelimiter)` | `void` | |
-| `string SaveToJSON(bool aFilteredOnly)` | `string` | |
-| `void SaveToJSONFile(string aFileName, bool aFilteredOnly)` | `void` | |
-| `string SaveToText(bool aFilteredOnly)` | `string` | |
+| `void SaveToCSVFile(string aFileName, bool aFilteredOnly, char aDelimiter)` | `void` | The same, written to a file as UTF-8 without a BOM. |
+| `string SaveToJSON(bool aFilteredOnly)` | `string` | The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer. |
+| `void SaveToJSONFile(string aFileName, bool aFilteredOnly)` | `void` | The same, written to a file as UTF-8 without a BOM. |
+| `string SaveToText(bool aFilteredOnly)` | `string` | The retained lines as text, oldest first. aFilteredOnly True keeps only the view. The formats are described in Log Viewer. |
 | `void SaveToTextFile(string aFileName, bool aFilteredOnly)` | `void` | The same, written to a file as UTF-8 without a BOM. |
 | `void SetMinLevel(TsgcGridLogLevel aLevel)` | `void` | Sets FilterLevels to aLevel and every level above it. |
-| `void Unlock()` | `void` | |
-| `int ViewCount()` | `int` | |
+| `void Unlock()` | `void` | Hold the lock of the model for several reads that must see the same lines. |
+| `int ViewCount()` | `int` | The filtered view, 0 is the oldest. This is what the link shows. |
 | `TsgcGridLogEntry ViewEntry(int aIndex)` | [TsgcGridLogEntry](../types/TsgcGridLogEntry.md) | The filtered view, 0 is the oldest. This is what the link shows. |
-| `long ViewSeq(int aIndex)` | `long` | |
+| `long ViewSeq(int aIndex)` | `long` | The filtered view, 0 is the oldest. This is what the link shows. |
 

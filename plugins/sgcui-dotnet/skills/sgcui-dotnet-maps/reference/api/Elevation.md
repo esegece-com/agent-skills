@@ -56,6 +56,6 @@ Each result is a TsgcMapElevationResult with **Latitude**, **Longitude**, **Elev
 | `string[] BuildRequests(IReadOnlyList<MapCoord> points)` | `string[]` | |
 | `string BuildUrl(IReadOnlyList<MapCoord> points, int start, int count)` | `string` | |
 | `void Dispose()` | `void` | |
-| `Task<IReadOnlyList<ElevationResult>> GetElevationAlongPathAsync(IReadOnlyList<MapCoord> points, int samples, CancellationToken cancellationToken)` | `Task<IReadOnlyList<ElevationResult>>` | |
+| `Task<IReadOnlyList<ElevationResult>> GetElevationAlongPathAsync(IReadOnlyList<MapCoord> points, int samples, CancellationToken cancellationToken)` | `Task<IReadOnlyList<ElevationResult>>` | Asynchronous versions. The results arrive in OnElevationResult. |
 | `Task<IReadOnlyList<ElevationResult>> GetElevationsAsync(IReadOnlyList<MapCoord> points, CancellationToken cancellationToken)` | `Task<IReadOnlyList<ElevationResult>>` | Asynchronous versions. The results arrive in OnElevationResult. |
 

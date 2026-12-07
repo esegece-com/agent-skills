@@ -182,31 +182,31 @@ SaveEditsToFile writes the transform and the annotations, not the image, so a ph
 | Method | Returns | Description |
 | --- | --- | --- |
 | `bool ApplyCrop()` | `bool` | Applies or discards the rectangle of the itCrop tool. |
-| `bool CanRedo()` | `bool` | |
-| `bool CanUndo()` | `bool` | |
-| `void CancelCrop()` | `void` | |
+| `bool CanRedo()` | `bool` | The undo history. |
+| `bool CanUndo()` | `bool` | The undo history. |
+| `void CancelCrop()` | `void` | Applies or discards the rectangle of the itCrop tool. |
 | `void CancelTextEdit()` | `void` | |
 | `void Clear()` | `void` | Removes the image and the edits. |
 | `void CommitTextEdit()` | `void` | |
 | `void DeleteSelected()` | `void` | Deletes or selects annotations. |
 | `TsgcPDFPage ExportToPDF(TsgcPDFDocument ADocument)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | Saves a PDF file with one page, or adds a page to a document and returns it. See Export to PDF. |
 | `void ExportToPDF(string AFileName)` | `void` | Saves a PDF file with one page, or adds a page to a document and returns it. See Export to PDF. |
-| `void FlipH()` | `void` | |
-| `void FlipV()` | `void` | |
+| `void FlipH()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `void FlipV()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
 | `Bitmap GetResultBitmap()` | `Bitmap` | A new bitmap with the edited image and the annotations at the output size. The caller frees it. |
-| `void LoadEditsFromFile(string AFileName)` | `void` | |
+| `void LoadEditsFromFile(string AFileName)` | `void` | Saves or loads the edits as JSON. See The Edits as JSON. |
 | `void LoadFromFile(string AFileName)` | `void` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
 | `void LoadFromImage(Image AImage)` | `void` | |
-| `void LoadFromStream(Stream AStream)` | `void` | |
-| `void Redo()` | `void` | |
+| `void LoadFromStream(Stream AStream)` | `void` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
+| `void Redo()` | `void` | The undo history. |
 | `void ResetEdits()` | `void` | Removes the crop, the flips, the rotation and the annotations (undoable). |
 | `void RotateLeft()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
-| `void RotateRight()` | `void` | |
+| `void RotateRight()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
 | `void SaveEditsToFile(string AFileName)` | `void` | Saves or loads the edits as JSON. See The Edits as JSON. |
 | `void SaveToFile(string AFileName)` | `void` | Saves the edited image. The format follows the extension: .jpg or .jpeg is JPEG (quality 90), .bmp is BMP, any other extension is PNG. |
 | `void SaveToStream(Stream AStream, TsgcPDFImageFormat AFormat)` | `void` | Saves the edited image as isfPNG, isfJPEG or isfBMP. PNG keeps the transparency of the image, JPEG and BMP are painted on white. |
-| `void SelectAll()` | `void` | |
+| `void SelectAll()` | `void` | Deletes or selects annotations. |
 | `void Undo()` | `void` | The undo history. |
 | `void ZoomIn()` | `void` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
-| `void ZoomOut()` | `void` | |
+| `void ZoomOut()` | `void` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
 

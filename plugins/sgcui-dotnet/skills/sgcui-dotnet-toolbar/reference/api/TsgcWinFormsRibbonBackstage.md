@@ -35,27 +35,27 @@ A TCustomPanel that accepts controls, streamed in the form file. **PageIndex** i
 
 ## Properties
 
-| Property | Type |
-| --- | --- |
-| `uint FrameCount { get; }` | `uint` |
-| `int MaxFPS { get; set; }` | `int` |
-| `uint OverlayFrameCount { get; }` | `uint` |
-| `int PageIndex { get; set; }` | `int` |
-| `IList<TsgcWinFormsRibbonBackstagePage> Pages { get; }` | `IList<TsgcWinFormsRibbonBackstagePage>` |
-| `int SelectedCommand { get; }` | `int` |
+| Property | Type | Description |
+| --- | --- | --- |
+| `uint FrameCount { get; }` | `uint` | |
+| `int MaxFPS { get; set; }` | `int` | |
+| `uint OverlayFrameCount { get; }` | `uint` | |
+| `int PageIndex { get; set; }` | `int` | |
+| `IList<TsgcWinFormsRibbonBackstagePage> Pages { get; }` | `IList<TsgcWinFormsRibbonBackstagePage>` | The pages, in creation order (public, read-only). |
+| `int SelectedCommand { get; }` | `int` | |
 
 ## Methods
 
-| Method | Returns |
-| --- | --- |
-| `void ClickCommand(int aIndex)` | `void` |
-| `Point ClientToLogical(Point aPoint)` | `Point` |
-| `int CommandAtPos(int X, int Y)` | `int` |
-| `void ContentChanged()` | `void` |
-| `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) |
-| `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` |
-| `int NavWidth()` | `int` |
-| `void OverlayChanged()` | `void` |
-| `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` |
-| `void SelectPage(int aIndex)` | `void` |
+| Method | Returns | Description |
+| --- | --- | --- |
+| `void ClickCommand(int aIndex)` | `void` | |
+| `Point ClientToLogical(Point aPoint)` | `Point` | |
+| `int CommandAtPos(int X, int Y)` | `int` | |
+| `void ContentChanged()` | `void` | |
+| `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
+| `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` | |
+| `int NavWidth()` | `int` | |
+| `void OverlayChanged()` | `void` | |
+| `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
+| `void SelectPage(int aIndex)` | `void` | |
 

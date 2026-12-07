@@ -25,7 +25,7 @@ Besides plain tiles the dashboard hosts built-in tiles bound to a data source. S
 | `bool AllowResize { get; set; }` | `bool` | Runtime resize of a tile by the grip in its bottom right corner. Default False. Not in the Community edition. |
 | `bool AutoFlow { get; set; }` | `bool` | When True (default), a tile whose Col or Row is -1 fills the first free slot of the grid. When False, -1 is read as 0. |
 | `TsgcDashboardBreakpoints Breakpoints { get; set; }` | [TsgcDashboardBreakpoints](../types/TsgcDashboardBreakpoints.md) | Responsive breakpoints: Enabled (False), CompactWidth (600), MediumWidth (1024), CompactColumns (4) and MediumColumns (8). See Responsive Layout. |
-| `bool CanRedo { get; }` | `bool` | |
+| `bool CanRedo { get; }` | `bool` | An undo or a redo step is available. Registered edition. |
 | `bool CanUndo { get; }` | `bool` | An undo or a redo step is available. Registered edition. |
 | `int Columns { get; set; }` | `int` | Number of grid columns. Default 12. |
 | `bool EditMode { get; set; }` | `bool` | False by default. The runtime designer: every tile moves and resizes, a click selects, Delete removes, Ctrl+Z and Ctrl+Y undo and redo, the tile content takes no input. Registered edition, see Runtime Designer. |
@@ -67,7 +67,7 @@ Besides plain tiles the dashboard hosts built-in tiles bound to a data source. S
 | `void LoadLayoutFromStream(Stream aStream)` | `void` | Reads a layout from a stream. A BOM is skipped. Not in the Community edition. |
 | `void NotifyDesignChange()` | `void` | Call it before a designer changes a tile setting: the current layout becomes an undo step. Registered edition. |
 | `void Print(bool aShowDialog)` | `void` | Prints the dashboard. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
-| `bool Redo()` | `bool` | |
+| `bool Redo()` | `bool` | Restores the layout before the last edit, or applies it again. Registered edition. |
 | `bool RemoveTile(TsgcWinFormsDashboardTile aTile)` | `bool` | Removes a tile after OnTileRemoving: a tile created at runtime is freed, a tile of the form is hidden. False when the tile was not removed. Registered edition. |
 | `string SaveLayout()` | `string` | The grid metrics and the cell and visibility of every named tile as JSON. Not in the Community edition. |
 | `void SaveLayoutToFile(string aFileName)` | `void` | Writes SaveLayout to a file, UTF-8 without BOM. Not in the Community edition. |

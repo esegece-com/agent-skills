@@ -135,22 +135,22 @@ text form (numbers, strings, booleans, enums); the others are set in code.
 | `bool ExportToFile(TsgcWpfReportPreviewExportFormat aFormat, string aFileName)` | `bool` | Creates the export component of aFormat with its defaults, fires OnExport and writes aFileName only after the export succeeded, so a failed export leaves no partial file. PNG and SVG write the current page. Returns False when OnExport cancelled and while Prepare runs. |
 | `bool ExportWithDialog(TsgcWpfReportPreviewExportFormat aFormat)` | `bool` | Shows a save dialog for the format, then calls ExportToFile. Returns False when the dialog or OnExport cancelled. The items of the Export menu call it. |
 | `void FirstPage()` | `void` | Navigation. |
-| `void FitPage()` | `void` | |
-| `void FitWidth()` | `void` | |
-| `void LastPage()` | `void` | |
+| `void FitPage()` | `void` | Zoom control. |
+| `void FitWidth()` | `void` | Zoom control. |
+| `void LastPage()` | `void` | Navigation. |
 | `void LoadPrepared(TsgcReportPreparedPages aPages)` | `void` | Shows pages prepared elsewhere, rendered with FontManager, else Engine.FontManager, else an internal manager with the system fonts; pass the manager the pages were prepared with. With aOwnsPages False (the default) the caller keeps aPages and the Export menu offers PDF only. With True the preview owns aPages from then on, keeps them for the Export menu (PreparedPages) and frees them, also when the render raises. |
 | `void LoadPrepared(TsgcReportPreparedPages aPages, bool aOwnsPages)` | `void` | Shows pages prepared elsewhere, rendered with FontManager, else Engine.FontManager, else an internal manager with the system fonts; pass the manager the pages were prepared with. With aOwnsPages False (the default) the caller keeps aPages and the Export menu offers PDF only. With True the preview owns aPages from then on, keeps them for the Export menu (PreparedPages) and frees them, also when the render raises. |
-| `void NextPage()` | `void` | |
+| `void NextPage()` | `void` | Navigation. |
 | `byte[] PDFBytes()` | `byte[]` | |
 | `void Prepare()` | `void` | Runs Engine.Prepare and shows the result. While it runs, the toolbar shows the page and record counts and a Cancel button (Esc does the same), which calls Engine.Cancel. A cancelled Prepare returns without an error and keeps the pages shown before, and Engine.Cancelled is True. A Prepare called while one runs is ignored. When ParameterPrompt asks for the report parameters, they are asked first, and a cancelled prompt returns before anything changes. See How To: Show Progress and Cancel a Long Report. |
 | `void Print(string aTitle)` | `void` | Prints the shown document. |
 | `bool PrintWithDialog(string aTitle)` | `bool` | |
-| `void PriorPage()` | `void` | |
+| `void PriorPage()` | `void` | Navigation. |
 | `bool PromptParameters()` | `bool` | Asks for the report parameters now: OnPromptParameters first, else the parameters dialog. True when the values were accepted, which are then in Engine.ParameterValues; it does not call Prepare. True at once when the report has no parameters. False when the user cancelled and while Prepare runs. It asks also with ParameterPrompt rppNever. Raises EsgcReportPreview when Engine is not assigned, like Prepare. |
 | `void SaveToPDF(string aFileName)` | `void` | Writes the PDF shown by the preview. |
 | `bool SearchNext()` | `bool` | Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page. |
-| `bool SearchPrevious()` | `bool` | |
+| `bool SearchPrevious()` | `bool` | Show the next or the previous match and wrap around, as F3 and Shift+F3. With no search yet they search the text of the find bar, SearchPrevious backwards from the current page. |
 | `bool SearchText(string aText, bool aMatchCase, bool aWholeWord)` | `bool` | Searches the shown report, highlights every match and shows the first match at or after the current page. The text and the options are put into the find bar, which stays hidden. True when the text was found. An empty aText clears the search. Returns False while Prepare runs. |
 | `void ZoomIn()` | `void` | Zoom control. |
-| `void ZoomOut()` | `void` | |
+| `void ZoomOut()` | `void` | Zoom control. |
 

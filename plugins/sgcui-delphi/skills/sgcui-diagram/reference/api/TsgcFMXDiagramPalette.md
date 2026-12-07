@@ -46,57 +46,57 @@ end;
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Model: TsgcDiagramPaletteModel (read-only)` | [TsgcDiagramPaletteModel](../types/TsgcDiagramPaletteModel.md) | `__property TsgcDiagramPaletteModel * Model /* read-only */;` |
-| `SearchText: string` | `string` | `__property UnicodeString SearchText;` |
-| `SearchBox: TEdit (read-only)` | `TEdit` | `__property TEdit * SearchBox /* read-only */;` |
-| `DragPayload: string (read-only)` | `string` | `__property UnicodeString DragPayload /* read-only */;` |
-| `Align` |  | `__property Align;` |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
-| `CanFocus` |  | `__property CanFocus;` |
-| `ClipChildren: Boolean` | `Boolean` | `__property bool ClipChildren;` |
-| `Cursor: TCursor` | `TCursor` | `__property TCursor Cursor;` |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `Height` |  | `__property Height;` |
-| `HitTest` |  | `__property HitTest;` |
-| `Margins` |  | `__property Margins;` |
-| `Opacity` |  | `__property Opacity;` |
-| `Padding` |  | `__property Padding;` |
-| `PopupMenu` |  | `__property PopupMenu;` |
-| `Position` |  | `__property Position;` |
-| `Size` |  | `__property Size;` |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `Width` |  | `__property Width;` |
-| `View: TsgcFMXDiagramView` | [TsgcFMXDiagramView](../types/TsgcFMXDiagramView.md) | `__property TsgcFMXDiagramView * View;` |
-| `Items: TsgcDiagramPaletteItems` | [TsgcDiagramPaletteItems](../types/TsgcDiagramPaletteItems.md) | `__property TsgcDiagramPaletteItems * Items;` |
-| `Libraries: TStrings` | `TStrings` | `__property TStrings * Libraries;` |
-| `ShowSearch: Boolean` | `Boolean` | `__property bool ShowSearch;` |
-| `IconSize: Integer` | `Integer` | `__property int IconSize;` |
-| `ShowCaptions: Boolean` | `Boolean` | `__property bool ShowCaptions;` |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
-| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |
-| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
-| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |
-| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |
-| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |
-| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Model: TsgcDiagramPaletteModel (read-only)` | [TsgcDiagramPaletteModel](../types/TsgcDiagramPaletteModel.md) | `__property TsgcDiagramPaletteModel * Model /* read-only */;` | Public. The palette model behind the control: layout, hit test and drag payload. Model.VisibleItemCount is the number of items that match the current SearchText, all the items when it is empty. |
+| `SearchText: string` | `string` | `__property UnicodeString SearchText;` | Public. The text of the search: only the items whose caption or keywords contain it are listed (case insensitive). It also works without ShowSearch, and the search box shows it. |
+| `SearchBox: TEdit (read-only)` | `TEdit` | `__property TEdit * SearchBox /* read-only */;` | Public, read only. The TEdit of the search, nil until ShowSearch is first set to True. |
+| `DragPayload: string (read-only)` | `string` | `__property UnicodeString DragPayload /* read-only */;` | Public. The payload of the drag in progress: the JSON of the dragged item. |
+| `Align` |  | `__property Align;` |  |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
+| `CanFocus` |  | `__property CanFocus;` |  |
+| `ClipChildren: Boolean` | `Boolean` | `__property bool ClipChildren;` |  |
+| `Cursor: TCursor` | `TCursor` | `__property TCursor Cursor;` |  |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
+| `Height` |  | `__property Height;` |  |
+| `HitTest` |  | `__property HitTest;` |  |
+| `Margins` |  | `__property Margins;` |  |
+| `Opacity` |  | `__property Opacity;` |  |
+| `Padding` |  | `__property Padding;` |  |
+| `PopupMenu` |  | `__property PopupMenu;` |  |
+| `Position` |  | `__property Position;` |  |
+| `Size` |  | `__property Size;` |  |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `Width` |  | `__property Width;` |  |
+| `View: TsgcFMXDiagramView` | [TsgcFMXDiagramView](../types/TsgcFMXDiagramView.md) | `__property TsgcFMXDiagramView * View;` | The diagram view that receives the clicked or dragged items. |
+| `Items: TsgcDiagramPaletteItems` | [TsgcDiagramPaletteItems](../types/TsgcDiagramPaletteItems.md) | `__property TsgcDiagramPaletteItems * Items;` | The items, a collection of TsgcDiagramPaletteItem shown in a grid, grouped by Category. |
+| `Libraries: TStrings` | `TStrings` | `__property TStrings * Libraries;` | The stencil libraries shown instead of Items, one name per line (flowchart, bpmn). Empty shows the default items. See Shape Libraries. |
+| `ShowSearch: Boolean` | `Boolean` | `__property bool ShowSearch;` | A search box above the items that filters by caption and keywords (False by default). Setting it to False clears the search. |
+| `IconSize: Integer` | `Integer` | `__property int IconSize;` | The size of an item icon in pixels, 32 by default. |
+| `ShowCaptions: Boolean` | `Boolean` | `__property bool ShowCaptions;` | Draws the caption under each icon (True by default). |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault (default, follows the application theme), utLight, utDark or utCustom. |
+| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` | The highest repaint rate of the control. |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
+| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
+| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |  |
+| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnItemClick: TsgcDiagramPaletteItemEvent` | [TsgcDiagramPaletteItemEvent](../types/TsgcDiagramPaletteItemEvent.md) | `__property TsgcDiagramPaletteItemEvent OnItemClick;` |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnItemClick: TsgcDiagramPaletteItemEvent` | [TsgcDiagramPaletteItemEvent](../types/TsgcDiagramPaletteItemEvent.md) | `__property TsgcDiagramPaletteItemEvent OnItemClick;` | An item is clicked. |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |  |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |  |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |  |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
 
 ## Methods
 

@@ -3,6 +3,10 @@
 namespace: esegece.sgcWebSockets
 assembly: esegece.sgcWebSockets
 
+## Overview
+
+Result of the validation of a SAML response: authenticated user, attributes and error message.
+
 ## Properties
 
 | Property | Type |

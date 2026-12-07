@@ -77,8 +77,8 @@ A hit on a slice fills **Index** and **SubIndex** with the collection index (**C
 | `void DrawLegendItem(TsgcUICanvas aCanvas, int aItem, TsgcUIRect aRect, TsgcUIFontStyle aFont, double aScale)` | `void` | |
 | `void DrawLegendSymbol(TsgcUICanvas aCanvas, TsgcUIRect aRect, double aScale)` | `void` | |
 | `uint EffectiveColor()` | `uint` | |
-| `void EndReload()` | `void` | |
-| `void EndUpdate()` | `void` | |
+| `void EndReload()` | `void` | Mark and sweep: the last **EndReload** deletes the items that were not written since the first **BeginReload**, so a reload keeps the colours and flags of the items that remain. It is also an update, with one repaint at the end. |
+| `void EndUpdate()` | `void` | The writes between them repaint the chart once, at the last **EndUpdate**. |
 | `bool GetDataCategories(TsgcChartAxis aAxis, TsgcChartStrings aList)` | `bool` | |
 | `bool GetDataRange(ref double aXMin, ref double aXMax, ref double aYMin, ref double aYMax)` | `bool` | |
 | `void GetPlotMargin(out double aXLow, out double aXHigh, out double aYLow, out double aYHigh)` | `void` | |

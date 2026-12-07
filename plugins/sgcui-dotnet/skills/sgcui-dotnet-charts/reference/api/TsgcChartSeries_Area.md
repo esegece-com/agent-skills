@@ -31,7 +31,7 @@ A point whose Y is NaN is a gap: the line and the fill both stop at the previous
 | `uint Color { get; set; }` | `uint` | |
 | `TsgcChartDashStyle Dash { get; set; }` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | |
-| `TsgcChartErrorBars ErrorBars { get; set; }` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | |
+| `TsgcChartErrorBars ErrorBars { get; set; }` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | Inherited from TsgcChartSeries_Line. **Smooth** draws the outline and the fill as a monotone cubic curve with no overshoot. **ErrorBars** draws a vertical error bar on every point; see Error Bars. |
 | `double FillOpacity { get; set; }` | `double` | 0..1. Default 0.35. |
 | `CultureInfo FormatCulture { get; }` | `CultureInfo` | |
 | `bool Gradient { get; set; }` | `bool` | False (default) fills with a flat colour at **FillOpacity**. True fills with a vertical gradient that goes from the fill colour at **FillOpacity** down to fully transparent at **Baseline**. |

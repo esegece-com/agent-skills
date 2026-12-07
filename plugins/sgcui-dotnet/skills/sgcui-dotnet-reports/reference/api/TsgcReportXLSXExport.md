@@ -41,9 +41,9 @@ A table item gives one worksheet row per printed table row and one worksheet col
 | `HashSet<TsgcReportBandType> IncludeBandTypes { get; set; }` | `HashSet<TsgcReportBandType>` | Which band types contribute rows. |
 | `Component Owner { get; }` | `Component` | |
 | `int PageFrom { get; set; }` | `int` | 1-based page range; 0 means all pages. |
-| `int PageTo { get; set; }` | `int` | |
+| `int PageTo { get; set; }` | `int` | 1-based page range; 0 means all pages. |
 | `string SheetName { get; set; }` | `string` | Worksheet name. |
-| `char ThousandSeparator { get; set; }` | `char` | |
+| `char ThousandSeparator { get; set; }` | `char` | Not published (public). Used by DetectNumbers. |
 
 ## Methods
 

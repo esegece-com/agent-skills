@@ -56,16 +56,16 @@ end;
 | --- | --- | --- | --- |
 | `Available: Boolean (read-only)` | `Boolean` | `__property bool Available /* read-only */;` | Whether the device has a location sensor. Read only. |
 | `HasLocation: Boolean (read-only)` | `Boolean` | `__property bool HasLocation /* read-only */;` | Whether a reading has arrived. Read only. |
-| `LastLatitude: Double (read-only)` | `Double` | `__property double LastLatitude /* read-only */;` |  |
-| `LastLongitude: Double (read-only)` | `Double` | `__property double LastLongitude /* read-only */;` |  |
-| `LastAccuracy: Double (read-only)` | `Double` | `__property double LastAccuracy /* read-only */;` |  |
-| `LastHeading: Double (read-only)` | `Double` | `__property double LastHeading /* read-only */;` |  |
-| `LastSpeed: Double (read-only)` | `Double` | `__property double LastSpeed /* read-only */;` |  |
-| `LastTimestamp: TDateTime (read-only)` | `TDateTime` | `__property System::TDateTime LastTimestamp /* read-only */;` |  |
-| `TrackCount: Integer (read-only)` | `Integer` | `__property int TrackCount /* read-only */;` |  |
-| `TrackIndex: Integer (read-only)` | `Integer` | `__property int TrackIndex /* read-only */;` |  |
-| `TrackIntervalMs: Integer (read-only)` | `Integer` | `__property int TrackIntervalMs /* read-only */;` |  |
-| `TrackAccuracy: Double (read-only)` | `Double` | `__property double TrackAccuracy /* read-only */;` |  |
+| `LastLatitude: Double (read-only)` | `Double` | `__property double LastLatitude /* read-only */;` | The last reading. Read only. |
+| `LastLongitude: Double (read-only)` | `Double` | `__property double LastLongitude /* read-only */;` | The last reading. Read only. |
+| `LastAccuracy: Double (read-only)` | `Double` | `__property double LastAccuracy /* read-only */;` | The last reading. Read only. |
+| `LastHeading: Double (read-only)` | `Double` | `__property double LastHeading /* read-only */;` | The last reading. Read only. |
+| `LastSpeed: Double (read-only)` | `Double` | `__property double LastSpeed /* read-only */;` | The last reading. Read only. |
+| `LastTimestamp: TDateTime (read-only)` | `TDateTime` | `__property System::TDateTime LastTimestamp /* read-only */;` | The last reading. Read only. |
+| `TrackCount: Integer (read-only)` | `Integer` | `__property int TrackCount /* read-only */;` | State of the simulated track loaded with LoadTrack. Read only. |
+| `TrackIndex: Integer (read-only)` | `Integer` | `__property int TrackIndex /* read-only */;` | State of the simulated track loaded with LoadTrack. Read only. |
+| `TrackIntervalMs: Integer (read-only)` | `Integer` | `__property int TrackIntervalMs /* read-only */;` | State of the simulated track loaded with LoadTrack. Read only. |
+| `TrackAccuracy: Double (read-only)` | `Double` | `__property double TrackAccuracy /* read-only */;` | State of the simulated track loaded with LoadTrack. Read only. |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | Starts or stops the location sensor. |
 | `Accuracy: Double` | `Double` | `__property double Accuracy;` | Desired accuracy of the sensor, in meters. |
 | `Distance: Double` | `Double` | `__property double Distance;` | Minimum movement, in meters, between two reported readings. |

@@ -86,20 +86,20 @@ text form (numbers, strings, booleans, enums); the others are set in code.
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `uint AccentColor { get; set; }` | `uint` | |
+| `uint AccentColor { get; set; }` | `uint` | The theme of the site, see Themes. AccentColor 0 (default) uses the accent of the theme. |
 | `bool AllowFloating { get; set; }` | `bool` | Panels can float in their own windows, default True, see Floating windows. |
 | `int AutoHideDelay { get; set; }` | `int` | The hover and leave delay of the auto hide flyout in milliseconds, 400 by default, see Auto hide. |
-| `TsgcDockManagerController Controller { get; }` | [TsgcDockManagerController](../types/TsgcDockManagerController.md) | |
-| `TsgcNavigationTabCloseButtons DocumentCloseButtons { get; set; }` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | |
-| `bool DocumentShowListButton { get; set; }` | `bool` | |
-| `bool DocumentShowNewButton { get; set; }` | `bool` | |
+| `TsgcDockManagerController Controller { get; }` | [TsgcDockManagerController](../types/TsgcDockManagerController.md) | Public. The dock manager model, with the dock tree, the floats and the rest of the operations, and the controller with the mouse and keyboard rules. |
+| `TsgcNavigationTabCloseButtons DocumentCloseButtons { get; set; }` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `bool DocumentShowListButton { get; set; }` | `bool` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `bool DocumentShowNewButton { get; set; }` | `bool` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
 | `TsgcNavigationTabSizing DocumentTabSizing { get; set; }` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
 | `uint FrameCount { get; }` | `uint` | |
 | `IList<IImage> Images { get; set; }` | `IList<IImage>` | The image list of the ImageIndex of the panels, shown in the captions, the tabs and the auto hide tabs. |
 | `int MaxFPS { get; set; }` | `int` | |
 | `int MinPanelSize { get; set; }` | `int` | The smallest size of a docked group along a split in logical pixels, 48 by default. |
 | `TsgcDockManagerModel Model { get; }` | [TsgcDockManagerModel](../types/TsgcDockManagerModel.md) | Public. The dock manager model, with the dock tree, the floats and the rest of the operations, and the controller with the mouse and keyboard rules. |
-| `TsgcUINotifyEvent OnActiveDocumentChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
+| `TsgcUINotifyEvent OnActiveDocumentChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The active panel or the active document changed. |
 | `TsgcUINotifyEvent OnActivePanelChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The active panel or the active document changed. |
 | `TsgcDockPanelEvent OnNewDocument { get; set; }` | [TsgcDockPanelEvent](../types/TsgcDockPanelEvent.md) | The new tab button of a document group was clicked. aPanel is the active panel of that group, nil when the group is empty. |
 | `TsgcDockPanelCloseEvent OnPanelClose { get; set; }` | [TsgcDockPanelCloseEvent](../types/TsgcDockPanelCloseEvent.md) | A panel is about to close by its close button, its menu, the close button of its tab, Shift+Esc or ClosePanel. Set aAllow to False to keep it. |
@@ -130,15 +130,15 @@ text form (numbers, strings, booleans, enums); the others are set in code.
 | `bool HandleFormKey(Key aKey, KeyModifiers aModifiers)` | `bool` | |
 | `bool HitTest(Point point)` | `bool` | |
 | `bool LoadLayout(string aJSON)` | `bool` | Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor. |
-| `bool LoadLayoutFromFile(string aFileName)` | `bool` | |
-| `bool LoadLayoutFromStream(Stream aStream)` | `bool` | |
+| `bool LoadLayoutFromFile(string aFileName)` | `bool` | Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor. |
+| `bool LoadLayoutFromStream(Stream aStream)` | `bool` | Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor. |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |
 | `void OverlayChanged()` | `void` | |
 | `void Render(DrawingContext context)` | `void` | |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
 | `string SaveLayout()` | `string` | The layout as JSON text, see Layout persistence. |
-| `void SaveLayoutToFile(string aFileName)` | `void` | |
-| `void SaveLayoutToStream(Stream aStream)` | `void` | |
+| `void SaveLayoutToFile(string aFileName)` | `void` | The layout as JSON text, see Layout persistence. |
+| `void SaveLayoutToStream(Stream aStream)` | `void` | The layout as JSON text, see Layout persistence. |
 | `void ShowPanel(TsgcDockPanel aPanel)` | `void` | Shows a hidden panel in its last group when that group still exists, else at its Placement. |
 | `void UpdateCommands()` | `void` | |
 

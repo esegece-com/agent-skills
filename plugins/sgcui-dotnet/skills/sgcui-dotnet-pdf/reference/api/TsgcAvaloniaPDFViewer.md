@@ -389,16 +389,16 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `bool AnnotationEditing { get; set; }` | `bool` | Lets the user select, move, resize and delete annotations, edit their notes and add new ones. Links are then selected instead of followed. Setting it to false clears the selection and keeps the tool, because the tools also work while AnnotationEditing is false. Default false. |
 | `string AnnotationStampName { get; set; }` | `string` | Name of the stamp that vatStamp places. Default "Approved". |
 | `TsgcPDFViewerAnnotationTool AnnotationTool { get; set; }` | [TsgcPDFViewerAnnotationTool](../types/TsgcPDFViewerAnnotationTool.md) | Tool for the next annotation placed on a page, whether AnnotationEditing is true or false: vatNone (default), vatNote, vatFreeText, vatHighlight, vatUnderline, vatStrikeOut, vatLine, vatArrow, vatSquare, vatCircle, vatInk or vatStamp. After one annotation is added the tool goes back to vatNone. |
-| `Color ArtBoxColor { get; set; }` | `Color` | |
+| `Color ArtBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults gray #FF808080, black, blue #FF0000FF, green #FF008000 and red. The colour type is Avalonia.Media.Color. |
 | `IBrush Background { get; set; }` | `IBrush` | Area around the pages. Default #ABABAB. |
-| `Color BleedBoxColor { get; set; }` | `Color` | |
+| `Color BleedBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults gray #FF808080, black, blue #FF0000FF, green #FF008000 and red. The colour type is Avalonia.Media.Color. |
 | `int CacheSize { get; set; }` | `int` | Maximum number of rendered pages kept in memory. Default 12. |
 | `TsgcPDFViewCore Core { get; }` | [TsgcPDFViewCore](../types/TsgcPDFViewCore.md) | The viewer core that lays out, renders and hit tests the pages. |
-| `Color CropBoxColor { get; set; }` | `Color` | |
+| `Color CropBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults gray #FF808080, black, blue #FF0000FF, green #FF008000 and red. The colour type is Avalonia.Media.Color. |
 | `TsgcPDFDocument Document { get; set; }` | `TsgcPDFDocument` | Shows a TsgcPDFDocument that you own. The viewer renders it on the UI thread; a document loaded by the viewer (Source, LoadFromFile, LoadFromStream, LoadFromBytes) is rendered in the background. |
 | `Control Editor { get; }` | `Control` | Read only. The editor shown over a field or a new FreeText annotation: a TextBox, ComboBox or ListBox. Null when no editor is open. |
 | `bool FormFilling { get; set; }` | `bool` | Lets the user fill text fields, check boxes, radio buttons, combo boxes and list boxes. Default true. |
-| `bool HasSelection { get; }` | `bool` | |
+| `bool HasSelection { get; }` | `bool` | Text selection and copy. |
 | `bool MeasureMode { get; set; }` | `bool` | A left button drag on a page measures a distance. Default false. See Viewer Inspection Tools. |
 | `TsgcPDFMeasureUnit MeasureUnit { get; set; }` | [TsgcPDFMeasureUnit](../types/TsgcPDFMeasureUnit.md) | Unit of the measure label and the box hints: pmuPoints, pmuMillimeters (default), pmuCentimeters or pmuInches. |
 | `Color MediaBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults gray #FF808080, black, blue #FF0000FF, green #FF008000 and red. The colour type is Avalonia.Media.Color. |
@@ -410,12 +410,12 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `int PageIndex { get; set; }` | `int` | Current page, zero based. Binds two way by default. |
 | `string Password { get; set; }` | `string` | Password used to open encrypted files. Set it before loading. |
 | `TsgcPDFViewRenderThreading RenderThreading { get; set; }` | [TsgcPDFViewRenderThreading](../types/TsgcPDFViewRenderThreading.md) | vrtBackground (default) renders on a worker thread with its own copy of the document; vrtUIThread renders on the UI thread. |
-| `Color SearchColor { get; set; }` | `Color` | |
-| `Color SearchCurrentColor { get; set; }` | `Color` | |
-| `int SearchIndex { get; }` | `int` | |
-| `int SearchResults { get; }` | `int` | |
+| `Color SearchColor { get; set; }` | `Color` | Colours of the text selection, the search matches and the current match, with alpha. Defaults #6050C0F0, #60FFFF80 and #80FFA040. |
+| `Color SearchCurrentColor { get; set; }` | `Color` | Colours of the text selection, the search matches and the current match, with alpha. Defaults #6050C0F0, #60FFFF80 and #80FFA040. |
+| `int SearchIndex { get; }` | `int` | Search. Every match is highlighted and the current one is scrolled into view. |
+| `int SearchResults { get; }` | `int` | Search. Every match is highlighted and the current one is scrolled into view. |
 | `TsgcPDFAnnotation SelectedAnnotation { get; }` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | Read only. The selected annotation, null when there is none. |
-| `string SelectedText { get; }` | `string` | |
+| `string SelectedText { get; }` | `string` | Text selection and copy. |
 | `Color SelectionColor { get; set; }` | `Color` | Colours of the text selection, the search matches and the current match, with alpha. Defaults #6050C0F0, #60FFFF80 and #80FFA040. |
 | `TsgcPDFViewerSelectionMode SelectionMode { get; set; }` | [TsgcPDFViewerSelectionMode](../types/TsgcPDFViewerSelectionMode.md) | What a left button drag does: psmText (default) selects text, psmHand pans, psmZoom draws a zoom marquee. |
 | `bool ShowAnnotationPopups { get; set; }` | `bool` | A click on an annotation with contents or replies opens its note popup. Default true. |
@@ -423,7 +423,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `TsgcPDFPageBoxes ShowPageBoxes { get; set; }` | [TsgcPDFPageBoxes](../types/TsgcPDFPageBoxes.md) | Outlines the boxes of the set over the pages, only those the page defines. Default None. In XAML: `ShowPageBoxes="ppbBleedBox, ppbTrimBox"`. |
 | `bool ShowPageShadow { get; set; }` | `bool` | Draws a shadow under the pages. Default true. |
 | `string Source { get; set; }` | `string` | Loads a file. Null or empty closes the document. Can be set in XAML. |
-| `Color TrimBoxColor { get; set; }` | `Color` | |
+| `Color TrimBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults gray #FF808080, black, blue #FF0000FF, green #FF008000 and red. The colour type is Avalonia.Media.Color. |
 | `bool UseUITheme { get; set; }` | `bool` | Paints the area around the pages, the annotation pop up and the selection with the sgcUI application theme, with the esegece.sgcUICore.sgcPDF package in the application. The thumbnail and outline views have the same property. Default false. See Theme in TsgcPDFViewerControl. |
 | `TsgcPDFViewerViewMode ViewMode { get; set; }` | [TsgcPDFViewerViewMode](../types/TsgcPDFViewerViewMode.md) | pvmContinuous (default), pvmSinglePage or pvmTwoPage. |
 | `TsgcPDFViewerRotation ViewRotation { get; set; }` | [TsgcPDFViewerRotation](../types/TsgcPDFViewerRotation.md) | pvr0 (default), pvr90, pvr180 or pvr270: turns the view of every page 90 degrees at a time, clockwise, on top of the page's own /Rotate. The fit zoom modes, scrolling, the thumbnails, text selection, links, annotations and form fields follow it. The document is not changed. PageRotation returns the rotation shown. |
@@ -441,19 +441,19 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `OnAnnotationSelect` | [TsgcPDFViewerAnnotationEvent](../types/TsgcPDFViewerAnnotationEvent.md) | The selected annotation changed. AAnnotation is null when the selection was cleared. |
 | `OnDocumentChange` | [TNotifyEvent](../types/TNotifyEvent.md) | Current page, zoom, layer visibility or document changed. |
 | `OnFieldChange` | [TsgcPDFViewerFieldChangeEvent](../types/TsgcPDFViewerFieldChangeEvent.md) | The user changed the value of a form field. It fires once when an editor commits its value, and not when Esc closes the editor. |
-| `OnLayerChange` | [TNotifyEvent](../types/TNotifyEvent.md) | |
+| `OnLayerChange` | [TNotifyEvent](../types/TNotifyEvent.md) | Current page, zoom, layer visibility or document changed. |
 | `OnLinkClick` | [TsgcPDFViewerLinkClickEvent](../types/TsgcPDFViewerLinkClickEvent.md) | A link was clicked. AURI is empty for a link to a page of the document. Set AHandled to skip the default action. |
 | `OnLoadProgress` | [TsgcPDFLoadProgressEvent](../types/TsgcPDFLoadProgressEvent.md) | Progress of loading a document. |
 | `OnMarqueeZoom` | [TsgcPDFViewerMarqueeZoomEvent](../types/TsgcPDFViewerMarqueeZoomEvent.md) | A zoom marquee was drawn (SelectionMode psmZoom). |
 | `OnMeasure` | [TsgcPDFViewerMeasureEvent](../types/TsgcPDFViewerMeasureEvent.md) | A measure drag finished. ADistance is in real points (1/72 inch), /UserUnit applied. |
 | `OnPageBoxHint` | [TsgcPDFViewerPageBoxHintEvent](../types/TsgcPDFViewerPageBoxHintEvent.md) | The box hint under the pointer changed. Empty when the pointer left the pages. |
-| `OnPageChange` | [TNotifyEvent](../types/TNotifyEvent.md) | |
+| `OnPageChange` | [TNotifyEvent](../types/TNotifyEvent.md) | Current page, zoom, layer visibility or document changed. |
 | `OnPageMouseDown` | [TsgcPDFViewPageMouseDownEvent](../types/TsgcPDFViewPageMouseDownEvent.md) | A mouse button was pressed over a page. AButton is vmbLeft, vmbRight or vmbMiddle, AShift combines vssShift, vssCtrl and vssAlt, and X and Y are in PDF user space. Set AHandled to take over the press: the viewer does not select text, pan, zoom, measure or follow links until the button is released. See Pointer, Touch and Keyboard. |
 | `OnPageMouseMove` | [TsgcPDFViewerPageMouseMoveEvent](../types/TsgcPDFViewerPageMouseMoveEvent.md) | The pointer moved over a page, also while panning or drawing a marquee. X and Y are in PDF user space. |
 | `OnPaintPage` | [TsgcAvaloniaPDFViewerPaintPageEvent](../types/TsgcAvaloniaPDFViewerPaintPageEvent.md) | Fired for each visible page after the viewer has drawn the page and its overlays. AContext draws in device pixels of the viewport, the units of PageToDevice and GetPageRect, and ARect is the page rectangle in those pixels. Dispose every state that the handler pushes on AContext, for example with using, because an unbalanced push throws. |
 | `OnRenderProgress` | [TsgcPDFViewerRenderProgressEvent](../types/TsgcPDFViewerRenderProgressEvent.md) | Progress of a page render. A cancelled page is shown once as rendered so far and rendered again later. |
 | `OnSearchProgress` | [TsgcPDFViewerSearchProgressEvent](../types/TsgcPDFViewerSearchProgressEvent.md) | Progress of FindText. Set ACancel to stop. |
-| `OnZoomChange` | [TNotifyEvent](../types/TNotifyEvent.md) | |
+| `OnZoomChange` | [TNotifyEvent](../types/TNotifyEvent.md) | Current page, zoom, layer visibility or document changed. |
 
 ## Methods
 
@@ -461,51 +461,51 @@ Avalonia properties, the targets of bindings, styles and animations:
 | --- | --- | --- |
 | `TsgcPDFAnnotation AnnotationAt(int X, int Y)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | The topmost annotation at a point in device pixels of the viewport, null when there is none. Replies, popups, form widgets and hidden annotations are skipped, and links are only returned while AnnotationEditing is true. |
 | `void AnnotationsChanged()` | `void` | Call it after changing the annotations of the document in code. The viewer repaints and drops the selection or popup of a removed annotation. |
-| `int CachedPageCount()` | `int` | |
-| `void ClearCache()` | `void` | |
-| `void ClearSearch()` | `void` | |
-| `void ClearSelection()` | `void` | |
-| `void Close()` | `void` | |
-| `void CloseAnnotationPopup()` | `void` | |
-| `void CopyToClipboard()` | `void` | |
-| `bool DeleteSelectedAnnotation()` | `bool` | |
+| `int CachedPageCount()` | `int` | Rendering and cache control. |
+| `void ClearCache()` | `void` | Rendering and cache control. |
+| `void ClearSearch()` | `void` | Search. Every match is highlighted and the current one is scrolled into view. |
+| `void ClearSelection()` | `void` | Text selection and copy. |
+| `void Close()` | `void` | Open and close a document. LoadFromStream reads the stream into memory. |
+| `void CloseAnnotationPopup()` | `void` | Open the note popup of an annotation from code, and close it. Closing the popup keeps an edited note. |
+| `void CopyToClipboard()` | `void` | Text selection and copy. |
+| `bool DeleteSelectedAnnotation()` | `bool` | Select an annotation, null clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is true, fires OnAnnotationDelete and returns true when the annotation was deleted with its replies. |
 | `bool DeviceToPage(int X, int Y, out int APageIndex, out double APDFX, out double APDFY)` | `bool` | Map device pixels of the control to a page and PDF user space and back. These are physical pixels, not device independent units, see Pointer, Touch and Keyboard. |
-| `void EditWidget(TsgcPDFViewerWidget AWidget)` | `void` | |
-| `bool FindNext()` | `bool` | |
-| `bool FindPrevious()` | `bool` | |
+| `void EditWidget(TsgcPDFViewerWidget AWidget)` | `void` | The form field widgets in tab order. GetWidget returns null for an index out of range. EditWidget activates a widget as a click does: it toggles a check box or a radio button, or opens the editor of a text, combo or list field. A TsgcPDFViewerWidget has Field, PageIndex and Rect (PDF user space). |
+| `bool FindNext()` | `bool` | Search. Every match is highlighted and the current one is scrolled into view. |
+| `bool FindPrevious()` | `bool` | Search. Every match is highlighted and the current one is scrolled into view. |
 | `bool FindText(string AText, bool ACaseSensitive, bool AWholeWord, bool ABackward)` | `bool` | Search. Every match is highlighted and the current one is scrolled into view. |
-| `void FirstPage()` | `void` | |
+| `void FirstPage()` | `void` | Navigation. |
 | `void GetLayers(TsgcStringList AList)` | `void` | Optional content (layers) of the document. |
-| `TsgcPDFViewRect GetPageRect(int APageIndex)` | [TsgcPDFViewRect](../types/TsgcPDFViewRect.md) | |
-| `TsgcPDFViewerSearchMatch GetSearchMatch(int AIndex)` | [TsgcPDFViewerSearchMatch](../types/TsgcPDFViewerSearchMatch.md) | |
-| `TsgcPDFViewerWidget GetWidget(int AIndex)` | [TsgcPDFViewerWidget](../types/TsgcPDFViewerWidget.md) | |
+| `TsgcPDFViewRect GetPageRect(int APageIndex)` | [TsgcPDFViewRect](../types/TsgcPDFViewRect.md) | Map device pixels of the control to a page and PDF user space and back. These are physical pixels, not device independent units, see Pointer, Touch and Keyboard. |
+| `TsgcPDFViewerSearchMatch GetSearchMatch(int AIndex)` | [TsgcPDFViewerSearchMatch](../types/TsgcPDFViewerSearchMatch.md) | Search. Every match is highlighted and the current one is scrolled into view. |
+| `TsgcPDFViewerWidget GetWidget(int AIndex)` | [TsgcPDFViewerWidget](../types/TsgcPDFViewerWidget.md) | The form field widgets in tab order. GetWidget returns null for an index out of range. EditWidget activates a widget as a click does: it toggles a check box or a radio button, or opens the editor of a text, combo or list field. A TsgcPDFViewerWidget has Field, PageIndex and Rect (PDF user space). |
 | `void GotoAnnotation(TsgcPDFAnnotation AAnnotation)` | `void` | Scrolls the annotation into view. While AnnotationEditing is true it is also selected. |
-| `void GotoDestination(int APageIndex, double ATop, bool AHasTop)` | `void` | |
+| `void GotoDestination(int APageIndex, double ATop, bool AHasTop)` | `void` | Navigation. |
 | `void GotoPage(int APageIndex)` | `void` | Navigation. |
-| `void LastPage()` | `void` | |
-| `bool LayerVisible(int AObjectNumber)` | `bool` | |
-| `bool LayerVisible(string AName)` | `bool` | |
-| `void LoadFromBytes(byte[] AData)` | `void` | |
+| `void LastPage()` | `void` | Navigation. |
+| `bool LayerVisible(int AObjectNumber)` | `bool` | Optional content (layers) of the document. |
+| `bool LayerVisible(string AName)` | `bool` | Optional content (layers) of the document. |
+| `void LoadFromBytes(byte[] AData)` | `void` | Open and close a document. LoadFromStream reads the stream into memory. |
 | `void LoadFromFile(string AFileName)` | `void` | Open and close a document. LoadFromStream reads the stream into memory. |
-| `void LoadFromStream(Stream AStream)` | `void` | |
-| `void NextPage()` | `void` | |
-| `void PageToDevice(int APageIndex, double APDFX, double APDFY, out int X, out int Y)` | `void` | |
-| `void PrevPage()` | `void` | |
-| `void RefreshLayout()` | `void` | |
+| `void LoadFromStream(Stream AStream)` | `void` | Open and close a document. LoadFromStream reads the stream into memory. |
+| `void NextPage()` | `void` | Navigation. |
+| `void PageToDevice(int APageIndex, double APDFX, double APDFY, out int X, out int Y)` | `void` | Map device pixels of the control to a page and PDF user space and back. These are physical pixels, not device independent units, see Pointer, Touch and Keyboard. |
+| `void PrevPage()` | `void` | Navigation. |
+| `void RefreshLayout()` | `void` | Zoom by steps or to a rectangle in PDF user space. RefreshLayout reads the page geometry again, keeping the current page: call it after changing Rotate, a page box or UserUnit of a page shown. |
 | `void Render(DrawingContext context)` | `void` | |
 | `TsgcPDFViewPageBitmap RenderPageBitmap(int APageIndex, double AZoomPercent, int ADPI)` | [TsgcPDFViewPageBitmap](../types/TsgcPDFViewPageBitmap.md) | Rendering and cache control. |
-| `void RenderVisiblePages()` | `void` | |
+| `void RenderVisiblePages()` | `void` | Rendering and cache control. |
 | `void RotateLeft()` | `void` | Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed. |
-| `void RotateRight()` | `void` | |
-| `void SelectAll()` | `void` | |
+| `void RotateRight()` | `void` | Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed. |
+| `void SelectAll()` | `void` | Text selection and copy. |
 | `void SelectAnnotation(TsgcPDFAnnotation AAnnotation)` | `void` | Select an annotation, null clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is true, fires OnAnnotationDelete and returns true when the annotation was deleted with its replies. |
-| `void SelectPage(int APageIndex)` | `void` | |
+| `void SelectPage(int APageIndex)` | `void` | Text selection and copy. |
 | `void SelectText(int APageIndex, int AFirstChar, int ACharCount)` | `void` | Text selection and copy. |
-| `void SetLayerVisible(string AName, bool AVisible)` | `void` | |
-| `void SetLayerVisible(int AObjectNumber, bool AVisible)` | `void` | |
+| `void SetLayerVisible(string AName, bool AVisible)` | `void` | Optional content (layers) of the document. |
+| `void SetLayerVisible(int AObjectNumber, bool AVisible)` | `void` | Optional content (layers) of the document. |
 | `void ShowAnnotationPopup(TsgcPDFAnnotation AAnnotation)` | `void` | Open the note popup of an annotation from code, and close it. Closing the popup keeps an edited note. |
 | `int WidgetCount()` | `int` | The form field widgets in tab order. GetWidget returns null for an index out of range. EditWidget activates a widget as a click does: it toggles a check box or a radio button, or opens the editor of a text, combo or list field. A TsgcPDFViewerWidget has Field, PageIndex and Rect (PDF user space). |
-| `void ZoomIn()` | `void` | |
-| `void ZoomOut()` | `void` | |
+| `void ZoomIn()` | `void` | Zoom by steps or to a rectangle in PDF user space. RefreshLayout reads the page geometry again, keeping the current page: call it after changing Rotate, a page box or UserUnit of a page shown. |
+| `void ZoomOut()` | `void` | Zoom by steps or to a rectangle in PDF user space. RefreshLayout reads the page geometry again, keeping the current page: call it after changing Rotate, a page box or UserUnit of a page shown. |
 | `void ZoomToRect(int APageIndex, TsgcPDFRect ARect)` | `void` | Zoom by steps or to a rectangle in PDF user space. RefreshLayout reads the page geometry again, keeping the current page: call it after changing Rotate, a page box or UserUnit of a page shown. |
 

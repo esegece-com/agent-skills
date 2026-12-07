@@ -40,16 +40,16 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Busy: Boolean (read-only)` | `Boolean` | `__property bool Busy /* read-only */;` |  |
-| `LastLayout: TsgcPivotAILayout (read-only)` | [TsgcPivotAILayout](../types/TsgcPivotAILayout.md) | `__property TsgcPivotAILayout * LastLayout /* read-only */;` |  |
-| `LastExplanation: string (read-only)` | `string` | `__property UnicodeString LastExplanation /* read-only */;` |  |
-| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
+| `Busy: Boolean (read-only)` | `Boolean` | `__property bool Busy /* read-only */;` | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
+| `LastLayout: TsgcPivotAILayout (read-only)` | [TsgcPivotAILayout](../types/TsgcPivotAILayout.md) | `__property TsgcPivotAILayout * LastLayout /* read-only */;` | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
+| `LastExplanation: string (read-only)` | `string` | `__property UnicodeString LastExplanation /* read-only */;` | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
 | `Engine: TsgcPivotEngine` | [TsgcPivotEngine](../types/TsgcPivotEngine.md) | `__property TsgcPivotEngine * Engine;` | Public. An engine to use without a grid; it wins over PivotGrid. |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | When False, Ask and AskAsync return False and do nothing. True by default. |
 | `Provider: TsgcUIAIProvider` | [TsgcUIAIProvider](../types/TsgcUIAIProvider.md) | `__property TsgcUIAIProvider * Provider;` | The AI provider that answers. |
 | `PivotGrid: TComponent` | `TComponent` | `__property TComponent * PivotGrid;` | A TsgcVCLPivotGrid, a TsgcFMXPivotGrid or any component that implements IsgcPivotEngineHost. |
-| `SendSampleValues: Boolean` | `Boolean` | `__property bool SendSampleValues;` |  |
-| `MaxSampleValues: Integer` | `Integer` | `__property int MaxSampleValues;` |  |
+| `SendSampleValues: Boolean` | `Boolean` | `__property bool SendSampleValues;` | Send a few values of the text, integer, date and boolean fields (True by default), at most MaxSampleValues, 0..5, 3 by default. |
+| `MaxSampleValues: Integer` | `Integer` | `__property int MaxSampleValues;` | Send a few values of the text, integer, date and boolean fields (True by default), at most MaxSampleValues, 0..5, 3 by default. |
 | `Language: string` | `string` | `__property UnicodeString Language;` | The language of the explanation. Empty writes it in the language of the question. |
 | `ReplaceLayout: Boolean` | `Boolean` | `__property bool ReplaceLayout;` | True, the default, asks for a new layout. False also sends the current layout, so the question can change it. |
 
@@ -114,6 +114,8 @@ void __fastcall RemoveObserver(TComponent * aObserver);
 | `Ask` | Asks, validates and applies in the main thread. True when a layout was applied. |
 | `AskAsync` | The provider runs in a worker thread; the answer is validated and applied in the main thread. False when Busy. |
 | `Cancel` | Cancels the running question. |
+| `Undo` | Restores the layout from before the last applied answer, one level. Not available in the Community edition. |
+| `CanUndo` | Restores the layout from before the last applied answer, one level. Not available in the Community edition. |
 
 ## Method details
 
@@ -197,5 +199,29 @@ procedure Cancel;
 
 ```cpp
 void __fastcall Cancel();
+```
+
+### Undo
+
+Restores the layout from before the last applied answer, one level. Not available in the Community edition.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### CanUndo
+
+Restores the layout from before the last applied answer, one level. Not available in the Community edition.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
 ```
 

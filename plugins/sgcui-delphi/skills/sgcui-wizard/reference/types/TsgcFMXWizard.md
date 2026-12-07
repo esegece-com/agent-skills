@@ -3,72 +3,98 @@
 kind: class
 unit: sgcWizard_FMX
 
+## Overview
+
+**Unit:** sgcWizard_FMX
+
+**TsgcFMXWizard** is the FireMonkey wizard, from Delphi XE6 on. It has the same properties, methods and events as TsgcVCLWizard. The pages are the TsgcFMXWizardPage children, aligned Client, the stepper band is aligned MostTop or MostLeft and the button bar MostBottom. Positions and sizes are FMX logical units. It publishes Align, Anchors, CanFocus, ClipChildren, Enabled, Height, HitTest, Margins, Opacity, Padding, PopupMenu, Position, Size, TabOrder, TabStop, Visible and Width, ShowHint and ParentShowHint from 10.1 Berlin on, and OnEnter, OnExit, OnKeyDown, OnKeyUp and OnResize.
+
+### Example
+
+```pascal
+uses
+  System.SysUtils, System.Classes, FMX.Forms, FMX.Types, FMX.Controls,
+  FMX.StdCtrls, FMX.Edit, FMX.Dialogs,
+  sgcUICore_Theme, sgcWizard_Model, sgcWizard_FMX;
+
+procedure TMainForm.WizardExample;
+begin
+  // the stepper band on the left, a dark theme and localised captions
+  Wizard.StepperPosition := wspLeft;
+  Wizard.Theme := utDark;
+  Wizard.NextCaption := 'Continue';
+  Wizard.ShowCancel := False;
+  if Wizard.Next then
+    Caption := Wizard.ActivePage.Caption;
+end;
+```
+
 ## Properties
 
-| Delphi | Type |
-| --- | --- |
-| `Transitioning: Boolean (read-only)` | `Boolean` |
-| `SummaryPage: TsgcFMXWizardSummaryPage (read-only)` | [TsgcFMXWizardSummaryPage](./TsgcFMXWizardSummaryPage.md) |
-| `ReturnToSummary: Boolean (read-only)` | `Boolean` |
-| `PageCount: Integer (read-only)` | `Integer` |
-| `Pages[Index: Integer]: TsgcFMXWizardPage (read-only)` | [TsgcFMXWizardPage](./TsgcFMXWizardPage.md) |
-| `ActivePage: TsgcFMXWizardPage` | [TsgcFMXWizardPage](./TsgcFMXWizardPage.md) |
-| `Stepper: TsgcFMXStepper (read-only)` | [TsgcFMXStepper](./TsgcFMXStepper.md) |
-| `ButtonBar: TsgcFMXWizardButtonBar (read-only)` | [TsgcFMXWizardButtonBar](./TsgcFMXWizardButtonBar.md) |
-| `ActivePageIndex: Integer` | `Integer` |
-| `StepperPosition: TsgcWizardStepperPosition` | [TsgcWizardStepperPosition](./TsgcWizardStepperPosition.md) |
-| `BackCaption: string` | `string` |
-| `NextCaption: string` | `string` |
-| `FinishCaption: string` | `string` |
-| `CancelCaption: string` | `string` |
-| `ShowCancel: Boolean` | `Boolean` |
-| `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` |
-| `AccessibleName: string` | `string` |
-| `AccessibleDescription: string` | `string` |
-| `Transition: TsgcWizardTransition` | [TsgcWizardTransition](./TsgcWizardTransition.md) |
-| `TransitionDuration: Integer` | `Integer` |
-| `ReduceMotion: TsgcWizardReduceMotion` | [TsgcWizardReduceMotion](./TsgcWizardReduceMotion.md) |
-| `Align` |  |
-| `Anchors: TAnchors` | `TAnchors` |
-| `CanFocus` |  |
-| `ClipChildren: Boolean` | `Boolean` |
-| `Enabled: Boolean` | `Boolean` |
-| `Height` |  |
-| `HitTest` |  |
-| `Margins` |  |
-| `Opacity` |  |
-| `Padding` |  |
-| `PopupMenu` |  |
-| `Position` |  |
-| `Size` |  |
-| `TabOrder: TTabOrder` | `TTabOrder` |
-| `TabStop: Boolean` | `Boolean` |
-| `Visible: Boolean` | `Boolean` |
-| `Width` |  |
-| `ParentShowHint: Boolean` | `Boolean` |
-| `ShowHint: Boolean` | `Boolean` |
-| `ShowSummary: Boolean` | `Boolean` |
-| `SummaryTitle: string` | `string` |
-| `SummaryCaption: string` | `string` |
+| Delphi | Type | Description |
+| --- | --- | --- |
+| `Transitioning: Boolean (read-only)` | `Boolean` | Public, read only. True while a transition animates. |
+| `SummaryPage: TsgcFMXWizardSummaryPage (read-only)` | [TsgcFMXWizardSummaryPage](./TsgcFMXWizardSummaryPage.md) | Public, read only. The generated summary page, nil while ShowSummary is False. See TsgcVCLWizardSummary. |
+| `ReturnToSummary: Boolean (read-only)` | `Boolean` | Public, read only. True after an Edit link of the summary was used, until the summary is shown again. |
+| `PageCount: Integer (read-only)` | `Integer` | Public, read only. The number of pages. |
+| `Pages[Index: Integer]: TsgcFMXWizardPage (read-only)` | [TsgcFMXWizardPage](./TsgcFMXWizardPage.md) | Public, read only. The pages, in control order. |
+| `ActivePage: TsgcFMXWizardPage` | [TsgcFMXWizardPage](./TsgcFMXWizardPage.md) | Public. The visible page, or nil. Setting it switches the page without events. |
+| `Stepper: TsgcFMXStepper (read-only)` | [TsgcFMXStepper](./TsgcFMXStepper.md) | Public, read only. The internal stepper band. |
+| `ButtonBar: TsgcFMXWizardButtonBar (read-only)` | [TsgcFMXWizardButtonBar](./TsgcFMXWizardButtonBar.md) | Public, read only. The internal button bar. ButtonCount, Buttons, ButtonRect and ButtonAt describe the buttons as they are drawn. |
+| `ActivePageIndex: Integer` | `Integer` | The index of the visible page. Setting it by code switches the page directly, without events. Default 0. |
+| `StepperPosition: TsgcWizardStepperPosition` | [TsgcWizardStepperPosition](./TsgcWizardStepperPosition.md) | wspTop (default) shows a horizontal stepper band at the top, wspLeft a vertical band on the left, wspNone hides it. See Stepper layout. |
+| `BackCaption: string` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `NextCaption: string` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `FinishCaption: string` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `CancelCaption: string` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `ShowCancel: Boolean` | `Boolean` | Shows the Cancel button. Default True. |
+| `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) | utDefault (default, follows the application theme), utLight, utDark or utCustom. The wizard pushes it into the band, the button bar and the child controls of the pages. See Themes. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | A $AARRGGBB accent for the active and completed steps, the done connectors and the default button. 0 (default) uses the accent of the theme. |
+| `AccessibleName: string` | `string` |  |
+| `AccessibleDescription: string` | `string` |  |
+| `Transition: TsgcWizardTransition` | [TsgcWizardTransition](./TsgcWizardTransition.md) | wtNone (default), wtSlide, wtFade or wtSlideFade. The animation of the page changes made by the navigation. See Page transitions. |
+| `TransitionDuration: Integer` | `Integer` | The length of a transition in milliseconds. Default 200. 0 turns the animation off. |
+| `ReduceMotion: TsgcWizardReduceMotion` | [TsgcWizardReduceMotion](./TsgcWizardReduceMotion.md) | wrmSystem (default) follows the system setting, wrmReduce never animates, wrmAnimate always animates. |
+| `Align` |  |  |
+| `Anchors: TAnchors` | `TAnchors` |  |
+| `CanFocus` |  |  |
+| `ClipChildren: Boolean` | `Boolean` |  |
+| `Enabled: Boolean` | `Boolean` |  |
+| `Height` |  |  |
+| `HitTest` |  |  |
+| `Margins` |  |  |
+| `Opacity` |  |  |
+| `Padding` |  |  |
+| `PopupMenu` |  |  |
+| `Position` |  |  |
+| `Size` |  |  |
+| `TabOrder: TTabOrder` | `TTabOrder` |  |
+| `TabStop: Boolean` | `Boolean` |  |
+| `Visible: Boolean` | `Boolean` |  |
+| `Width` |  |  |
+| `ParentShowHint: Boolean` | `Boolean` |  |
+| `ShowHint: Boolean` | `Boolean` |  |
+| `ShowSummary: Boolean` | `Boolean` | Adds a generated read only summary page as the last page. Default False. See Summary page. |
+| `SummaryTitle: string` | `string` | The heading of the summary page. Empty uses the localized default. |
+| `SummaryCaption: string` | `string` | The caption of the summary step. Empty uses the localized default. |
 
 ## Events
 
-| Delphi | Type |
-| --- | --- |
-| `OnBeforePageChange: TsgcWizardPageChangeEvent` | [TsgcWizardPageChangeEvent](./TsgcWizardPageChangeEvent.md) |
-| `OnPageChanged: TNotifyEvent` | `TNotifyEvent` |
-| `OnFinish: TNotifyEvent` | `TNotifyEvent` |
-| `OnCancel: TNotifyEvent` | `TNotifyEvent` |
-| `OnTransitionStart: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) |
-| `OnTransitionEnd: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) |
-| `OnGetSummaryItems: TsgcWizardSummaryItemsEvent` | [TsgcWizardSummaryItemsEvent](./TsgcWizardSummaryItemsEvent.md) |
-| `OnSummaryEdit: TsgcWizardSummaryEditEvent` | [TsgcWizardSummaryEditEvent](./TsgcWizardSummaryEditEvent.md) |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` |
-| `OnResize: TNotifyEvent` | `TNotifyEvent` |
+| Delphi | Type | Description |
+| --- | --- | --- |
+| `OnBeforePageChange: TsgcWizardPageChangeEvent` | [TsgcWizardPageChangeEvent](./TsgcWizardPageChangeEvent.md) | Before every change by Next, Back, GoToPage, Finish or a click on a step. aFromIndex, aToIndex and var aAllow: set aAllow to False to stay on the page. aToIndex = PageCount means Finish. See Validation. |
+| `OnPageChanged: TNotifyEvent` | `TNotifyEvent` | After the page changed. |
+| `OnFinish: TNotifyEvent` | `TNotifyEvent` | After Finish was allowed. See Finish and Cancel. |
+| `OnCancel: TNotifyEvent` | `TNotifyEvent` | Cancel, the Cancel button or Escape. |
+| `OnTransitionStart: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) | A transition starts, after OnBeforePageChange and before OnPageChanged. aFromIndex and aToIndex are the pages. |
+| `OnTransitionEnd: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) | The transition ended. |
+| `OnGetSummaryItems: TsgcWizardSummaryItemsEvent` | [TsgcWizardSummaryItemsEvent](./TsgcWizardSummaryItemsEvent.md) | Fires for every page of the summary: add, change or delete the lines of aItems. |
+| `OnSummaryEdit: TsgcWizardSummaryEditEvent` | [TsgcWizardSummaryEditEvent](./TsgcWizardSummaryEditEvent.md) | The Edit link of the page aPage was used. var aAllow False stays on the summary. |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` |  |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` |  |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` |  |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` |  |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` |  |
 
 ## Methods
 
@@ -87,4 +113,185 @@ function IndexOfPage(aPage: TsgcFMXWizardPage): Integer;
 function AddPage(const aCaption: string; aOwner: TComponent = nil): TsgcFMXWizardPage;
 function GetAccRoot: TsgcUIAccElement;
 ```
+
+| Methods | Description |
+| --- | --- |
+| `FinishTransition` | Ends a running transition at once and fires OnTransitionEnd. |
+| `SummaryEdit` | The Edit link of the summary: fires OnSummaryEdit and, when allowed, changes to aPage. Next then returns to the summary. |
+| `Next` | Moves to the next page that is not skipped, firing OnBeforePageChange and OnPageChanged. On the last page it calls Finish. True when the page changed or the wizard finished. |
+| `Back` | Moves to the previous page that is not skipped, with the same events. |
+| `GoToPage` | Moves to any page that is not skipped, with the same events. False for a skipped page or an index out of range. |
+| `Finish` | Fires OnBeforePageChange with aToIndex = PageCount and, when allowed, OnFinish. |
+| `Cancel` | Fires OnCancel. |
+| `NextPageIndex` | The next or previous page after aIndex that is not skipped, -1 when none. |
+| `PrevPageIndex` | The next or previous page after aIndex that is not skipped, -1 when none. |
+| `IsLastPage` | True when no page after the active one can be reached, so Next shows Finish. |
+| `IndexOfPage` | The index of a page, -1 when it is not a page of this wizard. |
+| `AddPage` | Creates a page with that Caption, owned by aOwner (nil uses the owner of the wizard), and places it last. |
+
+## Method details
+
+### FinishTransition
+
+Ends a running transition at once and fires OnTransitionEnd.
+
+```pascal
+procedure FinishTransition;
+```
+
+```cpp
+void __fastcall FinishTransition();
+```
+
+### SummaryEdit
+
+The Edit link of the summary: fires OnSummaryEdit and, when allowed, changes to aPage. Next then returns to the summary.
+
+```pascal
+function SummaryEdit(aPage: TsgcFMXWizardPage): Boolean;
+```
+
+```cpp
+bool __fastcall SummaryEdit(TsgcFMXWizardPage * aPage);
+```
+
+**Returns:** Boolean
+
+### Next
+
+Moves to the next page that is not skipped, firing OnBeforePageChange and OnPageChanged. On the last page it calls Finish. True when the page changed or the wizard finished.
+
+```pascal
+function Next: Boolean;
+```
+
+```cpp
+bool __fastcall Next();
+```
+
+**Returns:** Boolean
+
+### Back
+
+Moves to the previous page that is not skipped, with the same events.
+
+```pascal
+function Back: Boolean;
+```
+
+```cpp
+bool __fastcall Back();
+```
+
+**Returns:** Boolean
+
+### GoToPage
+
+Moves to any page that is not skipped, with the same events. False for a skipped page or an index out of range.
+
+```pascal
+function GoToPage(aIndex: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall GoToPage(int aIndex);
+```
+
+**Returns:** Boolean
+
+### Finish
+
+Fires OnBeforePageChange with aToIndex = PageCount and, when allowed, OnFinish.
+
+```pascal
+function Finish: Boolean;
+```
+
+```cpp
+bool __fastcall Finish();
+```
+
+**Returns:** Boolean
+
+### Cancel
+
+Fires OnCancel.
+
+```pascal
+procedure Cancel;
+```
+
+```cpp
+void __fastcall Cancel();
+```
+
+### NextPageIndex
+
+The next or previous page after aIndex that is not skipped, -1 when none.
+
+```pascal
+function NextPageIndex(aIndex: Integer): Integer;
+```
+
+```cpp
+int __fastcall NextPageIndex(int aIndex);
+```
+
+**Returns:** Integer
+
+### PrevPageIndex
+
+The next or previous page after aIndex that is not skipped, -1 when none.
+
+```pascal
+function PrevPageIndex(aIndex: Integer): Integer;
+```
+
+```cpp
+int __fastcall PrevPageIndex(int aIndex);
+```
+
+**Returns:** Integer
+
+### IsLastPage
+
+True when no page after the active one can be reached, so Next shows Finish.
+
+```pascal
+function IsLastPage: Boolean;
+```
+
+```cpp
+bool __fastcall IsLastPage();
+```
+
+**Returns:** Boolean
+
+### IndexOfPage
+
+The index of a page, -1 when it is not a page of this wizard.
+
+```pascal
+function IndexOfPage(aPage: TsgcFMXWizardPage): Integer;
+```
+
+```cpp
+int __fastcall IndexOfPage(TsgcFMXWizardPage * aPage);
+```
+
+**Returns:** Integer
+
+### AddPage
+
+Creates a page with that Caption, owned by aOwner (nil uses the owner of the wizard), and places it last.
+
+```pascal
+function AddPage(const aCaption: string; aOwner: TComponent = nil): TsgcFMXWizardPage;
+```
+
+```cpp
+TsgcFMXWizardPage * __fastcall AddPage(const UnicodeString aCaption, TComponent * aOwner = nil);
+```
+
+**Returns:** page class
 

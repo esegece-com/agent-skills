@@ -224,9 +224,9 @@ void __fastcall TBrowserForm::OnBrowserClose(TObject *Sender,
 | `TearOffMode: TsgcNavigationTabTearOffMode` | [TsgcNavigationTabTearOffMode](../types/TsgcNavigationTabTearOffMode.md) | `__property TsgcNavigationTabTearOffMode TearOffMode;` | What a tab dragged off the strip does, see Tear-off below. ttmNone, ttmEvent (default) or ttmNewForm. Registered edition. |
 | `ShowCaption: Boolean` | `Boolean` | `__property bool ShowCaption;` | Paints the caption of the form, default False for the tabbed form. |
 | `Applied: Boolean (read-only)` | `Boolean` | `__property bool Applied /* read-only */;` | Public, read only. True while the themed frame replaces the native caption. |
-| `Form: TCustomForm (read-only)` | `TCustomForm` | `__property TCustomForm * Form /* read-only */;` |  |
-| `Model: TsgcUIFormFrameModel (read-only)` | [TsgcUIFormFrameModel](../types/TsgcUIFormFrameModel.md) | `__property TsgcUIFormFrameModel * Model /* read-only */;` |  |
-| `TitleBar: TsgcUIVCLFormTitleBar (read-only)` | [TsgcUIVCLFormTitleBar](../types/TsgcUIVCLFormTitleBar.md) | `__property TsgcUIVCLFormTitleBar * TitleBar /* read-only */;` |  |
+| `Form: TCustomForm (read-only)` | `TCustomForm` | `__property TCustomForm * Form /* read-only */;` | Public. The owner form, the framework neutral title bar model (TsgcUIFormFrameModel) and the title bar control, nil while the frame is not applied. |
+| `Model: TsgcUIFormFrameModel (read-only)` | [TsgcUIFormFrameModel](../types/TsgcUIFormFrameModel.md) | `__property TsgcUIFormFrameModel * Model /* read-only */;` | Public. The owner form, the framework neutral title bar model (TsgcUIFormFrameModel) and the title bar control, nil while the frame is not applied. |
+| `TitleBar: TsgcUIVCLFormTitleBar (read-only)` | [TsgcUIVCLFormTitleBar](../types/TsgcUIVCLFormTitleBar.md) | `__property TsgcUIVCLFormTitleBar * TitleBar /* read-only */;` | Public. The owner form, the framework neutral title bar model (TsgcUIFormFrameModel) and the title bar control, nil while the frame is not applied. |
 | `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Applies the themed frame, default True. False keeps the native frame. |
 | `TitleBarHeight: Integer` | `Integer` | `__property int TitleBarHeight;` | The height of the title bar in logical pixels, 40 by default for the tabbed form. |
 | `ShowIcon: Boolean` | `Boolean` | `__property bool ShowIcon;` | Paints the window icon at the left of the title bar, default True. A click on the icon shows the system menu. |

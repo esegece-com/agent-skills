@@ -70,72 +70,72 @@ TsgcFMXActivityFeed* CreateActivityFeed(TForm *aForm,
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Model: TsgcDashboardActivityModel` | [TsgcDashboardActivityModel](../types/TsgcDashboardActivityModel.md) | `__property TsgcDashboardActivityModel * Model;` |
-| `Title: string` | `string` | `__property UnicodeString Title;` |
-| `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` |
-| `Compact: Boolean` | `Boolean` | `__property bool Compact;` |
-| `GroupByDay: Boolean` | `Boolean` | `__property bool GroupByDay;` |
-| `TimeStyle: TsgcDashboardActivityTimeStyle` | [TsgcDashboardActivityTimeStyle](../types/TsgcDashboardActivityTimeStyle.md) | `__property TsgcDashboardActivityTimeStyle TimeStyle;` |
-| `TimeFormat: string` | `string` | `__property UnicodeString TimeFormat;` |
-| `DayFormat: string` | `string` | `__property UnicodeString DayFormat;` |
-| `RelativeDays: Integer` | `Integer` | `__property int RelativeDays;` |
-| `FilterActorId: string` | `string` | `__property UnicodeString FilterActorId;` |
-| `FilterVerbs: string` | `string` | `__property UnicodeString FilterVerbs;` |
-| `FilterObjectType: string` | `string` | `__property UnicodeString FilterObjectType;` |
-| `FilterText: string` | `string` | `__property UnicodeString FilterText;` |
-| `AutoLoadOlder: Boolean` | `Boolean` | `__property bool AutoLoadOlder;` |
-| `ShowNewItemsHint: Boolean` | `Boolean` | `__property bool ShowNewItemsHint;` |
-| `AnnounceNew: Boolean` | `Boolean` | `__property bool AnnounceNew;` |
-| `EmptyText: string` | `string` | `__property UnicodeString EmptyText;` |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
-| `Align` |  | `__property Align;` |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `Height` |  | `__property Height;` |
-| `Margins` |  | `__property Margins;` |
-| `Opacity` |  | `__property Opacity;` |
-| `PopupMenu` |  | `__property PopupMenu;` |
-| `Position` |  | `__property Position;` |
-| `Size` |  | `__property Size;` |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `Width` |  | `__property Width;` |
-| `Hint: string` | `string` | `__property UnicodeString Hint;` |
-| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |
-| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |
-| `View: TsgcDashboardActivityViewCore (read-only)` | [TsgcDashboardActivityViewCore](../types/TsgcDashboardActivityViewCore.md) | `__property TsgcDashboardActivityViewCore * View /* read-only */;` |
-| `SelectedItem: TsgcDashboardActivity` | [TsgcDashboardActivity](../types/TsgcDashboardActivity.md) | `__property TsgcDashboardActivity * SelectedItem;` |
-| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
-| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
-| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |
-| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |
-| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |
-| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Model: TsgcDashboardActivityModel` | [TsgcDashboardActivityModel](../types/TsgcDashboardActivityModel.md) | `__property TsgcDashboardActivityModel * Model;` | The items shown. Several views share one model. |
+| `Title: string` | `string` | `__property UnicodeString Title;` | The accessible name of the list and the print title. |
+| `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The icons of IconIndex of an item or of its verb. Without an icon a dot in the verb colour is painted. |
+| `Compact: Boolean` | `Boolean` | `__property bool Compact;` | Smaller lines. Default False. |
+| `GroupByDay: Boolean` | `Boolean` | `__property bool GroupByDay;` | A header line per local day (Today, Yesterday, then the date). Default True. |
+| `TimeStyle: TsgcDashboardActivityTimeStyle` | [TsgcDashboardActivityTimeStyle](../types/TsgcDashboardActivityTimeStyle.md) | `__property TsgcDashboardActivityTimeStyle TimeStyle;` | dtsRelative (default, "5 minutes ago"), dtsAbsolute or dtsBoth. |
+| `TimeFormat: string` | `string` | `__property UnicodeString TimeFormat;` | The format of an absolute time. Empty is the short time format inside a day group, and the short date and time without day groups. |
+| `DayFormat: string` | `string` | `__property UnicodeString DayFormat;` | The format of a day header. Empty is the long date format. |
+| `RelativeDays: Integer` | `Integer` | `__property int RelativeDays;` | Items older than this many days show the absolute time. 0 is always relative. Default 7. |
+| `FilterActorId: string` | `string` | `__property UnicodeString FilterActorId;` | Only the items of this actor. Empty shows every actor. |
+| `FilterVerbs: string` | `string` | `__property UnicodeString FilterVerbs;` | Comma separated verb keys, without case. Empty shows every verb. |
+| `FilterObjectType: string` | `string` | `__property UnicodeString FilterObjectType;` | Only the items with this ObjectType. |
+| `FilterText: string` | `string` | `__property UnicodeString FilterText;` | A substring, without case, of the actor name, the verb caption, the object name, the details, the source, the outcome or a changed value. |
+| `AutoLoadOlder: Boolean` | `Boolean` | `__property bool AutoLoadOlder;` | Calls Model.RequestOlder when the "load older" row comes within one view height of the visible area. Default True. |
+| `ShowNewItemsHint: Boolean` | `Boolean` | `__property bool ShowNewItemsHint;` | While the user is scrolled down, live items show an "N new items" pill that scrolls to the newest. Default True. |
+| `AnnounceNew: Boolean` | `Boolean` | `__property bool AnnounceNew;` | A screen reader reads a new item aloud, politely and at most once every 2 seconds. Default False. |
+| `EmptyText: string` | `string` | `__property UnicodeString EmptyText;` | The text of an empty list. Empty uses the localized "No activity yet", or "No activity matches the filter" when a filter hides every item. |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault by default, the application theme. |
+| `Align` |  | `__property Align;` |  |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
+| `Height` |  | `__property Height;` |  |
+| `Margins` |  | `__property Margins;` |  |
+| `Opacity` |  | `__property Opacity;` |  |
+| `PopupMenu` |  | `__property PopupMenu;` |  |
+| `Position` |  | `__property Position;` |  |
+| `Size` |  | `__property Size;` |  |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `Width` |  | `__property Width;` |  |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
+| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
+| `View: TsgcDashboardActivityViewCore (read-only)` | [TsgcDashboardActivityViewCore](../types/TsgcDashboardActivityViewCore.md) | `__property TsgcDashboardActivityViewCore * View /* read-only */;` | Public, read only. The view core: line index, scrolling, painting, hit test and ItemText(aItem). |
+| `SelectedItem: TsgcDashboardActivity` | [TsgcDashboardActivity](../types/TsgcDashboardActivity.md) | `__property TsgcDashboardActivity * SelectedItem;` | Public. The selected item, nil when none. |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
+| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
+| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
+| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |  |
+| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnItemClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemClick;` |
-| `OnItemDblClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemDblClick;` |
-| `OnActorClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnActorClick;` |
-| `OnObjectClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnObjectClick;` |
-| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSelectionChange;` |
-| `OnFilterItem: TsgcDashboardActivityFilterEvent` | [TsgcDashboardActivityFilterEvent](../types/TsgcDashboardActivityFilterEvent.md) | `__property TsgcDashboardActivityFilterEvent OnFilterItem;` |
-| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
-| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |
-| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnItemClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemClick;` | TsgcDashboardActivityItemEvent(Sender, aItem). A click on an item, or Enter on the selected item. |
+| `OnItemDblClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemDblClick;` | TsgcDashboardActivityItemEvent(Sender, aItem). A click on an item, or Enter on the selected item. |
+| `OnActorClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnActorClick;` | TsgcDashboardActivityItemEvent. A click on the avatar or name of the actor, or on the object name. |
+| `OnObjectClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnObjectClick;` | TsgcDashboardActivityItemEvent. A click on the avatar or name of the actor, or on the object name. |
+| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSelectionChange;` | TNotifyEvent. The selected item changed. |
+| `OnFilterItem: TsgcDashboardActivityFilterEvent` | [TsgcDashboardActivityFilterEvent](../types/TsgcDashboardActivityFilterEvent.md) | `__property TsgcDashboardActivityFilterEvent OnFilterItem;` | TsgcDashboardActivityFilterEvent(Sender, aItem, var aAccept). Runs after the filter properties for every item they accept; set aAccept to False to hide it. |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |  |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |  |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |  |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |  |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |  |
 
 ## Methods
 
@@ -173,5 +173,88 @@ void __fastcall OverlayChanged();
 TBiDiMode __fastcall ResolvedBiDiMode();
 TPointF __fastcall LogicalPoint(float X, float Y);
 TsgcUIAccElement * __fastcall GetAccRoot();
+```
+
+| Methods | Description |
+| --- | --- |
+| `ScrollToItem` | The least scroll that shows the whole item. |
+| `ScrollToNewest` | Scrolls to the top, where the newest item is. |
+| `ExpandAll` | Shows or hides the changed fields of the rows of an audit trail. |
+| `CollapseAll` | Shows or hides the changed fields of the rows of an audit trail. |
+| `Refresh` | Rebuilds the line index and the scroll bar and repaints. |
+| `CopyToClipboard` | Copies the accessible text of the selected item, as Ctrl+C does. |
+
+## Method details
+
+### ScrollToItem
+
+The least scroll that shows the whole item.
+
+```pascal
+procedure ScrollToItem(aItem: TsgcDashboardActivity);
+```
+
+```cpp
+void __fastcall ScrollToItem(TsgcDashboardActivity * aItem);
+```
+
+### ScrollToNewest
+
+Scrolls to the top, where the newest item is.
+
+```pascal
+procedure ScrollToNewest;
+```
+
+```cpp
+void __fastcall ScrollToNewest();
+```
+
+### ExpandAll
+
+Shows or hides the changed fields of the rows of an audit trail.
+
+```pascal
+procedure ExpandAll;
+```
+
+```cpp
+void __fastcall ExpandAll();
+```
+
+### CollapseAll
+
+Shows or hides the changed fields of the rows of an audit trail.
+
+```pascal
+procedure CollapseAll;
+```
+
+```cpp
+void __fastcall CollapseAll();
+```
+
+### Refresh
+
+Rebuilds the line index and the scroll bar and repaints.
+
+```pascal
+procedure Refresh;
+```
+
+```cpp
+void __fastcall Refresh();
+```
+
+### CopyToClipboard
+
+Copies the accessible text of the selected item, as Ctrl+C does.
+
+```pascal
+procedure CopyToClipboard;
+```
+
+```cpp
+void __fastcall CopyToClipboard();
 ```
 

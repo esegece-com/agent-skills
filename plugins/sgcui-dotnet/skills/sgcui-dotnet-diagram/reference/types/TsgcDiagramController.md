@@ -3,6 +3,10 @@
 namespace: esegece.sgcDiagram
 assembly: esegece.sgcDiagram
 
+## Overview
+
+TsgcDiagramController (unit sgcDiagram_Controller) is the framework neutral editing engine of the views: it turns pointer, keyboard, wheel and drag and drop input into changes of the document, keeps the zoom and scroll position, and paints through a TsgcDiagramPainter. Each view creates one and exposes it as its Controller property. Positions are in device pixels; the controller works in world units inside.
+
 ## Properties
 
 | Property | Type |

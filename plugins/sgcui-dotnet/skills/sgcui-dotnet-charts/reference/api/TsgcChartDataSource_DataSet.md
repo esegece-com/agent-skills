@@ -30,13 +30,13 @@ In .NET, **Live** subscribes to the `RowChanged`, `RowDeleted` and `TableCleared
 | --- | --- | --- |
 | `bool Active { get; set; }` | `bool` | |
 | `TsgcChartBuffer Buffer { get; set; }` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | |
-| `string CloseField { get; set; }` | `string` | |
+| `string CloseField { get; set; }` | `string` | Fields holding the OHLC values. All four must be set for a row to produce a candle. |
 | `DataTable DataSet { get; set; }` | `DataTable` | The dataset rows are loaded from. |
 | `string ExtraFields { get; set; }` | `string` | Semicolon separated list of fields whose values fill the extra columns of **Buffer**, in order. A null or missing field gives NaN. The business series read these columns: Bubble `Size`, RangeArea `Low`, BoxPlot `Min;Q1;Q3;Max` (plus an optional fifth `Mean` field), Waterfall `Kind` (0 step, 1 subtotal, 2 total). |
-| `string HighField { get; set; }` | `string` | |
+| `string HighField { get; set; }` | `string` | Fields holding the OHLC values. All four must be set for a row to produce a candle. |
 | `string LabelField { get; set; }` | `string` | Item text field of a bound category series (pie, radar, funnel, treemap): each row calls **SetValue**(text, Y), and a row with a null or empty text writes no item. Without **LabelField** each row sets the item at its X (the record index when **XField** is empty). See Category series and heatmaps. |
 | `bool Live { get; set; }` | `bool` | Default False. True links the source to **DataSet** through a `TDataLink`, so the chart follows the dataset without code. See Live updates. |
-| `string LowField { get; set; }` | `string` | |
+| `string LowField { get; set; }` | `string` | Fields holding the OHLC values. All four must be set for a row to produce a candle. |
 | `TsgcChartDataMapping Mapping { get; set; }` | [TsgcChartDataMapping](../types/TsgcChartDataMapping.md) | |
 | `TsgcChartOHLCBuffer OHLCBuffer { get; set; }` | [TsgcChartOHLCBuffer](../types/TsgcChartOHLCBuffer.md) | |
 | `TsgcChartBeforeAppendEvent OnBeforeAppend { get; set; }` | [TsgcChartBeforeAppendEvent](../types/TsgcChartBeforeAppendEvent.md) | |

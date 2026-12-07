@@ -77,7 +77,7 @@ end;
 | `Width` |  | `__property Width;` |  |
 | `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
 | `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
-| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` | Number of frames rendered since the control was created. |
 | `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
 | `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` | Maximum number of frames per second of the control, inherited from the sgcUICore control base. |
 | `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
@@ -135,6 +135,7 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | --- | --- |
 | `AddValue` | Adds a value to the sparkline. Thread-safe. NaN and infinite values are ignored. |
 | `ClearValues` | Removes every sparkline value. |
+| `ContentChanged` | Schedules a new frame. Thread-safe. The card calls it itself on every change. |
 
 ## Method details
 
@@ -160,5 +161,17 @@ procedure ClearValues;
 
 ```cpp
 void __fastcall ClearValues();
+```
+
+### ContentChanged
+
+Schedules a new frame. Thread-safe. The card calls it itself on every change.
+
+```pascal
+procedure ContentChanged;
+```
+
+```cpp
+void __fastcall ContentChanged();
 ```
 

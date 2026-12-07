@@ -106,9 +106,9 @@ __finally
 | `Warnings: TStrings (read-only)` | `TStrings` | `__property TStrings * Warnings /* read-only */;` | Public, read-only. Messages of the last export, for example pictures that cannot be embedded or custom items that cannot be rendered. |
 | `Mode: TsgcReportODTMode` | [TsgcReportODTMode](../types/TsgcReportODTMode.md) | `__property TsgcReportODTMode Mode;` | omFixed or omFlow, see above. |
 | `Title: string` | `string` | `__property UnicodeString Title;` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
-| `Author: string` | `string` | `__property UnicodeString Author;` |  |
-| `Subject: string` | `string` | `__property UnicodeString Subject;` |  |
-| `Keywords: string` | `string` | `__property UnicodeString Keywords;` |  |
+| `Author: string` | `string` | `__property UnicodeString Author;` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
+| `Subject: string` | `string` | `__property UnicodeString Subject;` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
+| `Keywords: string` | `string` | `__property UnicodeString Keywords;` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
 | `FixedDateTime: TDateTime` | `TDateTime` | `__property System::TDateTime FixedDateTime;` | The time stored in the ZIP entries and in the creation date and date of the metadata. 0 uses the current time. Set it for byte identical output. |
 | `RasterDPI: Integer` | `Integer` | `__property int RasterDPI;` | Pixels per inch of the pictures of barcodes, custom items, SVG pictures and converted GIF and BMP pictures, kept between 36 and 1200. |
 | `DecimalSeparator: Char` | `Char` | `__property wchar_t DecimalSeparator;` |  |

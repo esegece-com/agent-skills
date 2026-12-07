@@ -34,7 +34,7 @@ Each component owns one SQLite connection and must be used from one thread at a 
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `void Close()` | `void` | |
+| `void Close()` | `void` | Opens or closes the index. |
 | `void Dispose()` | `void` | |
 | `bool Geocode(string query, IList<GeocodingResult> results)` | `bool` | Forward search. True when at least one place was found. |
 | `List<GeocodingResult> Geocode(string query)` | `List<GeocodingResult>` | Forward search. True when at least one place was found. |

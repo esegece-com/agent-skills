@@ -78,34 +78,34 @@ static void ShowViewer(string AFileName)
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `void ClearSearch()` | `void` | |
-| `void CloseDocument()` | `void` | |
-| `void CreateWindow(IntPtr AParent, int X, int Y, int W, int H)` | `void` | |
-| `void CreateWindow(int X, int Y, int W, int H, string ATitle)` | `void` | |
-| `void DestroyWindow()` | `void` | |
-| `void ExportPageToBitmap(int APageIndex, string AFileName, int AWidth, int AHeight)` | `void` | |
-| `bool FindNext()` | `bool` | |
-| `bool FindText(string AText)` | `bool` | |
-| `void FirstPage()` | `void` | |
-| `string GetPageText(int APageIndex)` | `string` | |
-| `void GotoPage(int AIndex)` | `void` | |
-| `void Hide()` | `void` | |
-| `void Invalidate()` | `void` | |
-| `void LastPage()` | `void` | |
-| `void LoadDocument(TsgcPDFDocument ADocument, bool AOwns)` | `void` | |
-| `void LoadFromFile(string AFileName)` | `void` | |
-| `void NextPage()` | `void` | |
-| `void PrevPage()` | `void` | |
-| `void Print()` | `void` | |
-| `void PrintPage(int APageIndex)` | `void` | |
-| `void RotateLeft()` | `void` | |
-| `void RotateRight()` | `void` | |
-| `void RunMessageLoop()` | `void` | |
-| `void SetZoom(double APercent)` | `void` | |
-| `void Show()` | `void` | |
-| `void ZoomFit()` | `void` | |
-| `void ZoomFitHeight()` | `void` | |
-| `void ZoomFitPage()` | `void` | |
-| `void ZoomIn()` | `void` | |
-| `void ZoomOut()` | `void` | |
+| `void ClearSearch()` | `void` | Text search. |
+| `void CloseDocument()` | `void` | Closes the document. |
+| `void CreateWindow(IntPtr AParent, int X, int Y, int W, int H)` | `void` | Creates the viewer as a child window, for example of a TPanel.Handle. |
+| `void CreateWindow(int X, int Y, int W, int H, string ATitle)` | `void` | Creates the viewer as a child window, for example of a TPanel.Handle. |
+| `void DestroyWindow()` | `void` | Window management. |
+| `void ExportPageToBitmap(int APageIndex, string AFileName, int AWidth, int AHeight)` | `void` | Renders a page to a BMP file. |
+| `bool FindNext()` | `bool` | Text search. |
+| `bool FindText(string AText)` | `bool` | Text search. |
+| `void FirstPage()` | `void` | Navigation. |
+| `string GetPageText(int APageIndex)` | `string` | Text of a page. |
+| `void GotoPage(int AIndex)` | `void` | Navigation. |
+| `void Hide()` | `void` | Window management. |
+| `void Invalidate()` | `void` | Window management. |
+| `void LastPage()` | `void` | Navigation. |
+| `void LoadDocument(TsgcPDFDocument ADocument, bool AOwns)` | `void` | Shows a document already in memory. |
+| `void LoadFromFile(string AFileName)` | `void` | Opens a PDF file. |
+| `void NextPage()` | `void` | Navigation. |
+| `void PrevPage()` | `void` | Navigation. |
+| `void Print()` | `void` | Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves. |
+| `void PrintPage(int APageIndex)` | `void` | Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves. |
+| `void RotateLeft()` | `void` | Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed. |
+| `void RotateRight()` | `void` | Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed. |
+| `void RunMessageLoop()` | `void` | Runs a message loop until the window is closed. Use it only in programs without their own message loop, such as console programs. |
+| `void SetZoom(double APercent)` | `void` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `void Show()` | `void` | Window management. |
+| `void ZoomFit()` | `void` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `void ZoomFitHeight()` | `void` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `void ZoomFitPage()` | `void` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `void ZoomIn()` | `void` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `void ZoomOut()` | `void` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
 

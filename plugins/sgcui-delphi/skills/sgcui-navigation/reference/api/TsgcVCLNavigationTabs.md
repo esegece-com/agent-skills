@@ -119,13 +119,13 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Model: TsgcNavigationTabsModel (read-only)` | [TsgcNavigationTabsModel](../types/TsgcNavigationTabsModel.md) | `__property TsgcNavigationTabsModel * Model /* read-only */;` |  |
-| `Controller: TsgcNavigationTabsController (read-only)` | [TsgcNavigationTabsController](../types/TsgcNavigationTabsController.md) | `__property TsgcNavigationTabsController * Controller /* read-only */;` |  |
+| `Model: TsgcNavigationTabsModel (read-only)` | [TsgcNavigationTabsModel](../types/TsgcNavigationTabsModel.md) | `__property TsgcNavigationTabsModel * Model /* read-only */;` | Public. The tab strip model, also usable for the headless PNG and SVG output, and the controller with the mouse and keyboard rules. |
+| `Controller: TsgcNavigationTabsController (read-only)` | [TsgcNavigationTabsController](../types/TsgcNavigationTabsController.md) | `__property TsgcNavigationTabsController * Controller /* read-only */;` | Public. The tab strip model, also usable for the headless PNG and SVG output, and the controller with the mouse and keyboard rules. |
 | `ListMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * ListMenu /* read-only */;` | Public. The popup menu of the last list, nil before the first one. |
 | `Tabs: TsgcNavigationTabs` | [TsgcNavigationTabs](../types/TsgcNavigationTabs.md) | `__property TsgcNavigationTabs * Tabs;` | The tabs, a collection of TsgcNavigationTab: Caption, Glyph, ImageIndex, Hint, Closable (default True), Pinned, Modified, Visible, Enabled, Tag, Name and Control. Tabs.AddTab(aCaption, aGlyph) adds a tab and returns it, Tabs.IndexOfName(aName) finds one. The Hint of a tab is shown as a tooltip while the mouse is over the tab, when ShowHint is True. The Color of a tab is its background, as $AARRGGBB, and 0 (default) uses the theme. |
 | `ActiveIndex: Integer` | `Integer` | `__property int ActiveIndex;` | The active tab, -1 when none (default). Assigning it in code fires OnTabChange when the active tab changes, the same as a click or SelectTab. |
-| `TabMinWidth: Integer` | `Integer` | `__property int TabMinWidth;` |  |
-| `TabMaxWidth: Integer` | `Integer` | `__property int TabMaxWidth;` |  |
+| `TabMinWidth: Integer` | `Integer` | `__property int TabMinWidth;` | The width range of an unpinned tab in logical pixels, 72 and 220 by default. |
+| `TabMaxWidth: Integer` | `Integer` | `__property int TabMaxWidth;` | The width range of an unpinned tab in logical pixels, 72 and 220 by default. |
 | `TabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing TabSizing;` | tsFit (default): every tab takes the width of its content and the tabs shrink in proportion when they do not fit. tsShrink: every tab has the same width. tsScroll: the tabs keep their width and scroll. |
 | `TabPosition: TsgcNavigationTabPosition` | [TsgcNavigationTabPosition](../types/TsgcNavigationTabPosition.md) | `__property TsgcNavigationTabPosition TabPosition;` | The edge of the page the strip sits on: ntpTop (default), ntpBottom, ntpLeft or ntpRight. The strip does not change its Align, so set Align to the same edge. See Tab position and rotated text below. |
 | `TabTextOrientation: TsgcNavigationTabTextOrientation` | [TsgcNavigationTabTextOrientation](../types/TsgcNavigationTabTextOrientation.md) | `__property TsgcNavigationTabTextOrientation TabTextOrientation;` | The captions of a side strip, ntpLeft or ntpRight. ntoHorizontal (default) stacks the tabs with flat captions, ntoVertical rotates the strip and its captions. ntpTop and ntpBottom ignore it. |
@@ -136,8 +136,8 @@ end;
 | `CloseButtons: TsgcNavigationTabCloseButtons` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | `__property TsgcNavigationTabCloseButtons CloseButtons;` | When a closable tab shows its close button: tcbAlways (default), tcbActive on the active tab only, tcbHover on the active tab and the tab under the cursor. |
 | `HandleCloseShortcuts: Boolean` | `Boolean` | `__property bool HandleCloseShortcuts;` | Ctrl+W and Ctrl+F4 close the active tab while the strip has the focus. |
 | `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The image list of the ImageIndex of the tabs. |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |  |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |  |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The theme of the strip, see Themes. AccentColor 0 (default) uses the accent of the theme. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | The theme of the strip, see Themes. AccentColor 0 (default) uses the accent of the theme. |
 | `ActiveTabFont: TsgcUITextStyle` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | `__property TsgcUITextStyle * ActiveTabFont;` | The font of the caption of the active tab: Size in logical pixels (13 by default), Bold (default False) and Color ($AARRGGBB, 0 uses the theme). |
 | `Align` |  | `__property Align;` |  |
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |

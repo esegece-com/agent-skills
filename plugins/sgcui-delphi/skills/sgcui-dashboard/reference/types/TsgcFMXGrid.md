@@ -3,221 +3,257 @@
 kind: class
 unit: sgcGrid_FMX
 
+## Overview
+
+The FireMonkey live-data grid, in the unit sgcGrid_FMX (Delphi XE6 and later, Windows, macOS, iOS and Android). It publishes the properties, methods and events of TsgcVCLGrid, plus the usual FireMonkey members such as Position, Size, Margins, Opacity and the mouse and key events.
+
+The grid draws its own scroll bars at the right and bottom edges while the content is larger than the view: the thumb can be dragged and a press on the track pages. The mouse wheel scrolls three rows (Shift: horizontally) and a pan gesture scrolls with the finger. Ctrl+C copies the selection, Cmd+C on macOS. BorderStyle is a TsgcGridBorderStyle, gbsNone or gbsSingle. From a writer thread the grid queues one view update to the main thread with TThread.Queue.
+
+### Design time
+
+Right click the grid in the form designer. **Import from a DFM file...** imports a TcxGrid, a TDBGridEh or a TDBGrid from the .dfm file of a VCL form, with its columns, bands, summaries, grouping, sort and main options, and reports what it cannot map, see Migrating from cxGrid and DBGridEh.
+
+### Example
+
+```pascal
+uses
+  System.Classes, FMX.Forms, FMX.Types,
+  sgcUICore_Theme, sgcGrid_Columns, sgcGrid_Data, sgcGrid_FMX;
+
+procedure CreateGrid(aForm: TForm);
+var
+  oGrid: TsgcFMXGrid;
+begin
+  oGrid := TsgcFMXGrid.Create(aForm);
+  oGrid.Parent := aForm;
+  oGrid.Align := TAlignLayout.Client;
+  oGrid.Theme := utDark;
+
+  oGrid.Columns.Add('Symbol', 'Symbol');
+  oGrid.Columns.Add('Price', 'Price', gdtFloat).DisplayFormat := '0.00';
+  oGrid.Columns.Add('Volume', 'Volume', gdtInteger);
+
+  oGrid.Data.AppendRow('MSFT', ['MSFT', 412.5, 1200]);
+  oGrid.Data.AppendRow('AAPL', ['AAPL', 228.1, 3400]);
+  oGrid.Data.UpdateRow('MSFT', ['Price'], [413.1]);
+end;
+```
+
 ## Properties
 
-| Delphi | Type |
-| --- | --- |
-| `Sheets: TsgcGridWorkbook (read-only)` | [TsgcGridWorkbook](./TsgcGridWorkbook.md) |
-| `ActiveSheet: Integer` | `Integer` |
-| `Data: TsgcGridData (read-only)` | [TsgcGridData](./TsgcGridData.md) |
-| `Renderer: TsgcGridRenderer (read-only)` | [TsgcGridRenderer](./TsgcGridRenderer.md) |
-| `Lines: TsgcGridLineView (read-only)` | [TsgcGridLineView](./TsgcGridLineView.md) |
-| `TopRow: Integer` | `Integer` |
-| `FocusedLine: Integer` | `Integer` |
-| `ScrollX: Integer` | `Integer` |
-| `SelectedRow: Integer` | `Integer` |
-| `SelectedCol: Integer` | `Integer` |
-| `SelectedKey: string (read-only)` | `string` |
-| `FindText: string` | `string` |
-| `CellImages: TsgcGridImageList (read-only)` | [TsgcGridImageList](./TsgcGridImageList.md) |
-| `Selection: TsgcGridSelection (read-only)` | [TsgcGridSelection](./TsgcGridSelection.md) |
-| `SelectedRowCount: Integer (read-only)` | `Integer` |
-| `RowSelected[aRow: Integer]: Boolean` | `Boolean` |
-| `EditorActive: Boolean (read-only)` | `Boolean` |
-| `Editor: TControl (read-only)` | `TControl` |
-| `EditRow: Integer (read-only)` | `Integer` |
-| `EditCol: Integer (read-only)` | `Integer` |
-| `VertBarVisible: Boolean (read-only)` | `Boolean` |
-| `HorzBarVisible: Boolean (read-only)` | `Boolean` |
-| `BorderStyle: TsgcGridBorderStyle` | [TsgcGridBorderStyle](./TsgcGridBorderStyle.md) |
-| `Columns: TsgcGridColumns` | [TsgcGridColumns](./TsgcGridColumns.md) |
-| `HeaderHeight: Integer` | `Integer` |
-| `RowHeight: Integer` | `Integer` |
-| `HeaderLines: Integer` | `Integer` |
-| `RowLines: Integer` | `Integer` |
-| `ShowPreview: Boolean` | `Boolean` |
-| `PreviewColumn: string` | `string` |
-| `PreviewLines: Integer` | `Integer` |
-| `PreviewIndent: Integer` | `Integer` |
-| `PreviewExport: Boolean` | `Boolean` |
-| `GridLinesH: Boolean` | `Boolean` |
-| `GridLinesV: Boolean` | `Boolean` |
-| `AlternateRows: Boolean` | `Boolean` |
-| `SelectionMode: TsgcGridSelectionMode` | [TsgcGridSelectionMode](./TsgcGridSelectionMode.md) |
-| `RowCellNavigation: Boolean` | `Boolean` |
-| `RowHeader: TsgcGridRowHeaderOptions` | `TsgcGridRowHeaderOptions` |
-| `RowDragMode: TsgcGridRowDragMode` | [TsgcGridRowDragMode](./TsgcGridRowDragMode.md) |
-| `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` |
-| `SelectionColor: TsgcUIColor` | `TsgcUIColor` |
-| `SelectionTextColor: TsgcUIColor` | `TsgcUIColor` |
-| `FontSize: Double` | `Double` |
-| `MaxRows: Integer` | `Integer` |
-| `FilterText: string` | `string` |
-| `ReadOnly: Boolean` | `Boolean` |
-| `ExcelMode: Boolean` | `Boolean` |
-| `ShowSheetTabs: Boolean` | `Boolean` |
-| `ViewStyle: TsgcGridViewStyle` | [TsgcGridViewStyle](./TsgcGridViewStyle.md) |
-| `CardOptions: TsgcGridCardOptions` | [TsgcGridCardOptions](./TsgcGridCardOptions.md) |
-| `SwipeActions: TsgcGridCardSwipeActions` | [TsgcGridCardSwipeActions](./TsgcGridCardSwipeActions.md) |
-| `TailMode: Boolean` | `Boolean` |
-| `KineticScrolling: Boolean` | `Boolean` |
-| `ScrollBarStyle: TsgcGridScrollBarStyle` | [TsgcGridScrollBarStyle](./TsgcGridScrollBarStyle.md) |
-| `MaxFPS: Integer` | `Integer` |
-| `Align` |  |
-| `Anchors: TAnchors` | `TAnchors` |
-| `CanFocus` |  |
-| `ClipChildren: Boolean` | `Boolean` |
-| `ClipParent: Boolean` | `Boolean` |
-| `Cursor: TCursor` | `TCursor` |
-| `Enabled: Boolean` | `Boolean` |
-| `Locked: Boolean` | `Boolean` |
-| `Height` |  |
-| `HitTest` |  |
-| `Padding` |  |
-| `Opacity` |  |
-| `Margins` |  |
-| `PopupMenu` |  |
-| `Position` |  |
-| `Size` |  |
-| `TabOrder: TTabOrder` | `TTabOrder` |
-| `TabStop: Boolean` | `Boolean` |
-| `Visible: Boolean` | `Boolean` |
-| `Width` |  |
-| `Hint: string` | `string` |
-| `ParentShowHint: Boolean` | `Boolean` |
-| `ShowHint: Boolean` | `Boolean` |
-| `ShowTruncatedHints: Boolean` | `Boolean` |
-| `ImagePreviewSize: Integer` | `Integer` |
-| `AllowRowMove: Boolean` | `Boolean` |
-| `ShowFilterButtons: Boolean` | `Boolean` |
-| `ShowFilterRow: Boolean` | `Boolean` |
-| `FirstDayOfWeek: Integer` | `Integer` |
-| `ShowFindPanel: Boolean` | `Boolean` |
-| `FindOnlyMatches: Boolean` | `Boolean` |
-| `HeaderMenu: Boolean` | `Boolean` |
-| `HeaderMenuCommands: TsgcGridHeaderCommands` | `TsgcGridHeaderCommands` |
-| `ColumnMoving: Boolean` | `Boolean` |
-| `BestFitOnDblClick: Boolean` | `Boolean` |
-| `BestFitSampleRows: Integer` | `Integer` |
-| `AutoFitColumns: Boolean` | `Boolean` |
-| `AutoSaveLayout: Boolean` | `Boolean` |
-| `LayoutStorageKey: string` | `string` |
-| `Bands: TsgcGridBands` | [TsgcGridBands](./TsgcGridBands.md) |
-| `Images: TCustomImageList` | `TCustomImageList` |
-| `SpellChecker: TsgcUISpellChecker` | [TsgcUISpellChecker](./TsgcUISpellChecker.md) |
-| `FlashChanges: Boolean` | `Boolean` |
-| `FlashDuration: Integer` | `Integer` |
-| `FlashUpColor: TsgcUIColor` | `TsgcUIColor` |
-| `FlashDownColor: TsgcUIColor` | `TsgcUIColor` |
-| `FlashChangedColor: TsgcUIColor` | `TsgcUIColor` |
-| `FlashMode: TsgcGridFlashMode` | [TsgcGridFlashMode](./TsgcGridFlashMode.md) |
-| `FormatRules: TsgcGridFormatRules` | [TsgcGridFormatRules](./TsgcGridFormatRules.md) |
-| `ImageCacheCount: Integer` | `Integer` |
-| `FrozenColumns: Integer` | `Integer` |
-| `FrozenRows: Integer` | `Integer` |
-| `ShowFooter: Boolean` | `Boolean` |
-| `SummaryScope: TsgcGridSummaryScope` | [TsgcGridSummaryScope](./TsgcGridSummaryScope.md) |
-| `ShowGroupPanel: Boolean` | `Boolean` |
-| `GroupPanelHeight: Integer` | `Integer` |
-| `GroupIndent: Integer` | `Integer` |
-| `GroupsExpanded: Boolean` | `Boolean` |
-| `GroupSummaries: Boolean` | `Boolean` |
-| `Tree: TsgcGridTreeOptions` | [TsgcGridTreeOptions](./TsgcGridTreeOptions.md) |
-| `Detail: TsgcGridDetailOptions` | [TsgcGridDetailOptions](./TsgcGridDetailOptions.md) |
-| `ShowValidationErrors: Boolean` | `Boolean` |
-| `UndoLimit: Integer` | `Integer` |
-| `AllowInsert: Boolean` | `Boolean` |
-| `AllowDelete: Boolean` | `Boolean` |
-| `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](./TsgcUIPageSettings.md) |
-| `FrameCount: Cardinal (read-only)` | `Cardinal` |
-| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` |
-| `ParentBiDiMode: Boolean` | `Boolean` |
-| `AccessibleName: string` | `string` |
-| `AccessibleDescription: string` | `string` |
+| Delphi | Type | Description |
+| --- | --- | --- |
+| `Sheets: TsgcGridWorkbook (read-only)` | [TsgcGridWorkbook](./TsgcGridWorkbook.md) | Public, read only. The sheets of the grid, created on first use. Data and Columns always return the pair of the active sheet. Registered edition only. |
+| `ActiveSheet: Integer` | `Integer` | Public. The index of the sheet shown; a change raises OnSheetChanging and OnSheetChange. Registered edition only. |
+| `Data: TsgcGridData (read-only)` | [TsgcGridData](./TsgcGridData.md) | The rows, the sort, the filter and the change tracking. Public. It also implements IsgcUITable for the grid. See TsgcGridData. |
+| `Renderer: TsgcGridRenderer (read-only)` | [TsgcGridRenderer](./TsgcGridRenderer.md) | The renderer the grid paints with. Public, read only. |
+| `Lines: TsgcGridLineView (read-only)` | [TsgcGridLineView](./TsgcGridLineView.md) | The display lines: group rows and view rows. Public, read only. See TsgcGridLineView. |
+| `TopRow: Integer` | `Integer` | The first visible row (the first display line while rows are grouped) and the horizontal scroll position. Public. |
+| `FocusedLine: Integer` | `Integer` | The focused display line, -1 for none. On a group line SelectedRow is -1. Public. |
+| `ScrollX: Integer` | `Integer` | The first visible row (the first display line while rows are grouped) and the horizontal scroll position. Public. |
+| `SelectedRow: Integer` | `Integer` | The selected view row and column index, -1 for none. Public. |
+| `SelectedCol: Integer` | `Integer` | The selected view row and column index, -1 for none. Public. |
+| `SelectedKey: string (read-only)` | `string` | The key of the selected row. The selection follows its key when the view changes. Public, read only. |
+| `FindText: string` | `string` | Public. The text of the find panel, highlighted in the cells. All editions. |
+| `CellImages: TsgcGridImageList (read-only)` | [TsgcGridImageList](./TsgcGridImageList.md) | Public, read only. The images the image cells draw, filled from Images. All editions. |
+| `Selection: TsgcGridSelection (read-only)` | [TsgcGridSelection](./TsgcGridSelection.md) | Public, read only. The selection model, kept by row key. All editions. See Multi-Selection. |
+| `SelectedRowCount: Integer (read-only)` | `Integer` | Public. The selected rows in the view; in gsmRow and gsmCell 1 with a focused row, else 0. All editions. |
+| `RowSelected[aRow: Integer]: Boolean` | `Boolean` | Public. True when the view row aRow is selected; writing it works in gsmMultiRow only. All editions. |
+| `EditorActive: Boolean (read-only)` | `Boolean` | The state of the open editor (SGC_GRID_EDIT). Properties. |
+| `Editor: TControl (read-only)` | `TControl` | The state of the open editor (SGC_GRID_EDIT). Properties. |
+| `EditRow: Integer (read-only)` | `Integer` | The state of the open editor (SGC_GRID_EDIT). Properties. |
+| `EditCol: Integer (read-only)` | `Integer` | The state of the open editor (SGC_GRID_EDIT). Properties. |
+| `VertBarVisible: Boolean (read-only)` | `Boolean` |  |
+| `HorzBarVisible: Boolean (read-only)` | `Boolean` |  |
+| `BorderStyle: TsgcGridBorderStyle` | [TsgcGridBorderStyle](./TsgcGridBorderStyle.md) | A single frame in the Border colour of the theme, or none. |
+| `Columns: TsgcGridColumns` | [TsgcGridColumns](./TsgcGridColumns.md) | The columns of the grid. See TsgcGridColumns. |
+| `HeaderHeight: Integer` | `Integer` | The height of the header (32) and of every row (28), in logical pixels. |
+| `RowHeight: Integer` | `Integer` | The height of the header (32) and of every row (28), in logical pixels. |
+| `HeaderLines: Integer` | `Integer` | The text lines of the header, 1 by default. 2 or more makes the header at least that many lines tall and wraps the captions, with an ellipsis on the last line; 0 fits the longest wrapped caption at the current widths, up to 5 lines. All editions. |
+| `RowLines: Integer` | `Integer` | The text lines of every row, 1 by default; a value below 1 is stored as 1. All rows get the same height. The cells of WordWrap columns wrap their text, the other cells stay centred. All editions. |
+| `ShowPreview: Boolean` | `Boolean` | Shows the preview row: the display text of the column PreviewColumn drawn under the cells of every data row. False by default. See Preview Row. All editions. |
+| `PreviewColumn: string` | `string` | The FieldName of the column the preview shows, compared case insensitive. The column can be hidden; an empty PreviewColumn shows no preview. All editions. |
+| `PreviewLines: Integer` | `Integer` | The text lines of the preview, 2 by default (a value below 1 is stored as 1), and the extra space in DIPs before its text, 0 by default. All editions. |
+| `PreviewIndent: Integer` | `Integer` | The text lines of the preview, 2 by default (a value below 1 is stored as 1), and the extra space in DIPs before its text, 0 by default. All editions. |
+| `PreviewExport: Boolean` | `Boolean` | True by default. While the preview is shown, the Excel, HTML and Word exports write a preview row under each data row; False leaves them out. Printing and the PDF export always draw it. All editions, the Excel and Word exports Registered only. |
+| `GridLinesH: Boolean` | `Boolean` | Draw the horizontal and vertical gridlines. True by default. |
+| `GridLinesV: Boolean` | `Boolean` | Draw the horizontal and vertical gridlines. True by default. |
+| `AlternateRows: Boolean` | `Boolean` | Tint every second row. True by default. |
+| `SelectionMode: TsgcGridSelectionMode` | [TsgcGridSelectionMode](./TsgcGridSelectionMode.md) | gsmRow (default) selects whole rows, gsmCell selects single cells, gsmMultiRow several rows and gsmCellRange one range of cells. See Multi-Selection. |
+| `RowCellNavigation: Boolean` | `Boolean` | With SelectionMode gsmRow, the whole row stays selected and a focused cell, framed as in gsmCell, moves between the columns of that row. Left, Right, Home, End and a click move it to another column, Up, Down, Page Up and Page Down keep the column. F2 and in-place editing work on the focused cell, and Ctrl+C copies the whole row. Ignored in gsmCell, gsmMultiRow, gsmCellRange and in the card view. False by default. See Selection and Keyboard. |
+| `RowHeader: TsgcGridRowHeaderOptions` | `TsgcGridRowHeaderOptions` | The row header strip at the left of the rows (right in RTL), empty by default: grhIndicator (current row, edit and insert glyphs), grhNumbers (the position of the row in the view) and grhCheckBox (a selection check box per row and a select all box in the header corner, gsmMultiRow only). The strip never scrolls and is not printed or exported. All editions. |
+| `RowDragMode: TsgcGridRowDragMode` | [TsgcGridRowDragMode](./TsgcGridRowDragMode.md) | grdNone (default) keeps the range selection. grdInternal drags the selected rows with the FMX drag and drop, the selection text as the drag data; grdOLE behaves as grdInternal on FMX. A drag starts when a press on a selected row moves 5 pixels or more. Mobile platforms have no platform drag, so a press and a move select a range there. All editions. |
+| `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) | utDefault (default, follows the application theme), utLight, utDark or utCustom. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | The accent of the selection and the changed flash. 0 uses the theme accent. |
+| `SelectionColor: TsgcUIColor` | `TsgcUIColor` | The colour of the selected cells and rows as $AARRGGBB, 0 by default (the accent, blended as before). The alpha byte sets the blend: $FF paints the colour opaque over the alternate row and rule colours. High contrast themes ignore it. All editions. See Multi-Selection. |
+| `SelectionTextColor: TsgcUIColor` | `TsgcUIColor` | The text colour of the selected cells and rows, 0 by default (the cell keeps its own text colour, rule colours included). It is applied before OnGetCellStyle, which keeps the last word. High contrast themes ignore it. All editions. |
+| `FontSize: Double` | `Double` | The size of the cell text. |
+| `MaxRows: Integer` | `Integer` | Tail mode: 0 keeps every row, above 0 drops the oldest rows on insert. |
+| `FilterText: string` | `string` | Shows only the rows whose visible text contains it, case-insensitive. |
+| `ReadOnly: Boolean` | `Boolean` | True by default. False enables in-place editing of the Editable columns (SGC_GRID_EDIT). |
+| `ExcelMode: Boolean` | `Boolean` |  |
+| `ShowSheetTabs: Boolean` | `Boolean` | Published. Shows the sheet tab strip under the footer. False by default. Declared in every edition, no effect in Community. See Sheets. |
+| `ViewStyle: TsgcGridViewStyle` | [TsgcGridViewStyle](./TsgcGridViewStyle.md) | gvsTable (default) or gvsCard, which draws the view rows as cards: the arrows, Home, End, PgUp and PgDn move between the cards, Tab moves the focused field, a right click on a field caption opens the header menu of its column, and the cards are flat. See Card View. Registered edition only. |
+| `CardOptions: TsgcGridCardOptions` | [TsgcGridCardOptions](./TsgcGridCardOptions.md) | The card layout of ViewStyle gvsCard: caption field, image field, card size, cards per band, spacing and field captions. Registered edition only. |
+| `SwipeActions: TsgcGridCardSwipeActions` | [TsgcGridCardSwipeActions](./TsgcGridCardSwipeActions.md) | Card view, touch: the buttons a horizontal swipe of a card reveals (Name, Caption, ImageIndex, Color, TextColor, Side, Width, Visible). See Touch. Registered edition only. |
+| `TailMode: Boolean` | `Boolean` | Keep the newest row in view while the grid is scrolled to the bottom. |
+| `KineticScrolling: Boolean` | `Boolean` | Touch. True (the default): a finger pan is pixel exact and glides on after the finger lifts. False: the pan steps whole rows and stops with the finger. See Touch. All editions. |
+| `ScrollBarStyle: TsgcGridScrollBarStyle` | [TsgcGridScrollBarStyle](./TsgcGridScrollBarStyle.md) |  |
+| `MaxFPS: Integer` | `Integer` | The highest number of repaints per second (60). |
+| `Align` |  |  |
+| `Anchors: TAnchors` | `TAnchors` |  |
+| `CanFocus` |  |  |
+| `ClipChildren: Boolean` | `Boolean` |  |
+| `ClipParent: Boolean` | `Boolean` |  |
+| `Cursor: TCursor` | `TCursor` |  |
+| `Enabled: Boolean` | `Boolean` |  |
+| `Locked: Boolean` | `Boolean` |  |
+| `Height` |  |  |
+| `HitTest` |  |  |
+| `Padding` |  |  |
+| `Opacity` |  |  |
+| `Margins` |  | The standard VCL properties are published (Margins and AlignWithMargins from Delphi 2006). DragMode dmAutomatic takes the left button from the grid: keep dmManual and call BeginDrag, or use RowDragMode. Color and Font are not published, the theme sets them. |
+| `PopupMenu` |  |  |
+| `Position` |  |  |
+| `Size` |  |  |
+| `TabOrder: TTabOrder` | `TTabOrder` |  |
+| `TabStop: Boolean` | `Boolean` |  |
+| `Visible: Boolean` | `Boolean` |  |
+| `Width` |  |  |
+| `Hint: string` | `string` | Published from Delphi 10.1 Berlin. Over a cell, a cell hint (tags, ShowTruncatedHints, OnGetCellHint) replaces it. HitTest is published too. |
+| `ParentShowHint: Boolean` | `Boolean` |  |
+| `ShowHint: Boolean` | `Boolean` |  |
+| `ShowTruncatedHints: Boolean` | `Boolean` | With ShowHint, a cell whose text does not fit shows its full text as the hint, and a header its full caption. False by default. From Delphi 10.1 Berlin, as the other FMX hints. All editions. |
+| `ImagePreviewSize: Integer` | `Integer` | With ShowHint, from Delphi 10.1 Berlin, resting the mouse on an image cell of an ImagePreview column shows the image with its longest side up to this size in DIPs, 320 by default. The preview is decoded at this size. All editions. |
+| `AllowRowMove: Boolean` | `Boolean` | Lets the user reorder the rows by dragging the selected rows and with Ctrl+Shift+Up and Ctrl+Shift+Down. Rows move while CanMoveRows is True (ReadOnly False and an unsorted flat view), and the drag then moves rows instead of starting a RowDragMode drag. False by default. Published in every edition, rows move in the Registered edition only. See Row Reordering. |
+| `ShowFilterButtons: Boolean` | `Boolean` | Shows a funnel button in every column header; a filtered column always shows it. Default False. All editions. See Column Filter. |
+| `ShowFilterRow: Boolean` | `Boolean` | Shows a row under the header to type a filter per column. Default False. All editions. See Filter Row. |
+| `FirstDayOfWeek: Integer` | `Integer` | The first day of the week of the This week and Last week filter periods: 0 (default) follows the locale, 1 to 7 is an ISO day (1 Monday, 7 Sunday). All editions. See Column Filter. |
+| `ShowFindPanel: Boolean` | `Boolean` | Shows the find panel above the header (Ctrl+F). Default False. All editions. See Find Panel. |
+| `FindOnlyMatches: Boolean` | `Boolean` | Shows only the rows that contain FindText. Default False. All editions. |
+| `HeaderMenu: Boolean` | `Boolean` | A right click on a header or a band shows the column menu when PopupMenu is nil. Default True. All editions. See Column Chooser. |
+| `HeaderMenuCommands: TsgcGridHeaderCommands` | `TsgcGridHeaderCommands` | The commands shown by the header menu and by the selection menu of the row header corner, every command by default. A command left out is not created, and the Summary submenu is omitted when it would be empty. All editions. |
+| `ColumnMoving: Boolean` | `Boolean` | Dragging a header moves its column. Default True. All editions. See Column Reordering. |
+| `BestFitOnDblClick: Boolean` | `Boolean` | A double click on the resize edge of a header fits the column. Default True. All editions. See Best Fit. |
+| `BestFitSampleRows: Integer` | `Integer` | The rows a best fit measures, sampled evenly across the view, 1000 by default; 0 or less measures the header only. All editions. |
+| `AutoFitColumns: Boolean` | `Boolean` | The columns whose AutoFit is True share the client width in proportion to their Width, which stays their weight. A column resized with the mouse keeps its new width and the others refit. Printing ignores it. False by default. All editions. See Column Resizing. |
+| `AutoSaveLayout: Boolean` | `Boolean` | Loads the saved layout once, when the grid first has columns after loading, and saves it when the grid is destroyed. Without OnLoadLayout and OnSaveLayout the layout is a file named <key>.json in <LocalAppData>\<exe name>\sgcGrid on Windows and in $HOME/.config/<exe name>/sgcGrid on the other platforms. The header menu then offers Reset layout. Nothing happens at design time. False by default. All editions. See Layout Persistence. |
+| `LayoutStorageKey: string` | `string` | The key of the saved layout. Empty by default, which uses Owner.Name + '.' + Name, or Name when the grid has no owner. All editions. |
+| `Bands: TsgcGridBands` | [TsgcGridBands](./TsgcGridBands.md) | Band headers above the column headers (Column.Band). All editions. See Bands. |
+| `Images: TCustomImageList` | `TCustomImageList` | Images of the image cells, copied into CellImages. Delphi XE8 and later. All editions. See Cell Types. |
+| `SpellChecker: TsgcUISpellChecker` | [TsgcUISpellChecker](./TsgcUISpellChecker.md) |  |
+| `FlashChanges: Boolean` | `Boolean` | Flash changed cells, for how many milliseconds (800), on the background or on the text. |
+| `FlashDuration: Integer` | `Integer` | Flash changed cells, for how many milliseconds (800), on the background or on the text. |
+| `FlashUpColor: TsgcUIColor` | `TsgcUIColor` | The flash colours; 0 uses the theme defaults. |
+| `FlashDownColor: TsgcUIColor` | `TsgcUIColor` | The flash colours; 0 uses the theme defaults. |
+| `FlashChangedColor: TsgcUIColor` | `TsgcUIColor` | The flash colours; 0 uses the theme defaults. |
+| `FlashMode: TsgcGridFlashMode` | [TsgcGridFlashMode](./TsgcGridFlashMode.md) | Flash changed cells, for how many milliseconds (800), on the background or on the text. |
+| `FormatRules: TsgcGridFormatRules` | [TsgcGridFormatRules](./TsgcGridFormatRules.md) | The conditional format rules. See Conditional formatting. |
+| `ImageCacheCount: Integer` | `Integer` | The decoded cell images kept in memory (BLOB values and OnGetCellImage results) at the size they are drawn, 4096 by default; 0 keeps none. All editions. See Cell Types. |
+| `FrozenColumns: Integer` | `Integer` | The number of visible columns that do not scroll horizontally, 0 by default. See Frozen Columns. |
+| `FrozenRows: Integer` | `Integer` | The number of lines at the top that do not scroll, 0 by default. They follow the rows pinned at the top. Not in the card view. All editions. See Frozen Columns and Pinned Rows. |
+| `ShowFooter: Boolean` | `Boolean` | Shows the footer row with the column summaries, False by default. See Summaries. |
+| `SummaryScope: TsgcGridSummaryScope` | [TsgcGridSummaryScope](./TsgcGridSummaryScope.md) | gssAll (default) summarises every row in the footer; gssSelection summarises the selected rows while at least one row is selected. Group rows always summarise all their rows. All editions. See Summaries. |
+| `ShowGroupPanel: Boolean` | `Boolean` | Shows the group panel above the header (False by default) and its height in DIPs (36). See Grouping. |
+| `GroupPanelHeight: Integer` | `Integer` | Shows the group panel above the header (False by default) and its height in DIPs (36). See Grouping. |
+| `GroupIndent: Integer` | `Integer` | The indentation of each group level in DIPs, 20 by default. |
+| `GroupsExpanded: Boolean` | `Boolean` | The state of new groups, True by default. Setting it keeps the state of the current groups. |
+| `GroupSummaries: Boolean` | `Boolean` | Shows the column summaries in the group rows, True by default. |
+| `Tree: TsgcGridTreeOptions` | [TsgcGridTreeOptions](./TsgcGridTreeOptions.md) | Tree rows: KeyField, ParentField, TreeField, Indent and Expanded. The tree mode is on when KeyField and ParentField name grid columns. Registered edition only. See Tree Rows. |
+| `Detail: TsgcGridDetailOptions` | [TsgcGridDetailOptions](./TsgcGridDetailOptions.md) | Master detail rows: Active, Source, MasterKeyField, DetailKeyField, Lines and Columns. Registered edition only. See Master Detail. |
+| `ShowValidationErrors: Boolean` | `Boolean` | Also marks the cells whose current value breaks a validation rule of its column, not only the cells whose last write failed. False by default (SGC_GRID_EDIT). See Validation Rules. |
+| `UndoLimit: Integer` | `Integer` | Undo steps kept, default 100; 0 disables undo. Registered edition only. See Undo and Redo. |
+| `AllowInsert: Boolean` | `Boolean` | Ins and InsertRow add a row. Default False. Registered edition only. See DataSet Editing. |
+| `AllowDelete: Boolean` | `Boolean` | Ctrl+Del and DeleteSelectedRows delete the selected rows. Default False. Registered edition only. |
+| `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](./TsgcUIPageSettings.md) | The page settings of Print, ShowPrintPreview and ExportToPDF: the paper, the orientation, the margins, the scaling, the header, the footer and the title. Published, so it is set in the Object Inspector. See Printing. |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | The number of frames painted so far. Public, read only. |
+| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` |  |
+| `ParentBiDiMode: Boolean` | `Boolean` |  |
+| `AccessibleName: string` | `string` |  |
+| `AccessibleDescription: string` | `string` |  |
 
 ## Events
 
-| Delphi | Type |
-| --- | --- |
-| `OnSheetChanging: TsgcGridSheetAllowEvent` | [TsgcGridSheetAllowEvent](./TsgcGridSheetAllowEvent.md) |
-| `OnSheetChange: TNotifyEvent` | `TNotifyEvent` |
-| `OnBeforeSheetDelete: TsgcGridSheetAllowEvent` | [TsgcGridSheetAllowEvent](./TsgcGridSheetAllowEvent.md) |
-| `OnGetCellHint: TsgcGridCellHintEvent` | [TsgcGridCellHintEvent](./TsgcGridCellHintEvent.md) |
-| `OnCellClick: TsgcFMXGridCellEvent` | [TsgcFMXGridCellEvent](./TsgcFMXGridCellEvent.md) |
-| `OnLinkClick: TsgcGridLinkClickEvent` | [TsgcGridLinkClickEvent](./TsgcGridLinkClickEvent.md) |
-| `OnCellDblClick: TsgcFMXGridCellEvent` | [TsgcFMXGridCellEvent](./TsgcFMXGridCellEvent.md) |
-| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` |
-| `OnSortChange: TNotifyEvent` | `TNotifyEvent` |
-| `OnHeaderClick: TsgcGridHeaderClickEvent` | [TsgcGridHeaderClickEvent](./TsgcGridHeaderClickEvent.md) |
-| `OnHeaderButtonClick: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) |
-| `OnStartRowDrag: TsgcGridStartRowDragEvent` | [TsgcGridStartRowDragEvent](./TsgcGridStartRowDragEvent.md) |
-| `OnRowMoving: TsgcGridRowMovingEvent` | [TsgcGridRowMovingEvent](./TsgcGridRowMovingEvent.md) |
-| `OnRowMoved: TsgcGridRowMovedEvent` | [TsgcGridRowMovedEvent](./TsgcGridRowMovedEvent.md) |
-| `OnRowPinned: TsgcGridRowPinnedEvent` | [TsgcGridRowPinnedEvent](./TsgcGridRowPinnedEvent.md) |
-| `OnColumnResized: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) |
-| `OnViewChange: TNotifyEvent` | `TNotifyEvent` |
-| `OnRenderError: TsgcGridRenderErrorEvent` | [TsgcGridRenderErrorEvent](./TsgcGridRenderErrorEvent.md) |
-| `OnFilterChange: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) |
-| `OnSaveLayout: TsgcGridSaveLayoutEvent` | [TsgcGridSaveLayoutEvent](./TsgcGridSaveLayoutEvent.md) |
-| `OnLoadLayout: TsgcGridLoadLayoutEvent` | [TsgcGridLoadLayoutEvent](./TsgcGridLoadLayoutEvent.md) |
-| `OnColumnMoved: TsgcGridColumnMovedEvent` | [TsgcGridColumnMovedEvent](./TsgcGridColumnMovedEvent.md) |
-| `OnGetCellStyle: TsgcGridCellStyleEvent` | [TsgcGridCellStyleEvent](./TsgcGridCellStyleEvent.md) |
-| `OnGetCardStyle: TsgcGridCardStyleEvent` | [TsgcGridCardStyleEvent](./TsgcGridCardStyleEvent.md) |
-| `OnGetCardItem: TsgcGridGetCardItemEvent` | [TsgcGridGetCardItemEvent](./TsgcGridGetCardItemEvent.md) |
-| `OnCardItemClick: TsgcGridCardItemEvent` | [TsgcGridCardItemEvent](./TsgcGridCardItemEvent.md) |
-| `OnCardSwipe: TsgcGridCardSwipeEvent` | [TsgcGridCardSwipeEvent](./TsgcGridCardSwipeEvent.md) |
-| `OnSwipeAction: TsgcGridCardSwipeActionEvent` | [TsgcGridCardSwipeActionEvent](./TsgcGridCardSwipeActionEvent.md) |
-| `OnGetRowIndicator: TsgcGridGetRowIndicatorEvent` | [TsgcGridGetRowIndicatorEvent](./TsgcGridGetRowIndicatorEvent.md) |
-| `OnGetCellImage: TsgcGridGetCellImageEvent` | [TsgcGridGetCellImageEvent](./TsgcGridGetCellImageEvent.md) |
-| `OnGetCellFont: TsgcGridCellFontEvent` | [TsgcGridCellFontEvent](./TsgcGridCellFontEvent.md) |
-| `OnGetTagStyle: TsgcGridGetTagStyleEvent` | [TsgcGridGetTagStyleEvent](./TsgcGridGetTagStyleEvent.md) |
-| `OnCustomDrawCell: TsgcGridCustomDrawCellEvent` | [TsgcGridCustomDrawCellEvent](./TsgcGridCustomDrawCellEvent.md) |
-| `OnGroupingChange: TNotifyEvent` | `TNotifyEvent` |
-| `OnGroupExpandChange: TsgcFMXGridGroupExpandEvent` | [TsgcFMXGridGroupExpandEvent](./TsgcFMXGridGroupExpandEvent.md) |
-| `OnGetGroupText: TsgcGridGetGroupTextEvent` | [TsgcGridGetGroupTextEvent](./TsgcGridGetGroupTextEvent.md) |
-| `OnTreeExpandChange: TsgcFMXGridRowExpandEvent` | [TsgcFMXGridRowExpandEvent](./TsgcFMXGridRowExpandEvent.md) |
-| `OnDetailExpandChange: TsgcFMXGridRowExpandEvent` | [TsgcFMXGridRowExpandEvent](./TsgcFMXGridRowExpandEvent.md) |
-| `OnGetDetailData: TsgcGridGetDetailDataEvent` | [TsgcGridGetDetailDataEvent](./TsgcGridGetDetailDataEvent.md) |
-| `OnDetailCellClick: TsgcFMXGridDetailCellEvent` | [TsgcFMXGridDetailCellEvent](./TsgcFMXGridDetailCellEvent.md) |
-| `OnGetDetailCellStyle: TsgcGridDetailCellStyleEvent` | [TsgcGridDetailCellStyleEvent](./TsgcGridDetailCellStyleEvent.md) |
-| `OnGetDetailCellFont: TsgcGridDetailCellFontEvent` | [TsgcGridDetailCellFontEvent](./TsgcGridDetailCellFontEvent.md) |
-| `OnBeforeEdit: TsgcGridBeforeEditEvent` | [TsgcGridBeforeEditEvent](./TsgcGridBeforeEditEvent.md) |
-| `OnValidate: TsgcGridValidateEvent` | [TsgcGridValidateEvent](./TsgcGridValidateEvent.md) |
-| `OnEdited: TsgcGridEditedEvent` | [TsgcGridEditedEvent](./TsgcGridEditedEvent.md) |
-| `OnEditorChange: TNotifyEvent` | `TNotifyEvent` |
-| `OnEditError: TsgcGridEditErrorEvent` | [TsgcGridEditErrorEvent](./TsgcGridEditErrorEvent.md) |
-| `OnBeforePaste: TsgcGridBeforePasteEvent` | [TsgcGridBeforePasteEvent](./TsgcGridBeforePasteEvent.md) |
-| `OnAfterPaste: TsgcGridRangeEvent` | [TsgcGridRangeEvent](./TsgcGridRangeEvent.md) |
-| `OnBeforeDelete: TsgcGridBeforeDeleteEvent` | [TsgcGridBeforeDeleteEvent](./TsgcGridBeforeDeleteEvent.md) |
-| `OnBeforeFill: TsgcGridBeforeFillEvent` | [TsgcGridBeforeFillEvent](./TsgcGridBeforeFillEvent.md) |
-| `OnAfterFill: TsgcGridRangeEvent` | [TsgcGridRangeEvent](./TsgcGridRangeEvent.md) |
-| `OnCreateEditor: TsgcFMXGridCreateEditorEvent` | [TsgcFMXGridCreateEditorEvent](./TsgcFMXGridCreateEditorEvent.md) |
-| `OnGetEditorValue: TsgcFMXGridEditorValueEvent` | [TsgcFMXGridEditorValueEvent](./TsgcFMXGridEditorValueEvent.md) |
-| `OnSetEditorValue: TsgcFMXGridEditorValueEvent` | [TsgcFMXGridEditorValueEvent](./TsgcFMXGridEditorValueEvent.md) |
-| `OnGetLookupItems: TsgcGridGetLookupItemsEvent` | [TsgcGridGetLookupItemsEvent](./TsgcGridGetLookupItemsEvent.md) |
-| `OnClick: TNotifyEvent` | `TNotifyEvent` |
-| `OnDblClick: TNotifyEvent` | `TNotifyEvent` |
-| `OnDragEnter` |  |
-| `OnDragLeave` |  |
-| `OnDragOver: TDragOverEvent` | `TDragOverEvent` |
-| `OnDragDrop: TDragDropEvent` | `TDragDropEvent` |
-| `OnDragEnd` |  |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` |
-| `OnMouseWheel: TMouseWheelEvent` | `TMouseWheelEvent` |
-| `OnMouseEnter: TNotifyEvent` | `TNotifyEvent` |
-| `OnMouseLeave: TNotifyEvent` | `TNotifyEvent` |
-| `OnPainting` |  |
-| `OnPaint` |  |
-| `OnResize: TNotifyEvent` | `TNotifyEvent` |
-| `OnResized` |  |
+| Delphi | Type | Description |
+| --- | --- | --- |
+| `OnSheetChanging: TsgcGridSheetAllowEvent` | [TsgcGridSheetAllowEvent](./TsgcGridSheetAllowEvent.md) | (Sender, aIndex, var aAllow). Before the active sheet changes to aIndex; aAllow False cancels. Registered edition only. |
+| `OnSheetChange: TNotifyEvent` | `TNotifyEvent` | After the active sheet changed, and after LoadFromXLSX loaded a workbook. Registered edition only. |
+| `OnBeforeSheetDelete: TsgcGridSheetAllowEvent` | [TsgcGridSheetAllowEvent](./TsgcGridSheetAllowEvent.md) | (Sender, aIndex, var aAllow). Before DeleteSheet deletes the sheet aIndex; there is no built-in confirmation. Registered edition only. |
+| `OnGetCellHint: TsgcGridCellHintEvent` | [TsgcGridCellHintEvent](./TsgcGridCellHintEvent.md) | The hint of a data cell with ShowHint. aHint arrives with the tag hint or, with ShowTruncatedHints, the hidden text; an empty result shows the Hint of the control. Sender is the grid. From Delphi 10.1 Berlin, as the other FMX hints. All editions. |
+| `OnCellClick: TsgcFMXGridCellEvent` | [TsgcFMXGridCellEvent](./TsgcFMXGridCellEvent.md) | A cell was clicked or double clicked: view row and column index. |
+| `OnLinkClick: TsgcGridLinkClickEvent` | [TsgcGridLinkClickEvent](./TsgcGridLinkClickEvent.md) | A gcdLink cell was clicked, or Enter was pressed on it: aText is the cell text and aURL the LinkField text, or aText when LinkField is empty. The grid never opens the link itself, and Ctrl and Shift clicks only select. All editions. |
+| `OnCellDblClick: TsgcFMXGridCellEvent` | [TsgcFMXGridCellEvent](./TsgcFMXGridCellEvent.md) | A cell was clicked or double clicked: view row and column index. |
+| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | The selected row or cell changed. |
+| `OnSortChange: TNotifyEvent` | `TNotifyEvent` | A header click changed the sort. |
+| `OnHeaderClick: TsgcGridHeaderClickEvent` | [TsgcGridHeaderClickEvent](./TsgcGridHeaderClickEvent.md) | A header was clicked, or the keyboard sort was used, before the sort changes. aSort arrives True; set it to False to keep the current sort. All editions. |
+| `OnHeaderButtonClick: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) | The header button of a HeaderButton column was clicked. The button does not sort, drag or open the menu, and it is mouse only. All editions. |
+| `OnStartRowDrag: TsgcGridStartRowDragEvent` | [TsgcGridStartRowDragEvent](./TsgcGridStartRowDragEvent.md) | A row drag starts: aKeys holds the keys of the selected rows in view order. Set aAllow to False to cancel it. On FireMonkey this is the only place that receives the keys, because the drag object is a plain record that carries the text only. All editions. |
+| `OnRowMoving: TsgcGridRowMovingEvent` | [TsgcGridRowMovingEvent](./TsgcGridRowMovingEvent.md) | Before rows move: aKeys holds the moved rows in view order and aBefore the view row they go before, which can be changed. Set aAllow to False to cancel the move. Published in every edition, raised in the Registered edition only. |
+| `OnRowMoved: TsgcGridRowMovedEvent` | [TsgcGridRowMovedEvent](./TsgcGridRowMovedEvent.md) | After a move, once per row, with aKey, aOldRow and aNewRow (view rows), also after an undo or a redo. Published in every edition, raised in the Registered edition only. |
+| `OnRowPinned: TsgcGridRowPinnedEvent` | [TsgcGridRowPinnedEvent](./TsgcGridRowPinnedEvent.md) | A row was pinned or unpinned (gppNone) by PinRow, UnpinRow or ClearPinnedRows, with aKey and aPosition. All editions. |
+| `OnColumnResized: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) | A column was resized with the mouse. |
+| `OnViewChange: TNotifyEvent` | `TNotifyEvent` | The number of rows in the view or in the data changed: a filter, the find panel with FindOnlyMatches, an insert, a delete or a new Data. Raised on the UI thread after the view is rebuilt, once per change, also for changes made by writer threads. All editions. |
+| `OnRenderError: TsgcGridRenderErrorEvent` | [TsgcGridRenderErrorEvent](./TsgcGridRenderErrorEvent.md) | An exception was raised while a frame was painted, for example in OnGetCellStyle. Raised once per run of failing frames, and again after a clean frame; the previous frame stays on screen. Without a handler the message goes to OutputDebugString on Windows, so a paint error is never silent. Printing and export still raise the exception. All editions. |
+| `OnFilterChange: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) | A column filter changed from the popup, the filter row or ClearColumnFilter(s); aCol is -1 for several columns. All editions. |
+| `OnSaveLayout: TsgcGridSaveLayoutEvent` | [TsgcGridSaveLayoutEvent](./TsgcGridSaveLayoutEvent.md) | Stores the layout aLayout of the key aKey (AutoSaveLayout or SaveLayoutNow). Set aHandled to True and no file is written. All editions. |
+| `OnLoadLayout: TsgcGridLoadLayoutEvent` | [TsgcGridLoadLayoutEvent](./TsgcGridLoadLayoutEvent.md) | Returns the stored layout of the key aKey in aLayout. Set aHandled to True to use it instead of the file; an empty aLayout loads nothing and a layout that fails to load is ignored. All editions. |
+| `OnColumnMoved: TsgcGridColumnMovedEvent` | [TsgcGridColumnMovedEvent](./TsgcGridColumnMovedEvent.md) | A header drag moved a column (aFromIndex, aToIndex: Columns indexes). All editions. |
+| `OnGetCellStyle: TsgcGridCellStyleEvent` | [TsgcGridCellStyleEvent](./TsgcGridCellStyleEvent.md) | Last say on the colours and bold style of every painted cell. It runs inside the paint with the data lock held: read the grid cells, never the DataSet. See Conditional formatting. |
+| `OnGetCardStyle: TsgcGridCardStyleEvent` | [TsgcGridCardStyleEvent](./TsgcGridCardStyleEvent.md) |  |
+| `OnGetCardItem: TsgcGridGetCardItemEvent` | [TsgcGridGetCardItemEvent](./TsgcGridGetCardItemEvent.md) |  |
+| `OnCardItemClick: TsgcGridCardItemEvent` | [TsgcGridCardItemEvent](./TsgcGridCardItemEvent.md) |  |
+| `OnCardSwipe: TsgcGridCardSwipeEvent` | [TsgcGridCardSwipeEvent](./TsgcGridCardSwipeEvent.md) | Card view, touch: a card was swiped further than 48 DIPs or a quarter of the card width, whichever is larger. aRow is the row of the card and aDirection the direction of the finger, gwdLeft or gwdRight. Registered edition only. |
+| `OnSwipeAction: TsgcGridCardSwipeActionEvent` | [TsgcGridCardSwipeActionEvent](./TsgcGridCardSwipeActionEvent.md) | Card view, touch: a revealed swipe action was pressed, raised when the finger lifts over it, with aRow and aAction; the swipe closes. Registered edition only. |
+| `OnGetRowIndicator: TsgcGridGetRowIndicatorEvent` | [TsgcGridGetRowIndicatorEvent](./TsgcGridGetRowIndicatorEvent.md) | The glyph of the row indicator (griNone, griCurrent, griEdit, griInsert) of every painted data row when RowHeader holds grhIndicator. Sender is the grid. All editions. |
+| `OnGetCellImage: TsgcGridGetCellImageEvent` | [TsgcGridGetCellImageEvent](./TsgcGridGetCellImageEvent.md) | The image of a gcdImage cell whose value is not an image index, raised once per cache miss with an empty aImage. Sender is the renderer, whose ImageRequestWidth and ImageRequestHeight hold the size in device pixels of the box the image is drawn in, so a thumbnail of that size is enough. When aImage stays empty, it is decoded at the size of the cell with sgcGridFMXStreamToImage. All editions. |
+| `OnGetCellFont: TsgcGridCellFontEvent` | [TsgcGridCellFontEvent](./TsgcGridCellFontEvent.md) | The font styles (gfsBold, gfsItalic, gfsUnderline, gfsStrikeOut) and the size in DIPs of a data cell, raised right after OnGetCellStyle. aSize 0 or less keeps the size; the row height does not change. Sender is the grid. All editions. |
+| `OnGetTagStyle: TsgcGridGetTagStyleEvent` | [TsgcGridGetTagStyleEvent](./TsgcGridGetTagStyleEvent.md) | The colours and the visibility of every tag of a gcdTags cell. All editions. See Cell Types. |
+| `OnCustomDrawCell: TsgcGridCustomDrawCellEvent` | [TsgcGridCustomDrawCellEvent](./TsgcGridCustomDrawCellEvent.md) | Draws a data cell after its background; aDefaultDraw False skips the default content. All editions. See Cell Types. |
+| `OnGroupingChange: TNotifyEvent` | `TNotifyEvent` | The grouped columns or their levels changed, from the group panel or from code. |
+| `OnGroupExpandChange: TsgcFMXGridGroupExpandEvent` | [TsgcFMXGridGroupExpandEvent](./TsgcFMXGridGroupExpandEvent.md) | A group was expanded or collapsed; aGroup is -1 after ExpandAll and CollapseAll. |
+| `OnGetGroupText: TsgcGridGetGroupTextEvent` | [TsgcGridGetGroupTextEvent](./TsgcGridGetGroupTextEvent.md) | Changes the caption aText of the group row aGroup. Raised with the data lock held. |
+| `OnTreeExpandChange: TsgcFMXGridRowExpandEvent` | [TsgcFMXGridRowExpandEvent](./TsgcFMXGridRowExpandEvent.md) | A tree node was expanded or collapsed; aRow is -1 after ExpandAll and CollapseAll in tree mode. Registered edition only. |
+| `OnDetailExpandChange: TsgcFMXGridRowExpandEvent` | [TsgcFMXGridRowExpandEvent](./TsgcFMXGridRowExpandEvent.md) | A detail band was opened or closed; aRow is the master view row. Registered edition only. |
+| `OnGetDetailData: TsgcGridGetDetailDataEvent` | [TsgcGridGetDetailDataEvent](./TsgcGridGetDetailDataEvent.md) | Fills the rows of a band (aData) for the master key aMasterKey; set aHandled to True to keep them. Sender is the grid. Raised with no lock held. Registered edition only. |
+| `OnDetailCellClick: TsgcFMXGridDetailCellEvent` | [TsgcFMXGridDetailCellEvent](./TsgcFMXGridDetailCellEvent.md) | A cell of a band was clicked: aRow is the master view row, aDetailRow and aDetailCol the view row and Columns index of the band data. Registered edition only. |
+| `OnGetDetailCellStyle: TsgcGridDetailCellStyleEvent` | [TsgcGridDetailCellStyleEvent](./TsgcGridDetailCellStyleEvent.md) | Last say on the colours and bold style of a cell of a band, like OnGetCellStyle for the master cells; aRow, aDetailRow and aDetailCol as in OnDetailCellClick. Sender is the grid. See Master Detail. Registered edition only. |
+| `OnGetDetailCellFont: TsgcGridDetailCellFontEvent` | [TsgcGridDetailCellFontEvent](./TsgcGridDetailCellFontEvent.md) | Changes the font styles aStyles and the size aSize of a cell of a band; aRow, aDetailRow and aDetailCol as in OnDetailCellClick. A gcdLink cell of a band shows the hand cursor over its text; a handler that removes gfsUnderline from aStyles makes it plain text, with no hand cursor. Registered edition only. |
+| `OnBeforeEdit: TsgcGridBeforeEditEvent` | [TsgcGridBeforeEditEvent](./TsgcGridBeforeEditEvent.md) | An editor is about to open; set aAllow to False to refuse (SGC_GRID_EDIT). |
+| `OnValidate: TsgcGridValidateEvent` | [TsgcGridValidateEvent](./TsgcGridValidateEvent.md) | The converted value before it is written; change it or reject it (SGC_GRID_EDIT). |
+| `OnEdited: TsgcGridEditedEvent` | [TsgcGridEditedEvent](./TsgcGridEditedEvent.md) | A value was written, with the old and the new value (SGC_GRID_EDIT). |
+| `OnEditorChange: TNotifyEvent` | `TNotifyEvent` |  |
+| `OnEditError: TsgcGridEditErrorEvent` | [TsgcGridEditErrorEvent](./TsgcGridEditErrorEvent.md) | The text did not convert to the column DataType, or the value failed a validation rule of the column (for a paste, once for the first failing cell); aMessage can be changed (SGC_GRID_EDIT). |
+| `OnBeforePaste: TsgcGridBeforePasteEvent` | [TsgcGridBeforePasteEvent](./TsgcGridBeforePasteEvent.md) | Before a paste: change aText or set aAllow to False. Registered edition only. |
+| `OnAfterPaste: TsgcGridRangeEvent` | [TsgcGridRangeEvent](./TsgcGridRangeEvent.md) | After a complete paste, with the written range. Registered edition only. |
+| `OnBeforeDelete: TsgcGridBeforeDeleteEvent` | [TsgcGridBeforeDeleteEvent](./TsgcGridBeforeDeleteEvent.md) | Before rows are deleted, with their count; set aAllow to False to keep them. There is no built-in dialog. Registered edition only. |
+| `OnBeforeFill: TsgcGridBeforeFillEvent` | [TsgcGridBeforeFillEvent](./TsgcGridBeforeFillEvent.md) |  |
+| `OnAfterFill: TsgcGridRangeEvent` | [TsgcGridRangeEvent](./TsgcGridRangeEvent.md) |  |
+| `OnCreateEditor: TsgcFMXGridCreateEditorEvent` | [TsgcFMXGridCreateEditorEvent](./TsgcFMXGridCreateEditorEvent.md) | Every time an in-place editor opens: assign a TControl to aEditor to use it instead of the built-in editor of aKind. Registered edition only. See Cell Editors. |
+| `OnGetEditorValue: TsgcFMXGridEditorValueEvent` | [TsgcFMXGridEditorValueEvent](./TsgcFMXGridEditorValueEvent.md) | Read the value from a custom editor, and load the value into it. Registered edition only. |
+| `OnSetEditorValue: TsgcFMXGridEditorValueEvent` | [TsgcFMXGridEditorValueEvent](./TsgcFMXGridEditorValueEvent.md) | Read the value from a custom editor, and load the value into it. Registered edition only. |
+| `OnGetLookupItems: TsgcGridGetLookupItemsEvent` | [TsgcGridGetLookupItemsEvent](./TsgcGridGetLookupItemsEvent.md) | The rows of the gedLookup editor for the typed text aFilter: fill aItems with '\|' separated rows, and set aFiltered to True to show them as returned. Sender is the grid. Registered edition only. |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | The standard events are published. They are raised before the grid handles the input. All editions. |
+| `OnDragEnter` |  | The standard events are published. They are raised before the grid handles the input. All editions. |
+| `OnDragLeave` |  | The standard events are published. They are raised before the grid handles the input. All editions. |
+| `OnDragOver: TDragOverEvent` | `TDragOverEvent` | The standard events are published. They are raised before the grid handles the input. All editions. |
+| `OnDragDrop: TDragDropEvent` | `TDragDropEvent` | The standard events are published. They are raised before the grid handles the input. All editions. |
+| `OnDragEnd` |  | The standard events are published. They are raised before the grid handles the input. All editions. |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnMouseWheel: TMouseWheelEvent` | `TMouseWheelEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnMouseEnter: TNotifyEvent` | `TNotifyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnMouseLeave: TNotifyEvent` | `TNotifyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnPainting` |  |  |
+| `OnPaint` |  |  |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` | The standard events are published. They are raised before the grid handles the input: Key := 0 in OnKeyDown stops the grid navigation and Handled := True in OnContextPopup stops the header menu. OnMouseActivate, OnMouseEnter and OnMouseLeave from Delphi 2006. All editions. |
+| `OnResized` |  |  |
 
 ## Methods
 
@@ -327,5 +363,1256 @@ procedure OverlayChanged;
 function ResolvedBiDiMode: TBiDiMode;
 function LogicalPoint(X, Y: Single): TPointF;
 function GetAccRoot: TsgcUIAccElement;
+```
+
+| Methods | Description |
+| --- | --- |
+| `ScrollToRow` | Scrolls the view row into view. |
+| `PinRow` | Pins the row of the data key aKey at the top (gppTop, the default) or at the bottom (gppBottom); gppNone unpins it. All editions. See Pinned Rows. |
+| `UnpinRow` | Unpins one row or every row, with one OnRowPinned per key. All editions. |
+| `ClearPinnedRows` | Unpins one row or every row, with one OnRowPinned per key. All editions. |
+| `RowPinPosition` | The pin position of the view row aRow, gppNone when it is not pinned. All editions. |
+| `GetPinnedRows` | Fills aKeys with the keys pinned at aPosition, in pin order. All editions. |
+| `RowAt` | The view row and the column index under a point, -1 for none. |
+| `ColAt` | The view row and the column index under a point, -1 for none. |
+| `SaveToPNG` | Writes the current view to a PNG file. |
+| `SaveToSVG` | Writes the current view to an SVG file. |
+| `GroupBy` | Groups by the given fields (FieldName, level 0 first; unknown fields are ignored), or removes the grouping. |
+| `ClearGrouping` | Groups by the given fields (FieldName, level 0 first; unknown fields are ignored), or removes the grouping. |
+| `ExpandAll` | Expands or collapses every group, and the new groups from now on. In tree mode they act on the tree nodes (Registered edition). |
+| `CollapseAll` | Expands or collapses every group, and the new groups from now on. In tree mode they act on the tree nodes (Registered edition). |
+| `ExpandGroup` | Expands or collapses one group. |
+| `CollapseGroup` | Expands or collapses one group. |
+| `GroupCount` | The number of groups. |
+| `GroupInfo` | Level, parent, column, member, row count, state and line of a group. |
+| `FooterSummary` | The footer value of a column (Columns index) and its text; Null and an empty string when the column has no SummaryType. |
+| `FooterSummaryText` | The footer value of a column (Columns index) and its text; Null and an empty string when the column has no SummaryType. |
+| `SheetCount` | The number of sheets, 1 by default. A function on TsgcFMXGrid. Registered edition only. |
+| `AddSheet` | Adds a sheet and returns its index, -1 for an invalid or duplicate name. Registered edition only. See Sheets. |
+| `DeleteSheet` | Asks OnBeforeSheetDelete and deletes the sheet; never the last one. Registered edition only. |
+| `RenameSheet` | Renames a sheet and rewrites the formulas that name it. Registered edition only. |
+| `MoveSheet` | Moves a sheet. Registered edition only. |
+| `ExpandNode` | Expands or collapses the tree node of the view row aRow and raises OnTreeExpandChange. Registered edition only. |
+| `CollapseNode` | Expands or collapses the tree node of the view row aRow and raises OnTreeExpandChange. Registered edition only. |
+| `ExpandDetail` | Opens or closes the detail band of the master view row aRow and raises OnDetailExpandChange. Registered edition only. |
+| `CollapseDetail` | Opens or closes the detail band of the master view row aRow and raises OnDetailExpandChange. Registered edition only. |
+| `DetailExpanded` | True when the band of the view row aRow is open. Registered edition only. |
+| `DetailData` | The rows of the band of the view row aRow, nil when it is collapsed. Read only. Registered edition only. |
+| `SaveToXLSX` | Writes the grid as an Excel workbook with the current column widths and FrozenColumns. In ExcelMode it writes every sheet with its formulas and cell formats. Registered edition only. See Excel Export. |
+| `SaveToDOCX` | Writes the same view as SaveToHTML as a Word document, on A4 pages that turn to landscape for a wide grid. Registered edition only. See HTML and Word Export. |
+| `LoadFromXLSX` | Reads a sheet of an Excel workbook into Data. In ExcelMode an empty aSheetName loads every sheet with its formulas and formats. Clears the undo history and the selection. Registered edition only. See Excel Mode. |
+| `SaveToHTML` | Writes the grid as an HTML document as shown: the visible columns with their widths on screen, the bands, the group rows, the summaries, the footer and the theme and format rule colours. See HTML and Word Export. |
+| `SaveToCSV` | Writes the visible columns as CSV as shown: by aOptions, the group rows, a footer line per group and the footer summaries. See JSON and CSV. |
+| `SaveToJSON` | Writes the visible columns as JSON as shown: by aOptions, the rows nested in group objects with their summaries, and the footer summaries. See JSON and CSV. |
+| `ShowFilterPopup` | Opens the filter popup of the column aCol (Columns index) under its header. All editions. |
+| `ClearColumnFilter` | Clears the filter of one column or of every column, and raises OnFilterChange. All editions. |
+| `ClearColumnFilters` | Clears the filter of one column or of every column, and raises OnFilterChange. All editions. |
+| `FindNext` | Focuses the next or previous cell that contains FindText, row by row from the focused cell, wrapping. False when there is none. All editions. |
+| `FindPrevious` | Focuses the next or previous cell that contains FindText, row by row from the focused cell, wrapping. False when there is none. All editions. |
+| `ShowColumnChooser` | Opens the column chooser under the header. All editions. |
+| `BestFitColumn` | Fits the width of one column, or of every visible column, to its header and cells. All editions. |
+| `BestFitColumns` | Fits the width of one column, or of every visible column, to its header and cells. All editions. |
+| `SaveLayoutToString` | The layout as JSON: column order, widths, visibility, sorting, grouping, filters, bands and panel options. All editions. See Layout Persistence. |
+| `LoadLayoutFromString` | Applies a saved layout. False, and nothing changed, when aText is not a layout. All editions. |
+| `SaveLayoutToStream` | The layout as UTF-8 JSON in a stream. All editions. |
+| `LoadLayoutFromStream` | The layout as UTF-8 JSON in a stream. All editions. |
+| `SaveLayoutToFile` | The layout in a file. Loading a missing file returns False. All editions. |
+| `LoadLayoutFromFile` | The layout in a file. Loading a missing file returns False. All editions. |
+| `SaveLayoutNow` | Saves the layout now, through OnSaveLayout or to the default layout file. Works without AutoSaveLayout and does nothing at design time. All editions. |
+| `ResetLayout` | Restores the design layout captured before the automatic load of AutoSaveLayout, summaries included; nothing happens before one was captured. All editions. |
+| `CellSelected` | True when the cell (view row, Columns index) is selected. All editions. |
+| `SelectedRows` | The selected view rows, ascending. All editions. |
+| `GetSelectedKeys` | Fills aKeys with the keys of the selected rows in the view. All editions. |
+| `SelectionRange` | gsmCellRange: the range (view rows, visible column positions); the other modes: the focused cell. All editions. |
+| `SelectAll` | Selects every row (gsmMultiRow, gsmCellRange only), or nothing. All editions. |
+| `ClearSelection` | Selects every row (gsmMultiRow, gsmCellRange only), or nothing. All editions. |
+| `InvertSelection` | Flips the selection of every row of the view, in gsmMultiRow only. Rows hidden by a filter keep their state. All editions. |
+| `LinkClick` | Raises OnLinkClick for a cell of a gcdLink column, as a click, the Enter key and the accessibility Invoke do. All editions. |
+| `SelectionToText` | The tab separated text Ctrl+C copies. All editions. |
+| `PasteFromClipboard` | Pastes tab separated text into the range or from the focused cell, as one undo step. True when cells were written. Registered edition only. See Clipboard Paste. |
+| `PasteText` | Pastes tab separated text into the range or from the focused cell, as one undo step. True when cells were written. Registered edition only. See Clipboard Paste. |
+| `FormatSelection` | Merges the parts aParts of the TsgcGridCellFormat aFormat over every cell of the range, or the focused cell, as one undo step. False when ReadOnly or nothing changed. Registered edition only. See Cell Formatting. |
+| `ToggleSelectionFontStyle` | Adds or removes a font style with the Excel rule (Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+5). Registered edition only. |
+| `ClearSelectionFormat` | Removes the format of the range or the focused cell, one undo step. Registered edition only. |
+| `SelectionFormat` | The format of the focused cell, for a toolbar. Registered edition only. |
+| `Undo` | Undoes or redoes the last step. True when something was applied. Registered edition only. |
+| `Redo` | Undoes or redoes the last step. True when something was applied. Registered edition only. |
+| `CanUndo` | True when there is a step and the grid is not ReadOnly. Registered edition only. |
+| `CanRedo` | True when there is a step and the grid is not ReadOnly. Registered edition only. |
+| `ClearUndo` | Removes every undo and redo step. Registered edition only. |
+| `CanMoveRows` | True when rows can move: AllowRowMove True, ReadOnly False, no sort, no grouping, no tree, no card view, no server or virtual mode and no write back to a DataSet. Registered edition only. |
+| `MoveRow` | Moves the view row aFromRow so that it ends as the view row aToRow. One undo step. Registered edition only. See Row Reordering. |
+| `MoveRows` | Moves the rows of aKeys, in view order, before the view row aBefore (the view row count: the end). One undo step. Registered edition only. |
+| `InsertRow` | Adds a row and focuses it. Needs AllowInsert. Registered edition only. |
+| `DeleteSelectedRows` | Deletes the selected rows after OnBeforeDelete and returns how many were deleted. Needs AllowDelete. Registered edition only. |
+| `GridLocateKey` | IsgcGridCursorHost: focuses the row of aKey and cancels an open editor. A TsgcGridSource_DataSet with SyncCursor calls it when the DataSet moves. Registered edition only. |
+| `StartEdit` | Opens the editor on a cell, or toggles a boolean cell (SGC_GRID_EDIT). |
+| `CommitEdit` | Converts, validates and writes the editor text; False keeps the editor open (SGC_GRID_EDIT). |
+| `CancelEdit` | Closes the editor without writing (SGC_GRID_EDIT). |
+| `ValidationError` | The validation message of a cell: the failed rule of its last write (commit or paste), else, with ShowValidationErrors, the first rule its current value breaks; empty when there is none (SGC_GRID_EDIT). |
+| `ClearValidationErrors` | Forgets the failed writes, so their error markers go away (SGC_GRID_EDIT). |
+| `CreatePrintSource` | Returns a new page source (TsgcGridPrintSource) with the current content of the grid, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
+| `Print` | Prints the grid on Windows and macOS. True shows the print dialog first, False prints on the active printer. Raises EsgcUIPrint on iOS and Android. See Printing. |
+| `ShowPrintPreview` | Shows the print preview of the grid: modal on Windows and macOS, not modal on iOS and Android. Returns True. On Windows and macOS, page setup changes made in it are kept in PrintSettings. See Print Preview. |
+| `ExportToPDF` | Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export. |
+
+## Method details
+
+### ScrollToRow
+
+Scrolls the view row into view.
+
+```pascal
+procedure ScrollToRow(aRow: Integer);
+```
+
+```cpp
+void __fastcall ScrollToRow(int aRow);
+```
+
+### PinRow
+
+Pins the row of the data key aKey at the top (gppTop, the default) or at the bottom (gppBottom); gppNone unpins it. All editions. See Pinned Rows.
+
+```pascal
+procedure PinRow(const aKey: string; aPosition: TsgcGridPinPosition = gppTop);
+```
+
+```cpp
+void __fastcall PinRow(const UnicodeString aKey, TsgcGridPinPosition aPosition = gppTop);
+```
+
+### UnpinRow
+
+Unpins one row or every row, with one OnRowPinned per key. All editions.
+
+```pascal
+procedure UnpinRow(const aKey: string);
+```
+
+```cpp
+void __fastcall UnpinRow(const UnicodeString aKey);
+```
+
+### ClearPinnedRows
+
+Unpins one row or every row, with one OnRowPinned per key. All editions.
+
+```pascal
+procedure ClearPinnedRows;
+```
+
+```cpp
+void __fastcall ClearPinnedRows();
+```
+
+### RowPinPosition
+
+The pin position of the view row aRow, gppNone when it is not pinned. All editions.
+
+```pascal
+function RowPinPosition(aRow: Integer): TsgcGridPinPosition;
+```
+
+```cpp
+TsgcGridPinPosition __fastcall RowPinPosition(int aRow);
+```
+
+**Returns:** TsgcGridPinPosition
+
+### GetPinnedRows
+
+Fills aKeys with the keys pinned at aPosition, in pin order. All editions.
+
+```pascal
+procedure GetPinnedRows(aPosition: TsgcGridPinPosition; aKeys: TStrings);
+```
+
+```cpp
+void __fastcall GetPinnedRows(TsgcGridPinPosition aPosition, TStrings * aKeys);
+```
+
+### RowAt
+
+The view row and the column index under a point, -1 for none.
+
+```pascal
+function RowAt(X, Y: Single): Integer;
+```
+
+```cpp
+int __fastcall RowAt(float X, float Y);
+```
+
+**Returns:** Integer
+
+### ColAt
+
+The view row and the column index under a point, -1 for none.
+
+```pascal
+function ColAt(X, Y: Single): Integer;
+```
+
+```cpp
+int __fastcall ColAt(float X, float Y);
+```
+
+**Returns:** Integer
+
+### SaveToPNG
+
+Writes the current view to a PNG file.
+
+```pascal
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer);
+```
+
+```cpp
+void __fastcall SaveToPNG(const UnicodeString aFileName, int aWidth, int aHeight);
+```
+
+### SaveToSVG
+
+Writes the current view to an SVG file.
+
+```pascal
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer);
+```
+
+```cpp
+void __fastcall SaveToSVG(const UnicodeString aFileName, int aWidth, int aHeight);
+```
+
+### GroupBy
+
+Groups by the given fields (FieldName, level 0 first; unknown fields are ignored), or removes the grouping.
+
+```pascal
+procedure GroupBy(const aFieldNames: array of string);
+```
+
+```cpp
+void __fastcall GroupBy(const UnicodeString *aFieldNames, const NativeInt aFieldNames_High);
+```
+
+### ClearGrouping
+
+Groups by the given fields (FieldName, level 0 first; unknown fields are ignored), or removes the grouping.
+
+```pascal
+procedure ClearGrouping;
+```
+
+```cpp
+void __fastcall ClearGrouping();
+```
+
+### ExpandAll
+
+Expands or collapses every group, and the new groups from now on. In tree mode they act on the tree nodes (Registered edition).
+
+```pascal
+procedure ExpandAll;
+```
+
+```cpp
+void __fastcall ExpandAll();
+```
+
+### CollapseAll
+
+Expands or collapses every group, and the new groups from now on. In tree mode they act on the tree nodes (Registered edition).
+
+```pascal
+procedure CollapseAll;
+```
+
+```cpp
+void __fastcall CollapseAll();
+```
+
+### ExpandGroup
+
+Expands or collapses one group.
+
+```pascal
+procedure ExpandGroup(aGroup: Integer);
+```
+
+```cpp
+void __fastcall ExpandGroup(int aGroup);
+```
+
+### CollapseGroup
+
+Expands or collapses one group.
+
+```pascal
+procedure CollapseGroup(aGroup: Integer);
+```
+
+```cpp
+void __fastcall CollapseGroup(int aGroup);
+```
+
+### GroupCount
+
+The number of groups.
+
+```pascal
+function GroupCount: Integer;
+```
+
+```cpp
+int __fastcall GroupCount();
+```
+
+**Returns:** Integer
+
+### GroupInfo
+
+Level, parent, column, member, row count, state and line of a group.
+
+```pascal
+function GroupInfo(aGroup: Integer): TsgcGridGroupInfo;
+```
+
+```cpp
+TsgcGridGroupInfo __fastcall GroupInfo(int aGroup);
+```
+
+**Returns:** TsgcGridGroupInfo
+
+### FooterSummary
+
+The footer value of a column (Columns index) and its text; Null and an empty string when the column has no SummaryType.
+
+```pascal
+function FooterSummary(aCol: Integer): Variant;
+```
+
+```cpp
+System::Variant __fastcall FooterSummary(int aCol);
+```
+
+**Returns:** Variant, string
+
+### FooterSummaryText
+
+The footer value of a column (Columns index) and its text; Null and an empty string when the column has no SummaryType.
+
+```pascal
+function FooterSummaryText(aCol: Integer): string;
+```
+
+```cpp
+UnicodeString __fastcall FooterSummaryText(int aCol);
+```
+
+**Returns:** Variant, string
+
+### SheetCount
+
+The number of sheets, 1 by default. A function on TsgcFMXGrid. Registered edition only.
+
+```pascal
+function SheetCount: Integer;
+```
+
+```cpp
+int __fastcall SheetCount();
+```
+
+**Returns:** Integer
+
+### AddSheet
+
+Adds a sheet and returns its index, -1 for an invalid or duplicate name. Registered edition only. See Sheets.
+
+```pascal
+function AddSheet(const aName: string = ''): Integer;
+```
+
+```cpp
+int __fastcall AddSheet(const UnicodeString aName = '');
+```
+
+**Returns:** Integer
+
+### DeleteSheet
+
+Asks OnBeforeSheetDelete and deletes the sheet; never the last one. Registered edition only.
+
+```pascal
+function DeleteSheet(aIndex: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall DeleteSheet(int aIndex);
+```
+
+**Returns:** Boolean
+
+### RenameSheet
+
+Renames a sheet and rewrites the formulas that name it. Registered edition only.
+
+```pascal
+function RenameSheet(aIndex: Integer; const aName: string): Boolean;
+```
+
+```cpp
+bool __fastcall RenameSheet(int aIndex, const UnicodeString aName);
+```
+
+**Returns:** Boolean
+
+### MoveSheet
+
+Moves a sheet. Registered edition only.
+
+```pascal
+function MoveSheet(aFrom, aTo: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall MoveSheet(int aFrom, int aTo);
+```
+
+**Returns:** Boolean
+
+### ExpandNode
+
+Expands or collapses the tree node of the view row aRow and raises OnTreeExpandChange. Registered edition only.
+
+```pascal
+procedure ExpandNode(aRow: Integer);
+```
+
+```cpp
+void __fastcall ExpandNode(int aRow);
+```
+
+### CollapseNode
+
+Expands or collapses the tree node of the view row aRow and raises OnTreeExpandChange. Registered edition only.
+
+```pascal
+procedure CollapseNode(aRow: Integer);
+```
+
+```cpp
+void __fastcall CollapseNode(int aRow);
+```
+
+### ExpandDetail
+
+Opens or closes the detail band of the master view row aRow and raises OnDetailExpandChange. Registered edition only.
+
+```pascal
+procedure ExpandDetail(aRow: Integer);
+```
+
+```cpp
+void __fastcall ExpandDetail(int aRow);
+```
+
+### CollapseDetail
+
+Opens or closes the detail band of the master view row aRow and raises OnDetailExpandChange. Registered edition only.
+
+```pascal
+procedure CollapseDetail(aRow: Integer);
+```
+
+```cpp
+void __fastcall CollapseDetail(int aRow);
+```
+
+### DetailExpanded
+
+True when the band of the view row aRow is open. Registered edition only.
+
+```pascal
+function DetailExpanded(aRow: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall DetailExpanded(int aRow);
+```
+
+**Returns:** Boolean
+
+### DetailData
+
+The rows of the band of the view row aRow, nil when it is collapsed. Read only. Registered edition only.
+
+```pascal
+function DetailData(aRow: Integer): TsgcGridData;
+```
+
+```cpp
+TsgcGridData * __fastcall DetailData(int aRow);
+```
+
+**Returns:** TsgcGridData
+
+### SaveToXLSX
+
+Writes the grid as an Excel workbook with the current column widths and FrozenColumns. In ExcelMode it writes every sheet with its formulas and cell formats. Registered edition only. See Excel Export.
+
+```pascal
+procedure SaveToXLSX(aStream: TStream; const aSheetName: string = 'Sheet1');
+procedure SaveToXLSX(const aFileName: string; const aSheetName: string = 'Sheet1');
+```
+
+```cpp
+void __fastcall SaveToXLSX(TStream * aStream, const UnicodeString aSheetName = 'Sheet1');
+void __fastcall SaveToXLSX(const UnicodeString aFileName, const UnicodeString aSheetName = 'Sheet1');
+```
+
+### SaveToDOCX
+
+Writes the same view as SaveToHTML as a Word document, on A4 pages that turn to landscape for a wide grid. Registered edition only. See HTML and Word Export.
+
+```pascal
+procedure SaveToDOCX(aStream: TStream; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
+procedure SaveToDOCX(const aFileName: string; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
+```
+
+```cpp
+void __fastcall SaveToDOCX(TStream * aStream, const UnicodeString aTitle = '', TsgcGridExportOptions aOptions = [geoColors, geoSummaries]);
+void __fastcall SaveToDOCX(const UnicodeString aFileName, const UnicodeString aTitle = '', TsgcGridExportOptions aOptions = [geoColors, geoSummaries]);
+```
+
+### LoadFromXLSX
+
+Reads a sheet of an Excel workbook into Data. In ExcelMode an empty aSheetName loads every sheet with its formulas and formats. Clears the undo history and the selection. Registered edition only. See Excel Mode.
+
+```pascal
+procedure LoadFromXLSX(aStream: TStream; const aSheetName: string = '');
+procedure LoadFromXLSX(const aFileName: string; const aSheetName: string = '');
+```
+
+```cpp
+void __fastcall LoadFromXLSX(TStream * aStream, const UnicodeString aSheetName = '');
+void __fastcall LoadFromXLSX(const UnicodeString aFileName, const UnicodeString aSheetName = '');
+```
+
+### SaveToHTML
+
+Writes the grid as an HTML document as shown: the visible columns with their widths on screen, the bands, the group rows, the summaries, the footer and the theme and format rule colours. See HTML and Word Export.
+
+```pascal
+procedure SaveToHTML(aStream: TStream; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
+procedure SaveToHTML(const aFileName: string; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
+```
+
+```cpp
+void __fastcall SaveToHTML(TStream * aStream, const UnicodeString aTitle = '', TsgcGridExportOptions aOptions = [geoColors, geoSummaries]);
+void __fastcall SaveToHTML(const UnicodeString aFileName, const UnicodeString aTitle = '', TsgcGridExportOptions aOptions = [geoColors, geoSummaries]);
+```
+
+### SaveToCSV
+
+Writes the visible columns as CSV as shown: by aOptions, the group rows, a footer line per group and the footer summaries. See JSON and CSV.
+
+```pascal
+procedure SaveToCSV(aStream: TStream; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN; aDelimiter: Char = ','; aInvariant: Boolean = True);
+procedure SaveToCSV(const aFileName: string; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN; aDelimiter: Char = ','; aInvariant: Boolean = True);
+```
+
+```cpp
+void __fastcall SaveToCSV(TStream * aStream, TsgcGridIOExportOptions aOptions = CS_SGC_GRID_IO_AS_SHOWN, wchar_t aDelimiter = ',', bool aInvariant = True);
+void __fastcall SaveToCSV(const UnicodeString aFileName, TsgcGridIOExportOptions aOptions = CS_SGC_GRID_IO_AS_SHOWN, wchar_t aDelimiter = ',', bool aInvariant = True);
+```
+
+### SaveToJSON
+
+Writes the visible columns as JSON as shown: by aOptions, the rows nested in group objects with their summaries, and the footer summaries. See JSON and CSV.
+
+```pascal
+procedure SaveToJSON(aStream: TStream; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN);
+procedure SaveToJSON(const aFileName: string; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN);
+```
+
+```cpp
+void __fastcall SaveToJSON(TStream * aStream, TsgcGridIOExportOptions aOptions = CS_SGC_GRID_IO_AS_SHOWN);
+void __fastcall SaveToJSON(const UnicodeString aFileName, TsgcGridIOExportOptions aOptions = CS_SGC_GRID_IO_AS_SHOWN);
+```
+
+### ShowFilterPopup
+
+Opens the filter popup of the column aCol (Columns index) under its header. All editions.
+
+```pascal
+procedure ShowFilterPopup(aCol: Integer);
+```
+
+```cpp
+void __fastcall ShowFilterPopup(int aCol);
+```
+
+### ClearColumnFilter
+
+Clears the filter of one column or of every column, and raises OnFilterChange. All editions.
+
+```pascal
+procedure ClearColumnFilter(aCol: Integer);
+```
+
+```cpp
+void __fastcall ClearColumnFilter(int aCol);
+```
+
+### ClearColumnFilters
+
+Clears the filter of one column or of every column, and raises OnFilterChange. All editions.
+
+```pascal
+procedure ClearColumnFilters;
+```
+
+```cpp
+void __fastcall ClearColumnFilters();
+```
+
+### FindNext
+
+Focuses the next or previous cell that contains FindText, row by row from the focused cell, wrapping. False when there is none. All editions.
+
+```pascal
+function FindNext: Boolean;
+```
+
+```cpp
+bool __fastcall FindNext();
+```
+
+**Returns:** Boolean
+
+### FindPrevious
+
+Focuses the next or previous cell that contains FindText, row by row from the focused cell, wrapping. False when there is none. All editions.
+
+```pascal
+function FindPrevious: Boolean;
+```
+
+```cpp
+bool __fastcall FindPrevious();
+```
+
+**Returns:** Boolean
+
+### ShowColumnChooser
+
+Opens the column chooser under the header. All editions.
+
+```pascal
+procedure ShowColumnChooser;
+```
+
+```cpp
+void __fastcall ShowColumnChooser();
+```
+
+### BestFitColumn
+
+Fits the width of one column, or of every visible column, to its header and cells. All editions.
+
+```pascal
+procedure BestFitColumn(aCol: Integer);
+```
+
+```cpp
+void __fastcall BestFitColumn(int aCol);
+```
+
+### BestFitColumns
+
+Fits the width of one column, or of every visible column, to its header and cells. All editions.
+
+```pascal
+procedure BestFitColumns;
+```
+
+```cpp
+void __fastcall BestFitColumns();
+```
+
+### SaveLayoutToString
+
+The layout as JSON: column order, widths, visibility, sorting, grouping, filters, bands and panel options. All editions. See Layout Persistence.
+
+```pascal
+function SaveLayoutToString: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveLayoutToString();
+```
+
+**Returns:** string
+
+### LoadLayoutFromString
+
+Applies a saved layout. False, and nothing changed, when aText is not a layout. All editions.
+
+```pascal
+function LoadLayoutFromString(const aText: string): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayoutFromString(const UnicodeString aText);
+```
+
+**Returns:** Boolean
+
+### SaveLayoutToStream
+
+The layout as UTF-8 JSON in a stream. All editions.
+
+```pascal
+procedure SaveLayoutToStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveLayoutToStream(TStream * aStream);
+```
+
+### LoadLayoutFromStream
+
+The layout as UTF-8 JSON in a stream. All editions.
+
+```pascal
+function LoadLayoutFromStream(aStream: TStream): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayoutFromStream(TStream * aStream);
+```
+
+**Returns:** Boolean (load)
+
+### SaveLayoutToFile
+
+The layout in a file. Loading a missing file returns False. All editions.
+
+```pascal
+procedure SaveLayoutToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveLayoutToFile(const UnicodeString aFileName);
+```
+
+### LoadLayoutFromFile
+
+The layout in a file. Loading a missing file returns False. All editions.
+
+```pascal
+function LoadLayoutFromFile(const aFileName: string): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayoutFromFile(const UnicodeString aFileName);
+```
+
+**Returns:** Boolean (load)
+
+### SaveLayoutNow
+
+Saves the layout now, through OnSaveLayout or to the default layout file. Works without AutoSaveLayout and does nothing at design time. All editions.
+
+```pascal
+procedure SaveLayoutNow;
+```
+
+```cpp
+void __fastcall SaveLayoutNow();
+```
+
+### ResetLayout
+
+Restores the design layout captured before the automatic load of AutoSaveLayout, summaries included; nothing happens before one was captured. All editions.
+
+```pascal
+procedure ResetLayout;
+```
+
+```cpp
+void __fastcall ResetLayout();
+```
+
+### CellSelected
+
+True when the cell (view row, Columns index) is selected. All editions.
+
+```pascal
+function CellSelected(aRow, aCol: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall CellSelected(int aRow, int aCol);
+```
+
+**Returns:** Boolean
+
+### SelectedRows
+
+The selected view rows, ascending. All editions.
+
+```pascal
+function SelectedRows: TsgcGridIntArray;
+```
+
+```cpp
+TsgcGridIntArray __fastcall SelectedRows();
+```
+
+**Returns:** TsgcGridIntArray
+
+### GetSelectedKeys
+
+Fills aKeys with the keys of the selected rows in the view. All editions.
+
+```pascal
+procedure GetSelectedKeys(aKeys: TStrings);
+```
+
+```cpp
+void __fastcall GetSelectedKeys(TStrings * aKeys);
+```
+
+### SelectionRange
+
+gsmCellRange: the range (view rows, visible column positions); the other modes: the focused cell. All editions.
+
+```pascal
+function SelectionRange: TsgcGridCellRange;
+```
+
+```cpp
+TsgcGridCellRange __fastcall SelectionRange();
+```
+
+**Returns:** TsgcGridCellRange
+
+### SelectAll
+
+Selects every row (gsmMultiRow, gsmCellRange only), or nothing. All editions.
+
+```pascal
+procedure SelectAll;
+```
+
+```cpp
+void __fastcall SelectAll();
+```
+
+### ClearSelection
+
+Selects every row (gsmMultiRow, gsmCellRange only), or nothing. All editions.
+
+```pascal
+procedure ClearSelection;
+```
+
+```cpp
+void __fastcall ClearSelection();
+```
+
+### InvertSelection
+
+Flips the selection of every row of the view, in gsmMultiRow only. Rows hidden by a filter keep their state. All editions.
+
+```pascal
+procedure InvertSelection;
+```
+
+```cpp
+void __fastcall InvertSelection();
+```
+
+### LinkClick
+
+Raises OnLinkClick for a cell of a gcdLink column, as a click, the Enter key and the accessibility Invoke do. All editions.
+
+```pascal
+procedure LinkClick(aRow, aCol: Integer);
+```
+
+```cpp
+void __fastcall LinkClick(int aRow, int aCol);
+```
+
+### SelectionToText
+
+The tab separated text Ctrl+C copies. All editions.
+
+```pascal
+function SelectionToText: string;
+```
+
+```cpp
+UnicodeString __fastcall SelectionToText();
+```
+
+**Returns:** string
+
+### PasteFromClipboard
+
+Pastes tab separated text into the range or from the focused cell, as one undo step. True when cells were written. Registered edition only. See Clipboard Paste.
+
+```pascal
+function PasteFromClipboard: Boolean;
+```
+
+```cpp
+bool __fastcall PasteFromClipboard();
+```
+
+**Returns:** Boolean
+
+### PasteText
+
+Pastes tab separated text into the range or from the focused cell, as one undo step. True when cells were written. Registered edition only. See Clipboard Paste.
+
+```pascal
+function PasteText(const aText: string): Boolean;
+```
+
+```cpp
+bool __fastcall PasteText(const UnicodeString aText);
+```
+
+**Returns:** Boolean
+
+### FormatSelection
+
+Merges the parts aParts of the TsgcGridCellFormat aFormat over every cell of the range, or the focused cell, as one undo step. False when ReadOnly or nothing changed. Registered edition only. See Cell Formatting.
+
+```pascal
+function FormatSelection(const aFormat: TsgcGridCellFormat; aParts: TsgcGridCellFormatParts): Boolean;
+```
+
+```cpp
+bool __fastcall FormatSelection(const TsgcGridCellFormat &aFormat, TsgcGridCellFormatParts aParts);
+```
+
+**Returns:** Boolean
+
+### ToggleSelectionFontStyle
+
+Adds or removes a font style with the Excel rule (Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+5). Registered edition only.
+
+```pascal
+function ToggleSelectionFontStyle(aStyle: TsgcGridFontStyle): Boolean;
+```
+
+```cpp
+bool __fastcall ToggleSelectionFontStyle(TsgcGridFontStyle aStyle);
+```
+
+**Returns:** Boolean
+
+### ClearSelectionFormat
+
+Removes the format of the range or the focused cell, one undo step. Registered edition only.
+
+```pascal
+function ClearSelectionFormat: Boolean;
+```
+
+```cpp
+bool __fastcall ClearSelectionFormat();
+```
+
+**Returns:** Boolean
+
+### SelectionFormat
+
+The format of the focused cell, for a toolbar. Registered edition only.
+
+```pascal
+function SelectionFormat: TsgcGridCellFormat;
+```
+
+```cpp
+TsgcGridCellFormat __fastcall SelectionFormat();
+```
+
+**Returns:** TsgcGridCellFormat
+
+### Undo
+
+Undoes or redoes the last step. True when something was applied. Registered edition only.
+
+```pascal
+function Undo: Boolean;
+```
+
+```cpp
+bool __fastcall Undo();
+```
+
+**Returns:** Boolean
+
+### Redo
+
+Undoes or redoes the last step. True when something was applied. Registered edition only.
+
+```pascal
+function Redo: Boolean;
+```
+
+```cpp
+bool __fastcall Redo();
+```
+
+**Returns:** Boolean
+
+### CanUndo
+
+True when there is a step and the grid is not ReadOnly. Registered edition only.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
+```
+
+**Returns:** Boolean
+
+### CanRedo
+
+True when there is a step and the grid is not ReadOnly. Registered edition only.
+
+```pascal
+function CanRedo: Boolean;
+```
+
+```cpp
+bool __fastcall CanRedo();
+```
+
+**Returns:** Boolean
+
+### ClearUndo
+
+Removes every undo and redo step. Registered edition only.
+
+```pascal
+procedure ClearUndo;
+```
+
+```cpp
+void __fastcall ClearUndo();
+```
+
+### CanMoveRows
+
+True when rows can move: AllowRowMove True, ReadOnly False, no sort, no grouping, no tree, no card view, no server or virtual mode and no write back to a DataSet. Registered edition only.
+
+```pascal
+function CanMoveRows: Boolean;
+```
+
+```cpp
+bool __fastcall CanMoveRows();
+```
+
+**Returns:** Boolean
+
+### MoveRow
+
+Moves the view row aFromRow so that it ends as the view row aToRow. One undo step. Registered edition only. See Row Reordering.
+
+```pascal
+function MoveRow(aFromRow, aToRow: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall MoveRow(int aFromRow, int aToRow);
+```
+
+**Returns:** Boolean
+
+### MoveRows
+
+Moves the rows of aKeys, in view order, before the view row aBefore (the view row count: the end). One undo step. Registered edition only.
+
+```pascal
+function MoveRows(aKeys: TStrings; aBefore: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall MoveRows(TStrings * aKeys, int aBefore);
+```
+
+**Returns:** Boolean
+
+### InsertRow
+
+Adds a row and focuses it. Needs AllowInsert. Registered edition only.
+
+```pascal
+function InsertRow: Boolean;
+```
+
+```cpp
+bool __fastcall InsertRow();
+```
+
+**Returns:** Boolean
+
+### DeleteSelectedRows
+
+Deletes the selected rows after OnBeforeDelete and returns how many were deleted. Needs AllowDelete. Registered edition only.
+
+```pascal
+function DeleteSelectedRows: Integer;
+```
+
+```cpp
+int __fastcall DeleteSelectedRows();
+```
+
+**Returns:** Integer
+
+### GridLocateKey
+
+IsgcGridCursorHost: focuses the row of aKey and cancels an open editor. A TsgcGridSource_DataSet with SyncCursor calls it when the DataSet moves. Registered edition only.
+
+```pascal
+procedure GridLocateKey(const aKey: string);
+```
+
+```cpp
+void __fastcall GridLocateKey(const UnicodeString aKey);
+```
+
+### StartEdit
+
+Opens the editor on a cell, or toggles a boolean cell (SGC_GRID_EDIT).
+
+```pascal
+function StartEdit(aRow, aCol: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall StartEdit(int aRow, int aCol);
+```
+
+**Returns:** Boolean
+
+### CommitEdit
+
+Converts, validates and writes the editor text; False keeps the editor open (SGC_GRID_EDIT).
+
+```pascal
+function CommitEdit: Boolean;
+```
+
+```cpp
+bool __fastcall CommitEdit();
+```
+
+**Returns:** Boolean
+
+### CancelEdit
+
+Closes the editor without writing (SGC_GRID_EDIT).
+
+```pascal
+procedure CancelEdit;
+```
+
+```cpp
+void __fastcall CancelEdit();
+```
+
+### ValidationError
+
+The validation message of a cell: the failed rule of its last write (commit or paste), else, with ShowValidationErrors, the first rule its current value breaks; empty when there is none (SGC_GRID_EDIT).
+
+```pascal
+function ValidationError(aRow, aCol: Integer): string;
+```
+
+```cpp
+UnicodeString __fastcall ValidationError(int aRow, int aCol);
+```
+
+**Returns:** string
+
+### ClearValidationErrors
+
+Forgets the failed writes, so their error markers go away (SGC_GRID_EDIT).
+
+```pascal
+procedure ClearValidationErrors;
+```
+
+```cpp
+void __fastcall ClearValidationErrors();
+```
+
+### CreatePrintSource
+
+Returns a new page source (TsgcGridPrintSource) with the current content of the grid, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it.
+
+```pascal
+function CreatePrintSource: TsgcUIPageSource;
+```
+
+```cpp
+TsgcUIPageSource * __fastcall CreatePrintSource();
+```
+
+**Returns:** TsgcUIPageSource
+
+### Print
+
+Prints the grid on Windows and macOS. True shows the print dialog first, False prints on the active printer. Raises EsgcUIPrint on iOS and Android. See Printing.
+
+```pascal
+procedure Print(aShowDialog: Boolean = True);
+```
+
+```cpp
+void __fastcall Print(bool aShowDialog = True);
+```
+
+### ShowPrintPreview
+
+Shows the print preview of the grid: modal on Windows and macOS, not modal on iOS and Android. Returns True. On Windows and macOS, page setup changes made in it are kept in PrintSettings. See Print Preview.
+
+```pascal
+function ShowPrintPreview: Boolean;
+```
+
+```cpp
+bool __fastcall ShowPrintPreview();
+```
+
+**Returns:** Boolean
+
+### ExportToPDF
+
+Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export.
+
+```pascal
+procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
+```
+
+```cpp
+void __fastcall ExportToPDF(const UnicodeString aFileName);
+void __fastcall ExportToPDF(TStream * aStream);
 ```
 

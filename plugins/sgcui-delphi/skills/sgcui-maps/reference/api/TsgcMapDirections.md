@@ -82,9 +82,9 @@ end;
 | `OSRMURL: string` | `string` | `__property UnicodeString OSRMURL;` | Base URL of the OSRM server. |
 | `TravelMode: TsgcMapTravelMode` | [TsgcMapTravelMode](../types/TsgcMapTravelMode.md) | `__property TsgcMapTravelMode TravelMode;` | mtmDriving, mtmWalking, mtmCycling or mtmTruck. IsTravelModeSupported tells which modes a provider accepts. |
 | `Alternatives: Boolean` | `Boolean` | `__property bool Alternatives;` | Requests alternative routes. |
-| `AvoidTolls: Boolean` | `Boolean` | `__property bool AvoidTolls;` |  |
-| `AvoidHighways: Boolean` | `Boolean` | `__property bool AvoidHighways;` |  |
-| `AvoidFerries: Boolean` | `Boolean` | `__property bool AvoidFerries;` |  |
+| `AvoidTolls: Boolean` | `Boolean` | `__property bool AvoidTolls;` | Route restrictions, for the providers that support them. |
+| `AvoidHighways: Boolean` | `Boolean` | `__property bool AvoidHighways;` | Route restrictions, for the providers that support them. |
+| `AvoidFerries: Boolean` | `Boolean` | `__property bool AvoidFerries;` | Route restrictions, for the providers that support them. |
 | `OptimizeWaypoints: Boolean` | `Boolean` | `__property bool OptimizeWaypoints;` | Lets the provider reorder the intermediate waypoints. |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 | `ApiKey: string` | `string` | `__property UnicodeString ApiKey;` |  |

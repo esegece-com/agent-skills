@@ -75,10 +75,10 @@ Dependency properties, the targets of bindings, styles and animations:
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `string AsHTML { get; set; }` | `string` | |
-| `string AsJSON { get; set; }` | `string` | |
-| `string AsMarkdown { get; set; }` | `string` | |
-| `string AsRTF { get; set; }` | `string` | |
+| `string AsHTML { get; set; }` | `string` | The document in that format. Setting replaces the document. |
+| `string AsJSON { get; set; }` | `string` | The document in that format. Setting replaces the document. |
+| `string AsMarkdown { get; set; }` | `string` | The document in that format. Setting replaces the document. |
+| `string AsRTF { get; set; }` | `string` | The document in that format. Setting replaces the document. |
 | `string AsText { get; set; }` | `string` | The document in that format. Setting replaces the document. |
 | `bool AutoOpenLinks { get; set; }` | `bool` | A Ctrl+click on an http, https or mailto link opens it when OnLinkClick did not handle it. Default false. |
 | `TsgcRichEditCommands Commands { get; }` | [TsgcRichEditCommands](../types/TsgcRichEditCommands.md) | The command layer. See Actions and Commands. |
@@ -94,7 +94,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | `bool Modified { get; set; }` | `bool` | The document changed since it was loaded. |
 | `uint OverlayFrameCount { get; }` | `uint` | |
 | `Color PaperColor { get; set; }` | `Color` | The paper colour behind the document. Default White. |
-| `string PlainText { get; set; }` | `string` | |
+| `string PlainText { get; set; }` | `string` | The document as plain text, one paragraph per line. |
 | `bool ReadOnly { get; set; }` | `bool` | The user can select and copy but not edit. Default false. |
 | `string SelText { get; }` | `string` | The selected text as plain text. |
 | `TsgcRichSelection Selection { get; }` | [TsgcRichSelection](../types/TsgcRichSelection.md) | The current selection. |
@@ -126,7 +126,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | `void ContentChanged()` | `void` | |
 | `void CopyToClipboard()` | `void` | Clipboard. See Clipboard. |
 | `TsgcRichEditPageSource CreatePrintSource()` | [TsgcRichEditPageSource](../types/TsgcRichEditPageSource.md) | A page source with the page settings of the document. |
-| `void CutToClipboard()` | `void` | |
+| `void CutToClipboard()` | `void` | Clipboard. See Clipboard. |
 | `void Dispose()` | `void` | Releases the control. |
 | `void DocumentChanged()` | `void` | Call it after the Document was changed outside the editing session. |
 | `void EndInit()` | `void` | |
@@ -137,21 +137,21 @@ Dependency properties, the targets of bindings, styles and animations:
 | `int ExportToPNG(string aFileName, int aPage, double aDPI)` | `int` | Writes one page (0 based) as PNG and returns the page count; an overload takes a Stream. |
 | `int ExportToPNG(Stream aStream, int aPage, double aDPI)` | `int` | Writes one page (0 based) as PNG and returns the page count; an overload takes a Stream. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
-| `TsgcRichEditFormat LoadFromFile(string aFileName, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | |
-| `TsgcRichEditFormat LoadFromStream(Stream aStream, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | |
+| `TsgcRichEditFormat LoadFromFile(string aFileName, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Load the document and return the format that was read. |
+| `TsgcRichEditFormat LoadFromStream(Stream aStream, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Load the document and return the format that was read. |
 | `TsgcRichEditFormat LoadFromString(string aText, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Load the document and return the format that was read. |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |
 | `void OverlayChanged()` | `void` | |
-| `void PasteAsPlainText()` | `void` | |
-| `void PasteFromClipboard()` | `void` | |
+| `void PasteAsPlainText()` | `void` | Clipboard. See Clipboard. |
+| `void PasteFromClipboard()` | `void` | Clipboard. See Clipboard. |
 | `int Print(string aPrinterName)` | `int` | Prints and returns the page count. |
 | `bool PrintPreview(string aCaption)` | `bool` | Shows the print preview. |
-| `void Redo()` | `void` | |
+| `void Redo()` | `void` | Editing and view helpers. |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
 | `void SaveToFile(string aFileName, TsgcRichEditFormat aFormat)` | `void` | Save the document; refDOCX writes a Word document. |
-| `void SaveToStream(Stream aStream, TsgcRichEditFormat aFormat)` | `void` | |
-| `string SaveToString(TsgcRichEditFormat aFormat)` | `string` | |
-| `void ScrollCaretIntoView()` | `void` | |
-| `void SelectAll()` | `void` | |
+| `void SaveToStream(Stream aStream, TsgcRichEditFormat aFormat)` | `void` | Saves the document to a stream. |
+| `string SaveToString(TsgcRichEditFormat aFormat)` | `string` | Save the document; refDOCX writes a Word document. |
+| `void ScrollCaretIntoView()` | `void` | Editing and view helpers. |
+| `void SelectAll()` | `void` | Editing and view helpers. |
 | `void Undo()` | `void` | Editing and view helpers. |
 

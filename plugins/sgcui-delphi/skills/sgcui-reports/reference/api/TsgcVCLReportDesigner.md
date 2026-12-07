@@ -168,16 +168,16 @@ end;
 | --- | --- | --- | --- |
 | `Document: TsgcReportDesignDocument (read-only)` | [TsgcReportDesignDocument](../types/TsgcReportDesignDocument.md) | `__property TsgcReportDesignDocument * Document /* read-only */;` | Read-only. The designed report with its selection and undo history. |
 | `Controller: TsgcReportDesignController (read-only)` | [TsgcReportDesignController](../types/TsgcReportDesignController.md) | `__property TsgcReportDesignController * Controller /* read-only */;` | Read-only. Mouse and keyboard handling, painting and rulers of the design surface. |
-| `Renderer: TsgcReportDesignRenderer (read-only)` | [TsgcReportDesignRenderer](../types/TsgcReportDesignRenderer.md) | `__property TsgcReportDesignRenderer * Renderer /* read-only */;` |  |
-| `Ruler: TsgcReportDesignRulerModel (read-only)` | [TsgcReportDesignRulerModel](../types/TsgcReportDesignRulerModel.md) | `__property TsgcReportDesignRulerModel * Ruler /* read-only */;` |  |
+| `Renderer: TsgcReportDesignRenderer (read-only)` | [TsgcReportDesignRenderer](../types/TsgcReportDesignRenderer.md) | `__property TsgcReportDesignRenderer * Renderer /* read-only */;` | Read-only. Mouse and keyboard handling, painting and rulers of the design surface. |
+| `Ruler: TsgcReportDesignRulerModel (read-only)` | [TsgcReportDesignRulerModel](../types/TsgcReportDesignRulerModel.md) | `__property TsgcReportDesignRulerModel * Ruler /* read-only */;` | Read-only. Mouse and keyboard handling, painting and rulers of the design surface. |
 | `Inspector: TsgcReportDesignInspector (read-only)` | [TsgcReportDesignInspector](../types/TsgcReportDesignInspector.md) | `__property TsgcReportDesignInspector * Inspector /* read-only */;` | Read-only. The neutral models behind the inspector, the Outline tree and the Toolbox tree. |
-| `Outline: TsgcReportDesignOutline (read-only)` | [TsgcReportDesignOutline](../types/TsgcReportDesignOutline.md) | `__property TsgcReportDesignOutline * Outline /* read-only */;` |  |
-| `Palette: TsgcReportDesignPalette (read-only)` | [TsgcReportDesignPalette](../types/TsgcReportDesignPalette.md) | `__property TsgcReportDesignPalette * Palette /* read-only */;` |  |
+| `Outline: TsgcReportDesignOutline (read-only)` | [TsgcReportDesignOutline](../types/TsgcReportDesignOutline.md) | `__property TsgcReportDesignOutline * Outline /* read-only */;` | Read-only. The neutral models behind the inspector, the Outline tree and the Toolbox tree. |
+| `Palette: TsgcReportDesignPalette (read-only)` | [TsgcReportDesignPalette](../types/TsgcReportDesignPalette.md) | `__property TsgcReportDesignPalette * Palette /* read-only */;` | Read-only. The neutral models behind the inspector, the Outline tree and the Toolbox tree. |
 | `Surface: TsgcVCLReportDesignSurface (read-only)` | [TsgcVCLReportDesignSurface](../types/TsgcVCLReportDesignSurface.md) | `__property TsgcVCLReportDesignSurface * Surface /* read-only */;` | Read-only. The design surface control. |
 | `Preview: TsgcReportPreviewVCL (read-only)` | [TsgcReportPreviewVCL](../types/TsgcReportPreviewVCL.md) | `__property TsgcReportPreviewVCL * Preview /* read-only */;` | Read-only. The preview of the Preview tab. |
 | `ToolboxTree: TTreeView (read-only)` | `TTreeView` | `__property TTreeView * ToolboxTree /* read-only */;` | Read-only. The trees of the Toolbox, Outline and Data tabs. |
-| `OutlineTree: TTreeView (read-only)` | `TTreeView` | `__property TTreeView * OutlineTree /* read-only */;` |  |
-| `DataTree: TTreeView (read-only)` | `TTreeView` | `__property TTreeView * DataTree /* read-only */;` |  |
+| `OutlineTree: TTreeView (read-only)` | `TTreeView` | `__property TTreeView * OutlineTree /* read-only */;` | Read-only. The trees of the Toolbox, Outline and Data tabs. |
+| `DataTree: TTreeView (read-only)` | `TTreeView` | `__property TTreeView * DataTree /* read-only */;` | Read-only. The trees of the Toolbox, Outline and Data tabs. |
 | `TreeImages: TImageList (read-only)` | `TImageList` | `__property TImageList * TreeImages /* read-only */;` | Read-only. The icons of the Toolbox, Outline and Data trees: the built-in design icons followed by the DesignIcon of each custom item kind, drawn in the text colour of the trees. They are rebuilt when the theme or the monitor DPI changes. |
 | `PreviewActive: Boolean (read-only)` | `Boolean` | `__property bool PreviewActive /* read-only */;` | Read-only. True while the Preview tab is shown. |
 | `FileName: string` | `string` | `__property UnicodeString FileName;` | The JSON file last loaded or saved. |
@@ -261,11 +261,15 @@ void __fastcall GetImportLines(TStrings * aLines);
 | `NewReport` | Starts an empty report with one page and clears the undo history. |
 | `NewInheritedReport` | Starts an untitled report that inherits from the base report file aBaseFileName with no differences, and clears the undo history. A base that cannot be loaded raises `ESgcReportDefinitionError` and the designer is not changed. See Inherited reports. |
 | `Undo` | Undoes or redoes the last change. False when there is nothing to undo or redo. |
+| `Redo` | Undoes or redoes the last change. False when there is nothing to undo or redo. |
 | `ZoomIn` | Zooms the design surface. |
+| `ZoomOut` | Zooms the design surface. |
 | `ShowDesign` | Switches between the Design and the Preview tab. The preview prepares the report with `Engine`. |
+| `ShowPreview` | Switches between the Design and the Preview tab. The preview prepares the report with `Engine`. |
 | `RefreshPanels` | Picks up the data sources of `Engine` and rebuilds the inspector editors and the trees now. |
 | `DropPayload` | Drops a palette payload (`TsgcReportDesignPaletteEntry.Payload`) with its top left corner at the view device point aX, aY, in one undo step. |
 | `AddDataSource` | Adds or removes a `TsgcReportDataSource` of the Data tree and of the inspector choices. An added source is also registered with `Engine`. |
+| `RemoveDataSource` | Adds or removes a `TsgcReportDataSource` of the Data tree and of the inspector choices. An added source is also registered with `Engine`. |
 | `RefreshDataSources` | Adds every data source registered with `Engine` (`DataSourceCount` / `DataSources[]`) to the Data tree and to the inspector choices. A source already added is skipped. Called when `Engine` is assigned and by `RefreshPanels`. |
 | `FindEditor` | The inspector editor of a property path, nil when none. |
 | `EditScript` | Opens the script editor for `Report.Script`. True when the user changed the script, which is one undo step. See Report scripting. |
@@ -336,6 +340,18 @@ function Undo: Boolean;
 bool __fastcall Undo();
 ```
 
+### Redo
+
+Undoes or redoes the last change. False when there is nothing to undo or redo.
+
+```pascal
+function Redo: Boolean;
+```
+
+```cpp
+bool __fastcall Redo();
+```
+
 ### ZoomIn
 
 Zooms the design surface.
@@ -348,6 +364,18 @@ procedure ZoomIn;
 void __fastcall ZoomIn();
 ```
 
+### ZoomOut
+
+Zooms the design surface.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
+
 ### ShowDesign
 
 Switches between the Design and the Preview tab. The preview prepares the report with `Engine`.
@@ -358,6 +386,18 @@ procedure ShowDesign;
 
 ```cpp
 void __fastcall ShowDesign();
+```
+
+### ShowPreview
+
+Switches between the Design and the Preview tab. The preview prepares the report with `Engine`.
+
+```pascal
+procedure ShowPreview;
+```
+
+```cpp
+void __fastcall ShowPreview();
 ```
 
 ### RefreshPanels
@@ -394,6 +434,18 @@ procedure AddDataSource(aSource: TsgcReportDataSource);
 
 ```cpp
 void __fastcall AddDataSource(TsgcReportDataSource * aSource);
+```
+
+### RemoveDataSource
+
+Adds or removes a `TsgcReportDataSource` of the Data tree and of the inspector choices. An added source is also registered with `Engine`.
+
+```pascal
+procedure RemoveDataSource(aSource: TsgcReportDataSource);
+```
+
+```cpp
+void __fastcall RemoveDataSource(TsgcReportDataSource * aSource);
 ```
 
 ### RefreshDataSources

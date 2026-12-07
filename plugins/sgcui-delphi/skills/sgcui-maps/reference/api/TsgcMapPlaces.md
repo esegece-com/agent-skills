@@ -59,8 +59,8 @@ end;
 | `Provider: TsgcMapPlacesProvider` | [TsgcMapPlacesProvider](../types/TsgcMapPlacesProvider.md) | `__property TsgcMapPlacesProvider Provider;` | The autocomplete service. |
 | `NominatimURL: string` | `string` | `__property UnicodeString NominatimURL;` | Base URL of the Nominatim server. |
 | `MaxResults: Integer` | `Integer` | `__property int MaxResults;` | Maximum number of suggestions. |
-| `BiasLatitude: Double` | `Double` | `__property double BiasLatitude;` |  |
-| `BiasLongitude: Double` | `Double` | `__property double BiasLongitude;` |  |
+| `BiasLatitude: Double` | `Double` | `__property double BiasLatitude;` | Results near this position are preferred and get their Distance filled. Not used when both are 0. |
+| `BiasLongitude: Double` | `Double` | `__property double BiasLongitude;` | Results near this position are preferred and get their Distance filled. Not used when both are 0. |
 | `BiasRadius: Double` | `Double` | `__property double BiasRadius;` | Radius around the bias position, in meters. 0 means no radius. Used by Google, HERE and Nominatim. |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 | `ApiKey: string` | `string` | `__property UnicodeString ApiKey;` |  |

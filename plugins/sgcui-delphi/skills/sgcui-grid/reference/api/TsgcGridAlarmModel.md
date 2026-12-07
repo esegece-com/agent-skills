@@ -205,14 +205,24 @@ void __fastcall SaveToCSVFile(const UnicodeString aFileName, bool aFilteredOnly 
 | `Shelve` | Shelves the alarm for aSeconds: the state becomes gasShelved and ShelveExpiry is GetTime plus aSeconds. Shelving a shelved alarm again sets a new expiry. Returns False when aSeconds is not positive, the tag is unknown or the alarm is suppressed. |
 | `Unshelve` | Brings a shelved alarm back: an active condition returns as a new gasUnackActive occurrence (new Time, AckBy cleared), an inactive one as gasNormal. Returns False when the alarm is not shelved. |
 | `Suppress` | Suppress puts any alarm that is not suppressed in gasSuppressed, with no expiry. Unsuppress brings it back like Unshelve. The alarm menu does not offer them, they are code only. |
+| `Unsuppress` | Suppress puts any alarm that is not suppressed in gasSuppressed, with no expiry. Unsuppress brings it back like Unshelve. The alarm menu does not offer them, they are code only. |
 | `CheckExpiry` | Unshelves every shelved alarm whose ShelveExpiry has passed and returns how many. TsgcGridAlarmLink.Tick calls it; without a link the application calls it from a timer. |
 | `RemoveAll` | Removes every alarm without logging. |
+| `BeginUpdate` | Group many changes: OnSound and OnChange fire once at the last EndUpdate. |
+| `EndUpdate` | Group many changes: OnSound and OnChange fire once at the last EndUpdate. |
+| `Count` | The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown). |
+| `Find` | The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown). |
+| `IndexOf` | The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown). |
 | `Matches` | True when the alarm passes FilterPriorities, FilterStates and FilterText. |
 | `UnackCount` | The number of alarms in gasUnackActive or gasUnackRTN, filter ignored. |
 | `HighestUnackPriority` | The highest priority (lowest number) of the alarms in gasUnackActive, 0 when there is none. |
 | `GetTime` | The clock of the model: OnGetTime when assigned, else Now. Virtual. |
+| `AddListener` | Register a TsgcGridAlarmListenerEvent that is told about every added, changed or removed alarm. TsgcGridAlarmLink uses it, an application normally uses the events below. |
+| `RemoveListener` | Register a TsgcGridAlarmListenerEvent that is told about every added, changed or removed alarm. TsgcGridAlarmLink uses it, an application normally uses the events below. |
 | `SaveToJSON` | The alarms as JSON. aFilteredOnly True writes only the alarms that pass the filter. |
+| `SaveToJSONFile` | The alarms as JSON. aFilteredOnly True writes only the alarms that pass the filter. |
 | `SaveToCSV` | The alarms as CSV, comma separated by default. |
+| `SaveToCSVFile` | The alarms as CSV, comma separated by default. |
 
 ## Method details
 
@@ -312,6 +322,20 @@ bool __fastcall Suppress(const UnicodeString aTag);
 bool __fastcall Suppress(const UnicodeString aTag, const UnicodeString aUser);
 ```
 
+### Unsuppress
+
+Suppress puts any alarm that is not suppressed in gasSuppressed, with no expiry. Unsuppress brings it back like Unshelve. The alarm menu does not offer them, they are code only.
+
+```pascal
+function Unsuppress(const aTag: string): Boolean;
+function Unsuppress(const aTag, aUser: string): Boolean;
+```
+
+```cpp
+bool __fastcall Unsuppress(const UnicodeString aTag);
+bool __fastcall Unsuppress(const UnicodeString aTag, const UnicodeString aUser);
+```
+
 ### CheckExpiry
 
 Unshelves every shelved alarm whose ShelveExpiry has passed and returns how many. TsgcGridAlarmLink.Tick calls it; without a link the application calls it from a timer.
@@ -334,6 +358,66 @@ procedure RemoveAll;
 
 ```cpp
 void __fastcall RemoveAll();
+```
+
+### BeginUpdate
+
+Group many changes: OnSound and OnChange fire once at the last EndUpdate.
+
+```pascal
+procedure BeginUpdate;
+```
+
+```cpp
+void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+Group many changes: OnSound and OnChange fire once at the last EndUpdate.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
+```
+
+### Count
+
+The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown).
+
+```pascal
+function Count: Integer;
+```
+
+```cpp
+int __fastcall Count();
+```
+
+### Find
+
+The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown).
+
+```pascal
+function Find(const aTag: string): TsgcGridAlarm;
+```
+
+```cpp
+TsgcGridAlarm * __fastcall Find(const UnicodeString aTag);
+```
+
+### IndexOf
+
+The number of alarms, the alarm of a tag (nil when unknown) and its index (-1 when unknown).
+
+```pascal
+function IndexOf(const aTag: string): Integer;
+```
+
+```cpp
+int __fastcall IndexOf(const UnicodeString aTag);
 ```
 
 ### Matches
@@ -384,6 +468,30 @@ function GetTime: TDateTime;
 System::TDateTime __fastcall GetTime();
 ```
 
+### AddListener
+
+Register a TsgcGridAlarmListenerEvent that is told about every added, changed or removed alarm. TsgcGridAlarmLink uses it, an application normally uses the events below.
+
+```pascal
+procedure AddListener(aEvent: TsgcGridAlarmListenerEvent);
+```
+
+```cpp
+void __fastcall AddListener(TsgcGridAlarmListenerEvent aEvent);
+```
+
+### RemoveListener
+
+Register a TsgcGridAlarmListenerEvent that is told about every added, changed or removed alarm. TsgcGridAlarmLink uses it, an application normally uses the events below.
+
+```pascal
+procedure RemoveListener(aEvent: TsgcGridAlarmListenerEvent);
+```
+
+```cpp
+void __fastcall RemoveListener(TsgcGridAlarmListenerEvent aEvent);
+```
+
 ### SaveToJSON
 
 The alarms as JSON. aFilteredOnly True writes only the alarms that pass the filter.
@@ -396,6 +504,18 @@ function SaveToJSON(aFilteredOnly: Boolean = False): string;
 UnicodeString __fastcall SaveToJSON(bool aFilteredOnly = False);
 ```
 
+### SaveToJSONFile
+
+The alarms as JSON. aFilteredOnly True writes only the alarms that pass the filter.
+
+```pascal
+procedure SaveToJSONFile(const aFileName: string; aFilteredOnly: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToJSONFile(const UnicodeString aFileName, bool aFilteredOnly = False);
+```
+
 ### SaveToCSV
 
 The alarms as CSV, comma separated by default.
@@ -406,5 +526,17 @@ function SaveToCSV(aFilteredOnly: Boolean = False; aDelimiter: Char = ','): stri
 
 ```cpp
 UnicodeString __fastcall SaveToCSV(bool aFilteredOnly = False, wchar_t aDelimiter = ',');
+```
+
+### SaveToCSVFile
+
+The alarms as CSV, comma separated by default.
+
+```pascal
+procedure SaveToCSVFile(const aFileName: string; aFilteredOnly: Boolean = False; aDelimiter: Char = ',');
+```
+
+```cpp
+void __fastcall SaveToCSVFile(const UnicodeString aFileName, bool aFilteredOnly = False, wchar_t aDelimiter = ',');
 ```
 

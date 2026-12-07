@@ -74,15 +74,15 @@ end;
 | `CenterLongitude: Double` | `Double` | `__property double CenterLongitude;` | Longitude of the center of the view, in decimal degrees (WGS 84). |
 | `Zoom: Integer` | `Integer` | `__property int Zoom;` | Zoom level, limited by Options.MinZoom and Options.MaxZoom. |
 | `Layers: TsgcMapLayers` | [TsgcMapLayers](../types/TsgcMapLayers.md) | `__property TsgcMapLayers * Layers;` | Tile layers, drawn in collection order. See the layer properties below. |
-| `Markers: TsgcMapMarkers` | [TsgcMapMarkers](../types/TsgcMapMarkers.md) | `__property TsgcMapMarkers * Markers;` |  |
-| `Options: TsgcMapOptions` | [TsgcMapOptions](../types/TsgcMapOptions.md) | `__property TsgcMapOptions * Options;` |  |
-| `MarkerOptions: TsgcMapMarkerOptions` | [TsgcMapMarkerOptions](../types/TsgcMapMarkerOptions.md) | `__property TsgcMapMarkerOptions * MarkerOptions;` |  |
-| `Polylines: TsgcMapPolylines` | [TsgcMapPolylines](../types/TsgcMapPolylines.md) | `__property TsgcMapPolylines * Polylines;` |  |
-| `Polygons: TsgcMapPolygons` | [TsgcMapPolygons](../types/TsgcMapPolygons.md) | `__property TsgcMapPolygons * Polygons;` |  |
-| `Circles: TsgcMapCircles` | [TsgcMapCircles](../types/TsgcMapCircles.md) | `__property TsgcMapCircles * Circles;` |  |
-| `Labels: TsgcMapLabels` | [TsgcMapLabels](../types/TsgcMapLabels.md) | `__property TsgcMapLabels * Labels;` |  |
-| `Rectangles: TsgcMapRectangles` | [TsgcMapRectangles](../types/TsgcMapRectangles.md) | `__property TsgcMapRectangles * Rectangles;` |  |
-| `Heatmaps: TsgcMapHeatmaps` | [TsgcMapHeatmaps](../types/TsgcMapHeatmaps.md) | `__property TsgcMapHeatmaps * Heatmaps;` |  |
+| `Markers: TsgcMapMarkers` | [TsgcMapMarkers](../types/TsgcMapMarkers.md) | `__property TsgcMapMarkers * Markers;` | The overlays, as in TsgcVCLMap. |
+| `Options: TsgcMapOptions` | [TsgcMapOptions](../types/TsgcMapOptions.md) | `__property TsgcMapOptions * Options;` | View, marker and clustering options, as in TsgcVCLMap. |
+| `MarkerOptions: TsgcMapMarkerOptions` | [TsgcMapMarkerOptions](../types/TsgcMapMarkerOptions.md) | `__property TsgcMapMarkerOptions * MarkerOptions;` | View, marker and clustering options, as in TsgcVCLMap. |
+| `Polylines: TsgcMapPolylines` | [TsgcMapPolylines](../types/TsgcMapPolylines.md) | `__property TsgcMapPolylines * Polylines;` | The overlays, as in TsgcVCLMap. |
+| `Polygons: TsgcMapPolygons` | [TsgcMapPolygons](../types/TsgcMapPolygons.md) | `__property TsgcMapPolygons * Polygons;` | The overlays, as in TsgcVCLMap. |
+| `Circles: TsgcMapCircles` | [TsgcMapCircles](../types/TsgcMapCircles.md) | `__property TsgcMapCircles * Circles;` | The overlays, as in TsgcVCLMap. |
+| `Labels: TsgcMapLabels` | [TsgcMapLabels](../types/TsgcMapLabels.md) | `__property TsgcMapLabels * Labels;` | The overlays, as in TsgcVCLMap. |
+| `Rectangles: TsgcMapRectangles` | [TsgcMapRectangles](../types/TsgcMapRectangles.md) | `__property TsgcMapRectangles * Rectangles;` | The overlays, as in TsgcVCLMap. |
+| `Heatmaps: TsgcMapHeatmaps` | [TsgcMapHeatmaps](../types/TsgcMapHeatmaps.md) | `__property TsgcMapHeatmaps * Heatmaps;` | The overlays, as in TsgcVCLMap. |
 | `Align` |  | `__property Align;` |  |
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
 | `CanFocus` |  | `__property CanFocus;` |  |
@@ -115,9 +115,9 @@ end;
 | `OnMapClick: TsgcMapClickEvent` | [TsgcMapClickEvent](../types/TsgcMapClickEvent.md) | `__property TsgcMapClickEvent OnMapClick;` | A click on the map, with its latitude and longitude. |
 | `OnZoomChanged: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnZoomChanged;` | The zoom level changed. |
 | `OnTileError: TsgcMapTileErrorEvent` | [TsgcMapTileErrorEvent](../types/TsgcMapTileErrorEvent.md) | `__property TsgcMapTileErrorEvent OnTileError;` | A tile could not be loaded, with the layer, the tile coordinates and the error. |
-| `OnMarkerDragStart: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragStart;` |  |
-| `OnMarkerDrag: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDrag;` |  |
-| `OnMarkerDragEnd: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragEnd;` |  |
+| `OnMarkerDragStart: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragStart;` | The user drags a marker whose Draggable property is True. |
+| `OnMarkerDrag: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDrag;` | The user drags a marker whose Draggable property is True. |
+| `OnMarkerDragEnd: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragEnd;` | The user drags a marker whose Draggable property is True. |
 | `OnShapeEdited: TsgcMapShapeEditedEvent` | [TsgcMapShapeEditedEvent](../types/TsgcMapShapeEditedEvent.md) | `__property TsgcMapShapeEditedEvent OnShapeEdited;` | The user moved a vertex of an editable polyline, polygon or rectangle. |
 | `OnLayerChanged: TsgcMapLayerChangedEvent` | [TsgcMapLayerChangedEvent](../types/TsgcMapLayerChangedEvent.md) | `__property TsgcMapLayerChangedEvent OnLayerChanged;` | The user picked another layer in the layer switcher. |
 | `OnClusterClick: TsgcMapClusterClickEvent` | [TsgcMapClusterClickEvent](../types/TsgcMapClusterClickEvent.md) | `__property TsgcMapClusterClickEvent OnClusterClick;` | A click on a cluster, with its size and position. Set aHandled to True to handle the click yourself. |
@@ -214,6 +214,8 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | Methods | Description |
 | --- | --- |
 | `SetCenter` | Moves the center of the view. |
+| `ZoomIn` | Changes the zoom by one level. |
+| `ZoomOut` | Changes the zoom by one level. |
 | `AddMarker` | Adds a marker with an optional popup text and tooltip. |
 | `ClearMarkers` | Removes every marker. |
 | `AddPolyline` | Adds an empty polyline; add its points with AddPoint. |
@@ -230,7 +232,10 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `FitToMarkers` | Centers and zooms the view to show every marker. |
 | `FitToPolyline` | Centers and zooms the view to show a polyline, for example a route. |
 | `ShowPopup` | Opens or closes the popup of a marker. |
+| `HidePopup` | Opens or closes the popup of a marker. |
 | `RenderToBitmap` | Draws the current view into a bitmap. |
+| `SaveToPNG` | Renders the view at the given size into a PNG or BMP file. Works with no parent window. |
+| `SaveToBMP` | Renders the view at the given size into a PNG or BMP file. Works with no parent window. |
 | `CreatePrintSource` | Returns a new page source (TsgcMapPrintSource) with the current content of the map, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
 | `DrawTo` | Draws the current view as the print source does (the map at the size of the control, without the zoom buttons, the layer switcher and the compass, missing tiles waited for) scaled into the rectangle aLeft, aTop, aWidth, aHeight of aCanvas. aCanvas is any TsgcUICanvas (raster, SVG or PDF), and the map is never mirrored. Nothing is drawn when aCanvas is nil or the rectangle is empty. The dashboard map tile uses it to print and to export the map. See Printing. |
 | `Print` | Prints the map on Windows and macOS. True shows the print dialog first, False prints on the active printer. Raises EsgcUIPrint on iOS and Android. See Printing. |
@@ -249,6 +254,30 @@ procedure SetCenter(aLat, aLon: Double);
 
 ```cpp
 void __fastcall SetCenter(double aLat, double aLon);
+```
+
+### ZoomIn
+
+Changes the zoom by one level.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Changes the zoom by one level.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
 ```
 
 ### AddMarker
@@ -443,6 +472,18 @@ procedure ShowPopup(aMarker: TsgcMapMarker);
 void __fastcall ShowPopup(TsgcMapMarker * aMarker);
 ```
 
+### HidePopup
+
+Opens or closes the popup of a marker.
+
+```pascal
+procedure HidePopup;
+```
+
+```cpp
+void __fastcall HidePopup();
+```
+
 ### RenderToBitmap
 
 Draws the current view into a bitmap.
@@ -453,6 +494,30 @@ procedure RenderToBitmap(aBitmap: TBitmap; aIncludeControls: Boolean = False);
 
 ```cpp
 void __fastcall RenderToBitmap(TBitmap * aBitmap, bool aIncludeControls = False);
+```
+
+### SaveToPNG
+
+Renders the view at the given size into a PNG or BMP file. Works with no parent window.
+
+```pascal
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aIncludeControls: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToPNG(const UnicodeString aFileName, int aWidth, int aHeight, bool aIncludeControls = False);
+```
+
+### SaveToBMP
+
+Renders the view at the given size into a PNG or BMP file. Works with no parent window.
+
+```pascal
+procedure SaveToBMP(const aFileName: string; aWidth, aHeight: Integer; aIncludeControls: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToBMP(const UnicodeString aFileName, int aWidth, int aHeight, bool aIncludeControls = False);
 ```
 
 ### CreatePrintSource

@@ -58,7 +58,7 @@ public static class DataLinkWinFormsSample
 | Property | Type | Description |
 | --- | --- | --- |
 | `bool Animate { get; set; }` | `bool` | Moves the pointer with the gauge Animation. Default True. |
-| `DataRowView CurrentRow { get; }` | `DataRowView` | |
+| `DataRowView CurrentRow { get; }` | `DataRowView` | The current DataRowView and the bound DataView. |
 | `string DataField { get; set; }` | `string` | The name of the field, not case sensitive. |
 | `object DataSource { get; set; }` | `object` | The data source of the dataset. |
 | `object Gauge { get; set; }` | `object` | The gauge control: any component that implements IsgcGaugeHost (the VCL and FireMonkey gauges). Other components are rejected. Released when the control is freed. |
@@ -68,9 +68,9 @@ public static class DataLinkWinFormsSample
 | `TsgcGaugeWriteBackEvent OnWriteBack { get; set; }` | [TsgcGaugeWriteBackEvent](../types/TsgcGaugeWriteBackEvent.md) | After a value is written. Type TsgcGaugeWriteBackEvent. |
 | `TsgcGaugeWriteBackErrorEvent OnWriteBackError { get; set; }` | [TsgcGaugeWriteBackErrorEvent](../types/TsgcGaugeWriteBackErrorEvent.md) | An exception while writing. The edit started by the link is cancelled and the gauge returns to the field. Without a handler, or with aHandled False, the exception is raised again. Type TsgcGaugeWriteBackErrorEvent. |
 | `int PointerIndex { get; set; }` | `int` | The pointer written. Default 0. |
-| `int Position { get; set; }` | `int` | |
+| `int Position { get; set; }` | `int` | The index of the current row in the view, 0 after binding, -1 when the view is empty. It keeps the current row over inserts and sorts, and keeps the index when the row leaves the view. |
 | `bool ReadOnly { get; set; }` | `bool` | User changes are never written and return to the field. Default False. |
-| `DataView View { get; }` | `DataView` | |
+| `DataView View { get; }` | `DataView` | The current DataRowView and the bound DataView. |
 
 ## Methods
 

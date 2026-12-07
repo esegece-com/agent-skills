@@ -75,10 +75,10 @@ end;
 | `DataSet: TDataSet` | `TDataSet` | `__property TDataSet * DataSet;` | The dataset rows are loaded from. |
 | `XField: string` | `string` | `__property UnicodeString XField;` | Field holding X. Empty means the 0-based record index. |
 | `YField: string` | `string` | `__property UnicodeString YField;` | Field holding Y. |
-| `OpenField: string` | `string` | `__property UnicodeString OpenField;` |  |
-| `HighField: string` | `string` | `__property UnicodeString HighField;` |  |
-| `LowField: string` | `string` | `__property UnicodeString LowField;` |  |
-| `CloseField: string` | `string` | `__property UnicodeString CloseField;` |  |
+| `OpenField: string` | `string` | `__property UnicodeString OpenField;` | Fields holding the OHLC values. All four must be set for a row to produce a candle. |
+| `HighField: string` | `string` | `__property UnicodeString HighField;` | Fields holding the OHLC values. All four must be set for a row to produce a candle. |
+| `LowField: string` | `string` | `__property UnicodeString LowField;` | Fields holding the OHLC values. All four must be set for a row to produce a candle. |
+| `CloseField: string` | `string` | `__property UnicodeString CloseField;` | Fields holding the OHLC values. All four must be set for a row to produce a candle. |
 | `VolumeField: string` | `string` | `__property UnicodeString VolumeField;` | Field holding the volume. Optional; a null or unset field is 0. |
 | `LabelField: string` | `string` | `__property UnicodeString LabelField;` | Item text field of a bound category series (pie, radar, funnel, treemap): each row calls **SetValue**(text, Y), and a row with a null or empty text writes no item. Without **LabelField** each row sets the item at its X (the record index when **XField** is empty). See Category series and heatmaps. |
 | `ExtraFields: string` | `string` | `__property UnicodeString ExtraFields;` | Semicolon separated list of fields whose values fill the extra columns of **Buffer**, in order. A null or missing field gives NaN. The business series read these columns: Bubble `Size`, RangeArea `Low`, BoxPlot `Min;Q1;Q3;Max` (plus an optional fifth `Mean` field), Waterfall `Kind` (0 step, 1 subtotal, 2 total). |

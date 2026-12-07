@@ -206,19 +206,27 @@ void __fastcall SignDocument(const UnicodeString AOutputFile, const TsgcPDFWideS
 | Methods | Description |
 | --- | --- |
 | `LoadFromFile` | Loads and saves the document. |
+| `SaveToFile` | Loads and saves the document. |
 | `AddBlankPage` | Appends an empty page. |
 | `DeletePage` | Removes a page. |
 | `RotatePage` | Sets the /Rotate of a page, absolute and not added to the current value. ADegrees can be any multiple of 90, such as -90 or 450, and is normalized. Works on loaded pages and on pages created with AddPage or AddBlankPage. |
 | `AddText` | Draws text on a page. |
+| `AddTextColor` | Draws text on a page. |
 | `AddWatermark` | Rotated, semi transparent text on one page. |
 | `AddWatermarkAllPages` | Same on every page. |
 | `AddLine` | Draws shapes on a page. |
+| `AddRectangle` | Draws shapes on a page. |
+| `AddRectangleFill` | Draws shapes on a page. |
 | `MergeFrom` | Appends all pages of another PDF. |
 | `ExtractPages` | Saves a page range to a new file. |
 | `ExtractText` | Text extraction. |
+| `ExtractAllText` | Text extraction. |
 | `AddHeaderText` | Text at the top or bottom of every page. |
+| `AddFooterText` | Text at the top or bottom of every page. |
 | `AddPageNumbers` | Page numbers on every page. AFormat takes two %d: current page and page count. |
 | `AddTextAnnotation` | Adds annotations. |
+| `AddLinkAnnotation` | Adds annotations. |
+| `AddHighlightAnnotation` | Adds annotations. |
 | `AddBookmark` | Adds a top level bookmark. AddBookmarkChild adds a nested one. |
 | `AddImageToPage` | Draws an image file on a page. |
 | `SetEncryption` | Encrypts the output. |
@@ -226,6 +234,7 @@ void __fastcall SignDocument(const UnicodeString AOutputFile, const TsgcPDFWideS
 | `FillFormField` | Sets a form field value. |
 | `FlattenForm` | Turns form fields into static page content. |
 | `ConvertTextToOutlines` | Converts all the text to vector outlines, see Text to Outlines. |
+| `ExtractTextUnicode` | Text extraction. |
 | `SearchText` | True when the page contains the text. |
 | `AddTransparentText` | Draws semi transparent text. |
 | `SignDocument` | Saves and signs with a certificate of the Windows store, found by subject name. |
@@ -242,6 +251,18 @@ procedure LoadFromFile(const AFileName: string);
 
 ```cpp
 void __fastcall LoadFromFile(const UnicodeString AFileName);
+```
+
+### SaveToFile
+
+Loads and saves the document.
+
+```pascal
+procedure SaveToFile(const AFileName: string);
+```
+
+```cpp
+void __fastcall SaveToFile(const UnicodeString AFileName);
 ```
 
 ### AddBlankPage
@@ -294,6 +315,18 @@ procedure AddText(APageIndex: Integer; const AText: TsgcPDFAnsiString; X, Y: Dou
 void __fastcall AddText(int APageIndex, const TsgcPDFAnsiString AText, double X, double Y, TsgcPDFStandardFont AFont, double AFontSize);
 ```
 
+### AddTextColor
+
+Draws text on a page.
+
+```pascal
+procedure AddTextColor(APageIndex: Integer; const AText: TsgcPDFAnsiString; X, Y: Double; AFont: TsgcPDFStandardFont; AFontSize: Double; R, G, B: Double);
+```
+
+```cpp
+void __fastcall AddTextColor(int APageIndex, const TsgcPDFAnsiString AText, double X, double Y, TsgcPDFStandardFont AFont, double AFontSize, double R, double G, double B);
+```
+
 ### AddWatermark
 
 Rotated, semi transparent text on one page.
@@ -328,6 +361,30 @@ procedure AddLine(APageIndex: Integer; X1, Y1, X2, Y2: Double; ALineWidth: Doubl
 
 ```cpp
 void __fastcall AddLine(int APageIndex, double X1, double Y1, double X2, double Y2, double ALineWidth);
+```
+
+### AddRectangle
+
+Draws shapes on a page.
+
+```pascal
+procedure AddRectangle(APageIndex: Integer; X, Y, W, H: Double; ALineWidth: Double);
+```
+
+```cpp
+void __fastcall AddRectangle(int APageIndex, double X, double Y, double W, double H, double ALineWidth);
+```
+
+### AddRectangleFill
+
+Draws shapes on a page.
+
+```pascal
+procedure AddRectangleFill(APageIndex: Integer; X, Y, W, H: Double; R, G, B: Double);
+```
+
+```cpp
+void __fastcall AddRectangleFill(int APageIndex, double X, double Y, double W, double H, double R, double G, double B);
 ```
 
 ### MergeFrom
@@ -368,6 +425,18 @@ function ExtractText(APageIndex: Integer): TsgcPDFAnsiString;
 TsgcPDFAnsiString __fastcall ExtractText(int APageIndex);
 ```
 
+### ExtractAllText
+
+Text extraction.
+
+```pascal
+function ExtractAllText: TsgcPDFAnsiString;
+```
+
+```cpp
+TsgcPDFAnsiString __fastcall ExtractAllText();
+```
+
 ### AddHeaderText
 
 Text at the top or bottom of every page.
@@ -378,6 +447,18 @@ procedure AddHeaderText(const AText: TsgcPDFAnsiString; AFont: TsgcPDFStandardFo
 
 ```cpp
 void __fastcall AddHeaderText(const TsgcPDFAnsiString AText, TsgcPDFStandardFont AFont, double AFontSize);
+```
+
+### AddFooterText
+
+Text at the top or bottom of every page.
+
+```pascal
+procedure AddFooterText(const AText: TsgcPDFAnsiString; AFont: TsgcPDFStandardFont; AFontSize: Double);
+```
+
+```cpp
+void __fastcall AddFooterText(const TsgcPDFAnsiString AText, TsgcPDFStandardFont AFont, double AFontSize);
 ```
 
 ### AddPageNumbers
@@ -402,6 +483,30 @@ procedure AddTextAnnotation(APageIndex: Integer; ALeft, ABottom, ARight, ATop: D
 
 ```cpp
 void __fastcall AddTextAnnotation(int APageIndex, double ALeft, double ABottom, double ARight, double ATop, const TsgcPDFWideString AText);
+```
+
+### AddLinkAnnotation
+
+Adds annotations.
+
+```pascal
+procedure AddLinkAnnotation(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; ADestPage: Integer);
+```
+
+```cpp
+void __fastcall AddLinkAnnotation(int APageIndex, double ALeft, double ABottom, double ARight, double ATop, int ADestPage);
+```
+
+### AddHighlightAnnotation
+
+Adds annotations.
+
+```pascal
+procedure AddHighlightAnnotation(APageIndex: Integer; const AQuadPoints: array of Double);
+```
+
+```cpp
+void __fastcall AddHighlightAnnotation(int APageIndex, const double *AQuadPoints, const NativeInt AQuadPoints_High);
 ```
 
 ### AddBookmark
@@ -488,6 +593,18 @@ procedure ConvertTextToOutlines;
 
 ```cpp
 void __fastcall ConvertTextToOutlines();
+```
+
+### ExtractTextUnicode
+
+Text extraction.
+
+```pascal
+function ExtractTextUnicode(APageIndex: Integer): TsgcPDFWideString;
+```
+
+```cpp
+TsgcPDFWideString __fastcall ExtractTextUnicode(int APageIndex);
 ```
 
 ### SearchText

@@ -42,10 +42,10 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `RowsRead: Int64 (read-only)` | `Int64` | `__property long long RowsRead /* read-only */;` |  |
-| `PlacesWritten: Int64 (read-only)` | `Int64` | `__property long long PlacesWritten /* read-only */;` |  |
-| `NamesWritten: Int64 (read-only)` | `Int64` | `__property long long NamesWritten /* read-only */;` |  |
-| `ElapsedMs: Int64 (read-only)` | `Int64` | `__property long long ElapsedMs /* read-only */;` |  |
+| `RowsRead: Int64 (read-only)` | `Int64` | `__property long long RowsRead /* read-only */;` | Statistics of the last build. Read only. |
+| `PlacesWritten: Int64 (read-only)` | `Int64` | `__property long long PlacesWritten /* read-only */;` | Statistics of the last build. Read only. |
+| `NamesWritten: Int64 (read-only)` | `Int64` | `__property long long NamesWritten /* read-only */;` | Statistics of the last build. Read only. |
+| `ElapsedMs: Int64 (read-only)` | `Int64` | `__property long long ElapsedMs /* read-only */;` | Statistics of the last build. Read only. |
 | `InputFile: string` | `string` | `__property UnicodeString InputFile;` | The GeoNames dump: the tab separated .txt file or a .zip that contains it. |
 | `DatabaseFile: string` | `string` | `__property UnicodeString DatabaseFile;` | The SQLite file to create. An existing file is overwritten. |
 | `Admin1CodesFile: string` | `string` | `__property UnicodeString Admin1CodesFile;` | Optional admin1CodesASCII.txt, for the names of the first level regions. |

@@ -99,8 +99,8 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnItemClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemClick;` |  |
-| `OnItemDblClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemDblClick;` |  |
+| `OnItemClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemClick;` | A click or a double click on an item: aItem. |
+| `OnItemDblClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemDblClick;` | A click or a double click on an item: aItem. |
 | `OnBeginEdit: TsgcPlannerItemBeginEditEvent` | [TsgcPlannerItemBeginEditEvent](../types/TsgcPlannerItemBeginEditEvent.md) | `__property TsgcPlannerItemBeginEditEvent OnBeginEdit;` | The in place editor is about to open on aItem. Set var aAllow to False to refuse the edit. |
 | `OnEndEdit: TsgcPlannerItemEndEditEvent` | [TsgcPlannerItemEndEditEvent](../types/TsgcPlannerItemEndEditEvent.md) | `__property TsgcPlannerItemEndEditEvent OnEndEdit;` | The in place edit of aItem was accepted: var aText is the new title and can be changed, set var aAccept to False to keep the old title. |
 | `OnItemDelete: TsgcPlannerItemAcceptEvent` | [TsgcPlannerItemAcceptEvent](../types/TsgcPlannerItemAcceptEvent.md) | `__property TsgcPlannerItemAcceptEvent OnItemDelete;` | The Delete key on the selected item: aItem and var aAccept. Set aAccept to False to keep the item. A deleted item takes its links with it, and its children move to its parent. |
@@ -108,8 +108,8 @@ end;
 | `OnItemCreate: TsgcPlannerSchedulerItemCreateEvent` | [TsgcPlannerSchedulerItemCreateEvent](../types/TsgcPlannerSchedulerItemCreateEvent.md) | `__property TsgcPlannerSchedulerItemCreateEvent OnItemCreate;` | A drag over free space: aStart, aFinish, aResourceId (the column when grouped by resource), var aTitle (default "New event") and var aAccept (default True). The new item is selected. |
 | `OnRecurrenceEdit: TsgcPlannerRecurrenceEditEvent` | [TsgcPlannerRecurrenceEditEvent](../types/TsgcPlannerRecurrenceEditEvent.md) | `__property TsgcPlannerRecurrenceEditEvent OnRecurrenceEdit;` | A drop on an occurrence of a recurring series: aItem (the series), aOccurrence and var aScope. prsOccurrence (default) creates a modified occurrence, prsSeries shifts the whole series and prsCancel undoes the drop. Registered edition. |
 | `OnRecurrenceDelete: TsgcPlannerRecurrenceEditEvent` | [TsgcPlannerRecurrenceEditEvent](../types/TsgcPlannerRecurrenceEditEvent.md) | `__property TsgcPlannerRecurrenceEditEvent OnRecurrenceDelete;` | The Delete key on an occurrence of a recurring series, before anything is deleted. prsOccurrence (default) adds the occurrence to the exceptions of the series, prsSeries deletes the series after OnItemDelete, prsCancel deletes nothing. Registered edition. |
-| `OnDateChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDateChange;` |  |
-| `OnViewChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnViewChange;` |  |
+| `OnDateChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDateChange;` | Date or View changed, also from a click on "+N more" in the month view, which opens that day. |
+| `OnViewChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnViewChange;` | Date or View changed, also from a click on "+N more" in the month view, which opens that day. |
 | `OnDrawItem: TsgcPlannerDrawItemEvent` | [TsgcPlannerDrawItemEvent](../types/TsgcPlannerDrawItemEvent.md) | `__property TsgcPlannerDrawItemEvent OnDrawItem;` | Runs before the default drawing of a tile. Set aDefaultDraw to False to draw the tile yourself. The coordinates are canvas device pixels. See Tile appearance. |
 | `OnAfterDrawItem: TsgcPlannerAfterDrawItemEvent` | [TsgcPlannerAfterDrawItemEvent](../types/TsgcPlannerAfterDrawItemEvent.md) | `__property TsgcPlannerAfterDrawItemEvent OnAfterDrawItem;` | Runs after the tile is drawn, for overlays such as badges. The coordinates are canvas device pixels. See Tile appearance. |
 | `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
@@ -207,10 +207,14 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | Methods | Description |
 | --- | --- |
 | `GoToday` | Sets Date to today. |
+| `Next` | Moves Date to the next or the previous period of the view. |
+| `Prior` | Moves Date to the next or the previous period of the view. |
 | `ScrollToTime` | Shows the day of aTime and scrolls the time grid to its time. |
 | `VisibleRange` | The period the view shows. |
 | `ItemAt` | The item under a point of the control, nil when there is none. |
 | `ScrollToItem` | Scrolls until the item is visible. False when the item is not shown. |
+| `SaveToPNG` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
+| `SaveToSVG` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `CreatePrintSource` | Returns a new page source (TsgcPlannerPrintSource) with the current content of the view, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
 | `Print` | Prints the view on Windows and macOS. True shows the print dialog first, False prints on the active printer. Raises EsgcUIPrint on iOS and Android. See Printing. |
 | `ShowPrintPreview` | Shows the print preview of the view: modal on Windows and macOS, not modal on iOS and Android. Returns True. On Windows and macOS, page setup changes made in it are kept in PrintSettings. See Print Preview. |
@@ -228,6 +232,30 @@ procedure GoToday;
 
 ```cpp
 void __fastcall GoToday();
+```
+
+### Next
+
+Moves Date to the next or the previous period of the view.
+
+```pascal
+procedure Next;
+```
+
+```cpp
+void __fastcall Next();
+```
+
+### Prior
+
+Moves Date to the next or the previous period of the view.
+
+```pascal
+procedure Prior;
+```
+
+```cpp
+void __fastcall Prior();
 ```
 
 ### ScrollToTime
@@ -281,6 +309,34 @@ bool __fastcall ScrollToItem(const UnicodeString aId);
 ```
 
 **Returns:** Boolean
+
+### SaveToPNG
+
+The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out.
+
+```pascal
+procedure SaveToPNG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+procedure SaveToPNG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+```
+
+```cpp
+void __fastcall SaveToPNG(TStream * aStream, int aWidth = 0, int aHeight = 0, double aScale = 0);
+void __fastcall SaveToPNG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0, double aScale = 0);
+```
+
+### SaveToSVG
+
+The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out.
+
+```pascal
+procedure SaveToSVG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+procedure SaveToSVG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+```
+
+```cpp
+void __fastcall SaveToSVG(TStream * aStream, int aWidth = 0, int aHeight = 0, double aScale = 0);
+void __fastcall SaveToSVG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0, double aScale = 0);
+```
 
 ### CreatePrintSource
 

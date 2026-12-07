@@ -87,8 +87,8 @@ end;
 | `RowHeight: Integer` | `Integer` | `__property int RowHeight;` | The height of a row in DIPs. Default 24. |
 | `HeaderHeight: Integer` | `Integer` | `__property int HeaderHeight;` | The height of a column header row in DIPs. Default 26. |
 | `IndentWidth: Integer` | `Integer` | `__property int IndentWidth;` | The indent of each row level in the compact layout, in DIPs. Default 16. |
-| `MinColumnWidth: Integer` | `Integer` | `__property int MinColumnWidth;` |  |
-| `MaxColumnWidth: Integer` | `Integer` | `__property int MaxColumnWidth;` |  |
+| `MinColumnWidth: Integer` | `Integer` | `__property int MinColumnWidth;` | The limits of the automatic data column widths, in DIPs. Defaults 48 and 320. |
+| `MaxColumnWidth: Integer` | `Integer` | `__property int MaxColumnWidth;` | The limits of the automatic data column widths, in DIPs. Defaults 48 and 320. |
 | `AutoColumnWidths: Boolean` | `Boolean` | `__property bool AutoColumnWidths;` | Fits the data columns to their content. When False they are 96 DIPs wide. The row header columns always fit. Default True. |
 | `GridLines: Boolean` | `Boolean` | `__property bool GridLines;` | Draws the cell lines. Default True. |
 | `AlternateRows: Boolean` | `Boolean` | `__property bool AlternateRows;` | Shades every other row. Default False. |
@@ -112,8 +112,8 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnCellClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellClick;` |  |
-| `OnCellDblClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellDblClick;` |  |
+| `OnCellClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellClick;` | A click or a double click, with the hit info of the point. |
+| `OnCellDblClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellDblClick;` | A click or a double click, with the hit info of the point. |
 | `OnDrillDown: TsgcVCLPivotDrillDownEvent` | [TsgcVCLPivotDrillDownEvent](../types/TsgcVCLPivotDrillDownEvent.md) | `__property TsgcVCLPivotDrillDownEvent OnDrillDown;` | Enter or a double click on a cell: aRowItem, aDataCol and var aHandled. Call Pivot.DrillDown or Pivot.GetSourceRows to read the source rows, or ShowDrillDownWindow to show them. When no handler is assigned and DrillDownWindow is True, the grid opens the drill-through window itself. |
 | `OnExpandChange: TsgcVCLPivotExpandEvent` | [TsgcVCLPivotExpandEvent](../types/TsgcVCLPivotExpandEvent.md) | `__property TsgcVCLPivotExpandEvent OnExpandChange;` | After a member was expanded or collapsed by the user: aAxis and aItem. |
 | `OnGetCellStyle: TsgcPivotCellStyleEvent` | [TsgcPivotCellStyleEvent](../types/TsgcPivotCellStyleEvent.md) | `__property TsgcPivotCellStyleEvent OnGetCellStyle;` | Before a data cell is drawn: aRowItem, aDataCol and var aBack, aFore and aBold, after the format rules. |
@@ -208,14 +208,23 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `PrefilterBarVisible` | True when the prefilter bar is shown now: ShowPrefilterBar is True and the engine has a Prefilter, enabled or not. |
 | `ScrollToCell` | Scrolls until the cell is visible. -1 leaves that axis alone. |
 | `Recalculate` | Recalculates the engine now. |
+| `SaveToPNG` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
+| `SaveToSVG` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
 | `BuildClipboardData` | Returns the text, the CSV and the HTML fragment that the copy methods put on the clipboard, for the selection (True) or the whole pivot (False), without touching the clipboard. |
 | `CopyToClipboard` | Copies the whole pivot to the clipboard. Text separated by tabs, HTML Format and Csv. See Export. |
 | `CopySelectionToClipboard` | Copies the selected cells, or the whole pivot when nothing is selected. Ctrl+C and Ctrl+Insert call it. |
+| `SaveToCSV` | The current view as a table. See Export. |
+| `SaveToJSON` | The current view as a table. See Export. |
+| `SaveToHTML` | The current view as a table. See Export. |
 | `SaveToXLSX` | The current view as an Excel workbook, with the row layout and the column widths of the grid. With aPivotTable True it writes a live Excel PivotTable with the source rows instead. Advanced edition. See Export to XLSX. |
 | `CreatePrintSource` | Returns a new page source (TsgcPivotGridPrintSource) with the current content of the pivot table, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
 | `Print` | Prints the pivot table. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
 | `ShowPrintPreview` | Shows the modal print preview of the pivot table and returns True when the user printed or exported a PDF from it. Page setup changes made in it are kept in PrintSettings. See Print Preview. |
 | `ExportToPDF` | Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export. |
+| `SaveLayoutToString` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
+| `LoadLayoutFromString` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
+| `SaveLayoutToFile` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
+| `LoadLayoutFromFile` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
 
 ## Method details
 
@@ -285,6 +294,34 @@ procedure Recalculate;
 void __fastcall Recalculate();
 ```
 
+### SaveToPNG
+
+The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels.
+
+```pascal
+procedure SaveToPNG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure SaveToPNG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0);
+```
+
+```cpp
+void __fastcall SaveToPNG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0);
+void __fastcall SaveToPNG(TStream * aStream, int aWidth = 0, int aHeight = 0);
+```
+
+### SaveToSVG
+
+The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels.
+
+```pascal
+procedure SaveToSVG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure SaveToSVG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0);
+```
+
+```cpp
+void __fastcall SaveToSVG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0);
+void __fastcall SaveToSVG(TStream * aStream, int aWidth = 0, int aHeight = 0);
+```
+
 ### BuildClipboardData
 
 Returns the text, the CSV and the HTML fragment that the copy methods put on the clipboard, for the selection (True) or the whole pivot (False), without touching the clipboard.
@@ -319,6 +356,48 @@ procedure CopySelectionToClipboard;
 
 ```cpp
 void __fastcall CopySelectionToClipboard();
+```
+
+### SaveToCSV
+
+The current view as a table. See Export.
+
+```pascal
+procedure SaveToCSV(const aFileName: string);
+procedure SaveToCSV(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveToCSV(const UnicodeString aFileName);
+void __fastcall SaveToCSV(TStream * aStream);
+```
+
+### SaveToJSON
+
+The current view as a table. See Export.
+
+```pascal
+procedure SaveToJSON(const aFileName: string);
+procedure SaveToJSON(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveToJSON(const UnicodeString aFileName);
+void __fastcall SaveToJSON(TStream * aStream);
+```
+
+### SaveToHTML
+
+The current view as a table. See Export.
+
+```pascal
+procedure SaveToHTML(const aFileName: string);
+procedure SaveToHTML(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveToHTML(const UnicodeString aFileName);
+void __fastcall SaveToHTML(TStream * aStream);
 ```
 
 ### SaveToXLSX
@@ -387,5 +466,53 @@ procedure ExportToPDF(aStream: TStream);
 ```cpp
 void __fastcall ExportToPDF(const UnicodeString aFileName);
 void __fastcall ExportToPDF(TStream * aStream);
+```
+
+### SaveLayoutToString
+
+The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence.
+
+```pascal
+function SaveLayoutToString: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveLayoutToString();
+```
+
+### LoadLayoutFromString
+
+The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence.
+
+```pascal
+procedure LoadLayoutFromString(const aJSON: string);
+```
+
+```cpp
+void __fastcall LoadLayoutFromString(const UnicodeString aJSON);
+```
+
+### SaveLayoutToFile
+
+The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence.
+
+```pascal
+procedure SaveLayoutToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveLayoutToFile(const UnicodeString aFileName);
+```
+
+### LoadLayoutFromFile
+
+The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence.
+
+```pascal
+procedure LoadLayoutFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall LoadLayoutFromFile(const UnicodeString aFileName);
 ```
 

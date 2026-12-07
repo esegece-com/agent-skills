@@ -79,7 +79,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | `TsgcPlannerItemEndEditEvent OnEndEdit { get; set; }` | [TsgcPlannerItemEndEditEvent](../types/TsgcPlannerItemEndEditEvent.md) | The in place edit of aItem was accepted: var aText is the new title and can be changed, set var aAccept to False to keep the old title. |
 | `TsgcPlannerGanttExpandEvent OnExpandChange { get; set; }` | [TsgcPlannerGanttExpandEvent](../types/TsgcPlannerGanttExpandEvent.md) | A summary was opened or closed: aItem and aExpanded. ExpandAll and CollapseAll raise it once, with aItem nil. |
 | `TsgcPlannerItemEvent OnItemClick { get; set; }` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | A click or a double click on an item: aItem. |
-| `TsgcPlannerItemEvent OnItemDblClick { get; set; }` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | |
+| `TsgcPlannerItemEvent OnItemDblClick { get; set; }` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | A click or a double click on an item: aItem. |
 | `TsgcPlannerItemAcceptEvent OnItemDelete { get; set; }` | [TsgcPlannerItemAcceptEvent](../types/TsgcPlannerItemAcceptEvent.md) | The Delete key on the selected item: aItem and var aAccept. Set aAccept to False to keep the item. A deleted item takes its links with it, and its children move to its parent. |
 | `TsgcPlannerGanttLinkCreatingEvent OnLinkCreating { get; set; }` | [TsgcPlannerGanttLinkCreatingEvent](../types/TsgcPlannerGanttLinkCreatingEvent.md) | A drag from the end of a bar to another bar: aFrom, aTo, var aKind (from the ends picked) and var aAccept. Links to the item itself, to an ancestor or a descendant and duplicates are refused before the event. Registered edition. |
 | `TsgcPlannerGanttScheduleErrorEvent OnScheduleError { get; set; }` | [TsgcPlannerGanttScheduleErrorEvent](../types/TsgcPlannerGanttScheduleErrorEvent.md) | The engine found a cycle: aError and aCycleIds, the Ids of the items in the cycle. Their dates are kept. |
@@ -91,12 +91,12 @@ Dependency properties, the targets of bindings, styles and animations:
 | `IEnumerable ResourcesSource { get; set; }` | `IEnumerable` | |
 | `int RowHeight { get; set; }` | `int` | The height of a row in DIPs. Default 28. |
 | `object SelectedItem { get; set; }` | `object` | |
-| `bool ShowBaseline { get; set; }` | `bool` | |
+| `bool ShowBaseline { get; set; }` | `bool` | Draw the critical tasks and links in the critical colour, and the baseline under each bar. Default False. Registered edition. |
 | `bool ShowCriticalPath { get; set; }` | `bool` | Draw the critical tasks and links in the critical colour, and the baseline under each bar. Default False. Registered edition. |
 | `bool ShowDependencies { get; set; }` | `bool` | Draws the links as elbow arrows. Default True. Registered edition. |
 | `bool ShowHistogram { get; set; }` | `bool` | Shows the resource histogram pane under the chart. Default False. See Resource Histogram. |
 | `bool ShowProgress { get; set; }` | `bool` | Draw the progress inside the bars and a line at today. Default True. |
-| `bool ShowToday { get; set; }` | `bool` | |
+| `bool ShowToday { get; set; }` | `bool` | Draw the progress inside the bars and a line at today. Default True. |
 | `bool SmartPasteBusy { get; }` | `bool` | |
 | `bool SmartPasteCanUndo { get; }` | `bool` | |
 | `string SmartPasteLastError { get; }` | `string` | |
@@ -118,8 +118,8 @@ Dependency properties, the targets of bindings, styles and animations:
 | Method | Returns | Description |
 | --- | --- | --- |
 | `Point ClientToLogical(Point aPoint)` | `Point` | |
-| `bool Collapse(string aId)` | `bool` | |
-| `void CollapseAll()` | `void` | |
+| `bool Collapse(string aId)` | `bool` | Opens or closes a summary item. |
+| `void CollapseAll()` | `void` | Opens or closes every summary item. |
 | `void ContentChanged()` | `void` | |
 | `TsgcUIPageSource CreatePrintSource()` | [TsgcUIPageSource](../types/TsgcUIPageSource.md) | Returns a new page source (TsgcPlannerPrintSource) with the current content of the Gantt chart, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
 | `void Dispose()` | `void` | |
@@ -133,8 +133,8 @@ Dependency properties, the targets of bindings, styles and animations:
 | `void OverlayChanged()` | `void` | |
 | `void Print(bool aShowDialog)` | `void` | Prints the Gantt chart. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
-| `void SaveToPNG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | |
-| `void SaveToPNG(string aFileName, int aWidth, int aHeight, double aScale)` | `void` | |
+| `void SaveToPNG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
+| `void SaveToPNG(string aFileName, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `void SaveToSVG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `void SaveToSVG(string aFileName, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `bool Schedule()` | `bool` | Runs the scheduling engine on the data: tasks after their predecessors, from ProjectStart, on the working calendar, with the slack and the critical path. A cycle in the links raises OnScheduleError, and the tasks of the cycle keep their dates. In Community it raises EsgcPlannerError. |
@@ -147,6 +147,6 @@ Dependency properties, the targets of bindings, styles and animations:
 | `void SmartPasteUndo()` | `void` | |
 | `void UpdateScrollBars()` | `void` | |
 | `bool ZoomIn()` | `bool` | One zoom level finer or coarser, around the centre of the chart. False at the last level. |
-| `bool ZoomOut()` | `bool` | |
+| `bool ZoomOut()` | `bool` | One zoom level finer or coarser, around the centre of the chart. False at the last level. |
 | `bool ZoomToFit()` | `bool` | Picks the finest zoom level that shows every row and scrolls to the first start. False without rows. |
 

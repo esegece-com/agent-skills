@@ -145,8 +145,8 @@ int main()
 | `DrawnCount: Integer (read-only)` | `Integer` | `__property int DrawnCount /* read-only */;` | Rows of the last render. |
 | `RowPair[Index: Integer]: Integer (read-only)` | `Integer` | `__property int RowPair[Index: Integer] /* read-only */;` | The pair index shown in row **Index** (0 is the bottom row) of the last render. |
 | `Pairs: TsgcChartTornadoPairs` | [TsgcChartTornadoPairs](../types/TsgcChartTornadoPairs.md) | `__property TsgcChartTornadoPairs * Pairs;` | The rows, one **TsgcChartTornadoPair** each, with **Category** (string), **Left** and **Right** (Double). |
-| `LeftTitle: string` | `string` | `__property UnicodeString LeftTitle;` |  |
-| `RightTitle: string` | `string` | `__property UnicodeString RightTitle;` |  |
+| `LeftTitle: string` | `string` | `__property UnicodeString LeftTitle;` | Legend entries of the left and of the right bars, and their titles over each side; an empty **LeftTitle** uses **LegendText**. |
+| `RightTitle: string` | `string` | `__property UnicodeString RightTitle;` | Legend entries of the left and of the right bars, and their titles over each side; an empty **LeftTitle** uses **LegendText**. |
 | `LeftColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor LeftColor;` | 0 (default) is the series colour. |
 | `RightColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor RightColor;` | 0 (default) is the chart palette colour after the one of the series. |
 | `Baseline: Double` | `Double` | `__property double Baseline;` | 0 (default) is a population pyramid, any other value a sensitivity tornado around this value. |

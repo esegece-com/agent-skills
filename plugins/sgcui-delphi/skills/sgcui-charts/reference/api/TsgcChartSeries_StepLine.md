@@ -161,31 +161,31 @@ end.
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `StepMode: TsgcChartStepMode` | [TsgcChartStepMode](../types/TsgcChartStepMode.md) | `__property TsgcChartStepMode StepMode;` |
-| `LineWidth: Double` | `Double` | `__property double LineWidth;` |
-| `Dash: TsgcChartDashStyle` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | `__property TsgcChartDashStyle Dash;` |
-| `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` |
-| `Smooth: Boolean` | `Boolean` | `__property bool Smooth;` |
-| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` |
-| `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |
-| `Capacity: Integer` | `Integer` | `__property int Capacity;` |
-| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |
-| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |
-| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |
-| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |
-| `Index: Integer` | `Integer` | `__property int Index;` |
-| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |
-| `Title: string` | `string` | `__property UnicodeString Title;` |
-| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |
-| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |
-| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |
-| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |
-| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |
-| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `StepMode: TsgcChartStepMode` | [TsgcChartStepMode](../types/TsgcChartStepMode.md) | `__property TsgcChartStepMode StepMode;` | `csmBefore`, `csmAfter` or `csmCenter`. Default `csmAfter`. |
+| `LineWidth: Double` | `Double` | `__property double LineWidth;` |  |
+| `Dash: TsgcChartDashStyle` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | `__property TsgcChartDashStyle Dash;` |  |
+| `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` |  |
+| `Smooth: Boolean` | `Boolean` | `__property bool Smooth;` |  |
+| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` |  |
+| `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |  |
+| `Capacity: Integer` | `Integer` | `__property int Capacity;` |  |
+| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |  |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |  |
+| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |  |
+| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |  |
+| `Index: Integer` | `Integer` | `__property int Index;` |  |
+| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` |  |
+| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |  |
+| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |  |
+| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |  |
+| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |  |
+| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |  |
+| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |  |
 
 ## Methods
 

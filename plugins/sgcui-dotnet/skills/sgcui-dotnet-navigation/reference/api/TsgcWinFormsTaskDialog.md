@@ -71,7 +71,7 @@ The WinForms class is **TsgcWinFormsTaskDialog** in the esegece.sgcNavigation na
 | `string Title { get; set; }` | `string` | |
 | `bool VerificationChecked { get; set; }` | `bool` | |
 | `string VerificationText { get; set; }` | `string` | |
-| `bool Verified { get; }` | `bool` | |
+| `bool Verified { get; }` | `bool` | Public. The chosen radio button and the state of the verification check box. |
 | `int Width { get; set; }` | `int` | |
 
 ## Methods

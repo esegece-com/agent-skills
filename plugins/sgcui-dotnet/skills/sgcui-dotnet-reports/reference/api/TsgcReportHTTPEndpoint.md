@@ -186,7 +186,7 @@ See How to: serve reports over HTTP for a complete server, and How to: the web r
 | `int CacheSize { get; set; }` | `int` | Prepared parameter sets kept per report; 0 disables the cache. |
 | `int DefaultDPI { get; set; }` | `int` | DPI used and allowed for the PNG page route. |
 | `bool DesignerEnabled { get; set; }` | `bool` | Enables the designer routes (schema, definition, preview) used by TsgcReportHTMLDesigner. |
-| `int MaxDPI { get; set; }` | `int` | |
+| `int MaxDPI { get; set; }` | `int` | DPI used and allowed for the PNG page route. |
 | `int MaxDefinitionSize { get; set; }` | `int` | Largest accepted report definition body, in bytes. |
 | `int MaxPages { get; set; }` | `int` | Pages a request may prepare; 0 is no limit. A report with more pages is cancelled and the request is answered 503. |
 | `int MaxParamLength { get; set; }` | `int` | Largest accepted query parameter value length. |

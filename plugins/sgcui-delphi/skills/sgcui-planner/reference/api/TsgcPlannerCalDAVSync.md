@@ -96,8 +96,8 @@ end;
 | `Direction: TsgcPlannerCalDAVDirection` | [TsgcPlannerCalDAVDirection](../types/TsgcPlannerCalDAVDirection.md) | `__property TsgcPlannerCalDAVDirection Direction;` | cdsTwoWay (default) reads and writes. cdsPullOnly never writes to the server, so the server always wins. cdsPushOnly only pushes the local changes. |
 | `ExcludeIdPrefix: string` | `string` | `__property UnicodeString ExcludeIdPrefix;` | Items whose Id starts with it are never pushed. Default `ics:`, the default IdPrefix of TsgcPlannerICalSubscription. |
 | `Password: string` | `string` | `__property UnicodeString Password;` | The password of Basic authentication. |
-| `RangeEnd: TDateTime` | `TDateTime` | `__property System::TDateTime RangeEnd;` |  |
-| `RangeStart: TDateTime` | `TDateTime` | `__property System::TDateTime RangeStart;` |  |
+| `RangeEnd: TDateTime` | `TDateTime` | `__property System::TDateTime RangeEnd;` | Local times that limit a full listing (the time range of calendar-query). 0 (default) leaves that side open. |
+| `RangeStart: TDateTime` | `TDateTime` | `__property System::TDateTime RangeStart;` | Local times that limit a full listing (the time range of calendar-query). 0 (default) leaves that side open. |
 | `StateFileName: string` | `string` | `__property UnicodeString StateFileName;` | The JSON file of the sync state. It is loaded before the first sync and saved after each one. Empty (default) keeps the state in memory only. |
 | `TLSOptions: TsgcHTTPTLS_Options` | `TsgcHTTPTLS_Options` | `__property TsgcHTTPTLS_Options * TLSOptions;` | The TLS options of the HTTP client. |
 | `UserName: string` | `string` | `__property UnicodeString UserName;` | The user name of Basic authentication. |

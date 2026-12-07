@@ -35,9 +35,9 @@ event types that link below are documented under `reference/types/`.
 | Method | Returns | Description |
 | --- | --- | --- |
 | `void ExportToFile(string aFileName)` | `void` | Writes the data as a project. |
-| `void ExportToStream(Stream aStream)` | `void` | |
+| `void ExportToStream(Stream aStream)` | `void` | Writes the data as a project. |
 | `string ExportToString()` | `string` | The data as MSPDI text. |
 | `void ImportFromFile(string aFileName)` | `void` | Reads a project. Files and streams are UTF-8, with or without BOM. |
-| `void ImportFromStream(Stream aStream)` | `void` | |
-| `void ImportFromString(string aText)` | `void` | |
+| `void ImportFromStream(Stream aStream)` | `void` | Reads a project. Files and streams are UTF-8, with or without BOM. |
+| `void ImportFromString(string aText)` | `void` | Reads a project. Files and streams are UTF-8, with or without BOM. |
 

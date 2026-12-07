@@ -47,8 +47,8 @@ Every provider returns the turn by turn instructions in **Language**, except OSR
 | --- | --- | --- |
 | `bool Alternatives { get; set; }` | `bool` | Requests alternative routes. |
 | `string ApiKey { get; set; }` | `string` | |
-| `bool AvoidFerries { get; set; }` | `bool` | |
-| `bool AvoidHighways { get; set; }` | `bool` | |
+| `bool AvoidFerries { get; set; }` | `bool` | Route restrictions, for the providers that support them. |
+| `bool AvoidHighways { get; set; }` | `bool` | Route restrictions, for the providers that support them. |
 | `bool AvoidTolls { get; set; }` | `bool` | Route restrictions, for the providers that support them. |
 | `string Language { get; set; }` | `string` | |
 | `string LastError { get; }` | `string` | |

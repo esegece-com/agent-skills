@@ -39,11 +39,11 @@ xlsxExport.SaveToFile(oPages, 'sales.xlsx');
 | `SheetName: string` | `string` | `__property UnicodeString SheetName;` | Worksheet name. |
 | `FixedDateTime: TDateTime` | `TDateTime` | `__property System::TDateTime FixedDateTime;` | Modification time stored in the ZIP entries; 0 (default) uses the current time. Set it for byte-identical output. |
 | `DecimalSeparator: Char` | `Char` | `__property wchar_t DecimalSeparator;` | Not published (public). Used by DetectNumbers. |
-| `ThousandSeparator: Char` | `Char` | `__property wchar_t ThousandSeparator;` |  |
+| `ThousandSeparator: Char` | `Char` | `__property wchar_t ThousandSeparator;` | Not published (public). Used by DetectNumbers. |
 | `ExcludePageBands: Boolean` | `Boolean` | `__property bool ExcludePageBands;` | Excludes page header, page footer, column header and column footer bands from the grid. |
 | `IncludeBandTypes: TsgcReportBandTypes` | `TsgcReportBandTypes` | `__property TsgcReportBandTypes IncludeBandTypes;` | Which band types contribute rows. |
 | `PageFrom: Integer` | `Integer` | `__property int PageFrom;` | 1-based page range; 0 means all pages. |
-| `PageTo: Integer` | `Integer` | `__property int PageTo;` |  |
+| `PageTo: Integer` | `Integer` | `__property int PageTo;` | 1-based page range; 0 means all pages. |
 | `DetectNumbers: Boolean` | `Boolean` | `__property bool DetectNumbers;` | Text cells that parse as a number are written as numeric cells. |
 | `ColumnTolerance: Double` | `Double` | `__property double ColumnTolerance;` | Left positions closer than this (points) are treated as the same column. |
 

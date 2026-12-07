@@ -56,8 +56,8 @@ end;
 | --- | --- | --- | --- |
 | `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` | Default `dmNone`. |
 | `FillOpacity: Double` | `Double` | `__property double FillOpacity;` | Opacity of the band fill, 0 to 1. Default 0.35. |
-| `LineWidth: Double` | `Double` | `__property double LineWidth;` |  |
-| `Dash: TsgcChartDashStyle` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | `__property TsgcChartDashStyle Dash;` |  |
+| `LineWidth: Double` | `Double` | `__property double LineWidth;` | Inherited. Width and dash pattern of the high and low lines. Set **LineWidth** to 0 to show the fill only. |
+| `Dash: TsgcChartDashStyle` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | `__property TsgcChartDashStyle Dash;` | Inherited. Width and dash pattern of the high and low lines. Set **LineWidth** to 0 to show the fill only. |
 | `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` | Inherited. Hidden by default. When visible, a marker is drawn on every high and every low value. |
 | `Smooth: Boolean` | `Boolean` | `__property bool Smooth;` | Inherited. Default False. True draws both edges, and the fill, as a monotone cubic curve with no overshoot. |
 | `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` |  |

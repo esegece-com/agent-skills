@@ -52,9 +52,9 @@ end;
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `Visible: Boolean (read-only)` | `Boolean` | `__property bool Visible /* read-only */;` | Public, read only. The popup is shown. |
-| `Model: TsgcCommandPaletteModel (read-only)` | [TsgcCommandPaletteModel](../types/TsgcCommandPaletteModel.md) | `__property TsgcCommandPaletteModel * Model /* read-only */;` |  |
-| `Controller: TsgcCommandPaletteController (read-only)` | [TsgcCommandPaletteController](../types/TsgcCommandPaletteController.md) | `__property TsgcCommandPaletteController * Controller /* read-only */;` |  |
-| `Popup: TsgcVCLCommandPalettePopup (read-only)` | [TsgcVCLCommandPalettePopup](../types/TsgcVCLCommandPalettePopup.md) | `__property TsgcVCLCommandPalettePopup * Popup /* read-only */;` |  |
+| `Model: TsgcCommandPaletteModel (read-only)` | [TsgcCommandPaletteModel](../types/TsgcCommandPaletteModel.md) | `__property TsgcCommandPaletteModel * Model /* read-only */;` | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
+| `Controller: TsgcCommandPaletteController (read-only)` | [TsgcCommandPaletteController](../types/TsgcCommandPaletteController.md) | `__property TsgcCommandPaletteController * Controller /* read-only */;` | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
+| `Popup: TsgcVCLCommandPalettePopup (read-only)` | [TsgcVCLCommandPalettePopup](../types/TsgcVCLCommandPalettePopup.md) | `__property TsgcVCLCommandPalettePopup * Popup /* read-only */;` | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
 | `Recent: TStrings` | `TStrings` | `__property TStrings * Recent;` | Public. The ids of the last executed commands, most recent first. |
 | `Commands: TsgcCommandPaletteCommands` | [TsgcCommandPaletteCommands](../types/TsgcCommandPaletteCommands.md) | `__property TsgcCommandPaletteCommands * Commands;` | The own commands of the palette, a collection of TsgcCommandPaletteCommand: Caption, Category, Keywords, ShortCutText, ImageIndex, Hint, Enabled, Visible, Name (the stable id), Action and OnExecute. Commands.AddCommand(aCaption, aCategory, aShortCutText) adds one and returns it. |
 | `Sources: TsgcCommandPaletteSources` | [TsgcCommandPaletteSources](../types/TsgcCommandPaletteSources.md) | `__property TsgcCommandPaletteSources * Sources;` | The components that add their commands, a collection with one **Source** per item. Sources.AddSource(aComponent) adds one. A freed source is cleared from its item. |
@@ -68,8 +68,8 @@ end;
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | The shortcut opens the palette, default True. |
 | `Width: Integer` | `Integer` | `__property int Width;` | The width of the popup in logical pixels, 600 by default, multiplied by the PPI of the form / 96. A narrower form aligns the popup to its left edge, or to the right edge in right to left. |
 | `MaxVisibleRows: Integer` | `Integer` | `__property int MaxVisibleRows;` | The rows shown before the list scrolls, 10 by default. |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |  |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |  |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The theme of the popup. AccentColor 0 (default) uses the accent of the theme. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | The theme of the popup. AccentColor 0 (default) uses the accent of the theme. |
 
 ## Events
 
@@ -77,8 +77,8 @@ end;
 | --- | --- | --- | --- |
 | `OnExecute: TsgcCommandPaletteExecuteEvent` | [TsgcCommandPaletteExecuteEvent](../types/TsgcCommandPaletteExecuteEvent.md) | `__property TsgcCommandPaletteExecuteEvent OnExecute;` | A command ran, after its own OnExecute, its Action or the ExecuteCommand of its source. |
 | `OnFilter: TsgcCommandPaletteFilterEvent` | [TsgcCommandPaletteFilterEvent](../types/TsgcCommandPaletteFilterEvent.md) | `__property TsgcCommandPaletteFilterEvent OnFilter;` | Custom scoring: change aScore, or set aAccept to False to hide the command. |
-| `OnShow: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShow;` |  |
-| `OnClose: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClose;` |  |
+| `OnShow: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShow;` | The palette opened or closed. |
+| `OnClose: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClose;` | The palette opened or closed. |
 
 ## Methods
 

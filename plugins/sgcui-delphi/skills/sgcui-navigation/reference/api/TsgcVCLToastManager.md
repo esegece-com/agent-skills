@@ -150,7 +150,7 @@ void __fastcall TMainForm::ToastAction(TObject *Sender, TsgcToast *aToast,
 | `AutoShow: Boolean` | `Boolean` | `__property bool AutoShow;` | A new unread notification of Model shows a toast. Default True. With False, call ShowNotification. |
 | `Duration: Integer` | `Integer` | `__property int Duration;` | Milliseconds a toast shows. 0 shows it until it is closed. Default 5000. |
 | `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The images of the ImageIndex of a notification or of Show. Without an image the severity glyph is painted. |
-| `Margin: Integer` | `Integer` | `__property int Margin;` |  |
+| `Margin: Integer` | `Integer` | `__property int Margin;` | Logical pixels from the edges of the anchor area (default 16) and between toasts (default 8). |
 | `MarkReadOnClick: Boolean` | `Boolean` | `__property bool MarkReadOnClick;` | A click on the body of a toast marks its notification read. Default True. |
 | `MaxVisible: Integer` | `Integer` | `__property int MaxVisible;` | The most toasts on screen. Further toasts wait in a first in, first out queue. Default 3. |
 | `Model: TsgcNotificationModel` | [TsgcNotificationModel](../types/TsgcNotificationModel.md) | `__property TsgcNotificationModel * Model;` | The notifications that show toasts. Notifications that exist when Model is set show nothing. |
@@ -158,7 +158,7 @@ void __fastcall TMainForm::ToastAction(TObject *Sender, TsgcToast *aToast,
 | `Position: TsgcToastPosition` | [TsgcToastPosition](../types/TsgcToastPosition.md) | `__property TsgcToastPosition Position;` | tpsBottomRight (default), tpsBottomLeft, tpsTopRight, tpsTopLeft, tpsTopCenter or tpsBottomCenter. In right to left the left and right corners swap. |
 | `Preferences: TsgcNotificationPreferences` | [TsgcNotificationPreferences](../types/TsgcNotificationPreferences.md) | `__property TsgcNotificationPreferences * Preferences;` | When set, a notification whose Group has the pop-up channel (nchToast) off shows no toast. See TsgcNotificationPreferences. |
 | `ShowClose: Boolean` | `Boolean` | `__property bool ShowClose;` | A close button on each toast. Default True. |
-| `Spacing: Integer` | `Integer` | `__property int Spacing;` |  |
+| `Spacing: Integer` | `Integer` | `__property int Spacing;` | Logical pixels from the edges of the anchor area (default 16) and between toasts (default 8). |
 | `StickySeverities: TsgcNotificationSeverities` | `TsgcNotificationSeverities` | `__property TsgcNotificationSeverities StickySeverities;` | Toasts of these severities never time out. Default []. |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault by default, the application theme. |
 | `Width: Integer` | `Integer` | `__property int Width;` | The width of a toast in logical pixels. The height follows the text, up to three body lines. Default 360. |

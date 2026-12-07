@@ -173,11 +173,11 @@ int main()
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `CenterX: Double (read-only)` | `Double` | `__property double CenterX /* read-only */;` |  |
-| `CenterY: Double (read-only)` | `Double` | `__property double CenterY /* read-only */;` |  |
-| `Radius: Double (read-only)` | `Double` | `__property double Radius /* read-only */;` |  |
-| `SpokeCount: Integer (read-only)` | `Integer` | `__property int SpokeCount /* read-only */;` |  |
-| `SpokeText[Index: Integer]: string (read-only)` | `string` | `__property UnicodeString SpokeText[Index: Integer] /* read-only */;` |  |
+| `CenterX: Double (read-only)` | `Double` | `__property double CenterX /* read-only */;` | Centre and radius of the polar grid. |
+| `CenterY: Double (read-only)` | `Double` | `__property double CenterY /* read-only */;` | Centre and radius of the polar grid. |
+| `Radius: Double (read-only)` | `Double` | `__property double Radius /* read-only */;` | Centre and radius of the polar grid. |
+| `SpokeCount: Integer (read-only)` | `Integer` | `__property int SpokeCount /* read-only */;` | Number of spokes. |
+| `SpokeText[Index: Integer]: string (read-only)` | `string` | `__property UnicodeString SpokeText[Index: Integer] /* read-only */;` | Text of a spoke. |
 | `Points: TsgcChartCategoryItems` | [TsgcChartCategoryItems](../types/TsgcChartCategoryItems.md) | `__property TsgcChartCategoryItems * Points;` | One item per spoke: **Text** names the spoke and **Value** is the radial value. |
 | `Filled: Boolean` | `Boolean` | `__property bool Filled;` | Default False. True fills the polygon. |
 | `FillOpacity: Byte` | `Byte` | `__property unsigned char FillOpacity;` | Alpha of the fill. Default $40. |
@@ -281,4 +281,24 @@ void __fastcall MeasureLegendItem(TsgcUICanvas * aCanvas, int aItem, const TsgcU
 void __fastcall DrawLegendItem(TsgcUICanvas * aCanvas, int aItem, const TsgcUIRect &aRect, const TsgcUIFontStyle &aFont, double aScale);
 bool __fastcall GetDataCategories(TsgcChartAxis * aAxis, TStrings * aList);
 ```
+
+| Methods | Description |
+| --- | --- |
+| `VertexPoint` | Pixel of the vertex of this series on spoke **aSpoke**. False (and the centre) for a missing spoke, a value that is not finite, or when the series was not drawn. |
+
+## Method details
+
+### VertexPoint
+
+Pixel of the vertex of this series on spoke **aSpoke**. False (and the centre) for a missing spoke, a value that is not finite, or when the series was not drawn.
+
+```pascal
+function VertexPoint(aSpoke: Integer; out aX, aY: Double): Boolean;
+```
+
+```cpp
+bool __fastcall VertexPoint(int aSpoke, double &aX, double &aY);
+```
+
+**Returns:** Boolean
 

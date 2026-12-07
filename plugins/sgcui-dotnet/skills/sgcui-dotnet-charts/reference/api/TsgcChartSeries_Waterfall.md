@@ -86,7 +86,7 @@ static class WaterfallSample
 | `void Changed()` | `void` | |
 | `void Clear()` | `void` | |
 | `void Dispose()` | `void` | |
-| `uint DownColorValue()` | `uint` | |
+| `uint DownColorValue()` | `uint` | The colours actually drawn, with the automatic colour resolved when the property is 0. |
 | `void Draw(TsgcUICanvas aCanvas, TsgcChartAxis aXAxis, TsgcChartAxis aYAxis, TsgcUIRect aPlot, double aScale)` | `void` | |
 | `void DrawArea(TsgcUICanvas aCanvas, TsgcUIRect aRect, TsgcChartSeries[] aSeries, int aCount, double aScale)` | `void` | |
 | `void DrawLegendItem(TsgcUICanvas aCanvas, int aItem, TsgcUIRect aRect, TsgcUIFontStyle aFont, double aScale)` | `void` | |
@@ -104,7 +104,7 @@ static class WaterfallSample
 | `TsgcChartWaterfallKind PointKind(int aIndex)` | [TsgcChartWaterfallKind](../types/TsgcChartWaterfallKind.md) | The kind of point aIndex of **Buffer**. |
 | `double RunningTotal(int aIndex)` | `double` | The running total after point aIndex of **Buffer**. |
 | `string TooltipText(TsgcChartHitInfo aHit)` | `string` | |
-| `uint TotalColorValue()` | `uint` | |
+| `uint TotalColorValue()` | `uint` | The colours actually drawn, with the automatic colour resolved when the property is 0. |
 | `uint UpColorValue()` | `uint` | The colours actually drawn, with the automatic colour resolved when the property is 0. |
 | `TsgcChartAxis XAxis()` | [TsgcChartAxis](../types/TsgcChartAxis.md) | |
 | `TsgcChartAxis YAxis()` | [TsgcChartAxis](../types/TsgcChartAxis.md) | |

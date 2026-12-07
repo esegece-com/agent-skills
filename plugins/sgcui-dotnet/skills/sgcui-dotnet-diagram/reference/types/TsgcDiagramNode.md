@@ -3,6 +3,10 @@
 namespace: esegece.sgcDiagram
 assembly: esegece.sgcDiagram
 
+## Overview
+
+A node is a shape with a text: a process step, a decision, a person of an org chart or a container of other nodes. Nodes are created with Document.AddNode and live in Document.Nodes.
+
 ## Properties
 
 | Property | Type |

@@ -49,17 +49,17 @@ To calculate the route with no network connection, handle OnCalculateRoute with 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `Waypoints[Index: Integer]: TsgcMapCoord (read-only)` | [TsgcMapCoord](../types/TsgcMapCoord.md) | `__property TsgcMapCoord Waypoints[Index: Integer] /* read-only */;` | The waypoints and their markers. Read only. |
-| `WaypointMarkers[Index: Integer]: TsgcMapMarker (read-only)` | [TsgcMapMarker](../types/TsgcMapMarker.md) | `__property TsgcMapMarker * WaypointMarkers[Index: Integer] /* read-only */;` |  |
-| `Route: TsgcMapRoute (read-only)` | [TsgcMapRoute](../types/TsgcMapRoute.md) | `__property TsgcMapRoute * Route /* read-only */;` |  |
-| `RoutePolyline: TsgcMapPolyline (read-only)` | [TsgcMapPolyline](../types/TsgcMapPolyline.md) | `__property TsgcMapPolyline * RoutePolyline /* read-only */;` |  |
-| `Routes: TsgcMapRoutes (read-only)` | [TsgcMapRoutes](../types/TsgcMapRoutes.md) | `__property TsgcMapRoutes * Routes /* read-only */;` |  |
+| `WaypointMarkers[Index: Integer]: TsgcMapMarker (read-only)` | [TsgcMapMarker](../types/TsgcMapMarker.md) | `__property TsgcMapMarker * WaypointMarkers[Index: Integer] /* read-only */;` | The waypoints and their markers. Read only. |
+| `Route: TsgcMapRoute (read-only)` | [TsgcMapRoute](../types/TsgcMapRoute.md) | `__property TsgcMapRoute * Route /* read-only */;` | The main route, its polyline and every route of the last calculation (index 0 is the main route). Read only. |
+| `RoutePolyline: TsgcMapPolyline (read-only)` | [TsgcMapPolyline](../types/TsgcMapPolyline.md) | `__property TsgcMapPolyline * RoutePolyline /* read-only */;` | The main route, its polyline and every route of the last calculation (index 0 is the main route). Read only. |
+| `Routes: TsgcMapRoutes (read-only)` | [TsgcMapRoutes](../types/TsgcMapRoutes.md) | `__property TsgcMapRoutes * Routes /* read-only */;` | The main route, its polyline and every route of the last calculation (index 0 is the main route). Read only. |
 | `Markers: TsgcMapMarkers` | [TsgcMapMarkers](../types/TsgcMapMarkers.md) | `__property TsgcMapMarkers * Markers;` | Collection of the waypoint markers, for example Map.Markers. |
 | `Polylines: TsgcMapPolylines` | [TsgcMapPolylines](../types/TsgcMapPolylines.md) | `__property TsgcMapPolylines * Polylines;` | Collection of the route polylines, for example Map.Polylines. |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | False detaches the calculator from Markers and Polylines: no tracking of marker drags and no automatic calculation. |
 | `AutoCalculate: Boolean` | `Boolean` | `__property bool AutoCalculate;` | Recalculates after every change of the waypoints. |
 | `MarkerTagBase: Integer` | `Integer` | `__property int MarkerTagBase;` | First Tag used for the markers and polylines of the calculator. |
-| `RouteColor: TColor` | `TColor` | `__property TColor RouteColor;` |  |
-| `RouteWidth: Integer` | `Integer` | `__property int RouteWidth;` |  |
+| `RouteColor: TColor` | `TColor` | `__property TColor RouteColor;` | Color and width of the route polyline. |
+| `RouteWidth: Integer` | `Integer` | `__property int RouteWidth;` | Color and width of the route polyline. |
 | `WaypointColor: TColor` | `TColor` | `__property TColor WaypointColor;` | Color of the waypoint markers. |
 | `ShowAlternatives: Boolean` | `Boolean` | `__property bool ShowAlternatives;` | Draws the alternative routes too. |
 | `Directions: TsgcMapDirections` | [TsgcMapDirections](../types/TsgcMapDirections.md) | `__property TsgcMapDirections * Directions;` | Online route engine, used when OnCalculateRoute does not handle the request. |
@@ -111,6 +111,7 @@ void __fastcall SelectRoute(int aIndex);
 | `InsertWaypoint` | Inserts a waypoint. |
 | `MoveWaypoint` | Moves a waypoint. |
 | `RemoveWaypoint` | Removes one or every waypoint. |
+| `ClearWaypoints` | Removes one or every waypoint. |
 | `WaypointCount` | Number of waypoints. |
 | `AddWaypointNearestSegment` | Inserts a waypoint between the two waypoints whose leg is nearest to the point, as dragging the route line does. |
 | `Calculate` | Synchronous calculation: OnCalculateRoute, then Directions.GetRoute. |
@@ -165,6 +166,18 @@ procedure RemoveWaypoint(aIndex: Integer);
 
 ```cpp
 void __fastcall RemoveWaypoint(int aIndex);
+```
+
+### ClearWaypoints
+
+Removes one or every waypoint.
+
+```pascal
+procedure ClearWaypoints;
+```
+
+```cpp
+void __fastcall ClearWaypoints();
 ```
 
 ### WaypointCount

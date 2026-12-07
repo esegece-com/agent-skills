@@ -99,9 +99,9 @@ static TsgcChartTableLink LinkChart(TsgcWinFormsPivotGrid aPivot, TsgcWinFormsCh
 | `bool DataCategories(TsgcChartAxis aAxis, TsgcChartStrings aList)` | `bool` | |
 | `void Dispose()` | `void` | |
 | `IsgcUITable GetTable()` | [IsgcUITable](../types/IsgcUITable.md) | Returns the bound table, nil when none is bound. |
-| `void LoadChartSettings(TsgcUIJSONNode aNode)` | `void` | |
+| `void LoadChartSettings(TsgcUIJSONNode aNode)` | `void` | Writes or applies the link and chart settings as one JSON object (IsgcUIChartSettings). Registered editions. |
 | `void Rebuild()` | `void` | Rebuilds the series now, even when TableVersion did not change. |
 | `void SaveChartSettings(TsgcUIJSONWriter aWriter)` | `void` | Writes or applies the link and chart settings as one JSON object (IsgcUIChartSettings). Registered editions. |
-| `TsgcChartSeries Series(int Index)` | [TsgcChartSeries](../types/TsgcChartSeries.md) | |
+| `TsgcChartSeries Series(int Index)` | [TsgcChartSeries](../types/TsgcChartSeries.md) | Public, read only. The series created by the link, owned by it. |
 | `void SetTable(IsgcUITable aTable)` | `void` | Binds any object that implements `IsgcUITable`, for example a TsgcPivotEngine without a grid or the **Data** model of an sgcGrid grid. nil unbinds. |
 

@@ -681,7 +681,7 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `SelectedAnnotation: TsgcPDFAnnotation (read-only)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | `__property TsgcPDFAnnotation * SelectedAnnotation /* read-only */;` |  |
+| `SelectedAnnotation: TsgcPDFAnnotation (read-only)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | `__property TsgcPDFAnnotation * SelectedAnnotation /* read-only */;` | The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted. |
 | `Editor: TWinControl (read-only)` | `TWinControl` | `__property TWinControl * Editor /* read-only */;` |  |
 | `SelectedText: WideString (read-only)` | `WideString` | `__property WideString SelectedText /* read-only */;` |  |
 | `HasSelection: Boolean (read-only)` | `Boolean` | `__property bool HasSelection /* read-only */;` |  |
@@ -693,15 +693,15 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `ScrollY: Integer (read-only)` | `Integer` | `__property int ScrollY /* read-only */;` |  |
 | `DocumentWidth: Integer (read-only)` | `Integer` | `__property int DocumentWidth /* read-only */;` |  |
 | `DocumentHeight: Integer (read-only)` | `Integer` | `__property int DocumentHeight /* read-only */;` |  |
-| `MeasureStart: TsgcPDFMeasurePoint (read-only)` | [TsgcPDFMeasurePoint](../types/TsgcPDFMeasurePoint.md) | `__property TsgcPDFMeasurePoint MeasureStart /* read-only */;` |  |
-| `MeasureEnd: TsgcPDFMeasurePoint (read-only)` | [TsgcPDFMeasurePoint](../types/TsgcPDFMeasurePoint.md) | `__property TsgcPDFMeasurePoint MeasureEnd /* read-only */;` |  |
-| `MeasurePageIndex: Integer (read-only)` | `Integer` | `__property int MeasurePageIndex /* read-only */;` |  |
+| `MeasureStart: TsgcPDFMeasurePoint (read-only)` | [TsgcPDFMeasurePoint](../types/TsgcPDFMeasurePoint.md) | `__property TsgcPDFMeasurePoint MeasureStart /* read-only */;` | Read only. The last measurement in PDF user space; MeasurePageIndex is -1 when there is none. |
+| `MeasureEnd: TsgcPDFMeasurePoint (read-only)` | [TsgcPDFMeasurePoint](../types/TsgcPDFMeasurePoint.md) | `__property TsgcPDFMeasurePoint MeasureEnd /* read-only */;` | Read only. The last measurement in PDF user space; MeasurePageIndex is -1 when there is none. |
+| `MeasurePageIndex: Integer (read-only)` | `Integer` | `__property int MeasurePageIndex /* read-only */;` | Read only. The last measurement in PDF user space; MeasurePageIndex is -1 when there is none. |
 | `RendererClass: TsgcPDFRendererGDIClass` | [TsgcPDFRendererGDIClass](../types/TsgcPDFRendererGDIClass.md) | `__property TsgcPDFRendererGDIClass RendererClass;` | Public property, not published. The class of the page renderer. Default TsgcPDFRendererGDI; nil restores the default. See Custom Renderer. |
 | `Align` |  | `__property Align;` |  |
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
 | `Color` |  | `__property Color;` |  |
 | `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |  |
-| `DragCursor: TCursor` | `TCursor` | `__property TCursor DragCursor;` |  |
+| `DragCursor: TCursor` | `TCursor` | `__property TCursor DragCursor;` | Standard VCL drag properties. Keep DragMode as dmManual (the default), because dmAutomatic starts a drag of the viewer itself on every click. Dropping items on the viewer only needs OnDragOver and OnDragDrop. |
 | `DragMode: TDragMode` | `TDragMode` | `__property TDragMode DragMode;` | Standard VCL drag properties. Keep DragMode as dmManual (the default), because dmAutomatic starts a drag of the viewer itself on every click. Dropping items on the viewer only needs OnDragOver and OnDragDrop. |
 | `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
 | `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
@@ -725,20 +725,20 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `PageBox: TsgcPDFPageBox` | [TsgcPDFPageBox](../types/TsgcPDFPageBox.md) | `__property TsgcPDFPageBox PageBox;` | The page boundary shown. ppbCropBox (default) is the visible region; ppbMediaBox, ppbBleedBox, ppbTrimBox or ppbArtBox show that box instead. See Page Boxes. |
 | `ShowPageBoxes: TsgcPDFPageBoxes` | `TsgcPDFPageBoxes` | `__property TsgcPDFPageBoxes ShowPageBoxes;` | Outlines the boxes of the set over the pages, only those the page defines. Default []. |
 | `OverprintPreview: Boolean` | `Boolean` | `__property bool OverprintPreview;` | Simulates overprint like the Overprint Preview of Acrobat. Default False. |
-| `MediaBoxColor: TColor` | `TColor` | `__property TColor MediaBoxColor;` |  |
-| `CropBoxColor: TColor` | `TColor` | `__property TColor CropBoxColor;` |  |
-| `BleedBoxColor: TColor` | `TColor` | `__property TColor BleedBoxColor;` |  |
-| `TrimBoxColor: TColor` | `TColor` | `__property TColor TrimBoxColor;` |  |
-| `ArtBoxColor: TColor` | `TColor` | `__property TColor ArtBoxColor;` |  |
+| `MediaBoxColor: TColor` | `TColor` | `__property TColor MediaBoxColor;` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. |
+| `CropBoxColor: TColor` | `TColor` | `__property TColor CropBoxColor;` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. |
+| `BleedBoxColor: TColor` | `TColor` | `__property TColor BleedBoxColor;` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. |
+| `TrimBoxColor: TColor` | `TColor` | `__property TColor TrimBoxColor;` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. |
+| `ArtBoxColor: TColor` | `TColor` | `__property TColor ArtBoxColor;` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. |
 | `MeasureUnit: TsgcPDFMeasureUnit` | [TsgcPDFMeasureUnit](../types/TsgcPDFMeasureUnit.md) | `__property TsgcPDFMeasureUnit MeasureUnit;` | Unit of the measure tool and the box hints: pmuPoints, pmuMillimeters (default), pmuCentimeters or pmuInches. |
 | `MeasureMode: Boolean` | `Boolean` | `__property bool MeasureMode;` | A left button drag on a page measures a distance. Default False. See Viewer Inspection Tools. |
 | `ShowPageBoxHints: Boolean` | `Boolean` | `__property bool ShowPageBoxHints;` | The hint over a page lists the boxes that contain the cursor with their size. Default False. |
 | `CacheSize: Integer` | `Integer` | `__property int CacheSize;` | Number of rendered pages kept in memory. Default 12. |
 | `OpenLinksInBrowser: Boolean` | `Boolean` | `__property bool OpenLinksInBrowser;` | Opens http, https and mailto links with the default application. Default False. |
 | `SelectionMode: TsgcPDFViewerSelectionMode` | [TsgcPDFViewerSelectionMode](../types/TsgcPDFViewerSelectionMode.md) | `__property TsgcPDFViewerSelectionMode SelectionMode;` | psmText (default) selects text with the mouse, psmHand drags the pages, psmZoom zooms to an area: drag a rectangle over a page to fit it in the viewer, or click to zoom in one step around the clicked point. Escape cancels the drag. |
-| `SelectionColor: TColor` | `TColor` | `__property TColor SelectionColor;` |  |
-| `SearchColor: TColor` | `TColor` | `__property TColor SearchColor;` |  |
-| `SearchCurrentColor: TColor` | `TColor` | `__property TColor SearchCurrentColor;` |  |
+| `SelectionColor: TColor` | `TColor` | `__property TColor SelectionColor;` | Colours of the text selection, of all search matches and of the current match. |
+| `SearchColor: TColor` | `TColor` | `__property TColor SearchColor;` | Colours of the text selection, of all search matches and of the current match. |
+| `SearchCurrentColor: TColor` | `TColor` | `__property TColor SearchCurrentColor;` | Colours of the text selection, of all search matches and of the current match. |
 | `FormFilling: Boolean` | `Boolean` | `__property bool FormFilling;` | Lets the user fill text fields, check boxes, radio buttons, list boxes and combo boxes. Default True. |
 | `AnnotationEditing: Boolean` | `Boolean` | `__property bool AnnotationEditing;` | Lets the user select, move, resize and delete annotations, edit their text and add new ones. Links are then selected instead of followed. Setting it to False clears the selection and keeps the tool, because the tools also work while AnnotationEditing is False. Default False. |
 | `AnnotationTool: TsgcPDFViewerAnnotationTool` | [TsgcPDFViewerAnnotationTool](../types/TsgcPDFViewerAnnotationTool.md) | `__property TsgcPDFViewerAnnotationTool AnnotationTool;` | Tool for the next annotation placed on a page, whether AnnotationEditing is True or False: vatNone (default), vatNote, vatFreeText, vatHighlight, vatUnderline, vatStrikeOut, vatLine, vatArrow, vatSquare, vatCircle, vatInk or vatStamp. |
@@ -755,9 +755,9 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
 | `OnContextPopup: TContextPopupEvent` | `TContextPopupEvent` | `__property TContextPopupEvent OnContextPopup;` |  |
 | `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |  |
-| `OnDragDrop: TDragDropEvent` | `TDragDropEvent` | `__property TDragDropEvent OnDragDrop;` |  |
-| `OnDragOver: TDragOverEvent` | `TDragOverEvent` | `__property TDragOverEvent OnDragOver;` |  |
-| `OnEndDrag: TEndDragEvent` | `TEndDragEvent` | `__property TEndDragEvent OnEndDrag;` |  |
+| `OnDragDrop: TDragDropEvent` | `TDragDropEvent` | `__property TDragDropEvent OnDragDrop;` | Standard VCL drag and drop events. X and Y are client coordinates, DeviceToPage converts them to a page index and PDF user space. See Example: Signature Placement. |
+| `OnDragOver: TDragOverEvent` | `TDragOverEvent` | `__property TDragOverEvent OnDragOver;` | Standard VCL drag and drop events. X and Y are client coordinates, DeviceToPage converts them to a page index and PDF user space. See Example: Signature Placement. |
+| `OnEndDrag: TEndDragEvent` | `TEndDragEvent` | `__property TEndDragEvent OnEndDrag;` | Standard VCL drag and drop events. X and Y are client coordinates, DeviceToPage converts them to a page index and PDF user space. See Example: Signature Placement. |
 | `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
 | `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
 | `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
@@ -768,7 +768,7 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
 | `OnMouseWheel: TMouseWheelEvent` | `TMouseWheelEvent` | `__property TMouseWheelEvent OnMouseWheel;` |  |
 | `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |  |
-| `OnStartDrag: TStartDragEvent` | `TStartDragEvent` | `__property TStartDragEvent OnStartDrag;` |  |
+| `OnStartDrag: TStartDragEvent` | `TStartDragEvent` | `__property TStartDragEvent OnStartDrag;` | Standard VCL drag and drop events. X and Y are client coordinates, DeviceToPage converts them to a page index and PDF user space. See Example: Signature Placement. |
 | `OnPageMouseDown: TsgcPDFViewerPageMouseDownEvent` | [TsgcPDFViewerPageMouseDownEvent](../types/TsgcPDFViewerPageMouseDownEvent.md) | `__property TsgcPDFViewerPageMouseDownEvent OnPageMouseDown;` | A mouse button was pressed over a page. X and Y are in PDF user space. Set AHandled to True to take over the press: the viewer skips its own handling (selection, pan, zoom, measure, links, annotations and form fields) until the button is released. OnMouseMove and OnMouseUp still fire. |
 | `OnPageMouseMove: TsgcPDFViewerPageMouseMoveEvent` | [TsgcPDFViewerPageMouseMoveEvent](../types/TsgcPDFViewerPageMouseMoveEvent.md) | `__property TsgcPDFViewerPageMouseMoveEvent OnPageMouseMove;` | The cursor moved over a page. X and Y are in PDF user space. |
 | `OnPaintPage: TsgcPDFViewerPaintPageEvent` | [TsgcPDFViewerPaintPageEvent](../types/TsgcPDFViewerPaintPageEvent.md) | `__property TsgcPDFViewerPaintPageEvent OnPaintPage;` | A page was painted on screen. Not fired when printing or rendering to a bitmap. ACanvas is the paint canvas and ARect the page rectangle in client coordinates. Draw on top of the page, mapping PDF user space to client coordinates with PageToDevice. Pen, Brush and Font are restored after the event. |
@@ -913,23 +913,177 @@ void __fastcall AnnotationsChanged();
 
 | Methods | Description |
 | --- | --- |
+| `LoadFromFile` | Open and close documents. |
+| `LoadFromStream` | Open and close documents. |
+| `Close` | Open and close documents. |
+| `GotoPage` | Navigation. |
+| `NextPage` | Navigation. |
+| `PrevPage` | Navigation. |
+| `FirstPage` | Navigation. |
+| `LastPage` | Navigation. |
+| `ZoomIn` | Change the zoom by one step. |
+| `ZoomOut` | Change the zoom by one step. |
 | `ZoomToRect` | Sets the zoom so that the area ARect of the page (PDF user space) fits the client area, and scrolls so that the area is centered. ZoomMode becomes zmCustom. |
 | `Print` | Prints a page range (zero based, -1 is the last page) on the current printer, with annotations in print mode. |
 | `PrintDialog` | Shows the print dialog (printer, all pages or a page range with the current page preset, copies, collate) and prints the chosen pages, every page with its own rotation (not ViewRotation) and fitted to the paper, with annotations in print mode. The copies are sent by the viewer, collated when asked, so every printer gives the same result. Returns False when the dialog is cancelled or no document is loaded. In .NET the dialog also offers the current page. Override the protected InitPrintDialog to change the dialog setup, ExecutePrintDialog to replace the dialog, or DoPrint(AFromPage, AToPage, ACopies, ACollate, ATitle) to change the print job. |
 | `RenderPageToBitmap` | Renders a page into a VCL bitmap. |
+| `RenderVisiblePages` | Page cache control. |
+| `ClearCache` | Page cache control. |
 | `RefreshLayout` | Reads the page geometry again and lays the pages out, keeping the current page. Call it after changing Rotate, a page box or UserUnit of a loaded page, or after adding pages. |
+| `RotateLeft` | Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed. |
+| `RotateRight` | Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed. |
+| `DeviceToPage` | Convert between client pixels and PDF user space. |
+| `PageToDevice` | Convert between client pixels and PDF user space. |
 | `PointsToUnit` | Convert a length to MeasureUnit, and return its abbreviation (pt, mm, cm or in). |
+| `MeasureUnitName` | Convert a length to MeasureUnit, and return its abbreviation (pt, mm, cm or in). |
 | `PageBoxHint` | The boxes of a page that contain a PDF point, with their size in MeasureUnit. |
 | `ClearMeasure` | Removes the measurement shown. |
+| `GetPageRect` | Convert between client pixels and PDF user space. |
+| `PageRotation` | Convert between client pixels and PDF user space. |
+| `CachedPageCount` | Page cache control. |
 | `PageText` | Text of a page with character positions (owned by the viewer). |
 | `SelectText` | Text selection. SelectedText and HasSelection read the selection. |
+| `SelectPage` | Text selection. SelectedText and HasSelection read the selection. |
+| `SelectAll` | Text selection. SelectedText and HasSelection read the selection. |
+| `ClearSelection` | Text selection. SelectedText and HasSelection read the selection. |
+| `CopyToClipboard` | Text selection. SelectedText and HasSelection read the selection. |
 | `FindText` | Finds and highlights every match in the document and scrolls to the first one. |
+| `FindNext` | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
+| `FindPrevious` | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
+| `ClearSearch` | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
+| `GetSearchMatch` | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
+| `WidgetCount` | Access the form field widgets and start editing one. |
+| `GetWidget` | Access the form field widgets and start editing one. |
+| `EditWidget` | Access the form field widgets and start editing one. |
 | `AnnotationAt` | The topmost annotation at a client point, nil when there is none. Replies, popups, form widgets and hidden annotations are skipped, and links are only returned while AnnotationEditing is True. |
+| `SelectAnnotation` | The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted. |
+| `DeleteSelectedAnnotation` | The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted. |
 | `ShowAnnotationPopup` | Open the popup of an annotation from code, and close it. |
+| `CloseAnnotationPopup` | Open the popup of an annotation from code, and close it. |
 | `GotoAnnotation` | Scrolls the annotation into view. While AnnotationEditing is True it is also selected. |
 | `AnnotationsChanged` | Call it after changing Document.Annotations in code. The viewer repaints and drops the selection or popup of a removed annotation. |
 
 ## Method details
+
+### LoadFromFile
+
+Open and close documents.
+
+```pascal
+procedure LoadFromFile(const AFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString AFileName);
+```
+
+### LoadFromStream
+
+Open and close documents.
+
+```pascal
+procedure LoadFromStream(AStream: TStream);
+```
+
+```cpp
+void __fastcall LoadFromStream(TStream * AStream);
+```
+
+### Close
+
+Open and close documents.
+
+```pascal
+procedure Close;
+```
+
+```cpp
+void __fastcall Close();
+```
+
+### GotoPage
+
+Navigation.
+
+```pascal
+procedure GotoPage(APageIndex: Integer);
+```
+
+```cpp
+void __fastcall GotoPage(int APageIndex);
+```
+
+### NextPage
+
+Navigation.
+
+```pascal
+procedure NextPage;
+```
+
+```cpp
+void __fastcall NextPage();
+```
+
+### PrevPage
+
+Navigation.
+
+```pascal
+procedure PrevPage;
+```
+
+```cpp
+void __fastcall PrevPage();
+```
+
+### FirstPage
+
+Navigation.
+
+```pascal
+procedure FirstPage;
+```
+
+```cpp
+void __fastcall FirstPage();
+```
+
+### LastPage
+
+Navigation.
+
+```pascal
+procedure LastPage;
+```
+
+```cpp
+void __fastcall LastPage();
+```
+
+### ZoomIn
+
+Change the zoom by one step.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Change the zoom by one step.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
 
 ### ZoomToRect
 
@@ -979,6 +1133,30 @@ procedure RenderPageToBitmap(APageIndex: Integer; ABitmap: TBitmap; AZoomPercent
 void __fastcall RenderPageToBitmap(int APageIndex, TBitmap * ABitmap, double AZoomPercent = 100, int ADPI = 0);
 ```
 
+### RenderVisiblePages
+
+Page cache control.
+
+```pascal
+procedure RenderVisiblePages;
+```
+
+```cpp
+void __fastcall RenderVisiblePages();
+```
+
+### ClearCache
+
+Page cache control.
+
+```pascal
+procedure ClearCache;
+```
+
+```cpp
+void __fastcall ClearCache();
+```
+
 ### RefreshLayout
 
 Reads the page geometry again and lays the pages out, keeping the current page. Call it after changing Rotate, a page box or UserUnit of a loaded page, or after adding pages.
@@ -991,6 +1169,54 @@ procedure RefreshLayout;
 void __fastcall RefreshLayout();
 ```
 
+### RotateLeft
+
+Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed.
+
+```pascal
+procedure RotateLeft;
+```
+
+```cpp
+void __fastcall RotateLeft();
+```
+
+### RotateRight
+
+Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed.
+
+```pascal
+procedure RotateRight;
+```
+
+```cpp
+void __fastcall RotateRight();
+```
+
+### DeviceToPage
+
+Convert between client pixels and PDF user space.
+
+```pascal
+function DeviceToPage(X, Y: Integer; out APageIndex: Integer; out APDFX, APDFY: Double): Boolean;
+```
+
+```cpp
+bool __fastcall DeviceToPage(int X, int Y, int &APageIndex, double &APDFX, double &APDFY);
+```
+
+### PageToDevice
+
+Convert between client pixels and PDF user space.
+
+```pascal
+function PageToDevice(APageIndex: Integer; APDFX, APDFY: Double): TPoint;
+```
+
+```cpp
+TPoint __fastcall PageToDevice(int APageIndex, double APDFX, double APDFY);
+```
+
 ### PointsToUnit
 
 Convert a length to MeasureUnit, and return its abbreviation (pt, mm, cm or in).
@@ -1001,6 +1227,18 @@ function PointsToUnit(AValue: Double; AUserUnit: Double = 1): Double;
 
 ```cpp
 double __fastcall PointsToUnit(double AValue, double AUserUnit = 1);
+```
+
+### MeasureUnitName
+
+Convert a length to MeasureUnit, and return its abbreviation (pt, mm, cm or in).
+
+```pascal
+function MeasureUnitName: string;
+```
+
+```cpp
+UnicodeString __fastcall MeasureUnitName();
 ```
 
 ### PageBoxHint
@@ -1027,6 +1265,42 @@ procedure ClearMeasure;
 void __fastcall ClearMeasure();
 ```
 
+### GetPageRect
+
+Convert between client pixels and PDF user space.
+
+```pascal
+function GetPageRect(APageIndex: Integer): TRect;
+```
+
+```cpp
+TRect __fastcall GetPageRect(int APageIndex);
+```
+
+### PageRotation
+
+Convert between client pixels and PDF user space.
+
+```pascal
+function PageRotation(APageIndex: Integer): Integer;
+```
+
+```cpp
+int __fastcall PageRotation(int APageIndex);
+```
+
+### CachedPageCount
+
+Page cache control.
+
+```pascal
+function CachedPageCount: Integer;
+```
+
+```cpp
+int __fastcall CachedPageCount();
+```
+
 ### PageText
 
 Text of a page with character positions (owned by the viewer).
@@ -1051,6 +1325,54 @@ procedure SelectText(APageIndex, AFirstChar, ACharCount: Integer);
 void __fastcall SelectText(int APageIndex, int AFirstChar, int ACharCount);
 ```
 
+### SelectPage
+
+Text selection. SelectedText and HasSelection read the selection.
+
+```pascal
+procedure SelectPage(APageIndex: Integer);
+```
+
+```cpp
+void __fastcall SelectPage(int APageIndex);
+```
+
+### SelectAll
+
+Text selection. SelectedText and HasSelection read the selection.
+
+```pascal
+procedure SelectAll;
+```
+
+```cpp
+void __fastcall SelectAll();
+```
+
+### ClearSelection
+
+Text selection. SelectedText and HasSelection read the selection.
+
+```pascal
+procedure ClearSelection;
+```
+
+```cpp
+void __fastcall ClearSelection();
+```
+
+### CopyToClipboard
+
+Text selection. SelectedText and HasSelection read the selection.
+
+```pascal
+procedure CopyToClipboard;
+```
+
+```cpp
+void __fastcall CopyToClipboard();
+```
+
 ### FindText
 
 Finds and highlights every match in the document and scrolls to the first one.
@@ -1061,6 +1383,90 @@ function FindText(const AText: WideString; ACaseSensitive: Boolean = False; AWho
 
 ```cpp
 bool __fastcall FindText(const WideString AText, bool ACaseSensitive = False, bool AWholeWord = False, bool ABackward = False);
+```
+
+### FindNext
+
+Move between matches. SearchResults is the number of matches and SearchIndex the current one.
+
+```pascal
+function FindNext: Boolean;
+```
+
+```cpp
+bool __fastcall FindNext();
+```
+
+### FindPrevious
+
+Move between matches. SearchResults is the number of matches and SearchIndex the current one.
+
+```pascal
+function FindPrevious: Boolean;
+```
+
+```cpp
+bool __fastcall FindPrevious();
+```
+
+### ClearSearch
+
+Move between matches. SearchResults is the number of matches and SearchIndex the current one.
+
+```pascal
+procedure ClearSearch;
+```
+
+```cpp
+void __fastcall ClearSearch();
+```
+
+### GetSearchMatch
+
+Move between matches. SearchResults is the number of matches and SearchIndex the current one.
+
+```pascal
+function GetSearchMatch(AIndex: Integer): TsgcPDFViewerSearchMatch;
+```
+
+```cpp
+TsgcPDFViewerSearchMatch __fastcall GetSearchMatch(int AIndex);
+```
+
+### WidgetCount
+
+Access the form field widgets and start editing one.
+
+```pascal
+function WidgetCount: Integer;
+```
+
+```cpp
+int __fastcall WidgetCount();
+```
+
+### GetWidget
+
+Access the form field widgets and start editing one.
+
+```pascal
+function GetWidget(AIndex: Integer): TsgcPDFViewerWidget;
+```
+
+```cpp
+TsgcPDFViewerWidget * __fastcall GetWidget(int AIndex);
+```
+
+### EditWidget
+
+Access the form field widgets and start editing one.
+
+```pascal
+procedure EditWidget(AWidget: TsgcPDFViewerWidget);
+```
+
+```cpp
+void __fastcall EditWidget(TsgcPDFViewerWidget * AWidget);
 ```
 
 ### AnnotationAt
@@ -1075,6 +1481,30 @@ function AnnotationAt(X, Y: Integer): TsgcPDFAnnotation;
 TsgcPDFAnnotation * __fastcall AnnotationAt(int X, int Y);
 ```
 
+### SelectAnnotation
+
+The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted.
+
+```pascal
+procedure SelectAnnotation(AAnnotation: TsgcPDFAnnotation);
+```
+
+```cpp
+void __fastcall SelectAnnotation(TsgcPDFAnnotation * AAnnotation);
+```
+
+### DeleteSelectedAnnotation
+
+The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted.
+
+```pascal
+function DeleteSelectedAnnotation: Boolean;
+```
+
+```cpp
+bool __fastcall DeleteSelectedAnnotation();
+```
+
 ### ShowAnnotationPopup
 
 Open the popup of an annotation from code, and close it.
@@ -1085,6 +1515,18 @@ procedure ShowAnnotationPopup(AAnnotation: TsgcPDFAnnotation);
 
 ```cpp
 void __fastcall ShowAnnotationPopup(TsgcPDFAnnotation * AAnnotation);
+```
+
+### CloseAnnotationPopup
+
+Open the popup of an annotation from code, and close it.
+
+```pascal
+procedure CloseAnnotationPopup;
+```
+
+```cpp
+void __fastcall CloseAnnotationPopup();
 ```
 
 ### GotoAnnotation

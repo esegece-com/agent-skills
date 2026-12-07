@@ -3,6 +3,14 @@
 namespace: esegece.sgcDiagram
 assembly: esegece.sgcDiagram
 
+## Overview
+
+TsgcDiagramDocument (unit sgcDiagram_Model) holds a diagram: its nodes, connectors, layers and images, the selection and the undo history. Every view shows one document, published as its Diagram property, and a document also works alone, without a view, in a console application or a service.
+
+### Threading
+
+A document is changed only in the thread that owns it, the main thread when it is shown in a view.
+
 ## Properties
 
 | Property | Type |

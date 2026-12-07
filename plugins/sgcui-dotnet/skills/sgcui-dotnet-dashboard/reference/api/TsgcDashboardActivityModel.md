@@ -84,30 +84,30 @@ The .NET model is **TsgcDashboardActivityModel** in the esegece.sgcDashboard nam
 | `TsgcDashboardActivity AddActivity(TsgcDashboardActivity aItem)` | [TsgcDashboardActivity](../types/TsgcDashboardActivity.md) | Takes ownership of aItem and inserts it by Time. When its Id is already in the model, the existing item takes the values (dakUpdate) and aItem is freed. Returns the item in the model, or nil when the model is full and aItem is older than every item (aItem is freed). |
 | `bool ApplyLiveMessage(TsgcUIJSONNode aNode)` | `bool` | Registered edition. The IsgcUILiveTarget method, so a live source of sgcUICoreWS delivers activity messages straight to the model, see Live Sources. |
 | `bool ApplyMessage(string aJSON)` | `bool` | Registered edition. Applies one live message and returns False when it is not valid JSON, has another type, an unknown op, misses a required member or updates an unknown id. Never raises. See Live Activity Messages. |
-| `bool ApplyMessageNode(TsgcUIJSONNode aNode)` | `bool` | |
-| `void BeginLoadOlder()` | `void` | |
+| `bool ApplyMessageNode(TsgcUIJSONNode aNode)` | `bool` | Registered edition. Applies one live message and returns False when it is not valid JSON, has another type, an unknown op, misses a required member or updates an unknown id. Never raises. See Live Activity Messages. |
+| `void BeginLoadOlder()` | `void` | An asynchronous page: BeginLoadOlder shows the loading row, EndLoadOlder sets HasOlder to aHasMore. |
 | `void BeginUpdate()` | `void` | Groups changes. dakRemove is still raised for each item, every other change becomes one dakReset at the last EndUpdate, where the order is settled and MaxItems is applied. |
 | `void Changed(TsgcDashboardActivity aItem)` | `void` | Sorts the item again when its Time changed and raises dakUpdate. |
-| `void Clear()` | `void` | |
+| `void Clear()` | `void` | Removes items. RemoveById returns False when the Id is unknown. |
 | `void Delete(int aIndex)` | `void` | Removes items. RemoveById returns False when the Id is unknown. |
 | `void EndLoadOlder(bool aHasMore)` | `void` | An asynchronous page: BeginLoadOlder shows the loading row, EndLoadOlder sets HasOlder to aHasMore. |
-| `void EndUpdate()` | `void` | |
+| `void EndUpdate()` | `void` | Groups changes. dakRemove is still raised for each item, every other change becomes one dakReset at the last EndUpdate, where the order is settled and MaxItems is applied. |
 | `TsgcUIPresenceCustomUser FindActor(TsgcDashboardActivity aItem)` | [TsgcUIPresenceCustomUser](../types/TsgcUIPresenceCustomUser.md) | The presence user of the actor, nil without Presence or when the user is unknown. |
-| `TsgcDashboardActivity FindById(string aId)` | [TsgcDashboardActivity](../types/TsgcDashboardActivity.md) | |
+| `TsgcDashboardActivity FindById(string aId)` | [TsgcDashboardActivity](../types/TsgcDashboardActivity.md) | Finds an item. The Id lookup is a hash, not a scan. |
 | `int IndexOf(TsgcDashboardActivity aItem)` | `int` | Finds an item. The Id lookup is a hash, not a scan. |
-| `int IndexOfId(string aId)` | `int` | |
-| `void LoadFromFile(string aFileName)` | `void` | |
+| `int IndexOfId(string aId)` | `int` | Finds an item. The Id lookup is a hash, not a scan. |
+| `void LoadFromFile(string aFileName)` | `void` | The same document as UTF-8 without a BOM. A BOM is skipped on load. |
 | `void LoadFromJSON(string aJSON)` | `void` | The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed JSON or a root that is not an object and then leaves the items unchanged, else it replaces every item (dakReset). |
-| `void LoadFromStream(Stream aStream)` | `void` | |
+| `void LoadFromStream(Stream aStream)` | `void` | The same document as UTF-8 without a BOM. A BOM is skipped on load. |
 | `DateTime NowUTC()` | `DateTime` | The model clock: the current UTC time, then OnGetNow. |
 | `void RegisterView(object aView, TsgcDashboardActivityChangeEvent aOnChange, TsgcUINotifyEvent aOnActors)` | `void` | Used by the views and the tiles: their change handler runs before OnChange. |
-| `bool RemoveById(string aId)` | `bool` | |
+| `bool RemoveById(string aId)` | `bool` | Removes items. RemoveById returns False when the Id is unknown. |
 | `void RequestOlder()` | `void` | Raises OnLoadOlder, unless LoadingOlder is True, HasOlder is False or a request is running. The views call it from the "load older" row. |
-| `uint ResolveActorColor(TsgcDashboardActivity aItem, TsgcUIThemeDef aDef)` | `uint` | |
-| `string ResolveActorInitials(TsgcDashboardActivity aItem)` | `string` | |
+| `uint ResolveActorColor(TsgcDashboardActivity aItem, TsgcUIThemeDef aDef)` | `uint` | What a view shows for the actor: the presence user, else ActorName and ActorInitials, else the "Unknown user" text and initials computed from the name. The colour is the presence user Color when not 0, else a colour of the theme palette picked by a hash of ActorId (of ActorName when ActorId is empty). |
+| `string ResolveActorInitials(TsgcDashboardActivity aItem)` | `string` | What a view shows for the actor: the presence user, else ActorName and ActorInitials, else the "Unknown user" text and initials computed from the name. The colour is the presence user Color when not 0, else a colour of the theme palette picked by a hash of ActorId (of ActorName when ActorId is empty). |
 | `string ResolveActorName(TsgcDashboardActivity aItem)` | `string` | What a view shows for the actor: the presence user, else ActorName and ActorInitials, else the "Unknown user" text and initials computed from the name. The colour is the presence user Color when not 0, else a colour of the theme palette picked by a hash of ActorId (of ActorName when ActorId is empty). |
-| `void SaveToFile(string aFileName)` | `void` | |
-| `string SaveToJSON()` | `string` | |
+| `void SaveToFile(string aFileName)` | `void` | The same document as UTF-8 without a BOM. A BOM is skipped on load. |
+| `string SaveToJSON()` | `string` | The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed JSON or a root that is not an object and then leaves the items unchanged, else it replaces every item (dakReset). |
 | `void SaveToStream(Stream aStream)` | `void` | The same document as UTF-8 without a BOM. A BOM is skipped on load. |
-| `void UnregisterView(object aView)` | `void` | |
+| `void UnregisterView(object aView)` | `void` | Used by the views and the tiles: their change handler runs before OnChange. |
 

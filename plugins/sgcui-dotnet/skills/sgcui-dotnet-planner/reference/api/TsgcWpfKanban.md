@@ -78,7 +78,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | `TsgcPlannerItemEndEditEvent OnEndEdit { get; set; }` | [TsgcPlannerItemEndEditEvent](../types/TsgcPlannerItemEndEditEvent.md) | The in place edit of aItem was accepted: var aText is the new title and can be changed, set var aAccept to False to keep the old title. |
 | `TsgcPlannerKanbanSwimlaneEvent OnGetSwimlane { get; set; }` | [TsgcPlannerKanbanSwimlaneEvent](../types/TsgcPlannerKanbanSwimlaneEvent.md) | With pslEvent: aItem and var aKey and aCaption, the lane of the card. |
 | `TsgcPlannerItemEvent OnItemClick { get; set; }` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | A click or a double click on an item: aItem. |
-| `TsgcPlannerItemEvent OnItemDblClick { get; set; }` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | |
+| `TsgcPlannerItemEvent OnItemDblClick { get; set; }` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | A click or a double click on an item: aItem. |
 | `TsgcPlannerItemAcceptEvent OnItemDelete { get; set; }` | [TsgcPlannerItemAcceptEvent](../types/TsgcPlannerItemAcceptEvent.md) | The Delete key on the selected item: aItem and var aAccept. Set aAccept to False to keep the item. A deleted item takes its links with it, and its children move to its parent. |
 | `TsgcUINotifyEvent OnSelectionChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The selected item changed, in this control or, with SyncSelection, in another view of the same data. |
 | `uint OverlayFrameCount { get; }` | `uint` | |
@@ -113,7 +113,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | `void ContentChanged()` | `void` | |
 | `TsgcUIPageSource CreatePrintSource()` | [TsgcUIPageSource](../types/TsgcUIPageSource.md) | Returns a new page source (TsgcPlannerPrintSource) with the current content of the board, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
 | `void Dispose()` | `void` | |
-| `bool ExpandColumn(string aStatusId)` | `bool` | |
+| `bool ExpandColumn(string aStatusId)` | `bool` | Folds a column into a narrow rail or opens it again. The user clicks the arrow in the header. |
 | `void ExportToPDF(string aFileName)` | `void` | Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export. |
 | `void ExportToPDF(Stream aStream)` | `void` | Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
@@ -122,8 +122,8 @@ Dependency properties, the targets of bindings, styles and animations:
 | `void OverlayChanged()` | `void` | |
 | `void Print(bool aShowDialog)` | `void` | Prints the board. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
-| `void SaveToPNG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | |
-| `void SaveToPNG(string aFileName, int aWidth, int aHeight, double aScale)` | `void` | |
+| `void SaveToPNG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
+| `void SaveToPNG(string aFileName, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `void SaveToSVG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `void SaveToSVG(string aFileName, int aWidth, int aHeight, double aScale)` | `void` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `bool ScrollToItem(string aId)` | `bool` | Scrolls until the item is visible. False when the item is not shown. |

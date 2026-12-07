@@ -57,10 +57,10 @@ public partial class MainForm : Form
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `uint AccentColor { get; set; }` | `uint` | |
+| `uint AccentColor { get; set; }` | `uint` | The theme of the strip, see Themes. AccentColor 0 (default) uses the accent of the theme. |
 | `int ActiveIndex { get; set; }` | `int` | The active tab, -1 when none (default). Assigning it in code fires OnTabChange when the active tab changes, the same as a click or SelectTab. |
 | `TsgcNavigationTabCloseButtons CloseButtons { get; set; }` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | When a closable tab shows its close button: tcbAlways (default), tcbActive on the active tab only, tcbHover on the active tab and the tab under the cursor. |
-| `TsgcNavigationTabsController Controller { get; }` | [TsgcNavigationTabsController](../types/TsgcNavigationTabsController.md) | |
+| `TsgcNavigationTabsController Controller { get; }` | [TsgcNavigationTabsController](../types/TsgcNavigationTabsController.md) | Public. The tab strip model, also usable for the headless PNG and SVG output, and the controller with the mouse and keyboard rules. |
 | `DockStyle Dock { get; set; }` | `DockStyle` | |
 | `uint FrameCount { get; }` | `uint` | |
 | `bool HandleCloseShortcuts { get; set; }` | `bool` | Ctrl+W and Ctrl+F4 close the active tab while the strip has the focus. |
@@ -76,7 +76,7 @@ public partial class MainForm : Form
 | `uint OverlayFrameCount { get; }` | `uint` | |
 | `bool ShowListButton { get; set; }` | `bool` | Shows the list button at the right edge, default False. A click opens a popup menu with every visible tab. |
 | `bool ShowNewButton { get; set; }` | `bool` | Shows the new tab button after the last tab, default True. A click fires OnNewTab. |
-| `int TabMaxWidth { get; set; }` | `int` | |
+| `int TabMaxWidth { get; set; }` | `int` | The width range of an unpinned tab in logical pixels, 72 and 220 by default. |
 | `int TabMinWidth { get; set; }` | `int` | The width range of an unpinned tab in logical pixels, 72 and 220 by default. |
 | `TsgcNavigationTabSizing TabSizing { get; set; }` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | tsFit (default): every tab takes the width of its content and the tabs shrink in proportion when they do not fit. tsShrink: every tab has the same width. tsScroll: the tabs keep their width and scroll. |
 | `TsgcNavigationTabs Tabs { get; }` | [TsgcNavigationTabs](../types/TsgcNavigationTabs.md) | The tabs, a collection of TsgcNavigationTab: Caption, Glyph, ImageIndex, Hint, Closable (default True), Pinned, Modified, Visible, Enabled, Tag, Name and Control. Tabs.AddTab(aCaption, aGlyph) adds a tab and returns it, Tabs.IndexOfName(aName) finds one. The Hint of a tab is shown as a tooltip while the mouse is over the tab, when ShowHint is True. |

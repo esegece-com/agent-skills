@@ -37,8 +37,8 @@ In .NET the members have the same names: the property InheritsFrom (string, "" b
 | --- | --- | --- |
 | `string Author { get; set; }` | `string` | Report author. |
 | `string FinishScript { get; set; }` | `string` | The procedure of Script that runs once after the last section of the report. |
-| `TsgcReport InheritedBase { get; }` | `TsgcReport` | |
-| `string InheritedBaseKey { get; }` | `string` | |
+| `TsgcReport InheritedBase { get; }` | `TsgcReport` | The resolved base, with its own bases merged, owned by the report. nil when the report was not loaded with inheritance, for example after a DFM load. |
+| `string InheritedBaseKey { get; }` | `string` | The unique key of that base: its expanded file name, or the key returned by OnResolveBase. |
 | `string InheritsFrom { get; set; }` | `string` | The name of the base definition this report inherits from, resolved by TsgcReportDefinition. Empty (default): no inheritance. See Report inheritance. |
 | `string Keywords { get; set; }` | `string` | |
 | `string Language { get; set; }` | `string` | |
@@ -61,9 +61,9 @@ In .NET the members have the same names: the property InheritsFrom (string, "" b
 | --- | --- | --- |
 | `void Assign(object aSource)` | `void` | |
 | `void Clear()` | `void` | |
-| `TsgcReport ExtractInheritedBase()` | `TsgcReport` | |
-| `object FindInherited(object aObject)` | `object` | |
-| `bool IsInherited(object aObject)` | `bool` | |
-| `void SetInheritedBase(TsgcReport aBase, string aKey)` | `void` | |
+| `TsgcReport ExtractInheritedBase()` | `TsgcReport` | Returns InheritedBase and releases its ownership; InheritedBaseKey becomes empty. |
+| `object FindInherited(object aObject)` | `object` | The counterpart in InheritedBase of a style, page, band or item (the report itself returns InheritedBase), or nil when the object is not inherited or there is no base. |
+| `bool IsInherited(object aObject)` | `bool` | True when FindInherited returns an object. |
+| `void SetInheritedBase(TsgcReport aBase, string aKey)` | `void` | Takes ownership of aBase as the base. nil detaches and frees the old base. InheritsFrom is not changed. |
 | `double UnitsToPoints(double aValue)` | `double` | |
 

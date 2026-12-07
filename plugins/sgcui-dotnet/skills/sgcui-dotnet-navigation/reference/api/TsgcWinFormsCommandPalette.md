@@ -49,21 +49,21 @@ public partial class MainForm : Form
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `uint AccentColor { get; set; }` | `uint` | |
+| `uint AccentColor { get; set; }` | `uint` | The theme of the popup. AccentColor 0 (default) uses the accent of the theme. |
 | `bool Active { get; set; }` | `bool` | The shortcut opens the palette, default True. |
 | `TsgcCommandPaletteCommands Commands { get; }` | [TsgcCommandPaletteCommands](../types/TsgcCommandPaletteCommands.md) | The own commands of the palette, a collection of TsgcCommandPaletteCommand: Caption, Category, Keywords, ShortCutText, ImageIndex, Hint, Enabled, Visible, Name (the stable id), Action and OnExecute. Commands.AddCommand(aCaption, aCategory, aShortCutText) adds one and returns it. |
-| `TsgcCommandPaletteController Controller { get; }` | [TsgcCommandPaletteController](../types/TsgcCommandPaletteController.md) | |
+| `TsgcCommandPaletteController Controller { get; }` | [TsgcCommandPaletteController](../types/TsgcCommandPaletteController.md) | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
 | `ImageList Images { get; set; }` | `ImageList` | The image list of the ImageIndex of the own commands. The commands of a source use its GetCommandImage. |
 | `int MaxRecent { get; set; }` | `int` | The number of recently used commands kept, 8 by default. |
 | `int MaxVisibleRows { get; set; }` | `int` | The rows shown before the list scrolls, 10 by default. |
 | `TsgcCommandPaletteModel Model { get; }` | [TsgcCommandPaletteModel](../types/TsgcCommandPaletteModel.md) | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
-| `TsgcUINotifyEvent OnClose { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
+| `TsgcUINotifyEvent OnClose { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The palette opened or closed. |
 | `TsgcCommandPaletteExecuteEvent OnExecute { get; set; }` | [TsgcCommandPaletteExecuteEvent](../types/TsgcCommandPaletteExecuteEvent.md) | A command ran, after its own OnExecute, its Action or the ExecuteCommand of its source. |
 | `TsgcCommandPaletteFilterEvent OnFilter { get; set; }` | [TsgcCommandPaletteFilterEvent](../types/TsgcCommandPaletteFilterEvent.md) | Custom scoring: change aScore, or set aAccept to False to hide the command. |
 | `TsgcUINotifyEvent OnShow { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The palette opened or closed. |
 | `Form OwnerForm { get; set; }` | `Form` | |
 | `string Placeholder { get; set; }` | `string` | The cue text of the empty query, 'Type a command' by default. |
-| `TsgcWinFormsCommandPalettePopup Popup { get; }` | `TsgcWinFormsCommandPalettePopup` | |
+| `TsgcWinFormsCommandPalettePopup Popup { get; }` | `TsgcWinFormsCommandPalettePopup` | Public. The palette model, also usable for the headless PNG and SVG output, its controller, and the popup window (nil until the first Show). |
 | `List<string> Recent { get; }` | `List<string>` | Public. The ids of the last executed commands, most recent first. |
 | `Keys ShortCut { get; set; }` | `Keys` | The shortcut that opens the palette, Ctrl+Shift+P by default. |
 | `bool ShowCategory { get; set; }` | `bool` | Shows the section headers and the muted category or path of the rows, default True. |

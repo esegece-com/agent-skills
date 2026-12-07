@@ -92,66 +92,66 @@ Dependency properties, the targets of bindings, styles and animations:
 
 ## Properties
 
-| Property | Type |
-| --- | --- |
-| `Color BackgroundColor { get; set; }` | `Color` |
-| `Color FillColor { get; set; }` | `Color` |
-| `BitmapSource Image { get; }` | `BitmapSource` |
-| `TsgcPDFImageEditorModel Model { get; }` | [TsgcPDFImageEditorModel](../types/TsgcPDFImageEditorModel.md) |
-| `bool Modified { get; }` | `bool` |
-| `Color PenColor { get; set; }` | `Color` |
-| `int PenWidth { get; set; }` | `int` |
-| `bool ReadOnly { get; set; }` | `bool` |
-| `bool ShowCheckerboard { get; set; }` | `bool` |
-| `bool TextEditing { get; }` | `bool` |
-| `TextBox TextEditor { get; }` | `TextBox` |
-| `FontFamily TextFontFamily { get; set; }` | `FontFamily` |
-| `double TextFontSize { get; set; }` | `double` |
-| `TsgcPDFImageTool Tool { get; set; }` | [TsgcPDFImageTool](../types/TsgcPDFImageTool.md) |
-| `bool UseUITheme { get; set; }` | `bool` |
-| `double Zoom { get; set; }` | `double` |
-| `TsgcPDFImageZoomMode ZoomMode { get; set; }` | [TsgcPDFImageZoomMode](../types/TsgcPDFImageZoomMode.md) |
+| Property | Type | Description |
+| --- | --- | --- |
+| `Color BackgroundColor { get; set; }` | `Color` | The colour around the image. Default clBtnFace. |
+| `Color FillColor { get; set; }` | `Color` | The fill of new rectangles and ellipses, clNone (default) for none. |
+| `BitmapSource Image { get; }` | `BitmapSource` | The loaded image, never changed by the edits. Read only. |
+| `TsgcPDFImageEditorModel Model { get; }` | [TsgcPDFImageEditorModel](../types/TsgcPDFImageEditorModel.md) | The edits of the control: CropRect, Rotation, FlipHorizontal, FlipVertical, OutputWidth and OutputHeight (the size of the edited image), Annotations, UndoLimit, and the methods used in this topic. |
+| `bool Modified { get; }` | `bool` | An edit changed the image or the annotations. |
+| `Color PenColor { get; set; }` | `Color` | The colour of new annotations and texts. Default clRed. |
+| `int PenWidth { get; set; }` | `int` | The stroke width of new annotations in image pixels. Default 3. |
+| `bool ReadOnly { get; set; }` | `bool` | A viewer: zoom and pan only. Default False. |
+| `bool ShowCheckerboard { get; set; }` | `bool` | Paints a checkerboard under the transparent parts of the image. Default True. |
+| `bool TextEditing { get; }` | `bool` | |
+| `TextBox TextEditor { get; }` | `TextBox` | |
+| `FontFamily TextFontFamily { get; set; }` | `FontFamily` | |
+| `double TextFontSize { get; set; }` | `double` | |
+| `TsgcPDFImageTool Tool { get; set; }` | [TsgcPDFImageTool](../types/TsgcPDFImageTool.md) | The tool of the left mouse button, see Tools. Default itSelect. |
+| `bool UseUITheme { get; set; }` | `bool` | Takes the background and accent colours from the registered sgcUI theme. Default False. |
+| `double Zoom { get; set; }` | `double` | The scale factor, 1 is the actual size, 0.05 to 32. Setting it switches ZoomMode to izmNone. |
+| `TsgcPDFImageZoomMode ZoomMode { get; set; }` | [TsgcPDFImageZoomMode](../types/TsgcPDFImageZoomMode.md) | izmNone, izmFitPage (default), izmFitWidth or izmActualSize. |
 
 ## Events
 
-| Event | Handler |
-| --- | --- |
-| `OnAnnotationAdded` | [TsgcPDFImageAnnotationEvent](../types/TsgcPDFImageAnnotationEvent.md) |
-| `OnChange` | [TNotifyEvent](../types/TNotifyEvent.md) |
-| `OnSelectionChange` | [TNotifyEvent](../types/TNotifyEvent.md) |
-| `OnToolChange` | [TNotifyEvent](../types/TNotifyEvent.md) |
-| `OnZoomChange` | [TNotifyEvent](../types/TNotifyEvent.md) |
+| Event | Handler | Description |
+| --- | --- | --- |
+| `OnAnnotationAdded` | [TsgcPDFImageAnnotationEvent](../types/TsgcPDFImageAnnotationEvent.md) | The user finished drawing a new annotation, passed in aAnnotation. Set Tool to itSelect here to draw one annotation at a time. |
+| `OnChange` | [TNotifyEvent](../types/TNotifyEvent.md) | An edit changed the image or the annotations. |
+| `OnSelectionChange` | [TNotifyEvent](../types/TNotifyEvent.md) | The selected annotations changed. |
+| `OnToolChange` | [TNotifyEvent](../types/TNotifyEvent.md) | Tool changed. |
+| `OnZoomChange` | [TNotifyEvent](../types/TNotifyEvent.md) | Zoom changed, by the user, by code or by a fit mode. |
 
 ## Methods
 
-| Method | Returns |
-| --- | --- |
-| `bool ApplyCrop()` | `bool` |
-| `bool CanRedo()` | `bool` |
-| `bool CanUndo()` | `bool` |
-| `void CancelCrop()` | `void` |
-| `void CancelTextEdit()` | `void` |
-| `void Clear()` | `void` |
-| `void CommitTextEdit()` | `void` |
-| `void DeleteSelected()` | `void` |
-| `TsgcPDFPage ExportToPDF(TsgcPDFDocument ADocument)` | [TsgcPDFPage](../types/TsgcPDFPage.md) |
-| `void ExportToPDF(string AFileName)` | `void` |
-| `void FlipH()` | `void` |
-| `void FlipV()` | `void` |
-| `BitmapSource GetResultBitmap()` | `BitmapSource` |
-| `void LoadEditsFromFile(string AFileName)` | `void` |
-| `void LoadFromFile(string AFileName)` | `void` |
-| `void LoadFromImage(BitmapSource AImage)` | `void` |
-| `void LoadFromStream(Stream AStream)` | `void` |
-| `void Redo()` | `void` |
-| `void ResetEdits()` | `void` |
-| `void RotateLeft()` | `void` |
-| `void RotateRight()` | `void` |
-| `void SaveEditsToFile(string AFileName)` | `void` |
-| `void SaveToFile(string AFileName)` | `void` |
-| `void SaveToStream(Stream AStream, TsgcPDFImageFormat AFormat)` | `void` |
-| `void SelectAll()` | `void` |
-| `void Undo()` | `void` |
-| `void ZoomIn()` | `void` |
-| `void ZoomOut()` | `void` |
+| Method | Returns | Description |
+| --- | --- | --- |
+| `bool ApplyCrop()` | `bool` | Applies or discards the rectangle of the itCrop tool. |
+| `bool CanRedo()` | `bool` | The undo history. |
+| `bool CanUndo()` | `bool` | The undo history. |
+| `void CancelCrop()` | `void` | Applies or discards the rectangle of the itCrop tool. |
+| `void CancelTextEdit()` | `void` | |
+| `void Clear()` | `void` | Removes the image and the edits. |
+| `void CommitTextEdit()` | `void` | |
+| `void DeleteSelected()` | `void` | Deletes or selects annotations. |
+| `TsgcPDFPage ExportToPDF(TsgcPDFDocument ADocument)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | Saves a PDF file with one page, or adds a page to a document and returns it. See Export to PDF. |
+| `void ExportToPDF(string AFileName)` | `void` | Saves a PDF file with one page, or adds a page to a document and returns it. See Export to PDF. |
+| `void FlipH()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `void FlipV()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `BitmapSource GetResultBitmap()` | `BitmapSource` | A new bitmap with the edited image and the annotations at the output size. The caller frees it. |
+| `void LoadEditsFromFile(string AFileName)` | `void` | Saves or loads the edits as JSON. See The Edits as JSON. |
+| `void LoadFromFile(string AFileName)` | `void` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
+| `void LoadFromImage(BitmapSource AImage)` | `void` | |
+| `void LoadFromStream(Stream AStream)` | `void` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
+| `void Redo()` | `void` | The undo history. |
+| `void ResetEdits()` | `void` | Removes the crop, the flips, the rotation and the annotations (undoable). |
+| `void RotateLeft()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `void RotateRight()` | `void` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `void SaveEditsToFile(string AFileName)` | `void` | Saves or loads the edits as JSON. See The Edits as JSON. |
+| `void SaveToFile(string AFileName)` | `void` | Saves the edited image. The format follows the extension: .jpg or .jpeg is JPEG (quality 90), .bmp is BMP, any other extension is PNG. |
+| `void SaveToStream(Stream AStream, TsgcPDFImageFormat AFormat)` | `void` | Saves the edited image as isfPNG, isfJPEG or isfBMP. PNG keeps the transparency of the image, JPEG and BMP are painted on white. |
+| `void SelectAll()` | `void` | Deletes or selects annotations. |
+| `void Undo()` | `void` | The undo history. |
+| `void ZoomIn()` | `void` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
+| `void ZoomOut()` | `void` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
 

@@ -197,6 +197,10 @@ void __fastcall FillHTMLWriter(TsgcDashboardHTMLWriter * aWriter);
 | `AddTile` | Adds a tile of a registered kind ('chart', 'gauge', 'grid', 'pivot', 'map'; '' or 'tile' for a plain tile) in the first free slot, owned by the Owner of the dashboard. nil when the kind is not registered. Registered edition. |
 | `RemoveTile` | Removes a tile after OnTileRemoving: a tile created at runtime is freed, a tile of the form is hidden. False when the tile was not removed. Registered edition. |
 | `ClearFilters` | Removes every cross-filter condition of the data sources of the tiles. Registered edition. |
+| `Undo` | Restores the layout before the last edit, or applies it again. Registered edition. |
+| `Redo` | Restores the layout before the last edit, or applies it again. Registered edition. |
+| `CanUndo` | An undo or a redo step is available. Registered edition. |
+| `CanRedo` | An undo or a redo step is available. Registered edition. |
 | `NotifyDesignChange` | Call it before a designer changes a tile setting: the current layout becomes an undo step. Registered edition. |
 | `SaveLayout` | The grid metrics and the cell and visibility of every named tile as JSON. Not in the Community edition. |
 | `LoadLayout` | Applies a SaveLayout text. Tiles are matched by Name, unknown names are ignored and tiles missing from the text keep their cells. One arrange, then OnLayoutChanged. Not in the Community edition. |
@@ -266,6 +270,58 @@ procedure ClearFilters;
 ```cpp
 void __fastcall ClearFilters();
 ```
+
+### Undo
+
+Restores the layout before the last edit, or applies it again. Registered edition.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+Restores the layout before the last edit, or applies it again. Registered edition.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
+### CanUndo
+
+An undo or a redo step is available. Registered edition.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
+```
+
+**Returns:** Boolean
+
+### CanRedo
+
+An undo or a redo step is available. Registered edition.
+
+```pascal
+function CanRedo: Boolean;
+```
+
+```cpp
+bool __fastcall CanRedo();
+```
+
+**Returns:** Boolean
 
 ### NotifyDesignChange
 

@@ -81,12 +81,12 @@ end;
 | `TimeScale: TsgcPlannerTimeScale` | [TsgcPlannerTimeScale](../types/TsgcPlannerTimeScale.md) | `__property TsgcPlannerTimeScale * TimeScale;` | The time axis: Zoom (pz5Minutes, pz15Minutes, pzHours, pzDays default, pzWeeks, pzMonths, pzQuarters, pzYears), TickWidth (0 uses the default of the zoom), Origin, Snap (psNone, psTick default, ps5Min, ps15Min, psHour, psDay), ShowNonWorking (True), MajorFormat and MinorFormat (the labels of the major and minor tiers of the header), TopFormat (the labels of the top tier) and TierCount (2, the default, shows the major and minor tiers, 3 adds the top tier above them). An empty format uses the default of the zoom. See Time Scale and Zoom. |
 | `DurationUnit: TsgcPlannerDurationUnit` | [TsgcPlannerDurationUnit](../types/TsgcPlannerDurationUnit.md) | `__property TsgcPlannerDurationUnit DurationUnit;` | The unit of the duration column: pduMinutes, pduHours, pduDays (default) or pduWeeks, counted in working time. The decimal separator is the one of the Planner locale. |
 | `BarColorMode: TsgcPlannerBarColorMode` | [TsgcPlannerBarColorMode](../types/TsgcPlannerBarColorMode.md) | `__property TsgcPlannerBarColorMode BarColorMode;` | pbcItem (default) colours a bar like the item, pbcStatus by its status and pbcResource by its first resource. |
-| `ShowProgress: Boolean` | `Boolean` | `__property bool ShowProgress;` |  |
-| `ShowToday: Boolean` | `Boolean` | `__property bool ShowToday;` |  |
+| `ShowProgress: Boolean` | `Boolean` | `__property bool ShowProgress;` | Draw the progress inside the bars and a line at today. Default True. |
+| `ShowToday: Boolean` | `Boolean` | `__property bool ShowToday;` | Draw the progress inside the bars and a line at today. Default True. |
 | `MirrorTimeline: Boolean` | `Boolean` | `__property bool MirrorTimeline;` |  |
 | `ShowDependencies: Boolean` | `Boolean` | `__property bool ShowDependencies;` | Draws the links as elbow arrows. Default True. Registered edition. |
-| `ShowCriticalPath: Boolean` | `Boolean` | `__property bool ShowCriticalPath;` |  |
-| `ShowBaseline: Boolean` | `Boolean` | `__property bool ShowBaseline;` |  |
+| `ShowCriticalPath: Boolean` | `Boolean` | `__property bool ShowCriticalPath;` | Draw the critical tasks and links in the critical colour, and the baseline under each bar. Default False. Registered edition. |
+| `ShowBaseline: Boolean` | `Boolean` | `__property bool ShowBaseline;` | Draw the critical tasks and links in the critical colour, and the baseline under each bar. Default False. Registered edition. |
 | `AutoSchedule: Boolean` | `Boolean` | `__property bool AutoSchedule;` | Schedules the project again after every edit made in the chart. Default False. Registered edition. |
 | `ShowHistogram: Boolean` | `Boolean` | `__property bool ShowHistogram;` | Shows the resource histogram pane under the chart. Default False. See Resource Histogram. |
 | `HistogramHeight: Integer` | `Integer` | `__property int HistogramHeight;` | The height of the histogram pane. Default 120. |
@@ -111,8 +111,8 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnItemClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemClick;` |  |
-| `OnItemDblClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemDblClick;` |  |
+| `OnItemClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemClick;` | A click or a double click on an item: aItem. |
+| `OnItemDblClick: TsgcPlannerItemEvent` | [TsgcPlannerItemEvent](../types/TsgcPlannerItemEvent.md) | `__property TsgcPlannerItemEvent OnItemDblClick;` | A click or a double click on an item: aItem. |
 | `OnBeginEdit: TsgcPlannerItemBeginEditEvent` | [TsgcPlannerItemBeginEditEvent](../types/TsgcPlannerItemBeginEditEvent.md) | `__property TsgcPlannerItemBeginEditEvent OnBeginEdit;` | The in place editor is about to open on aItem. Set var aAllow to False to refuse the edit. |
 | `OnEndEdit: TsgcPlannerItemEndEditEvent` | [TsgcPlannerItemEndEditEvent](../types/TsgcPlannerItemEndEditEvent.md) | `__property TsgcPlannerItemEndEditEvent OnEndEdit;` | The in place edit of aItem was accepted: var aText is the new title and can be changed, set var aAccept to False to keep the old title. |
 | `OnItemDelete: TsgcPlannerItemAcceptEvent` | [TsgcPlannerItemAcceptEvent](../types/TsgcPlannerItemAcceptEvent.md) | `__property TsgcPlannerItemAcceptEvent OnItemDelete;` | The Delete key on the selected item: aItem and var aAccept. Set aAccept to False to keep the item. A deleted item takes its links with it, and its children move to its parent. |
@@ -225,12 +225,19 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | Methods | Description |
 | --- | --- |
 | `Expand` | Opens or closes a summary item. |
+| `Collapse` | Opens or closes a summary item. |
+| `ExpandAll` | Opens or closes every summary item. |
+| `CollapseAll` | Opens or closes every summary item. |
+| `ZoomIn` | One zoom level finer or coarser, around the centre of the chart. False at the last level. |
+| `ZoomOut` | One zoom level finer or coarser, around the centre of the chart. False at the last level. |
 | `ZoomToFit` | Picks the finest zoom level that shows every row and scrolls to the first start. False without rows. |
 | `ScrollToTime` | Scrolls the chart so that aTime is at its left edge. |
 | `Schedule` | Runs the scheduling engine on the data: tasks after their predecessors, from ProjectStart, on the working calendar, with the slack and the critical path. A cycle in the links raises OnScheduleError, and the tasks of the cycle keep their dates. In Community it raises EsgcPlannerError. |
 | `SetBaseline` | Copies Start and Finish of every task to BaselineStart and BaselineFinish. In Community it raises EsgcPlannerError. |
 | `ItemAt` | The item under a point of the control, nil when there is none. |
 | `ScrollToItem` | Scrolls until the item is visible. False when the item is not shown. |
+| `SaveToPNG` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
+| `SaveToSVG` | The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out. |
 | `CreatePrintSource` | Returns a new page source (TsgcPlannerPrintSource) with the current content of the Gantt chart, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
 | `Print` | Prints the Gantt chart on Windows and macOS. True shows the print dialog first, False prints on the active printer. Raises EsgcUIPrint on iOS and Android. See Printing. |
 | `ShowPrintPreview` | Shows the print preview of the Gantt chart: modal on Windows and macOS, not modal on iOS and Android. Returns True. On Windows and macOS, page setup changes made in it are kept in PrintSettings. See Print Preview. |
@@ -248,6 +255,72 @@ function Expand(const aId: string): Boolean;
 
 ```cpp
 bool __fastcall Expand(const UnicodeString aId);
+```
+
+**Returns:** Boolean
+
+### Collapse
+
+Opens or closes a summary item.
+
+```pascal
+function Collapse(const aId: string): Boolean;
+```
+
+```cpp
+bool __fastcall Collapse(const UnicodeString aId);
+```
+
+**Returns:** Boolean
+
+### ExpandAll
+
+Opens or closes every summary item.
+
+```pascal
+procedure ExpandAll;
+```
+
+```cpp
+void __fastcall ExpandAll();
+```
+
+### CollapseAll
+
+Opens or closes every summary item.
+
+```pascal
+procedure CollapseAll;
+```
+
+```cpp
+void __fastcall CollapseAll();
+```
+
+### ZoomIn
+
+One zoom level finer or coarser, around the centre of the chart. False at the last level.
+
+```pascal
+function ZoomIn: Boolean;
+```
+
+```cpp
+bool __fastcall ZoomIn();
+```
+
+**Returns:** Boolean
+
+### ZoomOut
+
+One zoom level finer or coarser, around the centre of the chart. False at the last level.
+
+```pascal
+function ZoomOut: Boolean;
+```
+
+```cpp
+bool __fastcall ZoomOut();
 ```
 
 **Returns:** Boolean
@@ -331,6 +404,34 @@ bool __fastcall ScrollToItem(const UnicodeString aId);
 ```
 
 **Returns:** Boolean
+
+### SaveToPNG
+
+The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out.
+
+```pascal
+procedure SaveToPNG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+procedure SaveToPNG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+```
+
+```cpp
+void __fastcall SaveToPNG(TStream * aStream, int aWidth = 0, int aHeight = 0, double aScale = 0);
+void __fastcall SaveToPNG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0, double aScale = 0);
+```
+
+### SaveToSVG
+
+The view as an image, the same image as a TsgcPlannerRenderer with the same data, options, size and scale. The size is in DIPs, 0 is the client size, and a scale of 0 is the scale of the control. The scroll position is kept. The scroll bars, the drag preview and the drop marks are left out.
+
+```pascal
+procedure SaveToSVG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+procedure SaveToSVG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 0);
+```
+
+```cpp
+void __fastcall SaveToSVG(TStream * aStream, int aWidth = 0, int aHeight = 0, double aScale = 0);
+void __fastcall SaveToSVG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0, double aScale = 0);
+```
 
 ### CreatePrintSource
 

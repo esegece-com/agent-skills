@@ -52,10 +52,10 @@ oEditor.DataBindings.Add("DocumentText", bsCustomers, "Notes", true,
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `string AsHTML { get; set; }` | `string` | |
-| `string AsJSON { get; set; }` | `string` | |
-| `string AsMarkdown { get; set; }` | `string` | |
-| `string AsRTF { get; set; }` | `string` | |
+| `string AsHTML { get; set; }` | `string` | The document in that format. Setting replaces the document. |
+| `string AsJSON { get; set; }` | `string` | The document in that format. Setting replaces the document. |
+| `string AsMarkdown { get; set; }` | `string` | The document in that format. Setting replaces the document. |
+| `string AsRTF { get; set; }` | `string` | The document in that format. Setting replaces the document. |
 | `string AsText { get; set; }` | `string` | The document in that format. Setting replaces the document. |
 | `bool AutoOpenLinks { get; set; }` | `bool` | A Ctrl+click on an http, https or mailto link opens it when OnLinkClick did not handle it. Default false. |
 | `Color BackColor { get; set; }` | `Color` | The paper colour behind the document. Default White. |
@@ -78,7 +78,7 @@ oEditor.DataBindings.Add("DocumentText", bsCustomers, "Notes", true,
 | `int MaxFPS { get; set; }` | `int` | |
 | `bool Modified { get; set; }` | `bool` | The document changed since it was loaded. |
 | `uint OverlayFrameCount { get; }` | `uint` | |
-| `string PlainText { get; set; }` | `string` | |
+| `string PlainText { get; set; }` | `string` | The document as plain text, one paragraph per line. |
 | `bool ReadOnly { get; set; }` | `bool` | The user can select and copy but not edit. Default false. |
 | `string SelText { get; }` | `string` | The selected text as plain text. |
 | `TsgcRichSelection Selection { get; }` | [TsgcRichSelection](../types/TsgcRichSelection.md) | The current selection. |
@@ -111,7 +111,7 @@ oEditor.DataBindings.Add("DocumentText", bsCustomers, "Notes", true,
 | `void ContentChanged()` | `void` | |
 | `void CopyToClipboard()` | `void` | Clipboard with the private format, RTF, CF_HTML, PNG, CF_DIB and Unicode text. See Clipboard. |
 | `TsgcRichEditPageSource CreatePrintSource()` | [TsgcRichEditPageSource](../types/TsgcRichEditPageSource.md) | A page source with the page settings of the document. |
-| `void CutToClipboard()` | `void` | |
+| `void CutToClipboard()` | `void` | Clipboard with the private format, RTF, CF_HTML, PNG, CF_DIB and Unicode text. See Clipboard. |
 | `void DocumentChanged()` | `void` | Call it after the Document was changed outside the editing session. |
 | `bool ExecuteCommand(TsgcRichEditCommand aCommand)` | `bool` | Runs a command, with an optional value. |
 | `bool ExecuteCommand(TsgcRichEditCommand aCommand, TsgcRichCommandParam aParam)` | `bool` | Runs a command, with an optional value. |
@@ -121,20 +121,20 @@ oEditor.DataBindings.Add("DocumentText", bsCustomers, "Notes", true,
 | `int ExportToPNG(string aFileName, int aPage, double aDPI)` | `int` | Writes one page (0 based) as PNG and returns the page count; an overload takes a Stream. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
 | `TsgcRichEditFormat LoadFromFile(string aFileName, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Loads a file and returns the format that was read. LoadFromStream(Stream, ...) and LoadFromString(string, ...) load a stream or a string. |
-| `TsgcRichEditFormat LoadFromStream(Stream aStream, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | |
-| `TsgcRichEditFormat LoadFromString(string aText, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | |
+| `TsgcRichEditFormat LoadFromStream(Stream aStream, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Loads a stream. |
+| `TsgcRichEditFormat LoadFromString(string aText, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Loads a string. |
 | `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` | |
 | `void OverlayChanged()` | `void` | |
-| `void PasteAsPlainText()` | `void` | |
-| `void PasteFromClipboard()` | `void` | |
+| `void PasteAsPlainText()` | `void` | Clipboard with the private format, RTF, CF_HTML, PNG, CF_DIB and Unicode text. See Clipboard. |
+| `void PasteFromClipboard()` | `void` | Clipboard with the private format, RTF, CF_HTML, PNG, CF_DIB and Unicode text. See Clipboard. |
 | `int Print(string aPrinterName)` | `int` | Prints without a dialog and returns the page count. |
 | `bool PrintPreview(string aCaption)` | `bool` | Shows the print preview. |
-| `void Redo()` | `void` | |
+| `void Redo()` | `void` | Editing and view helpers. |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
 | `void SaveToFile(string aFileName, TsgcRichEditFormat aFormat)` | `void` | Saves the document; refDOCX writes a Word document. SaveToStream(Stream, aFormat = refJSON) and SaveToString(aFormat = refJSON) save to a stream or a string. |
-| `void SaveToStream(Stream aStream, TsgcRichEditFormat aFormat)` | `void` | |
-| `string SaveToString(TsgcRichEditFormat aFormat)` | `string` | |
-| `void ScrollCaretIntoView()` | `void` | |
-| `void SelectAll()` | `void` | |
+| `void SaveToStream(Stream aStream, TsgcRichEditFormat aFormat)` | `void` | Saves the document to a stream. |
+| `string SaveToString(TsgcRichEditFormat aFormat)` | `string` | Returns the document as a string in a text format. |
+| `void ScrollCaretIntoView()` | `void` | Editing and view helpers. |
+| `void SelectAll()` | `void` | Editing and view helpers. |
 | `void Undo()` | `void` | Editing and view helpers. |
 

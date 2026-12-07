@@ -261,6 +261,7 @@ int __fastcall LegendItemCount();
 | Methods | Description |
 | --- | --- |
 | `BeginUpdate` | The writes between them repaint the chart once. Any thread. |
+| `EndUpdate` | The writes between them repaint the chart once. Any thread. |
 | `Clear` | Removes every line. |
 | `SetSize` | Sizes the matrix to **aLines** lines of **aCells** cells. |
 | `AppendLine` | Appends a line keyed by the running line counter of the store. |
@@ -279,6 +280,18 @@ procedure BeginUpdate;
 
 ```cpp
 void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+The writes between them repaint the chart once. Any thread.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
 ```
 
 ### Clear

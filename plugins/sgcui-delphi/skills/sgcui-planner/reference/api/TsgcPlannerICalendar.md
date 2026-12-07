@@ -100,9 +100,50 @@ void __fastcall ExportToFile(const UnicodeString aFileName);
 
 | Methods | Description |
 | --- | --- |
+| `ImportFromString` | Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning. |
+| `ImportFromStream` | Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning. |
+| `ImportFromFile` | Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning. |
 | `ExportToString` | The data as iCalendar text. |
+| `ExportToStream` | Writes the data as one calendar, in UTF-8. |
+| `ExportToFile` | Writes the data as one calendar, in UTF-8. |
 
 ## Method details
+
+### ImportFromString
+
+Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning.
+
+```pascal
+procedure ImportFromString(const aText: string);
+```
+
+```cpp
+void __fastcall ImportFromString(const UnicodeString aText);
+```
+
+### ImportFromStream
+
+Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning.
+
+```pascal
+procedure ImportFromStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall ImportFromStream(TStream * aStream);
+```
+
+### ImportFromFile
+
+Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning.
+
+```pascal
+procedure ImportFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall ImportFromFile(const UnicodeString aFileName);
+```
 
 ### ExportToString
 
@@ -117,4 +158,28 @@ UnicodeString __fastcall ExportToString();
 ```
 
 **Returns:** string
+
+### ExportToStream
+
+Writes the data as one calendar, in UTF-8.
+
+```pascal
+procedure ExportToStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall ExportToStream(TStream * aStream);
+```
+
+### ExportToFile
+
+Writes the data as one calendar, in UTF-8.
+
+```pascal
+procedure ExportToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall ExportToFile(const UnicodeString aFileName);
+```
 

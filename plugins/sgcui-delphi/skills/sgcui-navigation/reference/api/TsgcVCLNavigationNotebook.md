@@ -109,22 +109,22 @@ The Notebook demo of sgcNavigation is a form ported this way, see Demos.
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `Pages[aIndex: Integer]: TsgcVCLNavigationNotebookPage (read-only)` | [TsgcVCLNavigationNotebookPage](../types/TsgcVCLNavigationNotebookPage.md) | `__property TsgcVCLNavigationNotebookPage * Pages[aIndex: Integer] /* read-only */;` | Public. The pages in their order and their number. |
-| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` |  |
+| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` | Public. The pages in their order and their number. |
 | `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` | Public. The index of the active page, -1 when no page is active. |
 | `TabStrip: TsgcVCLNavigationTabs (read-only)` | [TsgcVCLNavigationTabs](../types/TsgcVCLNavigationTabs.md) | `__property TsgcVCLNavigationTabs * TabStrip /* read-only */;` | Public. The internal TsgcVCLNavigationTabs, owned by the notebook and never stored in the form file, for the settings the notebook does not publish. Its tabs are rebuilt from the pages, so change the pages and not its tabs. |
 | `ActivePage: TsgcVCLNavigationNotebookPage` | [TsgcVCLNavigationNotebookPage](../types/TsgcVCLNavigationNotebookPage.md) | `__property TsgcVCLNavigationNotebookPage * ActivePage;` | The page that is shown. Assigning it activates the page and fires OnPageChange, but not OnPageChanging. |
 | `PageUsesTabColor: Boolean` | `Boolean` | `__property bool PageUsesTabColor;` | A page whose TabColor is set paints that colour as its background, default False. |
-| `TabPosition: TsgcNavigationTabPosition` | [TsgcNavigationTabPosition](../types/TsgcNavigationTabPosition.md) | `__property TsgcNavigationTabPosition TabPosition;` |  |
-| `TabTextOrientation: TsgcNavigationTabTextOrientation` | [TsgcNavigationTabTextOrientation](../types/TsgcNavigationTabTextOrientation.md) | `__property TsgcNavigationTabTextOrientation TabTextOrientation;` |  |
-| `TabHeight: Integer` | `Integer` | `__property int TabHeight;` |  |
-| `MultiLine: Boolean` | `Boolean` | `__property bool MultiLine;` |  |
-| `TabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing TabSizing;` |  |
-| `TabMinWidth: Integer` | `Integer` | `__property int TabMinWidth;` |  |
-| `TabMaxWidth: Integer` | `Integer` | `__property int TabMaxWidth;` |  |
-| `ShowListButton: Boolean` | `Boolean` | `__property bool ShowListButton;` |  |
+| `TabPosition: TsgcNavigationTabPosition` | [TsgcNavigationTabPosition](../types/TsgcNavigationTabPosition.md) | `__property TsgcNavigationTabPosition TabPosition;` | The edge of the tabs, the captions of side tabs, the height of a row and the rows of tabs, see TsgcVCLNavigationTabs. The strip is aligned to the edge of TabPosition and is as thick as its rows need. |
+| `TabTextOrientation: TsgcNavigationTabTextOrientation` | [TsgcNavigationTabTextOrientation](../types/TsgcNavigationTabTextOrientation.md) | `__property TsgcNavigationTabTextOrientation TabTextOrientation;` | The edge of the tabs, the captions of side tabs, the height of a row and the rows of tabs, see TsgcVCLNavigationTabs. The strip is aligned to the edge of TabPosition and is as thick as its rows need. |
+| `TabHeight: Integer` | `Integer` | `__property int TabHeight;` | The edge of the tabs, the captions of side tabs, the height of a row and the rows of tabs, see TsgcVCLNavigationTabs. The strip is aligned to the edge of TabPosition and is as thick as its rows need. |
+| `MultiLine: Boolean` | `Boolean` | `__property bool MultiLine;` | The edge of the tabs, the captions of side tabs, the height of a row and the rows of tabs, see TsgcVCLNavigationTabs. The strip is aligned to the edge of TabPosition and is as thick as its rows need. |
+| `TabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing TabSizing;` | The width of the tabs and the list button, see TsgcVCLNavigationTabs. |
+| `TabMinWidth: Integer` | `Integer` | `__property int TabMinWidth;` | The width of the tabs and the list button, see TsgcVCLNavigationTabs. |
+| `TabMaxWidth: Integer` | `Integer` | `__property int TabMaxWidth;` | The width of the tabs and the list button, see TsgcVCLNavigationTabs. |
+| `ShowListButton: Boolean` | `Boolean` | `__property bool ShowListButton;` | The width of the tabs and the list button, see TsgcVCLNavigationTabs. |
 | `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The image list of the ImageIndex of the pages. |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |  |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |  |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The theme of the tabs, see Themes. AccentColor 0 (default) uses the accent of the theme. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | The theme of the tabs, see Themes. AccentColor 0 (default) uses the accent of the theme. |
 | `ActiveTabFont: TsgcUITextStyle` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | `__property TsgcUITextStyle * ActiveTabFont;` | The font of the caption of the active tab: Size, Bold and Color, where Color 0 uses the theme. |
 | `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` | The Tab key reaches the tabs, default True. |
 | `Align` |  | `__property Align;` |  |

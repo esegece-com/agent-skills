@@ -44,7 +44,7 @@ end;
 | `Position` |  | `__property Position;` |  |
 | `Size` |  | `__property Size;` |  |
 | `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` | True by default, so the keyboard reaches the minimap. |
 | `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
 | `Width` |  | `__property Width;` |  |
 | `View: TsgcFMXDiagramView` | [TsgcFMXDiagramView](../types/TsgcFMXDiagramView.md) | `__property TsgcFMXDiagramView * View;` | The diagram view it shows and controls. One view can have several minimaps. |

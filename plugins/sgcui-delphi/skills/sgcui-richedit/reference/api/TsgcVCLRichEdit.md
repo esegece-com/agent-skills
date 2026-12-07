@@ -93,13 +93,13 @@ end;
 | `Selection: TsgcRichSelection (read-only)` | [TsgcRichSelection](../types/TsgcRichSelection.md) | `__property TsgcRichSelection Selection /* read-only */;` | The current selection. Read only. |
 | `SelText: TsgcRichString (read-only)` | `TsgcRichString` | `__property TsgcRichString SelText /* read-only */;` | The selected text as plain text. Read only. |
 | `Modified: Boolean` | `Boolean` | `__property bool Modified;` | True when the document changed since it was loaded or since Modified was set to False. |
-| `Text: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString Text;` |  |
-| `PlainText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString PlainText;` |  |
-| `AsText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsText;` |  |
-| `AsJSON: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsJSON;` |  |
-| `AsHTML: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsHTML;` |  |
-| `AsRTF: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsRTF;` |  |
-| `AsMarkdown: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsMarkdown;` |  |
+| `Text: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString Text;` | The document as plain text, one paragraph per line. Writing replaces the document. |
+| `PlainText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString PlainText;` | The document as plain text, one paragraph per line. Writing replaces the document. |
+| `AsText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsText;` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `AsJSON: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsJSON;` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `AsHTML: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsHTML;` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `AsRTF: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsRTF;` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `AsMarkdown: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsMarkdown;` | The document in that format of the format registry. Writing loads the text and replaces the document. |
 | `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
 | `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
 | `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |  |
@@ -216,7 +216,12 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `Clear` | Leaves an empty document with one paragraph. |
 | `ExecuteCommand` | Runs a command. A command that needs a value asks Commands.OnGetParam. |
 | `CommandState` | Enabled, Checked, Mixed and the current value of a command, to update toolbars. |
+| `Undo` | Undoes or redoes the last editing step. |
+| `Redo` | Undoes or redoes the last editing step. |
 | `SelectAll` | Selects the whole document. |
+| `CopyToClipboard` | Clipboard operations with the private JSON format, RTF, HTML, images and text. Paste as plain text is the command recPastePlainText. See Clipboard. |
+| `CutToClipboard` | Clipboard operations with the private JSON format, RTF, HTML, images and text. Paste as plain text is the command recPastePlainText. See Clipboard. |
+| `PasteFromClipboard` | Clipboard operations with the private JSON format, RTF, HTML, images and text. Paste as plain text is the command recPastePlainText. See Clipboard. |
 | `ScrollCaretIntoView` | Scrolls the view so the caret is visible. |
 | `CreatePrintSource` | A page source of the document with Document.PageSettings, for print and preview. The caller frees it. |
 | `Print` | Prints without a dialog on the named printer. Returns the printed page count. |
@@ -360,6 +365,30 @@ TsgcRichCommandState __fastcall CommandState(TsgcRichEditCommand aCommand);
 
 **Returns:** TsgcRichCommandState
 
+### Undo
+
+Undoes or redoes the last editing step.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+Undoes or redoes the last editing step.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
 ### SelectAll
 
 Selects the whole document.
@@ -370,6 +399,42 @@ procedure SelectAll;
 
 ```cpp
 void __fastcall SelectAll();
+```
+
+### CopyToClipboard
+
+Clipboard operations with the private JSON format, RTF, HTML, images and text. Paste as plain text is the command recPastePlainText. See Clipboard.
+
+```pascal
+procedure CopyToClipboard;
+```
+
+```cpp
+void __fastcall CopyToClipboard();
+```
+
+### CutToClipboard
+
+Clipboard operations with the private JSON format, RTF, HTML, images and text. Paste as plain text is the command recPastePlainText. See Clipboard.
+
+```pascal
+procedure CutToClipboard;
+```
+
+```cpp
+void __fastcall CutToClipboard();
+```
+
+### PasteFromClipboard
+
+Clipboard operations with the private JSON format, RTF, HTML, images and text. Paste as plain text is the command recPastePlainText. See Clipboard.
+
+```pascal
+procedure PasteFromClipboard;
+```
+
+```cpp
+void __fastcall PasteFromClipboard();
 ```
 
 ### ScrollCaretIntoView

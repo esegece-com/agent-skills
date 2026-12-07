@@ -81,16 +81,16 @@ void __fastcall TfrmMain::btnReplaceClick(TObject *Sender)
 | `Colors: TsgcCodeColors (read-only)` | [TsgcCodeColors](../types/TsgcCodeColors.md) | `__property TsgcCodeColors * Colors /* read-only */;` | The token styles and view colours (View.Colors). A theme change loads them again. |
 | `Text: string` | `string` | `__property UnicodeString Text;` | The whole text. Setting it is not undoable and clears the undo history. |
 | `SelText: string` | `string` | `__property UnicodeString SelText;` | The selected text. |
-| `SelStart: Integer` | `Integer` | `__property int SelStart;` |  |
-| `SelLength: Integer` | `Integer` | `__property int SelLength;` |  |
+| `SelStart: Integer` | `Integer` | `__property int SelStart;` | The selection as flat offsets, where a line break counts as one character. |
+| `SelLength: Integer` | `Integer` | `__property int SelLength;` | The selection as flat offsets, where a line break counts as one character. |
 | `CaretPos: TsgcCodePos (read-only)` | [TsgcCodePos](../types/TsgcCodePos.md) | `__property TsgcCodePos CaretPos /* read-only */;` | The caret, 0 based Line and Col (UTF-16 index). |
 | `Modified: Boolean (read-only)` | `Boolean` | `__property bool Modified /* read-only */;` | The text changed since the last load or save. Read only. |
 | `LineCount: Integer (read-only)` | `Integer` | `__property int LineCount /* read-only */;` | The number of lines. |
 | `Overwrite: Boolean` | `Boolean` | `__property bool Overwrite;` | Overwrite mode (the Insert key). |
 | `Lines: TStrings` | `TStrings` | `__property TStrings * Lines;` | The text, one string per line, stored in the form file. Editing Lines is not undoable and clears the undo history. |
 | `Language: string` | `string` | `__property UnicodeString Language;` | The registered highlighter: JSON, SQL, Pascal, CSharp (or C#), JavaScript, XML, Markdown or your own. Empty is plain text. The Object Inspector lists the registered languages. See Code Highlighting. |
-| `FontName: string` | `string` | `__property UnicodeString FontName;` |  |
-| `FontSize: Double` | `Double` | `__property double FontSize;` |  |
+| `FontName: string` | `string` | `__property UnicodeString FontName;` | The font, default Consolas, 10 points, with the monospace fallbacks of Code Editor. |
+| `FontSize: Double` | `Double` | `__property double FontSize;` | The font, default Consolas, 10 points, with the monospace fallbacks of Code Editor. |
 | `Zoom: Double` | `Double` | `__property double Zoom;` | The zoom factor, from 0.5 to 4. Ctrl+wheel changes it. |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The sgcUI theme; it selects the token palette and the colours of the view. Default utDefault. |
 | `ReadOnly: Boolean` | `Boolean` | `__property bool ReadOnly;` | The user can select, copy, find and fold but not edit. Default False. |
@@ -218,12 +218,29 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | --- | --- |
 | `LoadFromFile` | Loads a text and detects its encoding and line ending. LoadFromFile also sets Language from the extension when Language is empty. Clears the undo history. |
 | `SaveToFile` | Saves the text with Encoding and LineEnding, and clears Modified. |
+| `LoadFromStream` | Loads a text and detects its encoding and line ending. LoadFromFile also sets Language from the extension when Language is empty. Clears the undo history. |
+| `SaveToStream` | Saves the text with Encoding and LineEnding, and clears Modified. |
 | `Clear` | Leaves an empty text. |
+| `Undo` | Undo and redo. |
+| `Redo` | Undo and redo. |
+| `CanUndo` | Undo and redo. |
+| `CanRedo` | Undo and redo. |
+| `CutToClipboard` | Clipboard (plain Unicode text) and selection. |
+| `CopyToClipboard` | Clipboard (plain Unicode text) and selection. |
+| `PasteFromClipboard` | Clipboard (plain Unicode text) and selection. |
+| `SelectAll` | Clipboard (plain Unicode text) and selection. |
 | `Find` | Selects the next match from the caret. See Code Find and Replace. |
+| `FindNext` | Repeat the search. |
+| `FindPrevious` | Repeat the search. |
 | `ReplaceAll` | Replaces every match as one undo step and returns the count. |
 | `ShowFindBar` | Open or close the find bar (cxwFind, cxwReplace, cxwGoToLine). |
+| `HideFindBar` | Open or close the find bar (cxwFind, cxwReplace, cxwGoToLine). |
 | `GoToLine` | Moves the caret to a 1 based line. |
+| `FoldAll` | Collapse or expand every fold region. |
+| `UnfoldAll` | Collapse or expand every fold region. |
 | `ExecuteCommand` | Runs a command; False when it is disabled. |
+| `BeginUpdate` | Group several edits into one undo step and one repaint. |
+| `EndUpdate` | Group several edits into one undo step and one repaint. |
 | `InsertText` | Replaces the selection with a text, as one undo step. |
 | `RenderPNG` | Renders the visible text to a PNG image. |
 
@@ -253,6 +270,30 @@ procedure SaveToFile(const aFileName: string);
 void __fastcall SaveToFile(const UnicodeString aFileName);
 ```
 
+### LoadFromStream
+
+Loads a text and detects its encoding and line ending. LoadFromFile also sets Language from the extension when Language is empty. Clears the undo history.
+
+```pascal
+procedure LoadFromStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall LoadFromStream(TStream * aStream);
+```
+
+### SaveToStream
+
+Saves the text with Encoding and LineEnding, and clears Modified.
+
+```pascal
+procedure SaveToStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveToStream(TStream * aStream);
+```
+
 ### Clear
 
 Leaves an empty text.
@@ -265,6 +306,102 @@ procedure Clear;
 void __fastcall Clear();
 ```
 
+### Undo
+
+Undo and redo.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+Undo and redo.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
+### CanUndo
+
+Undo and redo.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
+```
+
+### CanRedo
+
+Undo and redo.
+
+```pascal
+function CanRedo: Boolean;
+```
+
+```cpp
+bool __fastcall CanRedo();
+```
+
+### CutToClipboard
+
+Clipboard (plain Unicode text) and selection.
+
+```pascal
+procedure CutToClipboard;
+```
+
+```cpp
+void __fastcall CutToClipboard();
+```
+
+### CopyToClipboard
+
+Clipboard (plain Unicode text) and selection.
+
+```pascal
+procedure CopyToClipboard;
+```
+
+```cpp
+void __fastcall CopyToClipboard();
+```
+
+### PasteFromClipboard
+
+Clipboard (plain Unicode text) and selection.
+
+```pascal
+procedure PasteFromClipboard;
+```
+
+```cpp
+void __fastcall PasteFromClipboard();
+```
+
+### SelectAll
+
+Clipboard (plain Unicode text) and selection.
+
+```pascal
+procedure SelectAll;
+```
+
+```cpp
+void __fastcall SelectAll();
+```
+
 ### Find
 
 Selects the next match from the caret. See Code Find and Replace.
@@ -275,6 +412,30 @@ function Find(const aText: string; aOptions: TsgcCodeFindOptions): Boolean;
 
 ```cpp
 bool __fastcall Find(const UnicodeString aText, TsgcCodeFindOptions aOptions);
+```
+
+### FindNext
+
+Repeat the search.
+
+```pascal
+function FindNext: Boolean;
+```
+
+```cpp
+bool __fastcall FindNext();
+```
+
+### FindPrevious
+
+Repeat the search.
+
+```pascal
+function FindPrevious: Boolean;
+```
+
+```cpp
+bool __fastcall FindPrevious();
 ```
 
 ### ReplaceAll
@@ -301,6 +462,18 @@ procedure ShowFindBar(aMode: TsgcCodeFindBarMode = cxwFind);
 void __fastcall ShowFindBar(TsgcCodeFindBarMode aMode = cxwFind);
 ```
 
+### HideFindBar
+
+Open or close the find bar (cxwFind, cxwReplace, cxwGoToLine).
+
+```pascal
+procedure HideFindBar;
+```
+
+```cpp
+void __fastcall HideFindBar();
+```
+
 ### GoToLine
 
 Moves the caret to a 1 based line.
@@ -313,6 +486,30 @@ procedure GoToLine(aLine: Integer);
 void __fastcall GoToLine(int aLine);
 ```
 
+### FoldAll
+
+Collapse or expand every fold region.
+
+```pascal
+procedure FoldAll;
+```
+
+```cpp
+void __fastcall FoldAll();
+```
+
+### UnfoldAll
+
+Collapse or expand every fold region.
+
+```pascal
+procedure UnfoldAll;
+```
+
+```cpp
+void __fastcall UnfoldAll();
+```
+
 ### ExecuteCommand
 
 Runs a command; False when it is disabled.
@@ -323,6 +520,30 @@ function ExecuteCommand(aCommand: TsgcCodeCommand): Boolean;
 
 ```cpp
 bool __fastcall ExecuteCommand(TsgcCodeCommand aCommand);
+```
+
+### BeginUpdate
+
+Group several edits into one undo step and one repaint.
+
+```pascal
+procedure BeginUpdate;
+```
+
+```cpp
+void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+Group several edits into one undo step and one repaint.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
 ```
 
 ### InsertText

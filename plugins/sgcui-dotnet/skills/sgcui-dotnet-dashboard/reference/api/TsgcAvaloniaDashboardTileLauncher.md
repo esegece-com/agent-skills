@@ -82,7 +82,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `void BeginUpdate()` | `void` | Batch changes: one layout and one repaint at the last EndUpdate. |
 | `Point ClientToLogical(Point aPoint)` | `Point` | |
 | `void ContentChanged()` | `void` | |
-| `void EndUpdate()` | `void` | |
+| `void EndUpdate()` | `void` | Batch changes: one layout and one repaint at the last EndUpdate. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
 | `bool HitTest(Point point)` | `bool` | |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |

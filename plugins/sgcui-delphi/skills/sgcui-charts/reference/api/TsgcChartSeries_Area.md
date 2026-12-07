@@ -74,8 +74,8 @@ end.
 | `LineWidth: Double` | `Double` | `__property double LineWidth;` |  |
 | `Dash: TsgcChartDashStyle` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | `__property TsgcChartDashStyle Dash;` |  |
 | `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` |  |
-| `Smooth: Boolean` | `Boolean` | `__property bool Smooth;` |  |
-| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` |  |
+| `Smooth: Boolean` | `Boolean` | `__property bool Smooth;` | Inherited from TsgcChartSeries_Line. **Smooth** draws the outline and the fill as a monotone cubic curve with no overshoot. **ErrorBars** draws a vertical error bar on every point; see Error Bars. |
+| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` | Inherited from TsgcChartSeries_Line. **Smooth** draws the outline and the fill as a monotone cubic curve with no overshoot. **ErrorBars** draws a vertical error bar on every point; see Error Bars. |
 | `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |  |
 | `Capacity: Integer` | `Integer` | `__property int Capacity;` |  |
 | `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |  |

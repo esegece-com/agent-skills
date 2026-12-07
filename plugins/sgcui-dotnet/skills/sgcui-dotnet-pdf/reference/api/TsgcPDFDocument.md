@@ -166,59 +166,59 @@ static void CreateHelloPDF(string AFileName)
 | `void AddEncryptionRecipient(byte[] ACertificate, TsgcPDFPermissions APermissions)` | `void` | |
 | `void AddEncryptionRecipient(string ACertificateFile, TsgcPDFPermissions APermissions)` | `void` | |
 | `void AddEncryptionRecipientFromStore(string ACertificateId, TsgcPDFPermissions APermissions, string AStoreName)` | `void` | |
-| `int AddImage(string AFileName)` | `int` | |
-| `int AddImage(string AFileName, int APageIndex)` | `int` | |
-| `int AddImageFromStream(Stream AStream)` | `int` | |
+| `int AddImage(string AFileName)` | `int` | Loads a JPEG, PNG or BMP file and returns its image index. |
+| `int AddImage(string AFileName, int APageIndex)` | `int` | Loads a JPEG, PNG or BMP file and returns its image index. |
+| `int AddImageFromStream(Stream AStream)` | `int` | Same as AddImage, from a stream. |
 | `int AddImageObject(TsgcPDFImage AImage)` | `int` | |
-| `TsgcPDFPage AddPage()` | [TsgcPDFPage](../types/TsgcPDFPage.md) | |
-| `TsgcPDFPage AddPage(double AWidth, double AHeight)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | |
-| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex)` | `int` | |
-| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, bool AIncludeAnnotations)` | `int` | |
-| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFPageBox ABox)` | `int` | |
-| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFPageBox ABox, bool AIncludeAnnotations)` | `int` | |
-| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFRect ARect)` | `int` | |
-| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFRect ARect, bool AIncludeAnnotations)` | `int` | |
-| `int AddTrueTypeFont(string AFontName, bool ABold, bool AItalic)` | `int` | |
+| `TsgcPDFPage AddPage()` | [TsgcPDFPage](../types/TsgcPDFPage.md) | Adds an A4 page (595 x 842 points). |
+| `TsgcPDFPage AddPage(double AWidth, double AHeight)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | Adds an A4 page (595 x 842 points). |
+| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex)` | `int` | Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition. |
+| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, bool AIncludeAnnotations)` | `int` | Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition. |
+| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFPageBox ABox)` | `int` | Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition. |
+| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFPageBox ABox, bool AIncludeAnnotations)` | `int` | Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition. |
+| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFRect ARect)` | `int` | Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition. |
+| `int AddPageAsForm(TsgcPDFDocument ASource, int APageIndex, TsgcPDFRect ARect, bool AIncludeAnnotations)` | `int` | Captures a page of ASource (another document or this one) as a form XObject for TsgcPDFPage.DrawForm and returns its index. The form BBox is the CropBox. Overloads take ABox: TsgcPDFPageBox (the box as defined in the file, so ppbBleedBox keeps the bleed), const ARect: TsgcPDFRect (any rectangle of the page), and AIncludeAnnotations: Boolean (draws the printable annotations into the form). See Imposition. |
+| `int AddTrueTypeFont(string AFontName, bool ABold, bool AItalic)` | `int` | Loads an installed TrueType font and returns its font index for TsgcPDFPage.DrawTextTT. |
 | `int AddTrueTypeFontFromBytes(byte[] AData)` | `int` | |
 | `int AddTrueTypeFontFromFile(string AFileName)` | `int` | |
 | `int AddTrueTypeFontFromStream(Stream AStream)` | `int` | |
-| `void AppendDocument(TsgcPDFDocument ADoc)` | `void` | |
+| `void AppendDocument(TsgcPDFDocument ADoc)` | `void` | Appends the pages of another document. |
 | `TsgcPDFArray BuildPageAnnotations(int APageIndex)` | [TsgcPDFArray](../types/TsgcPDFArray.md) | |
-| `void ClearOutputIntent()` | `void` | |
-| `int ClonePage(int AIndex, int AInsertAt)` | `int` | |
-| `int ClonePages(string ARange, int AInsertAt)` | `int` | |
-| `void DeletePage(int AIndex)` | `void` | |
-| `void DeletePages(string ARange)` | `void` | |
-| `string ExtractText(int APageIndex)` | `string` | |
-| `string ExtractTextW(int APageIndex)` | `string` | |
-| `bool FindText(int APageIndex, string AText)` | `bool` | |
+| `void ClearOutputIntent()` | `void` | Removes the output intent set with SetOutputIntent and, on the next full save, the output intents loaded from the source file. SetOutputIntent called afterwards works as before. |
+| `int ClonePage(int AIndex, int AInsertAt)` | `int` | Duplicates a page as an editable page: content, resources, page boxes, Rotate, UserUnit and annotations (not form field widgets). AInsertAt -1 appends. Returns the new index. |
+| `int ClonePages(string ARange, int AInsertAt)` | `int` | Clones the pages of a 1 based page range, such as '1,3,5-9', in the given order. Returns the index of the first clone, -1 when none. |
+| `void DeletePage(int AIndex)` | `void` | Removes a page. |
+| `void DeletePages(string ARange)` | `void` | Deletes the pages of a 1 based page range, such as '2-3,7'. |
+| `string ExtractText(int APageIndex)` | `string` | Text of a page as AnsiString. |
+| `string ExtractTextW(int APageIndex)` | `string` | Text of a page as Unicode. |
+| `bool FindText(int APageIndex, string AText)` | `bool` | True when the page contains the text. |
 | `int FindTrueTypeFont(string AFamilyName, bool ABold, bool AItalic)` | `int` | |
-| `int FormCount()` | `int` | |
-| `TsgcPDFRect GetFormBBox(int AFormIndex)` | [TsgcPDFRect](../types/TsgcPDFRect.md) | |
-| `TsgcPDFPage GetPage(int AIndex)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | |
-| `byte[] GetPageContentStream(int APageIndex)` | `byte[]` | |
+| `int FormCount()` | `int` | Number of forms added with AddPageAsForm. |
+| `TsgcPDFRect GetFormBBox(int AFormIndex)` | [TsgcPDFRect](../types/TsgcPDFRect.md) | Bounding box of a form in its own space, after the /Rotate of the source page. |
+| `TsgcPDFPage GetPage(int AIndex)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | Returns a page (default property). |
+| `byte[] GetPageContentStream(int APageIndex)` | `byte[]` | The decoded content stream of a page. |
 | `TsgcTrueTypeFont GetTrueTypeFont(int AFontIndex)` | [TsgcTrueTypeFont](../types/TsgcTrueTypeFont.md) | |
 | `string ImageResourceName(int AImageIndex)` | `string` | |
-| `TsgcPDFPage InsertPage(int AIndex, double AWidth, double AHeight)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | |
-| `void LoadFromBytes(byte[] AData)` | `void` | |
-| `void LoadFromFile(string AFileName)` | `void` | |
-| `void LoadFromStream(Stream AStream)` | `void` | |
+| `TsgcPDFPage InsertPage(int AIndex, double AWidth, double AHeight)` | [TsgcPDFPage](../types/TsgcPDFPage.md) | Inserts a page at a position. |
+| `void LoadFromBytes(byte[] AData)` | `void` | Loads a PDF from memory. |
+| `void LoadFromFile(string AFileName)` | `void` | Loads a PDF file. Call SetPassword first for encrypted files. |
+| `void LoadFromStream(Stream AStream)` | `void` | Loads a PDF from a stream. |
 | `void MovePage(int AFromIndex, int AToIndex)` | `void` | |
-| `int PageCount()` | `int` | |
+| `int PageCount()` | `int` | Number of pages. |
 | `void SaveIncremental(Stream AStream)` | `void` | |
 | `void SaveIncremental(string AFileName)` | `void` | |
-| `void SaveToFile(string AFileName)` | `void` | |
-| `void SaveToStream(Stream AStream)` | `void` | |
+| `void SaveToFile(string AFileName)` | `void` | Writes the document to a file. |
+| `void SaveToStream(Stream AStream)` | `void` | Writes the document to a stream. |
 | `void SaveToStreamUnencrypted(Stream AStream)` | `void` | |
 | `void SetCertificateEncryption(TsgcPDFEncryptionMethod AMethod)` | `void` | |
 | `void SetDecryptionCertificate(string APFXFileName, string APassword)` | `void` | |
 | `void SetDecryptionCertificate(byte[] APFX, string APassword)` | `void` | |
 | `void SetDecryptionCertificateFromStore(string AStoreName)` | `void` | |
-| `void SetEncryption(TsgcPDFEncryptionMethod AMethod, string AUserPassword, string AOwnerPassword)` | `void` | |
-| `void SetEncryption(TsgcPDFEncryptionMethod AMethod, string AUserPassword, string AOwnerPassword, TsgcPDFPermissions APermissions)` | `void` | |
-| `void SetOutputIntent(string AOutputConditionIdentifier, string AInfo, string ARegistryName, Stream AICCProfile, string ASubtype)` | `void` | |
-| `void SetPDFALevel(TsgcPDFALevel ALevel)` | `void` | |
-| `void SetPassword(string APassword)` | `void` | |
-| `double TextWidthTT(string AText, int AFontIndex, double AFontSize, TsgcPDFTextDirection ADirection)` | `double` | |
+| `void SetEncryption(TsgcPDFEncryptionMethod AMethod, string AUserPassword, string AOwnerPassword)` | `void` | Encrypts the document when it is saved. |
+| `void SetEncryption(TsgcPDFEncryptionMethod AMethod, string AUserPassword, string AOwnerPassword, TsgcPDFPermissions APermissions)` | `void` | Encrypts the document when it is saved. |
+| `void SetOutputIntent(string AOutputConditionIdentifier, string AInfo, string ARegistryName, Stream AICCProfile, string ASubtype)` | `void` | Sets the PDF/X output intent of the catalog, with an optional embedded ICC profile. See PDF/X Output Intent. |
+| `void SetPDFALevel(TsgcPDFALevel ALevel)` | `void` | Saves the document as PDF/A-1b, PDF/A-2b or PDF/A-3b. |
+| `void SetPassword(string APassword)` | `void` | Password used to open an encrypted file. Call it before LoadFromFile. |
+| `double TextWidthTT(string AText, int AFontIndex, double AFontSize, TsgcPDFTextDirection ADirection)` | `double` | Width in points of a text drawn with a TrueType font. |
 | `string TrueTypeFontResourceName(int AFontIndex)` | `string` | |
 

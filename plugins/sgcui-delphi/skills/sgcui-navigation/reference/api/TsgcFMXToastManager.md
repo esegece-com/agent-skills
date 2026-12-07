@@ -134,31 +134,31 @@ void __fastcall TMainForm::ToastClose(TObject *Sender, TsgcToast *aToast,
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `Controller: TsgcToastController (read-only)` | [TsgcToastController](../types/TsgcToastController.md) | `__property TsgcToastController * Controller /* read-only */;` | Public, read only. The visible toasts, the queue and FindByNotification(aId). |
-| `Animate: Boolean` | `Boolean` | `__property bool Animate;` |  |
+| `Animate: Boolean` | `Boolean` | `__property bool Animate;` | As in the VCL manager. All True by default. |
 | `AutoShow: Boolean` | `Boolean` | `__property bool AutoShow;` | A new unread notification of Model shows a toast. Default True. |
 | `Duration: Integer` | `Integer` | `__property int Duration;` | Milliseconds a toast shows; 0 until it is closed. Default 5000. |
 | `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | From Delphi XE8. The images of the ImageIndex of a notification or of Show. |
-| `Margin: Integer` | `Integer` | `__property int Margin;` |  |
-| `MarkReadOnClick: Boolean` | `Boolean` | `__property bool MarkReadOnClick;` |  |
+| `Margin: Integer` | `Integer` | `__property int Margin;` | Logical units: the width of a toast (default 360), the distance from the edges of the client area (default 16) and between toasts (default 8). |
+| `MarkReadOnClick: Boolean` | `Boolean` | `__property bool MarkReadOnClick;` | As in the VCL manager. All True by default. |
 | `MaxVisible: Integer` | `Integer` | `__property int MaxVisible;` | The most toasts on screen, the rest wait in a queue. Default 3. |
 | `Model: TsgcNotificationModel` | [TsgcNotificationModel](../types/TsgcNotificationModel.md) | `__property TsgcNotificationModel * Model;` | The notifications that show toasts. Notifications that exist when Model is set show nothing. |
-| `PauseOnHover: Boolean` | `Boolean` | `__property bool PauseOnHover;` |  |
+| `PauseOnHover: Boolean` | `Boolean` | `__property bool PauseOnHover;` | As in the VCL manager. All True by default. |
 | `Position: TsgcToastPosition` | [TsgcToastPosition](../types/TsgcToastPosition.md) | `__property TsgcToastPosition Position;` | tpsBottomRight (default), tpsBottomLeft, tpsTopRight, tpsTopLeft, tpsTopCenter or tpsBottomCenter. In right to left the left and right corners swap. |
 | `Preferences: TsgcNotificationPreferences` | [TsgcNotificationPreferences](../types/TsgcNotificationPreferences.md) | `__property TsgcNotificationPreferences * Preferences;` | When set, a notification whose Group has the pop-up channel (nchToast) off shows no toast. |
-| `ShowClose: Boolean` | `Boolean` | `__property bool ShowClose;` |  |
-| `Spacing: Integer` | `Integer` | `__property int Spacing;` |  |
+| `ShowClose: Boolean` | `Boolean` | `__property bool ShowClose;` | As in the VCL manager. All True by default. |
+| `Spacing: Integer` | `Integer` | `__property int Spacing;` | Logical units: the width of a toast (default 360), the distance from the edges of the client area (default 16) and between toasts (default 8). |
 | `StickySeverities: TsgcNotificationSeverities` | `TsgcNotificationSeverities` | `__property TsgcNotificationSeverities StickySeverities;` | Toasts of these severities never time out. Default []. |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault by default, the application theme. |
-| `Width: Integer` | `Integer` | `__property int Width;` |  |
+| `Width: Integer` | `Integer` | `__property int Width;` | Logical units: the width of a toast (default 360), the distance from the edges of the client area (default 16) and between toasts (default 8). |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnAction: TsgcToastActionEvent` | [TsgcToastActionEvent](../types/TsgcToastActionEvent.md) | `__property TsgcToastActionEvent OnAction;` |
-| `OnToastClick: TsgcToastEvent` | [TsgcToastEvent](../types/TsgcToastEvent.md) | `__property TsgcToastEvent OnToastClick;` |
-| `OnToastClose: TsgcToastCloseEvent` | [TsgcToastCloseEvent](../types/TsgcToastCloseEvent.md) | `__property TsgcToastCloseEvent OnToastClose;` |
-| `OnToastShow: TsgcToastEvent` | [TsgcToastEvent](../types/TsgcToastEvent.md) | `__property TsgcToastEvent OnToastShow;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnAction: TsgcToastActionEvent` | [TsgcToastActionEvent](../types/TsgcToastActionEvent.md) | `__property TsgcToastActionEvent OnAction;` | TsgcToastActionEvent(Sender, aToast, aActionId). An action button. For a notification the model raises its OnAction next, then the toast closes (tcrAction). |
+| `OnToastClick: TsgcToastEvent` | [TsgcToastEvent](../types/TsgcToastEvent.md) | `__property TsgcToastEvent OnToastClick;` | TsgcToastEvent. A click on the body of a toast. The toast then closes (tcrClick) and, with MarkReadOnClick, its notification is marked read. |
+| `OnToastClose: TsgcToastCloseEvent` | [TsgcToastCloseEvent](../types/TsgcToastCloseEvent.md) | `__property TsgcToastCloseEvent OnToastClose;` | TsgcToastCloseEvent(Sender, aToast, aReason). A toast closed, with the reason below. |
+| `OnToastShow: TsgcToastEvent` | [TsgcToastEvent](../types/TsgcToastEvent.md) | `__property TsgcToastEvent OnToastShow;` | TsgcToastEvent(Sender, aToast). A toast appeared. |
 
 ## Methods
 
@@ -177,6 +177,63 @@ C++Builder
 TsgcToast * __fastcall Show(const UnicodeString aTitle, const UnicodeString aBody, TsgcNotificationSeverity aSeverity = nsvInfo, int aDuration = -1, int aImageIndex = -1);
 TsgcToast * __fastcall ShowNotification(TsgcNotificationItem * aItem);
 void __fastcall Close(TsgcToast * aToast, TsgcToastCloseReason aReason = tcrCode);
+void __fastcall CloseAll();
+```
+
+| Methods | Description |
+| --- | --- |
+| `Show` | A standalone toast that is not a notification. aSeverity is nsvInfo, aDuration -1 (the Duration property) and aImageIndex -1 by default. Queued above MaxVisible. Returns the TsgcToast. |
+| `ShowNotification` | A toast of a notification of Model, with its title, body, severity, image and actions. Returns the toast already showing it when there is one, and nil when Preferences has the pop-up channel off for its group. |
+| `Close` | Closes a toast. aReason is tcrCode by default. Closing a toast never dismisses its notification. |
+| `CloseAll` | Closes every toast and empties the queue. |
+
+## Method details
+
+### Show
+
+A standalone toast that is not a notification. aSeverity is nsvInfo, aDuration -1 (the Duration property) and aImageIndex -1 by default. Queued above MaxVisible. Returns the TsgcToast.
+
+```pascal
+function Show(const aTitle, aBody: string; aSeverity: TsgcNotificationSeverity = nsvInfo; aDuration: Integer = -1; aImageIndex: Integer = -1): TsgcToast;
+```
+
+```cpp
+TsgcToast * __fastcall Show(const UnicodeString aTitle, const UnicodeString aBody, TsgcNotificationSeverity aSeverity = nsvInfo, int aDuration = -1, int aImageIndex = -1);
+```
+
+### ShowNotification
+
+A toast of a notification of Model, with its title, body, severity, image and actions. Returns the toast already showing it when there is one, and nil when Preferences has the pop-up channel off for its group.
+
+```pascal
+function ShowNotification(aItem: TsgcNotificationItem): TsgcToast;
+```
+
+```cpp
+TsgcToast * __fastcall ShowNotification(TsgcNotificationItem * aItem);
+```
+
+### Close
+
+Closes a toast. aReason is tcrCode by default. Closing a toast never dismisses its notification.
+
+```pascal
+procedure Close(aToast: TsgcToast; aReason: TsgcToastCloseReason = tcrCode);
+```
+
+```cpp
+void __fastcall Close(TsgcToast * aToast, TsgcToastCloseReason aReason = tcrCode);
+```
+
+### CloseAll
+
+Closes every toast and empties the queue.
+
+```pascal
+procedure CloseAll;
+```
+
+```cpp
 void __fastcall CloseAll();
 ```
 

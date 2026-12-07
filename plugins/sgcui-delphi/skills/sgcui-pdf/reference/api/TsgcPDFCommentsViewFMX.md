@@ -84,13 +84,13 @@ void __fastcall TMainForm::OnCommentChangeEvent(TObject *Sender)
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `SelectedAnnotation: TsgcPDFAnnotation (read-only)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | `__property TsgcPDFAnnotation * SelectedAnnotation /* read-only */;` |
-| `Viewer: TsgcPDFViewerFMX` | [TsgcPDFViewerFMX](../types/TsgcPDFViewerFMX.md) | `__property TsgcPDFViewerFMX * Viewer;` |
-| `GroupByPage: Boolean` | `Boolean` | `__property bool GroupByPage;` |
-| `ShowReplies: Boolean` | `Boolean` | `__property bool ShowReplies;` |
-| `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `SelectedAnnotation: TsgcPDFAnnotation (read-only)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | `__property TsgcPDFAnnotation * SelectedAnnotation /* read-only */;` | Read only. The annotation of the selected item, nil when no item or a page item is selected. |
+| `Viewer: TsgcPDFViewerFMX` | [TsgcPDFViewerFMX](../types/TsgcPDFViewerFMX.md) | `__property TsgcPDFViewerFMX * Viewer;` | The viewer to follow. The list is rebuilt when the viewer loads or closes a document and when its annotations change. |
+| `GroupByPage: Boolean` | `Boolean` | `__property bool GroupByPage;` | Lists the comments under one item per page, with the text Page N (count). When False, the comments form one flat list in page order. Default True. |
+| `ShowReplies: Boolean` | `Boolean` | `__property bool ShowReplies;` | Shows the replies of a comment as its child items. When False, only the top level comments are listed. Default True. |
+| `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` |  |
 
 ## Methods
 
@@ -101,6 +101,24 @@ procedure RebuildComments;
 ```
 
 C++Builder
+
+```cpp
+void __fastcall RebuildComments();
+```
+
+| Methods | Description |
+| --- | --- |
+| `RebuildComments` | Reloads the list from the document of the viewer. The list already follows the viewer, and after changing Document.Annotations in code the AnnotationsChanged method of the viewer rebuilds it too. |
+
+## Method details
+
+### RebuildComments
+
+Reloads the list from the document of the viewer. The list already follows the viewer, and after changing Document.Annotations in code the AnnotationsChanged method of the viewer rebuilds it too.
+
+```pascal
+procedure RebuildComments;
+```
 
 ```cpp
 void __fastcall RebuildComments();

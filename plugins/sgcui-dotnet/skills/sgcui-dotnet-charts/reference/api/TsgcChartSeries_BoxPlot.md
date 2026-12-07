@@ -115,7 +115,7 @@ static class BoxPlotSample
 | `string LegendText()` | `string` | |
 | `void MeasureLegendItem(TsgcUICanvas aCanvas, int aItem, TsgcUIFontStyle aFont, double aScale, out double aWidth, out double aHeight)` | `void` | |
 | `double OutlierX(int aIndex)` | `double` | X and value of outlier aIndex. In .NET they are the methods `OutlierX(aIndex)` and `OutlierY(aIndex)`. |
-| `double OutlierY(int aIndex)` | `double` | |
+| `double OutlierY(int aIndex)` | `double` | X and value of outlier aIndex. In .NET they are the methods `OutlierX(aIndex)` and `OutlierY(aIndex)`. |
 | `TsgcChartPlotMode PlotMode()` | [TsgcChartPlotMode](../types/TsgcChartPlotMode.md) | |
 | `string TooltipText(TsgcChartHitInfo aHit)` | `string` | |
 | `TsgcChartAxis XAxis()` | [TsgcChartAxis](../types/TsgcChartAxis.md) | |

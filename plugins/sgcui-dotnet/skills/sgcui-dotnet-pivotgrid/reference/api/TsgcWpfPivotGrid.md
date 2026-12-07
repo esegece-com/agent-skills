@@ -71,11 +71,11 @@ Dependency properties, the targets of bindings, styles and animations:
 | `int IndentWidth { get; set; }` | `int` | The indent of each row level in the compact layout, in DIPs. Default 16. |
 | `TsgcPivotSource_Table ItemsBinding { get; }` | `TsgcPivotSource_Table` | |
 | `IEnumerable ItemsSource { get; set; }` | `IEnumerable` | |
-| `int MaxColumnWidth { get; set; }` | `int` | |
+| `int MaxColumnWidth { get; set; }` | `int` | The limits of the automatic data column widths, in DIPs. Defaults 48 and 320. |
 | `int MaxFPS { get; set; }` | `int` | The highest number of frames per second the control draws. |
 | `int MinColumnWidth { get; set; }` | `int` | The limits of the automatic data column widths, in DIPs. Defaults 48 and 320. |
 | `TsgcWpfPivotHitEvent OnCellClick { get; set; }` | [TsgcWpfPivotHitEvent](../types/TsgcWpfPivotHitEvent.md) | A click or a double click, with the hit info of the point. |
-| `TsgcWpfPivotHitEvent OnCellDblClick { get; set; }` | [TsgcWpfPivotHitEvent](../types/TsgcWpfPivotHitEvent.md) | |
+| `TsgcWpfPivotHitEvent OnCellDblClick { get; set; }` | [TsgcWpfPivotHitEvent](../types/TsgcWpfPivotHitEvent.md) | A click or a double click, with the hit info of the point. |
 | `TsgcWpfPivotHitEvent OnColumnResized { get; set; }` | [TsgcWpfPivotHitEvent](../types/TsgcWpfPivotHitEvent.md) | The user resized a column by dragging the edge of its header. |
 | `TsgcWpfPivotDrillDownEvent OnDrillDown { get; set; }` | [TsgcWpfPivotDrillDownEvent](../types/TsgcWpfPivotDrillDownEvent.md) | Enter or a double click on a cell: aRowItem, aDataCol and var aHandled. Call Pivot.DrillDown or Pivot.GetSourceRows to read the source rows, or ShowDrillDownWindow to show them. When no handler is assigned and DrillDownWindow is True, the grid opens the drill-through window itself. |
 | `TsgcWpfPivotExpandEvent OnExpandChange { get; set; }` | [TsgcWpfPivotExpandEvent](../types/TsgcWpfPivotExpandEvent.md) | After a member was expanded or collapsed by the user: aAxis and aItem. |
@@ -117,24 +117,24 @@ Dependency properties, the targets of bindings, styles and animations:
 | `void ExportToPDF(Stream aStream)` | `void` | Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
 | `TsgcPivotHitInfo HitTest(double X, double Y)` | [TsgcPivotHitInfo](../types/TsgcPivotHitInfo.md) | The part under a point in device pixels: Part (pvhNone, pvhCorner, pvhColumnHeader, pvhRowHeader, pvhCell, pvhExpandButton, pvhColumnResize), RowItem, DataCol and Level. |
-| `void LoadLayoutFromFile(string aFileName)` | `void` | |
-| `void LoadLayoutFromString(string aJSON)` | `void` | |
+| `void LoadLayoutFromFile(string aFileName)` | `void` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
+| `void LoadLayoutFromString(string aJSON)` | `void` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |
 | `void OverlayChanged()` | `void` | |
 | `bool PrefilterBarVisible()` | `bool` | True when the prefilter bar is shown now: ShowPrefilterBar is True and the engine has a Prefilter, enabled or not. |
 | `void Print(bool aShowDialog)` | `void` | Prints the pivot table. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
 | `void Recalculate()` | `void` | Recalculates the engine now. |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
-| `void SaveLayoutToFile(string aFileName)` | `void` | |
+| `void SaveLayoutToFile(string aFileName)` | `void` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
 | `string SaveLayoutToString()` | `string` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
-| `void SaveToCSV(string aFileName)` | `void` | |
-| `void SaveToCSV(Stream aStream)` | `void` | |
+| `void SaveToCSV(string aFileName)` | `void` | The current view as a table. See Export. |
+| `void SaveToCSV(Stream aStream)` | `void` | The current view as a table. See Export. |
 | `void SaveToHTML(string aFileName)` | `void` | The current view as a table. See Export. |
 | `void SaveToHTML(Stream aStream)` | `void` | The current view as a table. See Export. |
-| `void SaveToJSON(string aFileName)` | `void` | |
-| `void SaveToJSON(Stream aStream)` | `void` | |
-| `void SaveToPNG(string aFileName, int aWidth, int aHeight)` | `void` | |
-| `void SaveToPNG(Stream aStream, int aWidth, int aHeight)` | `void` | |
+| `void SaveToJSON(string aFileName)` | `void` | The current view as a table. See Export. |
+| `void SaveToJSON(Stream aStream)` | `void` | The current view as a table. See Export. |
+| `void SaveToPNG(string aFileName, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
+| `void SaveToPNG(Stream aStream, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
 | `void SaveToSVG(string aFileName, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
 | `void SaveToSVG(Stream aStream, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
 | `void SaveToXLSX(Stream aStream, string aSheetName)` | `void` | The current view as an Excel workbook, with the row layout and the column widths of the grid. With aPivotTable True it writes a live Excel PivotTable with the source rows instead. Advanced edition. See Export to XLSX. |

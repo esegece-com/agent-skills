@@ -382,11 +382,11 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `bool AnnotationEditing { get; set; }` | `bool` | Lets the user select, move, resize and delete annotations, edit their text and add new ones. Links are then selected instead of followed. Setting it to False clears the selection and keeps the tool, because the tools also work while AnnotationEditing is False. Default False. |
 | `string AnnotationStampName { get; set; }` | `string` | Name of the stamp placed by vatStamp, such as Approved (default), Draft or Confidential. |
 | `TsgcPDFViewerAnnotationTool AnnotationTool { get; set; }` | [TsgcPDFViewerAnnotationTool](../types/TsgcPDFViewerAnnotationTool.md) | Tool for the next annotation placed on a page, whether AnnotationEditing is True or False: vatNone (default), vatNote, vatFreeText, vatHighlight, vatUnderline, vatStrikeOut, vatLine, vatArrow, vatSquare, vatCircle, vatInk or vatStamp. |
-| `Color ArtBoxColor { get; set; }` | `Color` | |
+| `Color ArtBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. In .NET they are System.Drawing.Color values, defaults Gray, Black, Blue, Green and Red. |
 | `Color BackgroundColor { get; set; }` | `Color` | Colour around the pages. Default clAppWorkSpace. |
-| `Color BleedBoxColor { get; set; }` | `Color` | |
+| `Color BleedBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. In .NET they are System.Drawing.Color values, defaults Gray, Black, Blue, Green and Red. |
 | `int CacheSize { get; set; }` | `int` | Number of rendered pages kept in memory. Default 12. |
-| `Color CropBoxColor { get; set; }` | `Color` | |
+| `Color CropBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. In .NET they are System.Drawing.Color values, defaults Gray, Black, Blue, Green and Red. |
 | `TsgcPDFDocument Document { get; set; }` | `TsgcPDFDocument` | Shows a TsgcPDFDocument that you own. Leave it empty to let the control load files itself. |
 | `int DocumentHeight { get; }` | `int` | |
 | `int DocumentWidth { get; }` | `int` | |
@@ -394,9 +394,9 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `string FileName { get; set; }` | `string` | Loads a file (also at design time). |
 | `bool FormFilling { get; set; }` | `bool` | Lets the user fill text fields, check boxes, radio buttons, list boxes and combo boxes. Default True. |
 | `bool HasSelection { get; }` | `bool` | |
-| `TsgcPDFMeasurePoint MeasureEnd { get; }` | [TsgcPDFMeasurePoint](../types/TsgcPDFMeasurePoint.md) | |
+| `TsgcPDFMeasurePoint MeasureEnd { get; }` | [TsgcPDFMeasurePoint](../types/TsgcPDFMeasurePoint.md) | Read only. The last measurement in PDF user space; MeasurePageIndex is -1 when there is none. |
 | `bool MeasureMode { get; set; }` | `bool` | A left button drag on a page measures a distance. Default False. See Viewer Inspection Tools. |
-| `int MeasurePageIndex { get; }` | `int` | |
+| `int MeasurePageIndex { get; }` | `int` | Read only. The last measurement in PDF user space; MeasurePageIndex is -1 when there is none. |
 | `TsgcPDFMeasurePoint MeasureStart { get; }` | [TsgcPDFMeasurePoint](../types/TsgcPDFMeasurePoint.md) | Read only. The last measurement in PDF user space; MeasurePageIndex is -1 when there is none. |
 | `TsgcPDFMeasureUnit MeasureUnit { get; set; }` | [TsgcPDFMeasureUnit](../types/TsgcPDFMeasureUnit.md) | Unit of the measure tool and the box hints: pmuPoints, pmuMillimeters (default), pmuCentimeters or pmuInches. |
 | `Color MediaBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. In .NET they are System.Drawing.Color values, defaults Gray, Black, Blue, Green and Red. |
@@ -429,11 +429,11 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `double Scale { get; }` | `double` | |
 | `int ScrollX { get; }` | `int` | |
 | `int ScrollY { get; }` | `int` | |
-| `Color SearchColor { get; set; }` | `Color` | |
-| `Color SearchCurrentColor { get; set; }` | `Color` | |
+| `Color SearchColor { get; set; }` | `Color` | Colours of the text selection, of all search matches and of the current match. |
+| `Color SearchCurrentColor { get; set; }` | `Color` | Colours of the text selection, of all search matches and of the current match. |
 | `int SearchIndex { get; }` | `int` | |
 | `int SearchResults { get; }` | `int` | |
-| `TsgcPDFAnnotation SelectedAnnotation { get; }` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | |
+| `TsgcPDFAnnotation SelectedAnnotation { get; }` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted. |
 | `string SelectedText { get; }` | `string` | |
 | `Color SelectionColor { get; set; }` | `Color` | Colours of the text selection, of all search matches and of the current match. |
 | `TsgcPDFViewerSelectionMode SelectionMode { get; set; }` | [TsgcPDFViewerSelectionMode](../types/TsgcPDFViewerSelectionMode.md) | psmText (default) selects text with the mouse, psmHand drags the pages, psmZoom zooms to an area: drag a rectangle over a page to fit it in the viewer, or click to zoom in one step around the clicked point. Escape cancels the drag. |
@@ -441,7 +441,7 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | `bool ShowPageBoxHints { get; set; }` | `bool` | The hint over a page lists the boxes that contain the cursor with their size. Default False. In .NET the hint is a tooltip shown below the cursor. |
 | `TsgcPDFPageBoxes ShowPageBoxes { get; set; }` | [TsgcPDFPageBoxes](../types/TsgcPDFPageBoxes.md) | Outlines the boxes of the set over the pages, only those the page defines. Default [] (TsgcPDFPageBoxes.None in .NET, a [Flags] enum). |
 | `bool ShowPageShadow { get; set; }` | `bool` | Draws a shadow under every page. Default True. |
-| `Color TrimBoxColor { get; set; }` | `Color` | |
+| `Color TrimBoxColor { get; set; }` | `Color` | Colours of the box outlines. Defaults clGray, clBlack, clBlue, clGreen and clRed. In .NET they are System.Drawing.Color values, defaults Gray, Black, Blue, Green and Red. |
 | `bool UseUITheme { get; set; }` | `bool` | Paints the chrome of the viewer with the sgcUI application theme instead of its own colour properties. Default False. See Theme below. |
 | `TsgcPDFViewerViewMode ViewMode { get; set; }` | [TsgcPDFViewerViewMode](../types/TsgcPDFViewerViewMode.md) | pvmContinuous (default, all pages one below another), pvmSinglePage or pvmTwoPage. pvmTwoPage shows facing pages side by side (1 and 2, 3 and 4, and so on) scrolled continuously; the spreads read right to left when the document has /ViewerPreferences /Direction /R2L or the control is right to left. |
 | `TsgcPDFViewerRotation ViewRotation { get; set; }` | [TsgcPDFViewerRotation](../types/TsgcPDFViewerRotation.md) | pvr0 (default), pvr90, pvr180 or pvr270: turns the view of every page 90 degrees at a time, clockwise, on top of the page's own /Rotate. The fit zoom modes, scrolling, the thumbnails, text selection, links, annotations and form fields follow it. The document is not changed and printing uses the page's own rotation. PageRotation returns the rotation shown. |
@@ -454,57 +454,57 @@ TsgcPAdESSigner (sgcSign) takes a one based Page, and Left, Bottom, Right and To
 | --- | --- | --- |
 | `TsgcPDFAnnotation AnnotationAt(int X, int Y)` | [TsgcPDFAnnotation](../types/TsgcPDFAnnotation.md) | The topmost annotation at a client point, nil when there is none. Replies, popups, form widgets and hidden annotations are skipped, and links are only returned while AnnotationEditing is True. |
 | `void AnnotationsChanged()` | `void` | Call it after changing Document.Annotations in code. The viewer repaints and drops the selection or popup of a removed annotation. |
-| `int CachedPageCount()` | `int` | |
+| `int CachedPageCount()` | `int` | Page cache control. |
 | `void ClearCache()` | `void` | Page cache control. |
 | `void ClearMeasure()` | `void` | Removes the measurement shown. |
-| `void ClearSearch()` | `void` | |
-| `void ClearSelection()` | `void` | |
-| `void Close()` | `void` | |
-| `void CloseAnnotationPopup()` | `void` | |
-| `void CopyToClipboard()` | `void` | |
+| `void ClearSearch()` | `void` | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
+| `void ClearSelection()` | `void` | Text selection. SelectedText and HasSelection read the selection. |
+| `void Close()` | `void` | Open and close documents. |
+| `void CloseAnnotationPopup()` | `void` | Open the popup of an annotation from code, and close it. |
+| `void CopyToClipboard()` | `void` | Text selection. SelectedText and HasSelection read the selection. |
 | `PrintDocument CreatePrintDocument()` | `PrintDocument` | Returns a new System.Drawing.Printing.PrintDocument of the loaded document, for your own PrintDialog or PrintPreviewDialog, like CreatePrintDocument of PdfiumViewer. Every print reads its PrinterSettings: all pages, some pages (FromPage to ToPage, one based) or the current page, copies and collate. A print preview shows each page once. The caller disposes the document. |
-| `bool DeleteSelectedAnnotation()` | `bool` | |
+| `bool DeleteSelectedAnnotation()` | `bool` | The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted. |
 | `bool DeviceToPage(int X, int Y, out int APageIndex, out double APDFX, out double APDFY)` | `bool` | Convert between client pixels and PDF user space. |
-| `void EditWidget(TsgcPDFViewerWidget AWidget)` | `void` | |
-| `bool FindNext()` | `bool` | |
-| `bool FindPrevious()` | `bool` | |
+| `void EditWidget(TsgcPDFViewerWidget AWidget)` | `void` | Access the form field widgets and start editing one. |
+| `bool FindNext()` | `bool` | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
+| `bool FindPrevious()` | `bool` | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
 | `bool FindText(string AText, bool ACaseSensitive, bool AWholeWord, bool ABackward)` | `bool` | Finds and highlights every match in the document and scrolls to the first one. |
-| `void FirstPage()` | `void` | |
+| `void FirstPage()` | `void` | Navigation. |
 | `void GetLayers(TsgcStringList AList)` | `void` | |
-| `TRect GetPageRect(int APageIndex)` | [TRect](../types/TRect.md) | |
+| `TRect GetPageRect(int APageIndex)` | [TRect](../types/TRect.md) | Convert between client pixels and PDF user space. |
 | `TsgcPDFViewerSearchMatch GetSearchMatch(int AIndex)` | [TsgcPDFViewerSearchMatch](../types/TsgcPDFViewerSearchMatch.md) | Move between matches. SearchResults is the number of matches and SearchIndex the current one. |
 | `TsgcPDFViewerWidget GetWidget(int AIndex)` | [TsgcPDFViewerWidget](../types/TsgcPDFViewerWidget.md) | Access the form field widgets and start editing one. |
 | `void GotoAnnotation(TsgcPDFAnnotation AAnnotation)` | `void` | Scrolls the annotation into view. While AnnotationEditing is True it is also selected. |
 | `void GotoPage(int APageIndex)` | `void` | Navigation. |
-| `void LastPage()` | `void` | |
+| `void LastPage()` | `void` | Navigation. |
 | `bool LayerVisible(int AObjectNumber)` | `bool` | |
 | `bool LayerVisible(string AName)` | `bool` | |
 | `void LoadFromFile(string AFileName)` | `void` | Open and close documents. |
-| `void LoadFromStream(Stream AStream)` | `void` | |
-| `string MeasureUnitName()` | `string` | |
-| `void NextPage()` | `void` | |
+| `void LoadFromStream(Stream AStream)` | `void` | Open and close documents. |
+| `string MeasureUnitName()` | `string` | Convert a length to MeasureUnit, and return its abbreviation (pt, mm, cm or in). |
+| `void NextPage()` | `void` | Navigation. |
 | `string PageBoxHint(int APageIndex, double X, double Y)` | `string` | The boxes of a page that contain a PDF point, with their size in MeasureUnit. |
-| `int PageRotation(int APageIndex)` | `int` | |
+| `int PageRotation(int APageIndex)` | `int` | Convert between client pixels and PDF user space. |
 | `TsgcPDFTextExtractor PageText(int APageIndex)` | `TsgcPDFTextExtractor` | Text of a page with character positions (owned by the viewer). |
-| `TPoint PageToDevice(int APageIndex, double APDFX, double APDFY)` | [TPoint](../types/TPoint.md) | |
+| `TPoint PageToDevice(int APageIndex, double APDFX, double APDFY)` | [TPoint](../types/TPoint.md) | Convert between client pixels and PDF user space. |
 | `double PointsToUnit(double AValue, double AUserUnit)` | `double` | Convert a length to MeasureUnit, and return its abbreviation (pt, mm, cm or in). |
-| `void PrevPage()` | `void` | |
+| `void PrevPage()` | `void` | Navigation. |
 | `void Print(int AFromPage, int AToPage, string ATitle)` | `void` | Prints a page range (zero based, -1 is the last page) on the current printer, with annotations in print mode. |
 | `bool PrintDialog(string ATitle)` | `bool` | Shows the print dialog (printer, all pages or a page range with the current page preset, copies, collate) and prints the chosen pages, every page with its own rotation (not ViewRotation) and fitted to the paper, with annotations in print mode. The copies are sent by the viewer, collated when asked, so every printer gives the same result. Returns False when the dialog is cancelled or no document is loaded. In .NET the dialog also offers the current page. Override the protected InitPrintDialog to change the dialog setup, ExecutePrintDialog to replace the dialog, or DoPrint(AFromPage, AToPage, ACopies, ACollate, ATitle) to change the print job. |
 | `void RefreshLayout()` | `void` | Reads the page geometry again and lays the pages out, keeping the current page. Call it after changing Rotate, a page box or UserUnit of a loaded page, or after adding pages. |
 | `void RenderPageToBitmap(int APageIndex, ref Bitmap ABitmap, double AZoomPercent, int ADPI)` | `void` | Renders a page into a VCL bitmap. |
-| `void RenderVisiblePages()` | `void` | |
+| `void RenderVisiblePages()` | `void` | Page cache control. |
 | `void RotateLeft()` | `void` | Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed. |
-| `void RotateRight()` | `void` | |
-| `void SelectAll()` | `void` | |
+| `void RotateRight()` | `void` | Turn the view 90 degrees counterclockwise (RotateLeft) or clockwise (RotateRight): they change ViewRotation. The document is not changed. |
+| `void SelectAll()` | `void` | Text selection. SelectedText and HasSelection read the selection. |
 | `void SelectAnnotation(TsgcPDFAnnotation AAnnotation)` | `void` | The selected annotation. SelectAnnotation(nil) clears the selection. DeleteSelectedAnnotation works while AnnotationEditing is True, fires OnAnnotationDelete and returns True when the annotation was deleted. |
-| `void SelectPage(int APageIndex)` | `void` | |
+| `void SelectPage(int APageIndex)` | `void` | Text selection. SelectedText and HasSelection read the selection. |
 | `void SelectText(int APageIndex, int AFirstChar, int ACharCount)` | `void` | Text selection. SelectedText and HasSelection read the selection. |
 | `void SetLayerVisible(string AName, bool AVisible)` | `void` | |
 | `void SetLayerVisible(int AObjectNumber, bool AVisible)` | `void` | |
 | `void ShowAnnotationPopup(TsgcPDFAnnotation AAnnotation)` | `void` | Open the popup of an annotation from code, and close it. |
-| `int WidgetCount()` | `int` | |
+| `int WidgetCount()` | `int` | Access the form field widgets and start editing one. |
 | `void ZoomIn()` | `void` | Change the zoom by one step. |
-| `void ZoomOut()` | `void` | |
+| `void ZoomOut()` | `void` | Change the zoom by one step. |
 | `void ZoomToRect(int APageIndex, TsgcPDFRect ARect)` | `void` | Sets the zoom so that the area ARect of the page (PDF user space) fits the client area, and scrolls so that the area is centered. ZoomMode becomes zmCustom. |
 

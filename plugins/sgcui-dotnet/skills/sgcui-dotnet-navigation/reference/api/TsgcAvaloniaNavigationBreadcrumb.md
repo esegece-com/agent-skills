@@ -46,11 +46,11 @@ Avalonia properties, the targets of bindings, styles and animations:
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `uint AccentColor { get; set; }` | `uint` | |
+| `uint AccentColor { get; set; }` | `uint` | The theme of the bar. AccentColor 0 (default) uses the accent of the theme. |
 | `bool AutoTruncate { get; set; }` | `bool` | A click on a segment removes the segments after it, default True. Not used while linked to a bar, where the click selects the item of the segment. |
-| `TsgcNavigationBreadcrumbController Controller { get; }` | [TsgcNavigationBreadcrumbController](../types/TsgcNavigationBreadcrumbController.md) | |
+| `TsgcNavigationBreadcrumbController Controller { get; }` | [TsgcNavigationBreadcrumbController](../types/TsgcNavigationBreadcrumbController.md) | Public. The breadcrumb model, also usable for the headless PNG and SVG output, and the controller with the mouse, keyboard and edit rules. |
 | `bool EditReadOnly { get; set; }` | `bool` | When True the edit mode (click on the empty area, F4 or Ctrl+L) still opens so the full path can be selected and copied, but it cannot be edited. Enter or Esc close the editor without firing OnPathEdit. Default False. Registered edition. |
-| `TextBox Editor { get; }` | `TextBox` | |
+| `TextBox Editor { get; }` | `TextBox` | Public. The popup menu of the last list and the in-place TEdit of the edit mode, nil until first used. |
 | `Popup EditorPopup { get; }` | `Popup` | |
 | `uint FrameCount { get; }` | `uint` | |
 | `IList<IImage> Images { get; set; }` | `IList<IImage>` | The image list of the ImageIndex of the segments. |

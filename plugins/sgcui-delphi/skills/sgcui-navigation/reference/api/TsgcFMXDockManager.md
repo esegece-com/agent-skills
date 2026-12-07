@@ -81,78 +81,78 @@ end;
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Model: TsgcDockManagerModel (read-only)` | [TsgcDockManagerModel](../types/TsgcDockManagerModel.md) | `__property TsgcDockManagerModel * Model /* read-only */;` |
-| `Controller: TsgcDockManagerController (read-only)` | [TsgcDockManagerController](../types/TsgcDockManagerController.md) | `__property TsgcDockManagerController * Controller /* read-only */;` |
-| `Panels: TsgcDockPanels` | [TsgcDockPanels](../types/TsgcDockPanels.md) | `__property TsgcDockPanels * Panels;` |
-| `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` |
-| `SplitterSize: Integer` | `Integer` | `__property int SplitterSize;` |
-| `MinPanelSize: Integer` | `Integer` | `__property int MinPanelSize;` |
-| `AutoHideDelay: Integer` | `Integer` | `__property int AutoHideDelay;` |
-| `AllowFloating: Boolean` | `Boolean` | `__property bool AllowFloating;` |
-| `ShowDocumentArea: Boolean` | `Boolean` | `__property bool ShowDocumentArea;` |
-| `DocumentTabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing DocumentTabSizing;` |
-| `DocumentCloseButtons: TsgcNavigationTabCloseButtons` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | `__property TsgcNavigationTabCloseButtons DocumentCloseButtons;` |
-| `DocumentShowNewButton: Boolean` | `Boolean` | `__property bool DocumentShowNewButton;` |
-| `DocumentShowListButton: Boolean` | `Boolean` | `__property bool DocumentShowListButton;` |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |
-| `Align` |  | `__property Align;` |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
-| `CanFocus` |  | `__property CanFocus;` |
-| `ClipChildren: Boolean` | `Boolean` | `__property bool ClipChildren;` |
-| `ClipParent: Boolean` | `Boolean` | `__property bool ClipParent;` |
-| `Cursor: TCursor` | `TCursor` | `__property TCursor Cursor;` |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `Locked: Boolean` | `Boolean` | `__property bool Locked;` |
-| `Height` |  | `__property Height;` |
-| `HitTest` |  | `__property HitTest;` |
-| `Padding` |  | `__property Padding;` |
-| `Opacity` |  | `__property Opacity;` |
-| `Margins` |  | `__property Margins;` |
-| `PopupMenu` |  | `__property PopupMenu;` |
-| `Position` |  | `__property Position;` |
-| `Size` |  | `__property Size;` |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `Width` |  | `__property Width;` |
-| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |
-| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |
-| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
-| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
-| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |
-| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |
-| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |
-| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Model: TsgcDockManagerModel (read-only)` | [TsgcDockManagerModel](../types/TsgcDockManagerModel.md) | `__property TsgcDockManagerModel * Model /* read-only */;` | Public. The dock manager model, with the dock tree, the floats and the rest of the operations, and the controller with the mouse and keyboard rules. |
+| `Controller: TsgcDockManagerController (read-only)` | [TsgcDockManagerController](../types/TsgcDockManagerController.md) | `__property TsgcDockManagerController * Controller /* read-only */;` | Public. The dock manager model, with the dock tree, the floats and the rest of the operations, and the controller with the mouse and keyboard rules. |
+| `Panels: TsgcDockPanels` | [TsgcDockPanels](../types/TsgcDockPanels.md) | `__property TsgcDockPanels * Panels;` | The panels, a collection of TsgcDockPanel. Panels.Add adds a panel and returns it. |
+| `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The image list of the ImageIndex of the panels, shown in the captions, the tabs and the auto hide tabs. |
+| `SplitterSize: Integer` | `Integer` | `__property int SplitterSize;` | The width of the splitters in logical pixels, 5 by default. |
+| `MinPanelSize: Integer` | `Integer` | `__property int MinPanelSize;` | The smallest size of a docked group along a split in logical pixels, 48 by default. |
+| `AutoHideDelay: Integer` | `Integer` | `__property int AutoHideDelay;` | The hover and leave delay of the auto hide flyout in milliseconds, 400 by default, see Auto hide. |
+| `AllowFloating: Boolean` | `Boolean` | `__property bool AllowFloating;` | Panels can float in their own windows, default True, see Floating windows. |
+| `ShowDocumentArea: Boolean` | `Boolean` | `__property bool ShowDocumentArea;` | Shows the tabbed document area in the centre, default True. While it is True at least one document group exists, possibly empty. |
+| `DocumentTabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing DocumentTabSizing;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `DocumentCloseButtons: TsgcNavigationTabCloseButtons` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | `__property TsgcNavigationTabCloseButtons DocumentCloseButtons;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `DocumentShowNewButton: Boolean` | `Boolean` | `__property bool DocumentShowNewButton;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `DocumentShowListButton: Boolean` | `Boolean` | `__property bool DocumentShowListButton;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The theme of the site, see Themes. AccentColor 0 (default) uses the accent of the theme. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | The theme of the site, see Themes. AccentColor 0 (default) uses the accent of the theme. |
+| `Align` |  | `__property Align;` |  |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
+| `CanFocus` |  | `__property CanFocus;` |  |
+| `ClipChildren: Boolean` | `Boolean` | `__property bool ClipChildren;` |  |
+| `ClipParent: Boolean` | `Boolean` | `__property bool ClipParent;` |  |
+| `Cursor: TCursor` | `TCursor` | `__property TCursor Cursor;` |  |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
+| `Locked: Boolean` | `Boolean` | `__property bool Locked;` |  |
+| `Height` |  | `__property Height;` |  |
+| `HitTest` |  | `__property HitTest;` |  |
+| `Padding` |  | `__property Padding;` |  |
+| `Opacity` |  | `__property Opacity;` |  |
+| `Margins` |  | `__property Margins;` |  |
+| `PopupMenu` |  | `__property PopupMenu;` |  |
+| `Position` |  | `__property Position;` |  |
+| `Size` |  | `__property Size;` |  |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `Width` |  | `__property Width;` |  |
+| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
+| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
+| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
+| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |  |
+| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnPanelClose: TsgcDockPanelCloseEvent` | [TsgcDockPanelCloseEvent](../types/TsgcDockPanelCloseEvent.md) | `__property TsgcDockPanelCloseEvent OnPanelClose;` |
-| `OnPanelDock: TsgcDockPanelDockEvent` | [TsgcDockPanelDockEvent](../types/TsgcDockPanelDockEvent.md) | `__property TsgcDockPanelDockEvent OnPanelDock;` |
-| `OnPanelStateChange: TsgcDockPanelEvent` | [TsgcDockPanelEvent](../types/TsgcDockPanelEvent.md) | `__property TsgcDockPanelEvent OnPanelStateChange;` |
-| `OnActivePanelChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActivePanelChange;` |
-| `OnActiveDocumentChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActiveDocumentChange;` |
-| `OnRestorePanel: TsgcDockPanelRestoreEvent` | [TsgcDockPanelRestoreEvent](../types/TsgcDockPanelRestoreEvent.md) | `__property TsgcDockPanelRestoreEvent OnRestorePanel;` |
-| `OnNewDocument: TsgcDockPanelEvent` | [TsgcDockPanelEvent](../types/TsgcDockPanelEvent.md) | `__property TsgcDockPanelEvent OnNewDocument;` |
-| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |
-| `OnMouseEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnMouseEnter;` |
-| `OnMouseLeave: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnMouseLeave;` |
-| `OnPainting` |  | `__property OnPainting;` |
-| `OnPaint` |  | `__property OnPaint;` |
-| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |
-| `OnResized` |  | `__property OnResized;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnPanelClose: TsgcDockPanelCloseEvent` | [TsgcDockPanelCloseEvent](../types/TsgcDockPanelCloseEvent.md) | `__property TsgcDockPanelCloseEvent OnPanelClose;` | A panel is about to close by its close button, its menu, the close button of its tab, Shift+Esc or ClosePanel. Set aAllow to False to keep it. |
+| `OnPanelDock: TsgcDockPanelDockEvent` | [TsgcDockPanelDockEvent](../types/TsgcDockPanelDockEvent.md) | `__property TsgcDockPanelDockEvent OnPanelDock;` | Fired before every dock (aZone dzLeft to dzCenter), float (dzFloat) or auto hide change (dzNone). Set aAllow to False to refuse it. |
+| `OnPanelStateChange: TsgcDockPanelEvent` | [TsgcDockPanelEvent](../types/TsgcDockPanelEvent.md) | `__property TsgcDockPanelEvent OnPanelStateChange;` | The State of a panel changed: docked, auto hidden, floating or hidden. |
+| `OnActivePanelChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActivePanelChange;` | The active panel or the active document changed. |
+| `OnActiveDocumentChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActiveDocumentChange;` | The active panel or the active document changed. |
+| `OnRestorePanel: TsgcDockPanelRestoreEvent` | [TsgcDockPanelRestoreEvent](../types/TsgcDockPanelRestoreEvent.md) | `__property TsgcDockPanelRestoreEvent OnRestorePanel;` | LoadLayout met a panel name that is not in Panels. aPanel was added with the Name, Kind and Caption of the layout: set its Control, or set aAccept to False to drop it. |
+| `OnNewDocument: TsgcDockPanelEvent` | [TsgcDockPanelEvent](../types/TsgcDockPanelEvent.md) | `__property TsgcDockPanelEvent OnNewDocument;` | The new tab button of a document group was clicked. aPanel is the active panel of that group, nil when the group is empty. |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |  |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |  |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |  |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
+| `OnMouseEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnMouseEnter;` |  |
+| `OnMouseLeave: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnMouseLeave;` |  |
+| `OnPainting` |  | `__property OnPainting;` |  |
+| `OnPaint` |  | `__property OnPaint;` |  |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |  |
+| `OnResized` |  | `__property OnResized;` |  |
 
 ## Methods
 
@@ -217,8 +217,20 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | Methods | Description |
 | --- | --- |
 | `HandleFormKey` | The dock keys for a form whose OnKeyDown is assigned after the dock manager: call it first in that handler. True when the key was used. |
+| `DockPanel` | The operations of the model, see TsgcVCLDockManager. |
+| `FloatPanel` | The operations of the model, see TsgcVCLDockManager. |
+| `ClosePanel` | The operations of the model, see TsgcVCLDockManager. |
+| `ShowPanel` | The operations of the model, see TsgcVCLDockManager. |
+| `ActivatePanel` | The operations of the model, see TsgcVCLDockManager. |
 | `SaveLayout` | The layout as JSON text, see Layout persistence. |
+| `SaveLayoutToStream` | The layout as JSON text, see Layout persistence. |
+| `SaveLayoutToFile` | The layout as JSON text, see Layout persistence. |
 | `LoadLayout` | Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement. |
+| `LoadLayoutFromStream` | Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement. |
+| `LoadLayoutFromFile` | Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement. |
+| `CommandCount` | IsgcUICommandSource: one "Window" command per panel, for the command palette. |
+| `ExecuteCommand` | IsgcUICommandSource: one "Window" command per panel, for the command palette. |
+| `UpdateCommands` | IsgcUICommandSource: one "Window" command per panel, for the command palette. |
 
 ## Method details
 
@@ -234,6 +246,66 @@ function HandleFormKey(var Key: Word; var KeyChar: System.WideChar; Shift: TShif
 bool __fastcall HandleFormKey(unsigned short &Key, System.WideChar &KeyChar, TShiftState Shift);
 ```
 
+### DockPanel
+
+The operations of the model, see TsgcVCLDockManager.
+
+```pascal
+function DockPanel(aPanel: TsgcDockPanel; aZone: TsgcDockZone; aTarget: TsgcDockPanel = nil): Boolean;
+```
+
+```cpp
+bool __fastcall DockPanel(TsgcDockPanel * aPanel, TsgcDockZone aZone, TsgcDockPanel * aTarget = nil);
+```
+
+### FloatPanel
+
+The operations of the model, see TsgcVCLDockManager.
+
+```pascal
+function FloatPanel(aPanel: TsgcDockPanel; aLeft, aTop: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall FloatPanel(TsgcDockPanel * aPanel, int aLeft, int aTop);
+```
+
+### ClosePanel
+
+The operations of the model, see TsgcVCLDockManager.
+
+```pascal
+function ClosePanel(aPanel: TsgcDockPanel): Boolean;
+```
+
+```cpp
+bool __fastcall ClosePanel(TsgcDockPanel * aPanel);
+```
+
+### ShowPanel
+
+The operations of the model, see TsgcVCLDockManager.
+
+```pascal
+procedure ShowPanel(aPanel: TsgcDockPanel);
+```
+
+```cpp
+void __fastcall ShowPanel(TsgcDockPanel * aPanel);
+```
+
+### ActivatePanel
+
+The operations of the model, see TsgcVCLDockManager.
+
+```pascal
+procedure ActivatePanel(aPanel: TsgcDockPanel);
+```
+
+```cpp
+void __fastcall ActivatePanel(TsgcDockPanel * aPanel);
+```
+
 ### SaveLayout
 
 The layout as JSON text, see Layout persistence.
@@ -246,6 +318,30 @@ function SaveLayout: string;
 UnicodeString __fastcall SaveLayout();
 ```
 
+### SaveLayoutToStream
+
+The layout as JSON text, see Layout persistence.
+
+```pascal
+procedure SaveLayoutToStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveLayoutToStream(TStream * aStream);
+```
+
+### SaveLayoutToFile
+
+The layout as JSON text, see Layout persistence.
+
+```pascal
+procedure SaveLayoutToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveLayoutToFile(const UnicodeString aFileName);
+```
+
 ### LoadLayout
 
 Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement.
@@ -256,5 +352,65 @@ function LoadLayout(const aJSON: string): Boolean;
 
 ```cpp
 bool __fastcall LoadLayout(const UnicodeString aJSON);
+```
+
+### LoadLayoutFromStream
+
+Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement.
+
+```pascal
+function LoadLayoutFromStream(aStream: TStream): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayoutFromStream(TStream * aStream);
+```
+
+### LoadLayoutFromFile
+
+Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement.
+
+```pascal
+function LoadLayoutFromFile(const aFileName: string): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayoutFromFile(const UnicodeString aFileName);
+```
+
+### CommandCount
+
+IsgcUICommandSource: one "Window" command per panel, for the command palette.
+
+```pascal
+function CommandCount: Integer;
+```
+
+```cpp
+int __fastcall CommandCount();
+```
+
+### ExecuteCommand
+
+IsgcUICommandSource: one "Window" command per panel, for the command palette.
+
+```pascal
+function ExecuteCommand(aIndex: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall ExecuteCommand(int aIndex);
+```
+
+### UpdateCommands
+
+IsgcUICommandSource: one "Window" command per panel, for the command palette.
+
+```pascal
+procedure UpdateCommands;
+```
+
+```cpp
+void __fastcall UpdateCommands();
 ```
 

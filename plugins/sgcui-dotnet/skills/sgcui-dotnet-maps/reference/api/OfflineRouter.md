@@ -23,7 +23,7 @@ Build the graph once from an OpenStreetMap extract (.osm.pbf, or .osm XML) with 
 | Property | Type | Description |
 | --- | --- | --- |
 | `bool Active { get; }` | `bool` | Opens or closes the graph. |
-| `int EdgeCount { get; }` | `int` | |
+| `int EdgeCount { get; }` | `int` | Size of the loaded graph. Read only. |
 | `string GraphFile { get; set; }` | `string` | The .sgcgraph file. |
 | `string LastError { get; }` | `string` | Error of the last failed call. Read only. |
 | `OfflineRouterProfile Profile { get; set; }` | [OfflineRouterProfile](../types/OfflineRouterProfile.md) | morCar, morBike or morFoot. |
@@ -33,7 +33,7 @@ Build the graph once from an OpenStreetMap extract (.osm.pbf, or .osm XML) with 
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `void Close()` | `void` | |
+| `void Close()` | `void` | Loads or releases the graph. |
 | `void Dispose()` | `void` | |
 | `bool GetRoute(IReadOnlyList<MapCoord> waypoints, Route route)` | `bool` | Calculates the route. False when no route was found, with the reason in LastError. |
 | `bool GetRoute(Route route, MapCoord[] waypoints)` | `bool` | Calculates the route. False when no route was found, with the reason in LastError. |

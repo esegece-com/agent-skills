@@ -94,9 +94,50 @@ void __fastcall ExportToFile(const UnicodeString aFileName);
 
 | Methods | Description |
 | --- | --- |
+| `ImportFromString` | Reads a project. Files and streams are UTF-8, with or without BOM. |
+| `ImportFromStream` | Reads a project. Files and streams are UTF-8, with or without BOM. |
+| `ImportFromFile` | Reads a project. Files and streams are UTF-8, with or without BOM. |
 | `ExportToString` | The data as MSPDI text. |
+| `ExportToStream` | Writes the data as a project. |
+| `ExportToFile` | Writes the data as a project. |
 
 ## Method details
+
+### ImportFromString
+
+Reads a project. Files and streams are UTF-8, with or without BOM.
+
+```pascal
+procedure ImportFromString(const aText: string);
+```
+
+```cpp
+void __fastcall ImportFromString(const UnicodeString aText);
+```
+
+### ImportFromStream
+
+Reads a project. Files and streams are UTF-8, with or without BOM.
+
+```pascal
+procedure ImportFromStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall ImportFromStream(TStream * aStream);
+```
+
+### ImportFromFile
+
+Reads a project. Files and streams are UTF-8, with or without BOM.
+
+```pascal
+procedure ImportFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall ImportFromFile(const UnicodeString aFileName);
+```
 
 ### ExportToString
 
@@ -111,4 +152,28 @@ UnicodeString __fastcall ExportToString();
 ```
 
 **Returns:** string
+
+### ExportToStream
+
+Writes the data as a project.
+
+```pascal
+procedure ExportToStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall ExportToStream(TStream * aStream);
+```
+
+### ExportToFile
+
+Writes the data as a project.
+
+```pascal
+procedure ExportToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall ExportToFile(const UnicodeString aFileName);
+```
 

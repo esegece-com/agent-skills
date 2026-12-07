@@ -172,3 +172,387 @@ WideString __fastcall GetPageText(int APageIndex);
 void __fastcall RunMessageLoop();
 ```
 
+| Methods | Description |
+| --- | --- |
+| `CreateWindow` | Creates the viewer as a child window, for example of a TPanel.Handle. |
+| `DestroyWindow` | Window management. |
+| `Show` | Window management. |
+| `Hide` | Window management. |
+| `Invalidate` | Window management. |
+| `LoadFromFile` | Opens a PDF file. |
+| `LoadDocument` | Shows a document already in memory. |
+| `CloseDocument` | Closes the document. |
+| `FirstPage` | Navigation. |
+| `LastPage` | Navigation. |
+| `NextPage` | Navigation. |
+| `PrevPage` | Navigation. |
+| `GotoPage` | Navigation. |
+| `ZoomIn` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `ZoomOut` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `ZoomFit` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `ZoomFitPage` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `ZoomFitHeight` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `RotateLeft` | Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed. |
+| `RotateRight` | Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed. |
+| `SetZoom` | Zoom. ZoomFitHeight makes the whole height of the current page fit the client height. |
+| `ExportPageToBitmap` | Renders a page to a BMP file. |
+| `FindText` | Text search. |
+| `FindNext` | Text search. |
+| `ClearSearch` | Text search. |
+| `Print` | Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves. |
+| `PrintPage` | Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves. |
+| `GetPageText` | Text of a page. |
+| `RunMessageLoop` | Runs a message loop until the window is closed. Use it only in programs without their own message loop, such as console programs. |
+
+## Method details
+
+### CreateWindow
+
+Creates the viewer as a child window, for example of a TPanel.Handle.
+
+```pascal
+procedure CreateWindow(AParent: HWND; X, Y, W, H: Integer);
+procedure CreateWindow(X, Y, W, H: Integer; const ATitle: AnsiString = 'sgcPDF Viewer');
+```
+
+```cpp
+void __fastcall CreateWindow(HWND AParent, int X, int Y, int W, int H);
+void __fastcall CreateWindow(int X, int Y, int W, int H, const AnsiString ATitle = 'sgcPDF Viewer');
+```
+
+### DestroyWindow
+
+Window management.
+
+```pascal
+procedure DestroyWindow;
+```
+
+```cpp
+void __fastcall DestroyWindow();
+```
+
+### Show
+
+Window management.
+
+```pascal
+procedure Show;
+```
+
+```cpp
+void __fastcall Show();
+```
+
+### Hide
+
+Window management.
+
+```pascal
+procedure Hide;
+```
+
+```cpp
+void __fastcall Hide();
+```
+
+### Invalidate
+
+Window management.
+
+```pascal
+procedure Invalidate;
+```
+
+```cpp
+void __fastcall Invalidate();
+```
+
+### LoadFromFile
+
+Opens a PDF file.
+
+```pascal
+procedure LoadFromFile(const AFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString AFileName);
+```
+
+### LoadDocument
+
+Shows a document already in memory.
+
+```pascal
+procedure LoadDocument(ADocument: TsgcPDFDocument; AOwns: Boolean = False);
+```
+
+```cpp
+void __fastcall LoadDocument(TsgcPDFDocument * ADocument, bool AOwns = False);
+```
+
+### CloseDocument
+
+Closes the document.
+
+```pascal
+procedure CloseDocument;
+```
+
+```cpp
+void __fastcall CloseDocument();
+```
+
+### FirstPage
+
+Navigation.
+
+```pascal
+procedure FirstPage;
+```
+
+```cpp
+void __fastcall FirstPage();
+```
+
+### LastPage
+
+Navigation.
+
+```pascal
+procedure LastPage;
+```
+
+```cpp
+void __fastcall LastPage();
+```
+
+### NextPage
+
+Navigation.
+
+```pascal
+procedure NextPage;
+```
+
+```cpp
+void __fastcall NextPage();
+```
+
+### PrevPage
+
+Navigation.
+
+```pascal
+procedure PrevPage;
+```
+
+```cpp
+void __fastcall PrevPage();
+```
+
+### GotoPage
+
+Navigation.
+
+```pascal
+procedure GotoPage(AIndex: Integer);
+```
+
+```cpp
+void __fastcall GotoPage(int AIndex);
+```
+
+### ZoomIn
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
+
+### ZoomFit
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure ZoomFit;
+```
+
+```cpp
+void __fastcall ZoomFit();
+```
+
+### ZoomFitPage
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure ZoomFitPage;
+```
+
+```cpp
+void __fastcall ZoomFitPage();
+```
+
+### ZoomFitHeight
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure ZoomFitHeight;
+```
+
+```cpp
+void __fastcall ZoomFitHeight();
+```
+
+### RotateLeft
+
+Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed.
+
+```pascal
+procedure RotateLeft;
+```
+
+```cpp
+void __fastcall RotateLeft();
+```
+
+### RotateRight
+
+Turn the view 90 degrees counterclockwise or clockwise (ViewRotation). The document is not changed.
+
+```pascal
+procedure RotateRight;
+```
+
+```cpp
+void __fastcall RotateRight();
+```
+
+### SetZoom
+
+Zoom. ZoomFitHeight makes the whole height of the current page fit the client height.
+
+```pascal
+procedure SetZoom(APercent: Double);
+```
+
+```cpp
+void __fastcall SetZoom(double APercent);
+```
+
+### ExportPageToBitmap
+
+Renders a page to a BMP file.
+
+```pascal
+procedure ExportPageToBitmap(APageIndex: Integer; const AFileName: string; AWidth, AHeight: Integer);
+```
+
+```cpp
+void __fastcall ExportPageToBitmap(int APageIndex, const UnicodeString AFileName, int AWidth, int AHeight);
+```
+
+### FindText
+
+Text search.
+
+```pascal
+function FindText(const AText: WideString): Boolean;
+```
+
+```cpp
+bool __fastcall FindText(const WideString AText);
+```
+
+### FindNext
+
+Text search.
+
+```pascal
+function FindNext: Boolean;
+```
+
+```cpp
+bool __fastcall FindNext();
+```
+
+### ClearSearch
+
+Text search.
+
+```pascal
+procedure ClearSearch;
+```
+
+```cpp
+void __fastcall ClearSearch();
+```
+
+### Print
+
+Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves.
+
+```pascal
+procedure Print;
+```
+
+```cpp
+void __fastcall Print();
+```
+
+### PrintPage
+
+Printing. Both show the print dialog; Print prints the chosen page range and PrintPage one page. The number of copies chosen in the dialog is printed by the viewer, collated when asked, also on printers that cannot make copies themselves.
+
+```pascal
+procedure PrintPage(APageIndex: Integer);
+```
+
+```cpp
+void __fastcall PrintPage(int APageIndex);
+```
+
+### GetPageText
+
+Text of a page.
+
+```pascal
+function GetPageText(APageIndex: Integer): WideString;
+```
+
+```cpp
+WideString __fastcall GetPageText(int APageIndex);
+```
+
+### RunMessageLoop
+
+Runs a message loop until the window is closed. Use it only in programs without their own message loop, such as console programs.
+
+```pascal
+procedure RunMessageLoop;
+```
+
+```cpp
+void __fastcall RunMessageLoop();
+```
+

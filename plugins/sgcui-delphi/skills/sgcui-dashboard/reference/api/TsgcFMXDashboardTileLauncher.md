@@ -80,7 +80,7 @@ end;
 | `Scale` |  | `__property Scale;` |  |
 | `Size` |  | `__property Size;` |  |
 | `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` | Default True, so the launcher takes the keyboard focus with Tab. |
 | `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
 | `Width` |  | `__property Width;` |  |
 | `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
@@ -147,11 +147,37 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 
 | Methods | Description |
 | --- | --- |
+| `BeginUpdate` | Batch changes: one layout and one repaint at the last EndUpdate. |
+| `EndUpdate` | Batch changes: one layout and one repaint at the last EndUpdate. |
 | `TileAt` | The tile at a point in logical control coordinates, nil when none. |
 | `TileRect` | The rectangle of a tile in logical control coordinates. |
 | `ScrollToTile` | Scrolls the least amount that shows the whole tile. |
 
 ## Method details
+
+### BeginUpdate
+
+Batch changes: one layout and one repaint at the last EndUpdate.
+
+```pascal
+procedure BeginUpdate;
+```
+
+```cpp
+void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+Batch changes: one layout and one repaint at the last EndUpdate.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
+```
 
 ### TileAt
 

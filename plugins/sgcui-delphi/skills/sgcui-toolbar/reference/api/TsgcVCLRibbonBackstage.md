@@ -64,18 +64,18 @@ end;
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Ribbon: TsgcVCLRibbon (read-only)` | [TsgcVCLRibbon](../types/TsgcVCLRibbon.md) | `__property TsgcVCLRibbon * Ribbon /* read-only */;` |
-| `Nav: TsgcVCLRibbonBackstageNav (read-only)` | [TsgcVCLRibbonBackstageNav](../types/TsgcVCLRibbonBackstageNav.md) | `__property TsgcVCLRibbonBackstageNav * Nav /* read-only */;` |
-| `Pages[Index: Integer]: TsgcVCLRibbonBackstagePage (read-only)` | [TsgcVCLRibbonBackstagePage](../types/TsgcVCLRibbonBackstagePage.md) | `__property TsgcVCLRibbonBackstagePage * Pages[Index: Integer] /* read-only */;` |
-| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` |
-| `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` |
-| `ActivePage: TsgcVCLRibbonBackstagePage` | [TsgcVCLRibbonBackstagePage](../types/TsgcVCLRibbonBackstagePage.md) | `__property TsgcVCLRibbonBackstagePage * ActivePage;` |
-| `Color` |  | `__property Color;` |
-| `Font: TFont` | `TFont` | `__property TFont * Font;` |
-| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Ribbon: TsgcVCLRibbon (read-only)` | [TsgcVCLRibbon](../types/TsgcVCLRibbon.md) | `__property TsgcVCLRibbon * Ribbon /* read-only */;` | The ribbon that uses it (public, read-only). |
+| `Nav: TsgcVCLRibbonBackstageNav (read-only)` | [TsgcVCLRibbonBackstageNav](../types/TsgcVCLRibbonBackstageNav.md) | `__property TsgcVCLRibbonBackstageNav * Nav /* read-only */;` | The left strip, with the back button and the commands (public, read-only). |
+| `Pages[Index: Integer]: TsgcVCLRibbonBackstagePage (read-only)` | [TsgcVCLRibbonBackstagePage](../types/TsgcVCLRibbonBackstagePage.md) | `__property TsgcVCLRibbonBackstagePage * Pages[Index: Integer] /* read-only */;` | The pages, in creation order (public, read-only). |
+| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` | Number of pages (public, read-only). |
+| `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` | Index of the page shown (public). |
+| `ActivePage: TsgcVCLRibbonBackstagePage` | [TsgcVCLRibbonBackstagePage](../types/TsgcVCLRibbonBackstagePage.md) | `__property TsgcVCLRibbonBackstagePage * ActivePage;` | The page shown (published). |
+| `Color` |  | `__property Color;` | Published. Color is clWindow and Visible is False by default. |
+| `Font: TFont` | `TFont` | `__property TFont * Font;` | Published. Color is clWindow and Visible is False by default. |
+| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` | Published. Color is clWindow and Visible is False by default. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Published. Color is clWindow and Visible is False by default. |
 
 ## Methods
 
@@ -90,6 +90,24 @@ C++Builder
 
 ```cpp
 void __fastcall GetChildren(TGetChildProc Proc, TComponent * Root);
+void __fastcall ExecuteCommand(int aIndex);
+```
+
+| Methods | Description |
+| --- | --- |
+| `ExecuteCommand` | Runs command aIndex of the ribbon BackstageCommands: an rbkPage command selects Pages[PageIndex], an rbkCommand fires OnBackstageCommand and closes the backstage. |
+
+## Method details
+
+### ExecuteCommand
+
+Runs command aIndex of the ribbon BackstageCommands: an rbkPage command selects Pages[PageIndex], an rbkCommand fires OnBackstageCommand and closes the backstage.
+
+```pascal
+procedure ExecuteCommand(aIndex: Integer);
+```
+
+```cpp
 void __fastcall ExecuteCommand(int aIndex);
 ```
 

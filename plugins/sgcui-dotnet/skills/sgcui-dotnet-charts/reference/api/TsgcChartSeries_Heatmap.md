@@ -70,7 +70,7 @@ A hit fills **Area** with `chaPlot`, **Index** with the line, **SubIndex** with 
 | `void DrawLegendItem(TsgcUICanvas aCanvas, int aItem, TsgcUIRect aRect, TsgcUIFontStyle aFont, double aScale)` | `void` | |
 | `void DrawLegendSymbol(TsgcUICanvas aCanvas, TsgcUIRect aRect, double aScale)` | `void` | |
 | `uint EffectiveColor()` | `uint` | |
-| `void EndUpdate()` | `void` | |
+| `void EndUpdate()` | `void` | The writes between them repaint the chart once. Any thread. |
 | `bool GetDataCategories(TsgcChartAxis aAxis, TsgcChartStrings aList)` | `bool` | |
 | `bool GetDataRange(ref double aXMin, ref double aXMax, ref double aYMin, ref double aYMax)` | `bool` | |
 | `void GetPlotMargin(out double aXLow, out double aXHigh, out double aYLow, out double aYHigh)` | `void` | |

@@ -74,8 +74,8 @@ void TMainForm::ChooseExport()
 | --- | --- | --- | --- |
 | `Controller: TsgcTaskDialogController (read-only)` | [TsgcTaskDialogController](../types/TsgcTaskDialogController.md) | `__property TsgcTaskDialogController * Controller /* read-only */;` | Public, read only. The framework neutral controller and its Model. |
 | `ModalResult: Integer (read-only)` | `Integer` | `__property int ModalResult /* read-only */;` | Public. The result as a Controls.mr* value, or the ModalResult of a custom button unchanged. |
-| `RadioIndex: Integer (read-only)` | `Integer` | `__property int RadioIndex /* read-only */;` |  |
-| `Verified: Boolean (read-only)` | `Boolean` | `__property bool Verified /* read-only */;` |  |
+| `RadioIndex: Integer (read-only)` | `Integer` | `__property int RadioIndex /* read-only */;` | Public. The chosen radio button and the state of the verification check box. |
+| `Verified: Boolean (read-only)` | `Boolean` | `__property bool Verified /* read-only */;` | Public. The chosen radio button and the state of the verification check box. |
 | `InputValues[aIndex: Integer]: string (read-only)` | `string` | `__property UnicodeString InputValues[aIndex: Integer] /* read-only */;` | Public. The value of an input field after the dialog closed. |
 | `Caption: string` | `string` | `__property UnicodeString Caption;` |  |
 | `Title: string` | `string` | `__property UnicodeString Title;` |  |
@@ -107,8 +107,8 @@ void TMainForm::ChooseExport()
 | `Placement: TsgcTaskDialogPlacement` | [TsgcTaskDialogPlacement](../types/TsgcTaskDialogPlacement.md) | `__property TsgcTaskDialogPlacement Placement;` |  |
 | `HelpContext: Integer` | `Integer` | `__property int HelpContext;` |  |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault (default) follows the application theme and preset. |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
-| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` | The direction. With ParentBiDiMode True (the default) the dialog takes the BiDiMode of its owner form. |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` | The direction. With ParentBiDiMode True (the default) the dialog takes the BiDiMode of its owner form. |
 
 ## Events
 
@@ -145,10 +145,26 @@ int __fastcall ControllerModalResult(int aValue);
 
 | Methods | Description |
 | --- | --- |
+| `Execute` | Shows the dialog modally. Returns True when a button other than the cancel button closed it. |
 | `ClickButton` | Clicks a button of the shown dialog, for example from a timer or a test. |
 | `HostModalResult` | Convert a CS_NAVIGATION_MR_* value to the Controls.mr* value and back. |
+| `ControllerModalResult` | Convert a CS_NAVIGATION_MR_* value to the Controls.mr* value and back. |
 
 ## Method details
+
+### Execute
+
+Shows the dialog modally. Returns True when a button other than the cancel button closed it.
+
+```pascal
+function Execute: Boolean;
+function Execute(aParentWnd: HWND): Boolean;
+```
+
+```cpp
+bool __fastcall Execute();
+bool __fastcall Execute(HWND aParentWnd);
+```
 
 ### ClickButton
 
@@ -172,5 +188,17 @@ function HostModalResult(aValue: Integer): Integer;
 
 ```cpp
 int __fastcall HostModalResult(int aValue);
+```
+
+### ControllerModalResult
+
+Convert a CS_NAVIGATION_MR_* value to the Controls.mr* value and back.
+
+```pascal
+function ControllerModalResult(aValue: Integer): Integer;
+```
+
+```cpp
+int __fastcall ControllerModalResult(int aValue);
 ```
 

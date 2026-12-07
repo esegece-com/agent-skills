@@ -3,6 +3,14 @@
 namespace: esegece.sgcDiagram
 assembly: esegece.sgcDiagram
 
+## Overview
+
+A connector joins two nodes, or a node and a free point. Its route is computed by the router from its Kind. Connectors are created with Document.AddConnector and live in Document.Connectors.
+
+### Community edition
+
+Without SGC_DIAGRAM_ADVANCED a dgcOrthogonal connector is routed as an elbow: no obstacle avoidance and no nudging, and RouteFailed stays False.
+
 ## Properties
 
 | Property | Type |

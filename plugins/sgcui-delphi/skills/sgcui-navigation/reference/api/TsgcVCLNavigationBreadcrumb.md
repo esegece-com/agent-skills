@@ -52,10 +52,10 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Model: TsgcNavigationBreadcrumbModel (read-only)` | [TsgcNavigationBreadcrumbModel](../types/TsgcNavigationBreadcrumbModel.md) | `__property TsgcNavigationBreadcrumbModel * Model /* read-only */;` |  |
-| `Controller: TsgcNavigationBreadcrumbController (read-only)` | [TsgcNavigationBreadcrumbController](../types/TsgcNavigationBreadcrumbController.md) | `__property TsgcNavigationBreadcrumbController * Controller /* read-only */;` |  |
-| `ListMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * ListMenu /* read-only */;` |  |
-| `Editor: TsgcVCLNavigationBreadcrumbEdit (read-only)` | [TsgcVCLNavigationBreadcrumbEdit](../types/TsgcVCLNavigationBreadcrumbEdit.md) | `__property TsgcVCLNavigationBreadcrumbEdit * Editor /* read-only */;` |  |
+| `Model: TsgcNavigationBreadcrumbModel (read-only)` | [TsgcNavigationBreadcrumbModel](../types/TsgcNavigationBreadcrumbModel.md) | `__property TsgcNavigationBreadcrumbModel * Model /* read-only */;` | Public. The breadcrumb model, also usable for the headless PNG and SVG output, and the controller with the mouse, keyboard and edit rules. |
+| `Controller: TsgcNavigationBreadcrumbController (read-only)` | [TsgcNavigationBreadcrumbController](../types/TsgcNavigationBreadcrumbController.md) | `__property TsgcNavigationBreadcrumbController * Controller /* read-only */;` | Public. The breadcrumb model, also usable for the headless PNG and SVG output, and the controller with the mouse, keyboard and edit rules. |
+| `ListMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * ListMenu /* read-only */;` | Public. The popup menu of the last list and the in-place TEdit of the edit mode, nil until first used. |
+| `Editor: TsgcVCLNavigationBreadcrumbEdit (read-only)` | [TsgcVCLNavigationBreadcrumbEdit](../types/TsgcVCLNavigationBreadcrumbEdit.md) | `__property TsgcVCLNavigationBreadcrumbEdit * Editor /* read-only */;` | Public. The popup menu of the last list and the in-place TEdit of the edit mode, nil until first used. |
 | `Segments: TsgcNavigationBreadcrumbSegments` | [TsgcNavigationBreadcrumbSegments](../types/TsgcNavigationBreadcrumbSegments.md) | `__property TsgcNavigationBreadcrumbSegments * Segments;` | The segments, a collection of TsgcNavigationBreadcrumbSegment: Caption, ImageIndex, Hint, Tag, Name and HasChildren. Segments.AddSegment(aCaption, aHasChildren) adds one and returns it. |
 | `Path: string` | `string` | `__property UnicodeString Path;` | The captions joined by PathDelimiter. Setting it splits the text into new segments, empty parts are skipped. Not stored, the Segments are. |
 | `PathDelimiter: string` | `string` | `__property UnicodeString PathDelimiter;` | The delimiter of Path, '\' by default. |
@@ -64,8 +64,8 @@ end;
 | `ShowRootIcon: Boolean` | `Boolean` | `__property bool ShowRootIcon;` | The first segment shows its image, or a home glyph when it has none, default True. |
 | `EditReadOnly: Boolean` | `Boolean` | `__property bool EditReadOnly;` | When True the edit mode (click on the empty area, F4 or Ctrl+L) still opens so the full path can be selected and copied, but it cannot be edited. Enter or Esc close the editor without firing OnPathEdit. Default False. Registered edition. |
 | `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The image list of the ImageIndex of the segments. |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |  |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |  |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The theme of the bar. AccentColor 0 (default) uses the accent of the theme. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | The theme of the bar. AccentColor 0 (default) uses the accent of the theme. |
 | `Align` |  | `__property Align;` |  |
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
 | `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |  |

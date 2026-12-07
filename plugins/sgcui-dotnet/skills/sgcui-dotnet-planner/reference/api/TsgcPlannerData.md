@@ -68,22 +68,22 @@ Undo records every add, delete, change and move of an item, a resource, a status
 | Method | Returns | Description |
 | --- | --- | --- |
 | `TsgcPlannerItem AddItem(string aId)` | [TsgcPlannerItem](../types/TsgcPlannerItem.md) | Adds an item with that Id. |
-| `void AddListener(TsgcPlannerChangeEvent aListener)` | `void` | |
+| `void AddListener(TsgcPlannerChangeEvent aListener)` | `void` | Register a TsgcPlannerChangeEvent that is told about every change. The views use it. A listener must not change the data. |
 | `void BeginUpdate()` | `void` | Group changes. The listeners and OnChange are raised once after the outermost EndUpdate. |
 | `int ChildrenOf(string aId, ref TsgcPlannerItem[] aList)` | `int` | The children of an item, or the root items for an empty Id. |
 | `void Clear()` | `void` | Deletes the items, resources, statuses and dependencies. The calendar and ProjectStart are kept. |
 | `bool DeleteItem(string aId)` | `bool` | Deletes an item, its modified occurrences and its links. Its children move to its parent and the selection is cleared when it was selected. False for an unknown Id. |
-| `void EndUpdate()` | `void` | |
+| `void EndUpdate()` | `void` | Group changes. The listeners and OnChange are raised once after the outermost EndUpdate. |
 | `TsgcPlannerItem FindItem(string aId)` | [TsgcPlannerItem](../types/TsgcPlannerItem.md) | Finds an item by Id through a sorted index. nil or -1 when there is none. |
 | `int GetOccurrences(long aStart, long aFinish, ref TsgcPlannerOccurrence[] aList)` | `int` | The occurrences in the half open window [aStart, aFinish) as TsgcPlannerTime, sorted by start. In the Registered edition a recurring item gives one occurrence per date of its rule, less its exceptions and its modified occurrences. |
 | `bool GetRange(out long aStart, out long aFinish)` | `bool` | The earliest start and the latest finish of the items. False when there are none. |
-| `int IndexOfItem(string aId)` | `int` | |
+| `int IndexOfItem(string aId)` | `int` | Finds an item by Id through a sorted index. nil or -1 when there is none. |
 | `bool ItemChanging(object Sender, TsgcPlannerItem aItem, TsgcPlannerItemFields aFields)` | `bool` | Raises OnItemChanging and returns aAccept. A custom view calls it before it commits an edit. |
-| `void LoadFromFile(string aFileName)` | `void` | |
+| `void LoadFromFile(string aFileName)` | `void` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
 | `void LoadFromJSON(string aText)` | `void` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
 | `bool MoveItem(string aId, string aStatus, int aRank)` | `bool` | Moves a card to a status and a position, and renumbers the ranks of both columns. This is what a Kanban drop does. |
 | `void RemoveListener(TsgcPlannerChangeEvent aListener)` | `void` | Register a TsgcPlannerChangeEvent that is told about every change. The views use it. A listener must not change the data. |
-| `void SaveToFile(string aFileName)` | `void` | |
-| `string SaveToJSON()` | `string` | |
+| `void SaveToFile(string aFileName)` | `void` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
+| `string SaveToJSON()` | `string` | The whole data as JSON (UTF-8 without BOM). A document that cannot be read raises EsgcPlannerError and leaves the data unchanged. |
 | `void UpdateSummaries()` | `void` | Rolls the dates of the leaves up into their summaries, with the progress weighted by the working duration of the leaves. |
 

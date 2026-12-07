@@ -41,13 +41,13 @@ In code, **Model.ExpandField(aField, aExpand)** expands or collapses every membe
 | `FocusedMember: string (read-only)` | `string` | `__property UnicodeString FocusedMember /* read-only */;` |  |
 | `Engine: TsgcPivotEngine` | [TsgcPivotEngine](../types/TsgcPivotEngine.md) | `__property TsgcPivotEngine * Engine;` | Public. An engine set in code takes priority over the engine of PivotGrid, for a headless engine. |
 | `Model: TsgcPivotFieldListModel (read-only)` | [TsgcPivotFieldListModel](../types/TsgcPivotFieldListModel.md) | `__property TsgcPivotFieldListModel * Model /* read-only */;` | Public, read only. The framework neutral model with the zones, the chips and the drag state. |
-| `AggregationMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * AggregationMenu /* read-only */;` |  |
+| `AggregationMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * AggregationMenu /* read-only */;` | Public, read only. The aggregation menu and the parts of the member checklist, created the first time they are shown. |
 | `GroupingMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * GroupingMenu /* read-only */;` |  |
 | `FieldMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * FieldMenu /* read-only */;` |  |
-| `FilterPopup: TPopup (read-only)` | `TPopup` | `__property TPopup * FilterPopup /* read-only */;` |  |
-| `FilterSearch: TEdit (read-only)` | `TEdit` | `__property TEdit * FilterSearch /* read-only */;` |  |
-| `FilterSelectAll: TCheckBox (read-only)` | `TCheckBox` | `__property TCheckBox * FilterSelectAll /* read-only */;` |  |
-| `FilterList: TListBox (read-only)` | `TListBox` | `__property TListBox * FilterList /* read-only */;` |  |
+| `FilterPopup: TPopup (read-only)` | `TPopup` | `__property TPopup * FilterPopup /* read-only */;` | Public, read only. The aggregation menu and the parts of the member checklist, created the first time they are shown. |
+| `FilterSearch: TEdit (read-only)` | `TEdit` | `__property TEdit * FilterSearch /* read-only */;` | Public, read only. The aggregation menu and the parts of the member checklist, created the first time they are shown. |
+| `FilterSelectAll: TCheckBox (read-only)` | `TCheckBox` | `__property TCheckBox * FilterSelectAll /* read-only */;` | Public, read only. The aggregation menu and the parts of the member checklist, created the first time they are shown. |
+| `FilterList: TListBox (read-only)` | `TListBox` | `__property TListBox * FilterList /* read-only */;` | Public, read only. The aggregation menu and the parts of the member checklist, created the first time they are shown. |
 | `FilterGroupMenu: TPopupMenu (read-only)` | `TPopupMenu` | `__property TPopupMenu * FilterGroupMenu /* read-only */;` |  |
 | `GroupPopup: TsgcFMXPivotGroupPopup (read-only)` | [TsgcFMXPivotGroupPopup](../types/TsgcFMXPivotGroupPopup.md) | `__property TsgcFMXPivotGroupPopup * GroupPopup /* read-only */;` |  |
 | `PivotGrid: TComponent` | `TComponent` | `__property TComponent * PivotGrid;` | The pivot grid whose engine the list edits, a TsgcVCLPivotGrid or a TsgcFMXPivotGrid. |

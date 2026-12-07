@@ -43,10 +43,10 @@ end;
 | `FormatRules: TsgcGridFormatRules (read-only)` | [TsgcGridFormatRules](../types/TsgcGridFormatRules.md) | `__property TsgcGridFormatRules * FormatRules /* read-only */;` | Public. The rules used when the source has no FormatRules of its own, such as a headless GridData. |
 | `Report: TStrings (read-only)` | `TStrings` | `__property TStrings * Report /* read-only */;` | Public, read only. One line per item that the HTML grid cannot show. |
 | `LayoutJSON: string` | `string` | `__property UnicodeString LayoutJSON;` | Public. Reads the layout of the source as JSON; writing it calls LoadLayout. |
-| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` |  |
-| `CurrentPage: Integer (read-only)` | `Integer` | `__property int CurrentPage /* read-only */;` |  |
-| `TotalRows: Integer (read-only)` | `Integer` | `__property int TotalRows /* read-only */;` |  |
-| `PushCount: Integer (read-only)` | `Integer` | `__property int PushCount /* read-only */;` |  |
+| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
+| `CurrentPage: Integer (read-only)` | `Integer` | `__property int CurrentPage /* read-only */;` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
+| `TotalRows: Integer (read-only)` | `Integer` | `__property int TotalRows /* read-only */;` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
+| `PushCount: Integer (read-only)` | `Integer` | `__property int PushCount /* read-only */;` | Public, read only. The pages of the view, the page shown (1 based), the rows of the view and the pushes sent. |
 | `Grid: TComponent` | `TComponent` | `__property TComponent * Grid;` | The source: a TsgcVCLGrid, a TsgcFMXGrid or any component that owns a TsgcGridData. |
 | `HTMLGrid: TsgcHTMLComponent_Grid` | `TsgcHTMLComponent_Grid` | `__property TsgcHTMLComponent_Grid * HTMLGrid;` | The HTML grid that renders the page. Its OnGetCellHTML is chained while it is bound and restored afterwards. |
 | `PageSize: Integer` | `Integer` | `__property int PageSize;` | The rows per page sent to the browser, at least 1. 50 by default. |

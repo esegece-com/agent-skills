@@ -24,13 +24,13 @@ The sgcWebSockets bridge TsgcPivotGridAIQuery is a subclass that adds the Chat p
 | --- | --- | --- |
 | `bool Active { get; set; }` | `bool` | When False, Ask and AskAsync return False and do nothing. True by default. |
 | `bool Busy { get; }` | `bool` | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
-| `bool CanUndo { get; }` | `bool` | |
+| `bool CanUndo { get; }` | `bool` | Restores the layout from before the last applied answer, one level. Not available in the Community edition. |
 | `TsgcPivotEngine Engine { get; set; }` | [TsgcPivotEngine](../types/TsgcPivotEngine.md) | Public. An engine to use without a grid; it wins over PivotGrid. |
 | `string Language { get; set; }` | `string` | The language of the explanation. Empty writes it in the language of the question. |
-| `string LastError { get; }` | `string` | |
-| `string LastExplanation { get; }` | `string` | |
-| `TsgcPivotAILayout LastLayout { get; }` | [TsgcPivotAILayout](../types/TsgcPivotAILayout.md) | |
-| `int MaxSampleValues { get; set; }` | `int` | |
+| `string LastError { get; }` | `string` | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
+| `string LastExplanation { get; }` | `string` | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
+| `TsgcPivotAILayout LastLayout { get; }` | [TsgcPivotAILayout](../types/TsgcPivotAILayout.md) | Public, read only. The running state, the layout of the last answer, its explanation and the last error. |
+| `int MaxSampleValues { get; set; }` | `int` | Send a few values of the text, integer, date and boolean fields (True by default), at most MaxSampleValues, 0..5, 3 by default. |
 | `TsgcUINotifyEvent OnApplied { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The layout was applied. |
 | `TsgcPivotAIBeforeAskEvent OnBeforeAsk { get; set; }` | [TsgcPivotAIBeforeAskEvent](../types/TsgcPivotAIBeforeAskEvent.md) | Before the request: change aPrompt or set aAllow to False. |
 | `TsgcPivotAIErrorEvent OnError { get; set; }` | [TsgcPivotAIErrorEvent](../types/TsgcPivotAIErrorEvent.md) | Nothing was applied: no provider, no engine, a provider error or an answer with no usable field. |

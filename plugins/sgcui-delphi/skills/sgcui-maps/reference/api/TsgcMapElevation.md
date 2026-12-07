@@ -117,6 +117,8 @@ static void __fastcall ParseGoogle(const UnicodeString aJSON, TsgcMapElevationRe
 | --- | --- |
 | `GetElevations` | One result per point, in the same order. |
 | `GetElevationAlongPath` | aSamples points (at least 2, first and last included) evenly spaced by distance along the polyline aPoints. |
+| `GetElevationsAsync` | Asynchronous versions. The results arrive in OnElevationResult. |
+| `GetElevationAlongPathAsync` | Asynchronous versions. The results arrive in OnElevationResult. |
 | `BatchSize` | Maximum points per request of the current provider. |
 | `SamplePath` | Class function: the evenly spaced samples of a polyline and their distances from the first point. |
 
@@ -144,6 +146,30 @@ function GetElevationAlongPath(const aPoints: array of TsgcMapCoord; aSamples: I
 
 ```cpp
 bool __fastcall GetElevationAlongPath(const TsgcMapCoord *aPoints, const NativeInt aPoints_High, int aSamples, TsgcMapElevationResults * aResults);
+```
+
+### GetElevationsAsync
+
+Asynchronous versions. The results arrive in OnElevationResult.
+
+```pascal
+procedure GetElevationsAsync(const aPoints: array of TsgcMapCoord);
+```
+
+```cpp
+void __fastcall GetElevationsAsync(const TsgcMapCoord *aPoints, const NativeInt aPoints_High);
+```
+
+### GetElevationAlongPathAsync
+
+Asynchronous versions. The results arrive in OnElevationResult.
+
+```pascal
+procedure GetElevationAlongPathAsync(const aPoints: array of TsgcMapCoord; aSamples: Integer);
+```
+
+```cpp
+void __fastcall GetElevationAlongPathAsync(const TsgcMapCoord *aPoints, const NativeInt aPoints_High, int aSamples);
 ```
 
 ### BatchSize

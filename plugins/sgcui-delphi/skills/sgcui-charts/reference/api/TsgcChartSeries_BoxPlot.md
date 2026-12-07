@@ -63,7 +63,7 @@ end;
 | --- | --- | --- | --- |
 | `OutlierCount: Integer (read-only)` | `Integer` | `__property int OutlierCount /* read-only */;` | Number of outliers in the list. |
 | `OutlierX[aIndex: Integer]: Double (read-only)` | `Double` | `__property double OutlierX[aIndex: Integer] /* read-only */;` | X and value of outlier aIndex. In .NET they are the methods `OutlierX(aIndex)` and `OutlierY(aIndex)`. |
-| `OutlierY[aIndex: Integer]: Double (read-only)` | `Double` | `__property double OutlierY[aIndex: Integer] /* read-only */;` |  |
+| `OutlierY[aIndex: Integer]: Double (read-only)` | `Double` | `__property double OutlierY[aIndex: Integer] /* read-only */;` | X and value of outlier aIndex. In .NET they are the methods `OutlierX(aIndex)` and `OutlierY(aIndex)`. |
 | `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` | Default `dmNone`. |
 | `BoxWidthPercent: Integer` | `Integer` | `__property int BoxWidthPercent;` | Width of a box as a percent of the slot of one X step (1 on a category axis). Default 60. |
 | `WhiskerMode: TsgcChartBoxWhiskerMode` | [TsgcChartBoxWhiskerMode](../types/TsgcChartBoxWhiskerMode.md) | `__property TsgcChartBoxWhiskerMode WhiskerMode;` | `cbwTukey` (default) or `cbwMinMax`. Read by **AddValues** only; **AddBox** takes the whiskers as given. |

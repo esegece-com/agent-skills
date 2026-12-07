@@ -48,7 +48,7 @@ The WinForms class is **TsgcWinFormsToastManager**, with TsgcToastAnchor, in the
 | `TsgcToastPosition Position { get; set; }` | [TsgcToastPosition](../types/TsgcToastPosition.md) | tpsBottomRight (default), tpsBottomLeft, tpsTopRight, tpsTopLeft, tpsTopCenter or tpsBottomCenter. In right to left the left and right corners swap. |
 | `TsgcNotificationPreferences Preferences { get; set; }` | `TsgcNotificationPreferences` | When set, a notification whose Group has the pop-up channel (nchToast) off shows no toast. See TsgcNotificationPreferences. |
 | `bool ShowClose { get; set; }` | `bool` | A close button on each toast. Default True. |
-| `int Spacing { get; set; }` | `int` | |
+| `int Spacing { get; set; }` | `int` | Logical pixels from the edges of the anchor area (default 16) and between toasts (default 8). |
 | `TsgcNotificationSeverities StickySeverities { get; set; }` | [TsgcNotificationSeverities](../types/TsgcNotificationSeverities.md) | Toasts of these severities never time out. Default []. |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) | utDefault by default, the application theme. |
 | `int Width { get; set; }` | `int` | The width of a toast in logical pixels. The height follows the text, up to three body lines. Default 360. |

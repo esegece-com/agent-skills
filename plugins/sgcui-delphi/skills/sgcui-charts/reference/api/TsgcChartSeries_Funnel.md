@@ -142,10 +142,10 @@ int main()
 | --- | --- | --- | --- |
 | `DrawnCount: Integer (read-only)` | `Integer` | `__property int DrawnCount /* read-only */;` | Number of drawn stages. |
 | `DrawnStages[aPos: Integer]: TsgcChartFunnelStage (read-only)` | [TsgcChartFunnelStage](../types/TsgcChartFunnelStage.md) | `__property TsgcChartFunnelStage DrawnStages[aPos: Integer] /* read-only */;` | A drawn stage, top to bottom: **Index** (collection index), **Value**, **Percent** (of the first stage), **Previous** (of the stage above), **Top**, **Bottom**, the half widths, the label place and box, and the leader line points. |
-| `CenterX: Double (read-only)` | `Double` | `__property double CenterX /* read-only */;` |  |
-| `FunnelRect: TsgcUIRect (read-only)` | [TsgcUIRect](../types/TsgcUIRect.md) | `__property TsgcUIRect FunnelRect /* read-only */;` |  |
-| `NeckTop: Double (read-only)` | `Double` | `__property double NeckTop /* read-only */;` |  |
-| `NeckWidth: Double (read-only)` | `Double` | `__property double NeckWidth /* read-only */;` |  |
+| `CenterX: Double (read-only)` | `Double` | `__property double CenterX /* read-only */;` | The horizontal centre, the bounding rectangle of the shape, the top of the neck and its width. |
+| `FunnelRect: TsgcUIRect (read-only)` | [TsgcUIRect](../types/TsgcUIRect.md) | `__property TsgcUIRect FunnelRect /* read-only */;` | The horizontal centre, the bounding rectangle of the shape, the top of the neck and its width. |
+| `NeckTop: Double (read-only)` | `Double` | `__property double NeckTop /* read-only */;` | The horizontal centre, the bounding rectangle of the shape, the top of the neck and its width. |
+| `NeckWidth: Double (read-only)` | `Double` | `__property double NeckWidth /* read-only */;` | The horizontal centre, the bounding rectangle of the shape, the top of the neck and its width. |
 | `Stages: TsgcChartCategoryItems` | [TsgcChartCategoryItems](../types/TsgcChartCategoryItems.md) | `__property TsgcChartCategoryItems * Stages;` | The stages, top to bottom. |
 | `NeckWidthPercent: Double` | `Double` | `__property double NeckWidthPercent;` | Width of the neck, percent of the funnel width. Default 30. |
 | `NeckHeightPercent: Double` | `Double` | `__property double NeckHeightPercent;` | Height of the neck, percent of the funnel height. Default 25. |

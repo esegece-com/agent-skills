@@ -37,7 +37,7 @@ Each suggestion is a TsgcMapPlace with **Id** (the identifier of the provider, u
 | --- | --- | --- |
 | `string ApiKey { get; set; }` | `string` | |
 | `double BiasLatitude { get; set; }` | `double` | Results near this position are preferred and get their Distance filled. Not used when both are 0. |
-| `double BiasLongitude { get; set; }` | `double` | |
+| `double BiasLongitude { get; set; }` | `double` | Results near this position are preferred and get their Distance filled. Not used when both are 0. |
 | `double BiasRadius { get; set; }` | `double` | Radius around the bias position, in meters. 0 means no radius. Used by Google, HERE and Nominatim. |
 | `bool HasBias { get; }` | `bool` | |
 | `string Language { get; set; }` | `string` | |

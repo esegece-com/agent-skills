@@ -200,6 +200,10 @@ void __fastcall LoadFromFile(const UnicodeString aFileName);
 | `ResetToDefaults` | Removes the stored values of the listed categories. The values of unknown categories stay. |
 | `Values` | A read only TStrings with one 'category.channel=1' or '=0' pair, for example 'orders.email=1', for every listed category with a Name and every offered channel. This is the format of the sgcHTML preferences component. The list is valid until the next call. |
 | `AssignValues` | Replaces the stored values with such pairs. Empty, '0' and 'false' are off, anything else is on. Unknown categories and channels are kept. |
+| `SaveToJSON` | The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed text and leaves the values unchanged; on success it replaces the stored values. |
+| `LoadFromJSON` | The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed text and leaves the values unchanged; on success it replaces the stored values. |
+| `SaveToFile` | The same document as UTF-8 without BOM. |
+| `LoadFromFile` | The same document as UTF-8 without BOM. |
 
 ## Method details
 
@@ -261,5 +265,53 @@ procedure AssignValues(aValues: TStrings);
 
 ```cpp
 void __fastcall AssignValues(TStrings * aValues);
+```
+
+### SaveToJSON
+
+The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed text and leaves the values unchanged; on success it replaces the stored values.
+
+```pascal
+function SaveToJSON: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveToJSON();
+```
+
+### LoadFromJSON
+
+The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed text and leaves the values unchanged; on success it replaces the stored values.
+
+```pascal
+procedure LoadFromJSON(const aJSON: string);
+```
+
+```cpp
+void __fastcall LoadFromJSON(const UnicodeString aJSON);
+```
+
+### SaveToFile
+
+The same document as UTF-8 without BOM.
+
+```pascal
+procedure SaveToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveToFile(const UnicodeString aFileName);
+```
+
+### LoadFromFile
+
+The same document as UTF-8 without BOM.
+
+```pascal
+procedure LoadFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString aFileName);
 ```
 

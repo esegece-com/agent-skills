@@ -23,7 +23,7 @@ Exports one PNG image per page, at a chosen DPI, through the sgcPDF raster rende
 | `TsgcReportFontManager FontManager { get; set; }` | [TsgcReportFontManager](../types/TsgcReportFontManager.md) | Not published (public). Resolves faces for items without an explicit face. |
 | `Component Owner { get; }` | `Component` | |
 | `int PageFrom { get; set; }` | `int` | 1-based page range for SaveToFiles; 0 means the first / last page. |
-| `int PageTo { get; set; }` | `int` | |
+| `int PageTo { get; set; }` | `int` | 1-based page range for SaveToFiles; 0 means the first / last page. |
 
 ## Methods
 

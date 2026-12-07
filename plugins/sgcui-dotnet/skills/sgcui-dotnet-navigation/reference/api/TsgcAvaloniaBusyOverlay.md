@@ -33,15 +33,15 @@ The WinForms class is **TsgcWinFormsBusyOverlay** in the esegece.sgcNavigation n
 | Property | Type | Description |
 | --- | --- | --- |
 | `bool Animate { get; set; }` | `bool` | Fades in and out and turns the spinner. True by default. |
-| `bool Cancelled { get; }` | `bool` | |
+| `bool Cancelled { get; }` | `bool` | Public and thread safe. The message, -1 for the spinner or 0 to 100 for the ring, and whether the user cancelled. |
 | `TsgcBusyOverlayController Controller { get; }` | [TsgcBusyOverlayController](../types/TsgcBusyOverlayController.md) | Public, read only. The framework neutral controller and the two windows of the overlay. |
 | `int Delay { get; set; }` | `int` | Milliseconds before the overlay appears, 400 by default, 0 at once. |
 | `bool Dim { get; set; }` | `bool` | Darkens the target. True by default. |
 | `string Message { get; set; }` | `string` | Public and thread safe. The message, -1 for the spinner or 0 to 100 for the ring, and whether the user cancelled. |
 | `TsgcUINotifyEvent OnCancel { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | TNotifyEvent. The user clicked Cancel or pressed Esc. |
-| `TsgcUINotifyEvent OnHide { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
+| `TsgcUINotifyEvent OnHide { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | TNotifyEvent. The overlay appeared after its delay, or hid. |
 | `TsgcUINotifyEvent OnShow { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | TNotifyEvent. The overlay appeared after its delay, or hid. |
-| `int Progress { get; set; }` | `int` | |
+| `int Progress { get; set; }` | `int` | Public and thread safe. The message, -1 for the spinner or 0 to 100 for the ring, and whether the user cancelled. |
 | `bool ShowCancel { get; set; }` | `bool` | Shows a Cancel button. False by default. |
 | `Control Target { get; set; }` | `Control` | |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) | utDefault (default) follows the application theme and preset. |

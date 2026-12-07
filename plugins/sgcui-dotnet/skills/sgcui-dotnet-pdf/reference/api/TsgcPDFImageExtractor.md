@@ -91,21 +91,21 @@ The encoders are also available as functions: `sgcPDFEncodePNG` and `sgcPDFEncod
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `bool CanSaveAsJPEG(int AIndex)` | `bool` | |
-| `void Clear()` | `void` | |
+| `bool CanSaveAsJPEG(int AIndex)` | `bool` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
+| `void Clear()` | `void` | Lists the images of all pages or of one page. |
 | `int ExtractAll(string AFolder, TsgcPDFImageExtractFormat AFormat)` | `int` | Saves every listed image and returns the number of files written. |
-| `byte[] GetBMPBytes(int AIndex)` | `byte[]` | |
-| `byte[] GetJPEGBytes(int AIndex)` | `byte[]` | |
-| `byte[] GetPNGBytes(int AIndex)` | `byte[]` | |
+| `byte[] GetBMPBytes(int AIndex)` | `byte[]` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
+| `byte[] GetJPEGBytes(int AIndex)` | `byte[]` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
+| `byte[] GetPNGBytes(int AIndex)` | `byte[]` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
 | `byte[] GetPixels(int AIndex, out int AWidth, out int AHeight, out int AChannels)` | `byte[]` | Decoded 8 bit pixels, top-down: 1 Gray, 2 Gray and alpha, 3 RGB, 4 RGBA. |
 | `byte[] GetRawBytes(int AIndex)` | `byte[]` | Image data in memory. JPEG output is available for DCTDecode images, which are saved without recompression. |
-| `TsgcPDFImageItem Items(int AIndex)` | [TsgcPDFImageItem](../types/TsgcPDFImageItem.md) | |
+| `TsgcPDFImageItem Items(int AIndex)` | [TsgcPDFImageItem](../types/TsgcPDFImageItem.md) | The images found. Scanning runs on demand. |
 | `int PageCount()` | `int` | |
-| `void SaveAsBMP(int AIndex, string AFileName)` | `void` | |
-| `void SaveAsJPEG(int AIndex, string AFileName)` | `void` | |
-| `void SaveAsPNG(int AIndex, string AFileName)` | `void` | |
+| `void SaveAsBMP(int AIndex, string AFileName)` | `void` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
+| `void SaveAsJPEG(int AIndex, string AFileName)` | `void` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
+| `void SaveAsPNG(int AIndex, string AFileName)` | `void` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
 | `void SaveToFile(int AIndex, string AFileName)` | `void` | Chooses the format from the extension: .png, .jpg, .jpeg, .bmp. The extensions .jp2, .jpx, .j2k, .jb2, .bin and .raw save the stream data as stored. |
 | `void SaveToStream(int AIndex, Stream AStream, TsgcPDFImageExtractFormat AFormat)` | `void` | Save one image. AFormat: pifAuto (JPEG images as JPEG, JPEG 2000 as stored, the rest as PNG), pifPNG, pifJPEG, pifBMP or pifRaw. |
-| `void Scan()` | `void` | |
+| `void Scan()` | `void` | Lists the images of all pages or of one page. |
 | `void ScanPage(int APageIndex)` | `void` | Lists the images of all pages or of one page. |
 

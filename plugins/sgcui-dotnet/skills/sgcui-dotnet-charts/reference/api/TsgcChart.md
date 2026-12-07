@@ -27,7 +27,7 @@ Every change to the chart, its series or its axes calls **Invalidate**, which no
 | Property | Type | Description |
 | --- | --- | --- |
 | `TsgcChartAnnotations Annotations { get; set; }` | [TsgcChartAnnotations](../types/TsgcChartAnnotations.md) | Text, lines, rectangles, bands and callouts anchored to data values, drawn after the series and clipped to the pane of their vertical axis. Not interactive and not saved to JSON. See Annotations. |
-| `int AreaCount { get; }` | `int` | |
+| `int AreaCount { get; }` | `int` | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
 | `TsgcChartAxes Axes { get; }` | [TsgcChartAxes](../types/TsgcChartAxes.md) | The axis collection. See Axes. |
 | `uint BackgroundColor { get; set; }` | `uint` | Stored only when **Theme** is `utCustom`. Setting either one directly switches **Theme** to `utCustom`, unless the component is loading from a stream. |
 | `TsgcUIRect ContentRect { get; }` | [TsgcUIRect](../types/TsgcUIRect.md) | |
@@ -37,7 +37,7 @@ Every change to the chart, its series or its axes calls **Invalidate**, which no
 | `TsgcChartInteraction Interaction { get; set; }` | [TsgcChartInteraction](../types/TsgcChartInteraction.md) | |
 | `TsgcChartLegend Legend { get; set; }` | [TsgcChartLegend](../types/TsgcChartLegend.md) | See Title, Legend and Margins. |
 | `int LegendEntryCount { get; }` | `int` | The number of legend entries drawn by the last **Render**, and how many entries did not fit and are summed up by the "+N more" entry. See Legend layout and hit testing. |
-| `int LegendHiddenCount { get; }` | `int` | |
+| `int LegendHiddenCount { get; }` | `int` | The number of legend entries drawn by the last **Render**, and how many entries did not fit and are summed up by the "+N more" entry. See Legend layout and hit testing. |
 | `TsgcUIRect LegendRect { get; }` | [TsgcUIRect](../types/TsgcUIRect.md) | |
 | `TsgcChartMargins Margins { get; set; }` | [TsgcChartMargins](../types/TsgcChartMargins.md) | See Title, Legend and Margins. |
 | `int MaxFPS { get; set; }` | `int` | Repaint cap the views are expected to honour. Default 60. |
@@ -48,12 +48,12 @@ Every change to the chart, its series or its axes calls **Invalidate**, which no
 | `TsgcChartNotifyEvent OnZoom { get; set; }` | [TsgcChartNotifyEvent](../types/TsgcChartNotifyEvent.md) | After an interactive zoom, pan or reset. See TsgcChartInteraction. |
 | `TsgcChartPalette Palette { get; set; }` | [TsgcChartPalette](../types/TsgcChartPalette.md) | The 8 automatic series colours. See Themes and Palette. |
 | `TsgcChartPanes Panes { get; set; }` | [TsgcChartPanes](../types/TsgcChartPanes.md) | |
-| `uint PlotBackgroundColor { get; set; }` | `uint` | |
+| `uint PlotBackgroundColor { get; set; }` | `uint` | Stored only when **Theme** is `utCustom`. Setting either one directly switches **Theme** to `utCustom`, unless the component is loading from a stream. |
 | `TsgcUIRect PlotRect { get; }` | [TsgcUIRect](../types/TsgcUIRect.md) | The plot rectangle computed by the last **Render**. |
 | `TsgcChartRangeSelector RangeSelector { get; set; }` | [TsgcChartRangeSelector](../types/TsgcChartRangeSelector.md) | A strip below the plot with an overview of the whole data range and a window over the range of the X axis; dragging the window or its edges pans and zooms the axis and fires **OnRangeChange**. Hidden by default. See Range Selector. |
 | `double Scale { get; set; }` | `double` | HiDPI factor. The view sets it before calling **Render**; changing it raises no notification. |
 | `int SeriesCount { get; }` | `int` | Number of series whose **Chart** property points at this chart. |
-| `TsgcChartTitle Subtitle { get; set; }` | [TsgcChartTitle](../types/TsgcChartTitle.md) | |
+| `TsgcChartTitle Subtitle { get; set; }` | [TsgcChartTitle](../types/TsgcChartTitle.md) | See Title, Legend and Margins. |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) | `utDefault`, `utLight`, `utDark` or `utCustom`. Default `utDefault`, which follows the application theme. See Themes and Palette. |
 | `double TimeWindow { get; set; }` | `double` | Seconds, default 0 (off). While non-zero, an automatic numeric or date-time bottom axis shows `[newest X - TimeWindow, newest X]` instead of the full data range. |
 | `TsgcChartTitle Title { get; set; }` | [TsgcChartTitle](../types/TsgcChartTitle.md) | See Title, Legend and Margins. |
@@ -66,19 +66,19 @@ Every change to the chart, its series or its axes calls **Invalidate**, which no
 | `void AddListener(TsgcChartNotifyEvent aEvent)` | `void` | Registers an event a view calls back through when the chart needs repainting. |
 | `void AddOverlayListener(TsgcChartNotifyEvent aEvent)` | `void` | |
 | `void ApplyISA101Theme()` | `void` | Applies the ISA-101 high performance HMI colours (grey background, muted palette) and sets **Theme** to `utCustom`. Does nothing while the chart shows the high contrast colours. See ISA-101 high performance HMI. |
-| `int AreaAt(double X, double Y)` | `int` | |
-| `TsgcChartPlotMode AreaMode(int aIndex)` | [TsgcChartPlotMode](../types/TsgcChartPlotMode.md) | |
+| `int AreaAt(double X, double Y)` | `int` | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
+| `TsgcChartPlotMode AreaMode(int aIndex)` | [TsgcChartPlotMode](../types/TsgcChartPlotMode.md) | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
 | `TsgcUIRect AreaRect(int aIndex)` | [TsgcUIRect](../types/TsgcUIRect.md) | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
 | `TsgcUIRect AxisPlotRect(TsgcChartAxis aAxis)` | [TsgcUIRect](../types/TsgcUIRect.md) | |
 | `TsgcUIRect AxisRect(TsgcChartAxis aAxis)` | [TsgcUIRect](../types/TsgcUIRect.md) | The band the last **Render** reserved for aAxis outside the plot; an empty rectangle when unknown. |
 | `void BeginUpdate()` | `void` | Brackets several changes so the listeners are notified once, at **EndUpdate**, instead of after every change. |
 | `void Dispose()` | `void` | |
-| `void EndUpdate()` | `void` | |
+| `void EndUpdate()` | `void` | Brackets several changes so the listeners are notified once, at **EndUpdate**, instead of after every change. |
 | `TsgcChartAxis FindAxis(string aName)` | [TsgcChartAxis](../types/TsgcChartAxis.md) | The axis with this Name (case insensitive), nil when none. |
 | `bool HasPanes()` | `bool` | |
 | `void Invalidate()` | `void` | Notifies the listeners now, or defers the notification to the matching **EndUpdate** when an update is open. |
 | `void InvalidateOverlay()` | `void` | |
-| `bool IsSeriesDrawn(TsgcChartSeries aSeries)` | `bool` | |
+| `bool IsSeriesDrawn(TsgcChartSeries aSeries)` | `bool` | Where the last **Render** drew a series, and whether it drew it at all. |
 | `int LegendEntryAt(double X, double Y, out TsgcChartSeries aSeries, out int aItem)` | `int` | The index of the legend entry under the chart pixel X, Y, -1 when none. aSeries and aItem are the series and its legend item; null and -1 for the "+N more" entry. See Legend layout and hit testing. |
 | `TsgcUIRect LegendEntryRect(int aIndex)` | [TsgcUIRect](../types/TsgcUIRect.md) | The rectangle of a legend entry of the last **Render**; an empty rectangle when aIndex is out of range. |
 | `void MoveSplitter(int aIndex, double Y)` | `void` | |

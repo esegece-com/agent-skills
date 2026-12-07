@@ -57,7 +57,7 @@ Each result is a TsgcMapGeocodingResult with **Latitude**, **Longitude**, **Disp
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `string BuildReverseUrl(double latitude, double longitude)` | `string` | |
+| `string BuildReverseUrl(double latitude, double longitude)` | `string` | The request URL for the current provider, useful for logging and tests. |
 | `string BuildUrl(string query)` | `string` | The request URL for the current provider, useful for logging and tests. |
 | `void Dispose()` | `void` | |
 | `Task<IReadOnlyList<GeocodingResult>> GeocodeAsync(string query, CancellationToken cancellationToken)` | `Task<IReadOnlyList<GeocodingResult>>` | Asynchronous Geocode. The results arrive in OnGeocodeResult. |

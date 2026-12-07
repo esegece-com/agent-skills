@@ -83,18 +83,18 @@ end;
 | `Selection: TsgcRichSelection (read-only)` | [TsgcRichSelection](../types/TsgcRichSelection.md) | `__property TsgcRichSelection Selection /* read-only */;` | The current selection. |
 | `SelText: TsgcRichString (read-only)` | `TsgcRichString` | `__property TsgcRichString SelText /* read-only */;` | The selected text as plain text. |
 | `Modified: Boolean` | `Boolean` | `__property bool Modified;` | True when the document changed since it was loaded or since Modified was set to False. |
-| `PlainText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString PlainText;` |  |
-| `Text: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString Text;` |  |
-| `AsText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsText;` |  |
-| `AsJSON: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsJSON;` |  |
-| `AsHTML: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsHTML;` |  |
-| `AsRTF: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsRTF;` |  |
-| `AsMarkdown: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsMarkdown;` |  |
+| `PlainText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString PlainText;` | The document as plain text, one paragraph per line. Writing replaces the document. |
+| `Text: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString Text;` | The document as plain text, one paragraph per line. Writing replaces the document. |
+| `AsText: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsText;` | The document in that format. Writing loads the text and replaces the document. |
+| `AsJSON: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsJSON;` | The document in that format. Writing loads the text and replaces the document. |
+| `AsHTML: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsHTML;` | The document in that format. Writing loads the text and replaces the document. |
+| `AsRTF: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsRTF;` | The document in that format. Writing loads the text and replaces the document. |
+| `AsMarkdown: TsgcRichString` | `TsgcRichString` | `__property TsgcRichString AsMarkdown;` | The document in that format. Writing loads the text and replaces the document. |
 | `TouchMode: Boolean` | `Boolean` | `__property bool TouchMode;` | Public. A finger drag pans and a tap places the caret. True by default on iOS and Android. |
 | `HandlesVisible: Boolean` | `Boolean` | `__property bool HandlesVisible;` | Public. The two touch selection handles are shown. |
 | `CaretBlinkOn: Boolean (read-only)` | `Boolean` | `__property bool CaretBlinkOn /* read-only */;` | The blinking caret is in its visible phase. Read only. |
-| `ScrollBarVisibleV: Boolean (read-only)` | `Boolean` | `__property bool ScrollBarVisibleV /* read-only */;` |  |
-| `ScrollBarVisibleH: Boolean (read-only)` | `Boolean` | `__property bool ScrollBarVisibleH /* read-only */;` |  |
+| `ScrollBarVisibleV: Boolean (read-only)` | `Boolean` | `__property bool ScrollBarVisibleV /* read-only */;` | The vertical or horizontal scroll bar is shown. Read only. |
+| `ScrollBarVisibleH: Boolean (read-only)` | `Boolean` | `__property bool ScrollBarVisibleH /* read-only */;` | The vertical or horizontal scroll bar is shown. Read only. |
 | `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
 | `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
 | `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
@@ -212,7 +212,12 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `Clear` | Leaves an empty document. |
 | `ExecuteCommand` | Runs a command. A command that needs a value asks Commands.OnGetParam. |
 | `CommandState` | Enabled, Checked, Mixed and the current value of a command. |
+| `Undo` | Undoes or redoes the last editing step. |
+| `Redo` | Undoes or redoes the last editing step. |
 | `SelectAll` | Selects the whole document. |
+| `CopyToClipboard` | Clipboard operations with native JSON, RTF, HTML and text. See Clipboard. |
+| `CutToClipboard` | Clipboard operations with native JSON, RTF, HTML and text. See Clipboard. |
+| `PasteFromClipboard` | Clipboard operations with native JSON, RTF, HTML and text. See Clipboard. |
 | `PasteAsPlainText` | Pastes the text of the clipboard without formatting. |
 | `ScrollCaretIntoView` | Scrolls the view so the caret is visible. |
 | `CreatePrintSource` | A page source with the page settings of the document. The caller frees it. |
@@ -357,6 +362,30 @@ TsgcRichCommandState __fastcall CommandState(TsgcRichEditCommand aCommand);
 
 **Returns:** TsgcRichCommandState
 
+### Undo
+
+Undoes or redoes the last editing step.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+Undoes or redoes the last editing step.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
 ### SelectAll
 
 Selects the whole document.
@@ -367,6 +396,42 @@ procedure SelectAll;
 
 ```cpp
 void __fastcall SelectAll();
+```
+
+### CopyToClipboard
+
+Clipboard operations with native JSON, RTF, HTML and text. See Clipboard.
+
+```pascal
+procedure CopyToClipboard;
+```
+
+```cpp
+void __fastcall CopyToClipboard();
+```
+
+### CutToClipboard
+
+Clipboard operations with native JSON, RTF, HTML and text. See Clipboard.
+
+```pascal
+procedure CutToClipboard;
+```
+
+```cpp
+void __fastcall CutToClipboard();
+```
+
+### PasteFromClipboard
+
+Clipboard operations with native JSON, RTF, HTML and text. See Clipboard.
+
+```pascal
+procedure PasteFromClipboard;
+```
+
+```cpp
+void __fastcall PasteFromClipboard();
 ```
 
 ### PasteAsPlainText

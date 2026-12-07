@@ -144,7 +144,7 @@ void __fastcall TMainForm::InboxItemClick(TObject *Sender,
 | `Width` |  | `__property Width;` |  |
 | `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
 | `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
-| `EmptyText: string` | `string` | `__property UnicodeString EmptyText;` |  |
+| `EmptyText: string` | `string` | `__property UnicodeString EmptyText;` | The header title and the text of an empty list. Empty uses the localized texts. |
 | `Filter: TsgcInboxFilter` | [TsgcInboxFilter](../types/TsgcInboxFilter.md) | `__property TsgcInboxFilter Filter;` | ifiAll (default) or ifiUnread. Activates the first tab of that kind. It is not stored, the tabs are in Tabs. |
 | `Tabs: TsgcInboxTabs` | [TsgcInboxTabs](../types/TsgcInboxTabs.md) | `__property TsgcInboxTabs * Tabs;` | TsgcInboxTabs. The tabs of the header. By default All and Unread, with the counter on Unread, so existing forms look the same. See TsgcInboxTab below. |
 | `ActiveTab: Integer` | `Integer` | `__property int ActiveTab;` | The index of the selected tab. Set it to switch tab from code. Default 0. |
@@ -153,11 +153,11 @@ void __fastcall TMainForm::InboxItemClick(TObject *Sender,
 | `ItemHeight: Integer` | `Integer` | `__property int ItemHeight;` | The height of a row in logical units. Default 64. |
 | `Model: TsgcNotificationModel` | [TsgcNotificationModel](../types/TsgcNotificationModel.md) | `__property TsgcNotificationModel * Model;` | The notifications shown. Not owned. |
 | `Severities: TsgcNotificationSeverities` | `TsgcNotificationSeverities` | `__property TsgcNotificationSeverities Severities;` | Only the notifications of these severities. Default every severity. |
-| `ShowDayHeaders: Boolean` | `Boolean` | `__property bool ShowDayHeaders;` |  |
-| `ShowHeader: Boolean` | `Boolean` | `__property bool ShowHeader;` |  |
-| `ShowMarkAllRead: Boolean` | `Boolean` | `__property bool ShowMarkAllRead;` |  |
+| `ShowDayHeaders: Boolean` | `Boolean` | `__property bool ShowDayHeaders;` | The header, the "Mark all as read" button and the day header lines. All True by default. |
+| `ShowHeader: Boolean` | `Boolean` | `__property bool ShowHeader;` | The header, the "Mark all as read" button and the day header lines. All True by default. |
+| `ShowMarkAllRead: Boolean` | `Boolean` | `__property bool ShowMarkAllRead;` | The header, the "Mark all as read" button and the day header lines. All True by default. |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault by default, the application theme. |
-| `Title: string` | `string` | `__property UnicodeString Title;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` | The header title and the text of an empty list. Empty uses the localized texts. |
 | `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
 | `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
 | `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |  |

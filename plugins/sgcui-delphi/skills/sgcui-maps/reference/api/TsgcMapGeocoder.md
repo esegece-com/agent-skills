@@ -136,6 +136,8 @@ static void __fastcall ParseGeoApify(const UnicodeString aJSON, TsgcMapGeocoding
 | `ReverseGeocode` | Finds the address at a coordinate. |
 | `GeocodeAsync` | Asynchronous Geocode. The results arrive in OnGeocodeResult. |
 | `ReverseGeocodeAsync` | Asynchronous ReverseGeocode. The results arrive in OnGeocodeResult. |
+| `BuildURL` | The request URL for the current provider, useful for logging and tests. |
+| `BuildReverseURL` | The request URL for the current provider, useful for logging and tests. |
 
 ## Method details
 
@@ -185,5 +187,29 @@ procedure ReverseGeocodeAsync(aLat, aLon: Double);
 
 ```cpp
 void __fastcall ReverseGeocodeAsync(double aLat, double aLon);
+```
+
+### BuildURL
+
+The request URL for the current provider, useful for logging and tests.
+
+```pascal
+function BuildURL(const aQuery: string): string;
+```
+
+```cpp
+UnicodeString __fastcall BuildURL(const UnicodeString aQuery);
+```
+
+### BuildReverseURL
+
+The request URL for the current provider, useful for logging and tests.
+
+```pascal
+function BuildReverseURL(aLat, aLon: Double): string;
+```
+
+```cpp
+UnicodeString __fastcall BuildReverseURL(double aLat, double aLon);
 ```
 

@@ -48,22 +48,22 @@ void __fastcall TMainForm::FormCreate(TObject *Sender)
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Controller: TsgcSplashController (read-only)` | [TsgcSplashController](../types/TsgcSplashController.md) | `__property TsgcSplashController * Controller /* read-only */;` |  |
-| `Window: TsgcVCLSplashWindow (read-only)` | [TsgcVCLSplashWindow](../types/TsgcVCLSplashWindow.md) | `__property TsgcVCLSplashWindow * Window /* read-only */;` |  |
+| `Controller: TsgcSplashController (read-only)` | [TsgcSplashController](../types/TsgcSplashController.md) | `__property TsgcSplashController * Controller /* read-only */;` | Public, read only. The framework neutral controller and the window while it shows. |
+| `Window: TsgcVCLSplashWindow (read-only)` | [TsgcVCLSplashWindow](../types/TsgcVCLSplashWindow.md) | `__property TsgcVCLSplashWindow * Window /* read-only */;` | Public, read only. The framework neutral controller and the window while it shows. |
 | `Animate: Boolean` | `Boolean` | `__property bool Animate;` | Fades out in 200 ms. True by default. |
 | `AutoShow: Boolean` | `Boolean` | `__property bool AutoShow;` | Shows the splash at run time while the owner form is created and hides it once the form is shown. True by default. |
-| `Footer: string` | `string` | `__property UnicodeString Footer;` |  |
-| `Height: Integer` | `Integer` | `__property int Height;` |  |
+| `Footer: string` | `string` | `__property UnicodeString Footer;` | The texts. An empty Message shows "Loading". |
+| `Height: Integer` | `Integer` | `__property int Height;` | 480 by 300 logical pixels by default. |
 | `Logo: TPicture` | `TPicture` | `__property TPicture * Logo;` | The image at the top, up to 96 by 96 pixels. |
-| `Message: string` | `string` | `__property UnicodeString Message;` |  |
+| `Message: string` | `string` | `__property UnicodeString Message;` | The texts. An empty Message shows "Loading". |
 | `MinimumTime: Integer` | `Integer` | `__property int MinimumTime;` | The minimum time on screen in milliseconds, 1000 by default. |
-| `Progress: Integer` | `Integer` | `__property int Progress;` |  |
-| `ShowProgress: Boolean` | `Boolean` | `__property bool ShowProgress;` |  |
+| `Progress: Integer` | `Integer` | `__property int Progress;` | The progress bar, hidden by default. Progress -1 (default) slides a segment, 0 to 100 fills the bar. |
+| `ShowProgress: Boolean` | `Boolean` | `__property bool ShowProgress;` | The progress bar, hidden by default. Progress -1 (default) slides a segment, 0 to 100 fills the bar. |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault (default) follows the application theme and preset. |
-| `Title: string` | `string` | `__property UnicodeString Title;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` | The texts. An empty Message shows "Loading". |
 | `Topmost: Boolean` | `Boolean` | `__property bool Topmost;` | Keeps the splash above the windows of other applications. False by default. |
-| `Version: string` | `string` | `__property UnicodeString Version;` |  |
-| `Width: Integer` | `Integer` | `__property int Width;` |  |
+| `Version: string` | `string` | `__property UnicodeString Version;` | The texts. An empty Message shows "Loading". |
+| `Width: Integer` | `Integer` | `__property int Width;` | 480 by 300 logical pixels by default. |
 
 ## Methods
 

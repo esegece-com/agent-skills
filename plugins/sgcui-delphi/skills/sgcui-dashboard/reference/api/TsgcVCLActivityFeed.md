@@ -152,10 +152,10 @@ void __fastcall TFeedForm::FeedItemClick(TObject *Sender,
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnItemClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemClick;` |  |
-| `OnItemDblClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemDblClick;` |  |
-| `OnActorClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnActorClick;` |  |
-| `OnObjectClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnObjectClick;` |  |
+| `OnItemClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemClick;` | TsgcDashboardActivityItemEvent(Sender, aItem). A click on an item, or Enter on the selected item. |
+| `OnItemDblClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnItemDblClick;` | TsgcDashboardActivityItemEvent(Sender, aItem). A click on an item, or Enter on the selected item. |
+| `OnActorClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnActorClick;` | TsgcDashboardActivityItemEvent. A click on the avatar or name of the actor, or on the object name. |
+| `OnObjectClick: TsgcDashboardActivityItemEvent` | [TsgcDashboardActivityItemEvent](../types/TsgcDashboardActivityItemEvent.md) | `__property TsgcDashboardActivityItemEvent OnObjectClick;` | TsgcDashboardActivityItemEvent. A click on the avatar or name of the actor, or on the object name. |
 | `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSelectionChange;` | TNotifyEvent. The selected item changed. |
 | `OnFilterItem: TsgcDashboardActivityFilterEvent` | [TsgcDashboardActivityFilterEvent](../types/TsgcDashboardActivityFilterEvent.md) | `__property TsgcDashboardActivityFilterEvent OnFilterItem;` | TsgcDashboardActivityFilterEvent(Sender, aItem, var aAccept). Runs after the filter properties for every item they accept; set aAccept to False to hide it. |
 | `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
@@ -209,6 +209,8 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | --- | --- |
 | `ScrollToItem` | The least scroll that shows the whole item. |
 | `ScrollToNewest` | Scrolls to the top, where the newest item is. |
+| `ExpandAll` | Shows or hides the changed fields of the rows of an audit trail. |
+| `CollapseAll` | Shows or hides the changed fields of the rows of an audit trail. |
 | `Refresh` | Rebuilds the line index and the scroll bar and repaints. |
 | `CopyToClipboard` | Copies the accessible text of the selected item, as Ctrl+C does. |
 
@@ -236,6 +238,30 @@ procedure ScrollToNewest;
 
 ```cpp
 void __fastcall ScrollToNewest();
+```
+
+### ExpandAll
+
+Shows or hides the changed fields of the rows of an audit trail.
+
+```pascal
+procedure ExpandAll;
+```
+
+```cpp
+void __fastcall ExpandAll();
+```
+
+### CollapseAll
+
+Shows or hides the changed fields of the rows of an audit trail.
+
+```pascal
+procedure CollapseAll;
+```
+
+```cpp
+void __fastcall CollapseAll();
 ```
 
 ### Refresh

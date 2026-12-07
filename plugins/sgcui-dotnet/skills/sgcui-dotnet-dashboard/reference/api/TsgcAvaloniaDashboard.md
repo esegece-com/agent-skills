@@ -56,7 +56,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `bool AllowResize { get; set; }` | `bool` | Runtime resize of a tile by the grip in its bottom right corner. Default False. Not in the Community edition. |
 | `bool AutoFlow { get; set; }` | `bool` | When True (default), a tile whose Col or Row is -1 fills the first free slot of the grid. When False, -1 is read as 0. |
 | `TsgcDashboardBreakpoints Breakpoints { get; set; }` | [TsgcDashboardBreakpoints](../types/TsgcDashboardBreakpoints.md) | Responsive breakpoints: Enabled (False), CompactWidth (600), MediumWidth (1024), CompactColumns (4) and MediumColumns (8). See Responsive Layout. |
-| `bool CanRedo { get; }` | `bool` | |
+| `bool CanRedo { get; }` | `bool` | An undo or a redo step is available. Registered edition. |
 | `bool CanUndo { get; }` | `bool` | An undo or a redo step is available. Registered edition. |
 | `int Columns { get; set; }` | `int` | Number of grid columns. Default 12. |
 | `Dictionary<string, TsgcDashboardDataSource> DataSources { get; }` | `Dictionary<string, TsgcDashboardDataSource>` | |
@@ -116,7 +116,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `void NotifyDesignChange()` | `void` | Call it before a designer changes a tile setting: the current layout becomes an undo step. Registered edition. |
 | `void OverlayChanged()` | `void` | |
 | `void Print(bool aShowDialog)` | `void` | Prints the dashboard. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
-| `bool Redo()` | `bool` | |
+| `bool Redo()` | `bool` | Restores the layout before the last edit, or applies it again. Registered edition. |
 | `bool RemoveTile(TsgcAvaloniaDashboardTile aTile)` | `bool` | Removes a tile after OnTileRemoving: a tile created at runtime is freed, a tile of the form is hidden. False when the tile was not removed. Registered edition. |
 | `void Render(DrawingContext context)` | `void` | |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |

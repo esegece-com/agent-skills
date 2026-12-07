@@ -103,9 +103,9 @@ __finally
 | `Warnings: TStrings (read-only)` | `TStrings` | `__property TStrings * Warnings /* read-only */;` | Public, read-only. Messages of the last export, for example `object "Title": rotated text is written horizontally` or pictures that cannot be embedded. |
 | `Mode: TsgcReportRTFMode` | [TsgcReportRTFMode](../types/TsgcReportRTFMode.md) | `__property TsgcReportRTFMode Mode;` | rmFixed or rmFlow, see above. |
 | `Title: string` | `string` | `__property UnicodeString Title;` | Document information. Empty values are not written. |
-| `Author: string` | `string` | `__property UnicodeString Author;` |  |
-| `Subject: string` | `string` | `__property UnicodeString Subject;` |  |
-| `Keywords: string` | `string` | `__property UnicodeString Keywords;` |  |
+| `Author: string` | `string` | `__property UnicodeString Author;` | Document information. Empty values are not written. |
+| `Subject: string` | `string` | `__property UnicodeString Subject;` | Document information. Empty values are not written. |
+| `Keywords: string` | `string` | `__property UnicodeString Keywords;` | Document information. Empty values are not written. |
 | `FixedDateTime: TDateTime` | `TDateTime` | `__property System::TDateTime FixedDateTime;` | The creation and revision time of the document information. 0 uses the current time. Set it for byte identical output. |
 | `RasterDPI: Integer` | `Integer` | `__property int RasterDPI;` | Pixels per inch of the pictures of barcodes, custom items, SVG pictures and converted GIF and BMP pictures, kept between 36 and 1200. |
 | `DecimalSeparator: Char` | `Char` | `__property wchar_t DecimalSeparator;` |  |

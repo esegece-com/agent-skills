@@ -64,32 +64,32 @@ text form (numbers, strings, booleans, enums); the others are set in code.
 | `TsgcCodeEncoding Encoding { get; set; }` | [TsgcCodeEncoding](../types/TsgcCodeEncoding.md) | The encoding of the save, default cxeUTF8; a load sets it to the encoding it detected. |
 | `TsgcAvaloniaCodeFindBar FindBar { get; }` | `TsgcAvaloniaCodeFindBar` | The find bar. |
 | `string FontName { get; set; }` | `string` | The font, default Consolas, 10 points. |
-| `double FontSize { get; set; }` | `double` | |
+| `double FontSize { get; set; }` | `double` | The font, default Consolas, 10 points. |
 | `uint FrameCount { get; }` | `uint` | |
-| `bool HighlightCurrentLine { get; set; }` | `bool` | |
+| `bool HighlightCurrentLine { get; set; }` | `bool` | Gutter, fold column, current line fill and bracket matching. Default true. |
 | `TsgcCodeIndentMode IndentMode { get; set; }` | [TsgcCodeIndentMode](../types/TsgcCodeIndentMode.md) | cxiNone, cxiKeep or cxiSmart (default). |
-| `bool InsertSpaces { get; set; }` | `bool` | |
+| `bool InsertSpaces { get; set; }` | `bool` | The tab stops (1 to 16, default 4) and whether Tab inserts spaces (default true). |
 | `string Language { get; set; }` | `string` | The registered highlighter: JSON, SQL, Pascal, CSharp (or C#), JavaScript, XML, Markdown or your own. Empty (default) is plain text. |
-| `int LineCount { get; }` | `int` | |
+| `int LineCount { get; }` | `int` | The text changed since the last load or save; the number of lines. Read only. |
 | `TsgcCodeLineEnding LineEnding { get; set; }` | [TsgcCodeLineEnding](../types/TsgcCodeLineEnding.md) | The line break written by Text and the save; a load sets it to the first line break of the file. |
 | `IList<string> Lines { get; set; }` | `IList<string>` | A view of the lines over the buffer. |
-| `bool MatchBrackets { get; set; }` | `bool` | |
+| `bool MatchBrackets { get; set; }` | `bool` | Gutter, fold column, current line fill and bracket matching. Default true. |
 | `int MaxFPS { get; set; }` | `int` | |
 | `bool Modified { get; }` | `bool` | The text changed since the last load or save; the number of lines. Read only. |
-| `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
-| `TsgcAvaloniaCodeContextMenuEvent OnContextMenu { get; set; }` | [TsgcAvaloniaCodeContextMenuEvent](../types/TsgcAvaloniaCodeContextMenuEvent.md) | |
+| `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The text changed. |
+| `TsgcAvaloniaCodeContextMenuEvent OnContextMenu { get; set; }` | [TsgcAvaloniaCodeContextMenuEvent](../types/TsgcAvaloniaCodeContextMenuEvent.md) | procedure(Sender: TObject; const aPoint: TPoint; var aHandled: Boolean). Right click, Shift+F10 or the menu key; aPoint is in client coordinates. Set aHandled to True to show your own menu. |
 | `TsgcCodeTokenStyleEvent OnGetTokenStyle { get; set; }` | [TsgcCodeTokenStyleEvent](../types/TsgcCodeTokenStyleEvent.md) | (object Sender, int aLine, TsgcCodeToken aToken, ref TsgcCodeStyle aStyle). Changes the style of a token before it is painted. |
-| `TsgcUINotifyEvent OnModifiedChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
-| `TsgcUINotifyEvent OnSelectionChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
+| `TsgcUINotifyEvent OnModifiedChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | Modified changed. |
+| `TsgcUINotifyEvent OnSelectionChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The caret or the selection moved. |
 | `uint OverlayFrameCount { get; }` | `uint` | |
 | `bool Overwrite { get; set; }` | `bool` | Overwrite mode. |
 | `bool ReadOnly { get; set; }` | `bool` | The user can select, copy, find and fold but not edit. Default false. |
 | `bool ScrollBarVisibleH { get; }` | `bool` | |
 | `bool ScrollBarVisibleV { get; }` | `bool` | |
-| `int SelLength { get; set; }` | `int` | |
-| `int SelStart { get; set; }` | `int` | |
+| `int SelLength { get; set; }` | `int` | The selection; SelStart and SelLength are flat offsets where a line break counts as one character. |
+| `int SelStart { get; set; }` | `int` | The selection; SelStart and SelLength are flat offsets where a line break counts as one character. |
 | `string SelText { get; set; }` | `string` | The selection; SelStart and SelLength are flat offsets where a line break counts as one character. |
-| `bool ShowFolding { get; set; }` | `bool` | |
+| `bool ShowFolding { get; set; }` | `bool` | Gutter, fold column, current line fill and bracket matching. Default true. |
 | `bool ShowLineNumbers { get; set; }` | `bool` | Gutter, fold column, current line fill and bracket matching. Default true. |
 | `bool ShowWhitespace { get; set; }` | `bool` | Dots for spaces and arrows for tabs. Default false. |
 | `int TabSize { get; set; }` | `int` | The tab stops (1 to 16, default 4) and whether Tab inserts spaces (default true). |
@@ -105,42 +105,42 @@ text form (numbers, strings, booleans, enums); the others are set in code.
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `void BeginUpdate()` | `void` | |
-| `bool CanRedo()` | `bool` | |
-| `bool CanUndo()` | `bool` | |
-| `void Clear()` | `void` | |
+| `void BeginUpdate()` | `void` | Group several edits into one undo step and one repaint. |
+| `bool CanRedo()` | `bool` | Undo and redo. |
+| `bool CanUndo()` | `bool` | Undo and redo. |
+| `void Clear()` | `void` | Leaves an empty text. |
 | `Point ClientToLogical(Point aPoint)` | `Point` | |
 | `int ClientWidthPixels()` | `int` | |
 | `void ContentChanged()` | `void` | |
-| `void CopyToClipboard()` | `void` | |
-| `void CutToClipboard()` | `void` | |
+| `void CopyToClipboard()` | `void` | Clipboard (plain Unicode text) and selection. |
+| `void CutToClipboard()` | `void` | Clipboard (plain Unicode text) and selection. |
 | `void Dispose()` | `void` | |
-| `void EndUpdate()` | `void` | |
-| `bool ExecuteCommand(TsgcCodeCommand aCommand)` | `bool` | |
-| `bool Find(string aText, TsgcCodeFindOptions aOptions)` | `bool` | |
-| `bool FindNext()` | `bool` | |
-| `bool FindPrevious()` | `bool` | |
-| `void FoldAll()` | `void` | |
+| `void EndUpdate()` | `void` | Group several edits into one undo step and one repaint. |
+| `bool ExecuteCommand(TsgcCodeCommand aCommand)` | `bool` | Runs a command; False when it is disabled. |
+| `bool Find(string aText, TsgcCodeFindOptions aOptions)` | `bool` | Selects the next match from the caret. See Code Find and Replace. |
+| `bool FindNext()` | `bool` | Repeat the search. |
+| `bool FindPrevious()` | `bool` | Repeat the search. |
+| `void FoldAll()` | `void` | Collapse or expand every fold region. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
-| `void GoToLine(int aLine)` | `void` | |
-| `void HideFindBar()` | `void` | |
+| `void GoToLine(int aLine)` | `void` | Moves the caret to a 1 based line. |
+| `void HideFindBar()` | `void` | Open or close the find bar (cxwFind, cxwReplace, cxwGoToLine). |
 | `bool HitTest(Point point)` | `bool` | |
-| `void InsertText(string aText)` | `void` | |
-| `void LoadFromFile(string aFileName)` | `void` | |
-| `void LoadFromStream(Stream aStream)` | `void` | |
+| `void InsertText(string aText)` | `void` | Replaces the selection with a text, as one undo step. |
+| `void LoadFromFile(string aFileName)` | `void` | Loads a text and detects its encoding and line ending. LoadFromFile also sets Language from the extension when Language is empty. Clears the undo history. |
+| `void LoadFromStream(Stream aStream)` | `void` | Loads a text and detects its encoding and line ending. LoadFromFile also sets Language from the extension when Language is empty. Clears the undo history. |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |
 | `void OverlayChanged()` | `void` | |
-| `void PasteFromClipboard()` | `void` | |
-| `void Redo()` | `void` | |
+| `void PasteFromClipboard()` | `void` | Clipboard (plain Unicode text) and selection. |
+| `void Redo()` | `void` | Undo and redo. |
 | `void Render(DrawingContext context)` | `void` | |
-| `void RenderPNG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | |
+| `void RenderPNG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | Renders the visible text to a PNG image. |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
-| `int ReplaceAll(string aText, string aReplace, TsgcCodeFindOptions aOptions)` | `int` | |
-| `void SaveToFile(string aFileName)` | `void` | |
-| `void SaveToStream(Stream aStream)` | `void` | |
+| `int ReplaceAll(string aText, string aReplace, TsgcCodeFindOptions aOptions)` | `int` | Replaces every match as one undo step and returns the count. |
+| `void SaveToFile(string aFileName)` | `void` | Saves the text with Encoding and LineEnding, and clears Modified. |
+| `void SaveToStream(Stream aStream)` | `void` | Saves the text with Encoding and LineEnding, and clears Modified. |
 | `void ScrollCaretIntoView()` | `void` | |
-| `void SelectAll()` | `void` | |
-| `void ShowFindBar(TsgcCodeFindBarMode aMode)` | `void` | |
-| `void Undo()` | `void` | |
-| `void UnfoldAll()` | `void` | |
+| `void SelectAll()` | `void` | Clipboard (plain Unicode text) and selection. |
+| `void ShowFindBar(TsgcCodeFindBarMode aMode)` | `void` | Open or close the find bar (cxwFind, cxwReplace, cxwGoToLine). |
+| `void Undo()` | `void` | Undo and redo. |
+| `void UnfoldAll()` | `void` | Collapse or expand every fold region. |
 

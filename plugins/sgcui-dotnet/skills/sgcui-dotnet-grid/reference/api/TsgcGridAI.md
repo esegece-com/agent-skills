@@ -33,14 +33,14 @@ In .NET the class is TsgcGridAI of esegece.sgcGrid, with AskAsync returning `Tas
 | --- | --- | --- |
 | `bool Active { get; set; }` | `bool` | When False, Ask returns False and nothing is sent. True by default. |
 | `bool Busy { get; }` | `bool` | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
-| `bool CanUndo { get; }` | `bool` | |
+| `bool CanUndo { get; }` | `bool` | Restores the state from before the last applied answer, one level. |
 | `object Grid { get; set; }` | `object` | The grid to query: a TsgcVCLGrid, a TsgcFMXGrid or any IsgcGridDataHost. |
 | `TsgcGridData GridData { get; set; }` | [TsgcGridData](../types/TsgcGridData.md) | Public. A data to query instead of a grid; it wins over Grid. |
 | `string Language { get; set; }` | `string` | The language of the explanation. Empty writes it in the language of the question. |
-| `string LastError { get; }` | `string` | |
-| `string LastExplanation { get; }` | `string` | |
-| `TsgcGridAIOps LastOps { get; }` | [TsgcGridAIOps](../types/TsgcGridAIOps.md) | |
-| `int MaxSampleValues { get; set; }` | `int` | |
+| `string LastError { get; }` | `string` | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
+| `string LastExplanation { get; }` | `string` | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
+| `TsgcGridAIOps LastOps { get; }` | [TsgcGridAIOps](../types/TsgcGridAIOps.md) | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
+| `int MaxSampleValues { get; set; }` | `int` | Send a few values of every column with the catalog (True by default), at most MaxSampleValues per column, 0..3, 3 by default. |
 | `TsgcUIAIProvider Provider { get; set; }` | [TsgcUIAIProvider](../types/TsgcUIAIProvider.md) | The AI provider. Nil uses the rule parser, with no network and no API key. |
 | `bool SendSampleValues { get; set; }` | `bool` | Send a few values of every column with the catalog (True by default), at most MaxSampleValues per column, 0..3, 3 by default. |
 | `object TargetControl { get; }` | `object` | |

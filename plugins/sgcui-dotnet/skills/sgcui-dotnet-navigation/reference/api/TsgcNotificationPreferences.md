@@ -59,11 +59,11 @@ The .NET class is **TsgcNotificationPreferences**, a Component, with TsgcNotific
 | --- | --- | --- |
 | `void AssignValues(IEnumerable<string> aValues)` | `void` | Replaces the stored values with such pairs. Empty, '0' and 'false' are off, anything else is on. Unknown categories and channels are kept. |
 | `bool IsEnabled(string aCategory, TsgcNotificationChannel aChannel)` | `bool` | The stored value, else the Defaults of the category, else [nchInApp, nchToast] for a group that is not a category. Channels is not checked. |
-| `void LoadFromFile(string aFileName)` | `void` | |
+| `void LoadFromFile(string aFileName)` | `void` | The same document as UTF-8 without BOM. |
 | `void LoadFromJSON(string aJSON)` | `void` | The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed text and leaves the values unchanged; on success it replaces the stored values. |
 | `void ResetToDefaults()` | `void` | Removes the stored values of the listed categories. The values of unknown categories stay. |
 | `void SaveToFile(string aFileName)` | `void` | The same document as UTF-8 without BOM. |
-| `string SaveToJSON()` | `string` | |
+| `string SaveToJSON()` | `string` | The JSON document below. LoadFromJSON raises EsgcUIJSONError on malformed text and leaves the values unchanged; on success it replaces the stored values. |
 | `void SetEnabled(string aCategory, TsgcNotificationChannel aChannel, bool aValue)` | `void` | Stores a value. An empty aCategory is ignored. OnChange fires when the stored value changed. |
 | `IList<string> Values()` | `IList<string>` | A read only TStrings with one 'category.channel=1' or '=0' pair, for example 'orders.email=1', for every listed category with a Name and every offered channel. This is the format of the sgcHTML preferences component. The list is valid until the next call. |
 

@@ -110,30 +110,30 @@ end.
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `WickColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor WickColor;` |
-| `BodyWidthPercent: Integer` | `Integer` | `__property int BodyWidthPercent;` |
-| `HollowUp: Boolean` | `Boolean` | `__property bool HollowUp;` |
-| `OHLCBuffer: TsgcChartOHLCBuffer (read-only)` | [TsgcChartOHLCBuffer](../types/TsgcChartOHLCBuffer.md) | `__property TsgcChartOHLCBuffer * OHLCBuffer /* read-only */;` |
-| `Capacity: Integer` | `Integer` | `__property int Capacity;` |
-| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |
-| `UpColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor UpColor;` |
-| `DownColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor DownColor;` |
-| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |
-| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |
-| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |
-| `Index: Integer` | `Integer` | `__property int Index;` |
-| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |
-| `Title: string` | `string` | `__property UnicodeString Title;` |
-| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |
-| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |
-| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |
-| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |
-| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |
-| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `WickColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor WickColor;` | Default 0, meaning the wick takes the colour of the candle body. A non-zero value overrides it for every candle. |
+| `BodyWidthPercent: Integer` | `Integer` | `__property int BodyWidthPercent;` | Share of the candle slot covered by the body, 1..100. Default 70. |
+| `HollowUp: Boolean` | `Boolean` | `__property bool HollowUp;` | Default False. True draws up candles (close >= open) as an outline in **UpColor** instead of a filled body. |
+| `OHLCBuffer: TsgcChartOHLCBuffer (read-only)` | [TsgcChartOHLCBuffer](../types/TsgcChartOHLCBuffer.md) | `__property TsgcChartOHLCBuffer * OHLCBuffer /* read-only */;` |  |
+| `Capacity: Integer` | `Integer` | `__property int Capacity;` |  |
+| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |  |
+| `UpColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor UpColor;` |  |
+| `DownColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor DownColor;` |  |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |  |
+| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |  |
+| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |  |
+| `Index: Integer` | `Integer` | `__property int Index;` |  |
+| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` |  |
+| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |  |
+| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |  |
+| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |  |
+| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |  |
+| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |  |
+| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |  |
 
 ## Methods
 

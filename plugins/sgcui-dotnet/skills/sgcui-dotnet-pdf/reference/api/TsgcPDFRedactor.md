@@ -100,29 +100,29 @@ In the sample, pypdf finds no trace of the redacted words in the output, neither
 
 ## Properties
 
-| Property | Type |
-| --- | --- |
-| `int AreaCount { get; }` | `int` |
-| `TsgcPDFRedactionOptions Options { get; set; }` | [TsgcPDFRedactionOptions](../types/TsgcPDFRedactionOptions.md) |
-| `int RedactedImages { get; }` | `int` |
-| `int RemovedAnnotations { get; }` | `int` |
-| `int RemovedGlyphs { get; }` | `int` |
-| `int RemovedImages { get; }` | `int` |
-| `int RemovedPaths { get; }` | `int` |
-| `int TextMatches { get; }` | `int` |
+| Property | Type | Description |
+| --- | --- | --- |
+| `int AreaCount { get; }` | `int` | |
+| `TsgcPDFRedactionOptions Options { get; set; }` | [TsgcPDFRedactionOptions](../types/TsgcPDFRedactionOptions.md) | |
+| `int RedactedImages { get; }` | `int` | |
+| `int RemovedAnnotations { get; }` | `int` | |
+| `int RemovedGlyphs { get; }` | `int` | |
+| `int RemovedImages { get; }` | `int` | |
+| `int RemovedPaths { get; }` | `int` | |
+| `int TextMatches { get; }` | `int` | |
 
 ## Methods
 
-| Method | Returns |
-| --- | --- |
-| `void AddArea(int APageIndex, TsgcPDFRect ARect)` | `void` |
-| `void AddArea(int APageIndex, double ALeft, double ABottom, double ARight, double ATop)` | `void` |
-| `void AddQuad(int APageIndex, TsgcPDFRedactionQuad AQuad)` | `void` |
-| `void AddText(string AText, bool ACaseSensitive, bool AWholeWord, int APageIndex)` | `void` |
-| `void Apply(TsgcPDFDocument ADocument)` | `void` |
-| `void Apply(string AInputFile, string AOutputFile)` | `void` |
-| `byte[] ApplyToBytes(byte[] AData)` | `byte[]` |
-| `void ApplyToStream(Stream AInput, Stream AOutput)` | `void` |
-| `void Clear()` | `void` |
-| `TsgcStringList GetLog()` | [TsgcStringList](../types/TsgcStringList.md) |
+| Method | Returns | Description |
+| --- | --- | --- |
+| `void AddArea(int APageIndex, TsgcPDFRect ARect)` | `void` | A rectangle in points, in the default user space of the page (origin at the bottom left, before the page /Rotate). |
+| `void AddArea(int APageIndex, double ALeft, double ABottom, double ARight, double ATop)` | `void` | A rectangle in points, in the default user space of the page (origin at the bottom left, before the page /Rotate). |
+| `void AddQuad(int APageIndex, TsgcPDFRedactionQuad AQuad)` | `void` | Any convex quadrilateral, for rotated text. sgcPDFRedactionQuadFromRect converts a rectangle. |
+| `void AddText(string AText, bool ACaseSensitive, bool AWholeWord, int APageIndex)` | `void` | Every occurrence of AText on a page, or on all pages when APageIndex is -1. Matches are searched within a text line, and runs of white space match any white space. |
+| `void Apply(TsgcPDFDocument ADocument)` | `void` | Redacts a loaded document: it is saved, redacted and reloaded from the redacted bytes. |
+| `void Apply(string AInputFile, string AOutputFile)` | `void` | Redacts a loaded document: it is saved, redacted and reloaded from the redacted bytes. |
+| `byte[] ApplyToBytes(byte[] AData)` | `byte[]` | Redacts a stream or a byte array. |
+| `void ApplyToStream(Stream AInput, Stream AOutput)` | `void` | Redacts a stream or a byte array. |
+| `void Clear()` | `void` | Removes every mark. |
+| `TsgcStringList GetLog()` | [TsgcStringList](../types/TsgcStringList.md) | |
 

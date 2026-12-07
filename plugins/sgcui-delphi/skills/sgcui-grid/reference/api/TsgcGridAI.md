@@ -50,16 +50,16 @@ end;
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `GridData: TsgcGridData` | [TsgcGridData](../types/TsgcGridData.md) | `__property TsgcGridData * GridData;` | Public. A data to query instead of a grid; it wins over Grid. |
-| `Busy: Boolean (read-only)` | `Boolean` | `__property bool Busy /* read-only */;` |  |
-| `LastOps: TsgcGridAIOps (read-only)` | [TsgcGridAIOps](../types/TsgcGridAIOps.md) | `__property TsgcGridAIOps * LastOps /* read-only */;` |  |
-| `LastExplanation: string (read-only)` | `string` | `__property UnicodeString LastExplanation /* read-only */;` |  |
-| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
+| `Busy: Boolean (read-only)` | `Boolean` | `__property bool Busy /* read-only */;` | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
+| `LastOps: TsgcGridAIOps (read-only)` | [TsgcGridAIOps](../types/TsgcGridAIOps.md) | `__property TsgcGridAIOps * LastOps /* read-only */;` | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
+| `LastExplanation: string (read-only)` | `string` | `__property UnicodeString LastExplanation /* read-only */;` | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` | Public, read only. The running state, the operations of the last applied answer, its explanation and the last error. |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | When False, Ask returns False and nothing is sent. True by default. |
 | `Provider: TsgcUIAIProvider` | [TsgcUIAIProvider](../types/TsgcUIAIProvider.md) | `__property TsgcUIAIProvider * Provider;` | The AI provider. Nil uses the rule parser, with no network and no API key. |
 | `Grid: TComponent` | `TComponent` | `__property TComponent * Grid;` | The grid to query: a TsgcVCLGrid, a TsgcFMXGrid or any IsgcGridDataHost. |
 | `UseRuleBasedFallback: Boolean` | `Boolean` | `__property bool UseRuleBasedFallback;` | The rule parser also answers after a failed provider call. True by default. |
-| `SendSampleValues: Boolean` | `Boolean` | `__property bool SendSampleValues;` |  |
-| `MaxSampleValues: Integer` | `Integer` | `__property int MaxSampleValues;` |  |
+| `SendSampleValues: Boolean` | `Boolean` | `__property bool SendSampleValues;` | Send a few values of every column with the catalog (True by default), at most MaxSampleValues per column, 0..3, 3 by default. |
+| `MaxSampleValues: Integer` | `Integer` | `__property int MaxSampleValues;` | Send a few values of every column with the catalog (True by default), at most MaxSampleValues per column, 0..3, 3 by default. |
 | `Language: string` | `string` | `__property UnicodeString Language;` | The language of the explanation. Empty writes it in the language of the question. |
 
 ## Events
@@ -121,6 +121,8 @@ void __fastcall RemoveObserver(TComponent * aObserver);
 | `Ask` | Asks and applies in the calling thread. True when the answer was applied. |
 | `AskAsync` | The provider runs in a worker thread and the answer is applied in the main thread. False when a question is already running. |
 | `Cancel` | Cancels the running question; a late answer is dropped. |
+| `Undo` | Restores the state from before the last applied answer, one level. |
+| `CanUndo` | Restores the state from before the last applied answer, one level. |
 | `Reset` | Removes every filter, sort and highlight the component added, and restores the previous filter handler and sort. |
 
 ## Method details
@@ -191,6 +193,30 @@ procedure Cancel;
 
 ```cpp
 void __fastcall Cancel();
+```
+
+### Undo
+
+Restores the state from before the last applied answer, one level.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### CanUndo
+
+Restores the state from before the last applied answer, one level.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
 ```
 
 ### Reset

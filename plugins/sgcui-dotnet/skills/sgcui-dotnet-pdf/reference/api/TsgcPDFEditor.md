@@ -78,15 +78,15 @@ static void StampExistingPDF(string AInput, string AOutput)
 | `void AddEncryptionRecipient(string ACertificateFile, TsgcPDFPermissions APermissions)` | `void` | |
 | `void AddEncryptionRecipientFromStore(string ACertificateId, TsgcPDFPermissions APermissions, string AStoreName)` | `void` | |
 | `void AddFooterText(string AText, TsgcPDFStandardFont AFont, double AFontSize)` | `void` | Text at the top or bottom of every page. |
-| `void AddHeaderText(string AText, TsgcPDFStandardFont AFont, double AFontSize)` | `void` | |
-| `void AddHighlightAnnotation(int APageIndex, double[] AQuadPoints)` | `void` | |
+| `void AddHeaderText(string AText, TsgcPDFStandardFont AFont, double AFontSize)` | `void` | Text at the top or bottom of every page. |
+| `void AddHighlightAnnotation(int APageIndex, double[] AQuadPoints)` | `void` | Adds annotations. |
 | `void AddImageToPage(int APageIndex, string AImageFile, double X, double Y, double W, double H)` | `void` | Draws an image file on a page. |
 | `void AddLine(int APageIndex, double X1, double Y1, double X2, double Y2, double ALineWidth)` | `void` | Draws shapes on a page. |
-| `void AddLinkAnnotation(int APageIndex, double ALeft, double ABottom, double ARight, double ATop, int ADestPage)` | `void` | |
+| `void AddLinkAnnotation(int APageIndex, double ALeft, double ABottom, double ARight, double ATop, int ADestPage)` | `void` | Adds annotations. |
 | `void AddPageNumbers(TsgcPDFStandardFont AFont, double AFontSize, string AFormat)` | `void` | Page numbers on every page. AFormat takes two %d: current page and page count. |
-| `void AddRectangle(int APageIndex, double X, double Y, double W, double H, double ALineWidth)` | `void` | |
-| `void AddRectangleFill(int APageIndex, double X, double Y, double W, double H, double R, double G, double B)` | `void` | |
-| `void AddText(int APageIndex, string AText, double X, double Y, TsgcPDFStandardFont AFont, double AFontSize)` | `void` | |
+| `void AddRectangle(int APageIndex, double X, double Y, double W, double H, double ALineWidth)` | `void` | Draws shapes on a page. |
+| `void AddRectangleFill(int APageIndex, double X, double Y, double W, double H, double R, double G, double B)` | `void` | Draws shapes on a page. |
+| `void AddText(int APageIndex, string AText, double X, double Y, TsgcPDFStandardFont AFont, double AFontSize)` | `void` | Draws text on a page. |
 | `void AddTextAnnotation(int APageIndex, double ALeft, double ABottom, double ARight, double ATop, string AText)` | `void` | Adds annotations. |
 | `void AddTextColor(int APageIndex, string AText, double X, double Y, TsgcPDFStandardFont AFont, double AFontSize, double R, double G, double B)` | `void` | Draws text on a page. |
 | `void AddTransparentText(int APageIndex, string AText, double X, double Y, TsgcPDFStandardFont AFont, double AFontSize, double AOpacity)` | `void` | Draws semi transparent text. |
@@ -97,11 +97,11 @@ static void StampExistingPDF(string AInput, string AOutput)
 | `void DeletePage(int AIndex)` | `void` | Removes a page. |
 | `void ExportFDF(string AFileName, string ASourceFile)` | `void` | |
 | `void ExportXFDF(string AFileName, string ASourceFile)` | `void` | |
-| `string ExtractAllText()` | `string` | |
+| `string ExtractAllText()` | `string` | Text extraction. |
 | `void ExtractPages(int AFromIndex, int AToIndex, string AOutputFileName)` | `void` | Saves a page range to a new file. |
 | `void ExtractPages(string ARange, string AOutputFileName)` | `void` | Saves a page range to a new file. |
 | `string ExtractText(int APageIndex)` | `string` | Text extraction. |
-| `string ExtractTextUnicode(int APageIndex)` | `string` | |
+| `string ExtractTextUnicode(int APageIndex)` | `string` | Text extraction. |
 | `void FillFormField(string AFieldName, string AValue)` | `void` | Sets a form field value. |
 | `void FlattenForm()` | `void` | Turns form fields into static page content. |
 | `int ImportFDF(string AFileName)` | `int` | |
@@ -110,7 +110,7 @@ static void StampExistingPDF(string AInput, string AOutput)
 | `void MergeFrom(string AFileName)` | `void` | Appends all pages of another PDF. |
 | `void MovePage(int AFromIndex, int AToIndex)` | `void` | |
 | `void RotatePage(int AIndex, int ADegrees)` | `void` | Sets the /Rotate of a page, absolute and not added to the current value. ADegrees can be any multiple of 90, such as -90 or 450, and is normalized. Works on loaded pages and on pages created with AddPage or AddBlankPage. |
-| `void SaveToFile(string AFileName)` | `void` | |
+| `void SaveToFile(string AFileName)` | `void` | Loads and saves the document. |
 | `bool SearchText(int APageIndex, string AText)` | `bool` | True when the page contains the text. |
 | `void SetCertificateEncryption(TsgcPDFEncryptionMethod AMethod)` | `void` | |
 | `void SetEncryption(TsgcPDFEncryptionMethod AMethod, string AUserPassword, string AOwnerPassword)` | `void` | Encrypts the output. |

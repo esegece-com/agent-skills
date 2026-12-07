@@ -75,20 +75,20 @@ In .NET the class is TsgcReportRTFExport (namespace esegece.sgcReports) with the
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `string Author { get; set; }` | `string` | |
+| `string Author { get; set; }` | `string` | Document information. Empty values are not written. |
 | `double ColumnTolerance { get; set; }` | `double` | |
 | `char DecimalSeparator { get; set; }` | `char` | |
 | `bool DetectNumbers { get; set; }` | `bool` | |
 | `bool ExcludePageBands { get; set; }` | `bool` | |
 | `DateTime FixedDateTime { get; set; }` | `DateTime` | The creation and revision time of the document information. 0 uses the current time. Set it for byte identical output. |
 | `HashSet<TsgcReportBandType> IncludeBandTypes { get; set; }` | `HashSet<TsgcReportBandType>` | |
-| `string Keywords { get; set; }` | `string` | |
+| `string Keywords { get; set; }` | `string` | Document information. Empty values are not written. |
 | `TsgcReportRTFMode Mode { get; set; }` | [TsgcReportRTFMode](../types/TsgcReportRTFMode.md) | rmFixed or rmFlow, see above. |
 | `Component Owner { get; }` | `Component` | |
 | `int PageFrom { get; set; }` | `int` | |
 | `int PageTo { get; set; }` | `int` | |
 | `int RasterDPI { get; set; }` | `int` | Pixels per inch of the pictures of barcodes, custom items, SVG pictures and converted GIF and BMP pictures, kept between 36 and 1200. |
-| `string Subject { get; set; }` | `string` | |
+| `string Subject { get; set; }` | `string` | Document information. Empty values are not written. |
 | `char ThousandSeparator { get; set; }` | `char` | |
 | `string Title { get; set; }` | `string` | Document information. Empty values are not written. |
 | `TsgcStringList Warnings { get; }` | [TsgcStringList](../types/TsgcStringList.md) | Public, read-only. Messages of the last export, for example `object "Title": rotated text is written horizontally` or pictures that cannot be embedded. |

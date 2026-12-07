@@ -103,7 +103,7 @@ end;
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
 | `Color` |  | `__property Color;` |  |
 | `Font: TFont` | `TFont` | `__property TFont * Font;` |  |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Shows or hides the layer. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
 | `PopupMenu` |  | `__property PopupMenu;` |  |
 | `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
 | `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
@@ -113,9 +113,9 @@ end;
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `OnMarkerClick: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerClick;` | A click on a marker. |
-| `OnMarkerDragStart: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragStart;` |  |
-| `OnMarkerDrag: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDrag;` |  |
-| `OnMarkerDragEnd: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragEnd;` |  |
+| `OnMarkerDragStart: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragStart;` | The user drags a marker whose Draggable property is True. |
+| `OnMarkerDrag: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDrag;` | The user drags a marker whose Draggable property is True. |
+| `OnMarkerDragEnd: TsgcMapMarkerClickEvent` | [TsgcMapMarkerClickEvent](../types/TsgcMapMarkerClickEvent.md) | `__property TsgcMapMarkerClickEvent OnMarkerDragEnd;` | The user drags a marker whose Draggable property is True. |
 | `OnShapeEdited: TsgcMapShapeEditedEvent` | [TsgcMapShapeEditedEvent](../types/TsgcMapShapeEditedEvent.md) | `__property TsgcMapShapeEditedEvent OnShapeEdited;` | The user moved a vertex of an editable polyline, polygon or rectangle. |
 | `OnLayerChanged: TsgcMapLayerChangedEvent` | [TsgcMapLayerChangedEvent](../types/TsgcMapLayerChangedEvent.md) | `__property TsgcMapLayerChangedEvent OnLayerChanged;` | The user picked another layer in the layer switcher. |
 | `OnClusterClick: TsgcMapClusterClickEvent` | [TsgcMapClusterClickEvent](../types/TsgcMapClusterClickEvent.md) | `__property TsgcMapClusterClickEvent OnClusterClick;` | A click on a cluster, with its size and position. Set aHandled to True to handle the click yourself. |
@@ -204,6 +204,8 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | Methods | Description |
 | --- | --- |
 | `SetCenter` | Moves the center of the view. |
+| `ZoomIn` | Changes the zoom by one level. |
+| `ZoomOut` | Changes the zoom by one level. |
 | `AddMarker` | Adds a marker with an optional popup text and tooltip. |
 | `ClearMarkers` | Removes every marker. |
 | `AddPolyline` | Adds an empty polyline; add its points with AddPoint. |
@@ -220,7 +222,10 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `FitToMarkers` | Centers and zooms the view to show every marker. |
 | `FitToPolyline` | Centers and zooms the view to show a polyline, for example a route. |
 | `ShowPopup` | Opens or closes the popup of a marker. |
+| `HidePopup` | Opens or closes the popup of a marker. |
 | `RenderToBitmap` | Draws the current view into a bitmap. |
+| `SaveToBMP` | Renders the view at the given size into a PNG or BMP file. Works with no parent window. |
+| `SaveToPNG` | Renders the view at the given size into a PNG or BMP file. Works with no parent window. |
 | `CreatePrintSource` | Returns a new page source (TsgcMapPrintSource) with the current content of the map, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
 | `DrawTo` | Draws the current view as the print source does (the map at the size of the control, without the zoom buttons, the layer switcher and the compass, missing tiles waited for) scaled into the rectangle aLeft, aTop, aWidth, aHeight of aCanvas. aCanvas is any TsgcUICanvas (raster, SVG or PDF), and the map is never mirrored. Nothing is drawn when aCanvas is nil or the rectangle is empty. The dashboard map tile uses it to print and to export the map. See Printing. |
 | `Print` | Prints the map. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
@@ -239,6 +244,30 @@ procedure SetCenter(aLat, aLon: Double);
 
 ```cpp
 void __fastcall SetCenter(double aLat, double aLon);
+```
+
+### ZoomIn
+
+Changes the zoom by one level.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Changes the zoom by one level.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
 ```
 
 ### AddMarker
@@ -433,6 +462,18 @@ procedure ShowPopup(aMarker: TsgcMapMarker);
 void __fastcall ShowPopup(TsgcMapMarker * aMarker);
 ```
 
+### HidePopup
+
+Opens or closes the popup of a marker.
+
+```pascal
+procedure HidePopup;
+```
+
+```cpp
+void __fastcall HidePopup();
+```
+
 ### RenderToBitmap
 
 Draws the current view into a bitmap.
@@ -443,6 +484,30 @@ procedure RenderToBitmap(aBitmap: TBitmap; aIncludeControls: Boolean = False);
 
 ```cpp
 void __fastcall RenderToBitmap(TBitmap * aBitmap, bool aIncludeControls = False);
+```
+
+### SaveToBMP
+
+Renders the view at the given size into a PNG or BMP file. Works with no parent window.
+
+```pascal
+procedure SaveToBMP(const aFileName: string; aWidth, aHeight: Integer; aIncludeControls: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToBMP(const UnicodeString aFileName, int aWidth, int aHeight, bool aIncludeControls = False);
+```
+
+### SaveToPNG
+
+Renders the view at the given size into a PNG or BMP file. Works with no parent window.
+
+```pascal
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aIncludeControls: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToPNG(const UnicodeString aFileName, int aWidth, int aHeight, bool aIncludeControls = False);
 ```
 
 ### CreatePrintSource

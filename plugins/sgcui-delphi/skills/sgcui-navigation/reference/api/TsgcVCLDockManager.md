@@ -81,8 +81,8 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Model: TsgcDockManagerModel (read-only)` | [TsgcDockManagerModel](../types/TsgcDockManagerModel.md) | `__property TsgcDockManagerModel * Model /* read-only */;` |  |
-| `Controller: TsgcDockManagerController (read-only)` | [TsgcDockManagerController](../types/TsgcDockManagerController.md) | `__property TsgcDockManagerController * Controller /* read-only */;` |  |
+| `Model: TsgcDockManagerModel (read-only)` | [TsgcDockManagerModel](../types/TsgcDockManagerModel.md) | `__property TsgcDockManagerModel * Model /* read-only */;` | Public. The dock manager model, with the dock tree, the floats and the rest of the operations, and the controller with the mouse and keyboard rules. |
+| `Controller: TsgcDockManagerController (read-only)` | [TsgcDockManagerController](../types/TsgcDockManagerController.md) | `__property TsgcDockManagerController * Controller /* read-only */;` | Public. The dock manager model, with the dock tree, the floats and the rest of the operations, and the controller with the mouse and keyboard rules. |
 | `Panels: TsgcDockPanels` | [TsgcDockPanels](../types/TsgcDockPanels.md) | `__property TsgcDockPanels * Panels;` | The panels, a collection of TsgcDockPanel. Panels.Add adds a panel and returns it. |
 | `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | The image list of the ImageIndex of the panels, shown in the captions, the tabs and the auto hide tabs. |
 | `SplitterSize: Integer` | `Integer` | `__property int SplitterSize;` | The width of the splitters in logical pixels, 5 by default. |
@@ -90,12 +90,12 @@ end;
 | `AutoHideDelay: Integer` | `Integer` | `__property int AutoHideDelay;` | The hover and leave delay of the auto hide flyout in milliseconds, 400 by default, see Auto hide. |
 | `AllowFloating: Boolean` | `Boolean` | `__property bool AllowFloating;` | Panels can float in their own windows, default True, see Floating windows. |
 | `ShowDocumentArea: Boolean` | `Boolean` | `__property bool ShowDocumentArea;` | Shows the tabbed document area in the centre, default True. While it is True at least one document group exists, possibly empty. |
-| `DocumentTabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing DocumentTabSizing;` |  |
-| `DocumentCloseButtons: TsgcNavigationTabCloseButtons` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | `__property TsgcNavigationTabCloseButtons DocumentCloseButtons;` |  |
-| `DocumentShowNewButton: Boolean` | `Boolean` | `__property bool DocumentShowNewButton;` |  |
-| `DocumentShowListButton: Boolean` | `Boolean` | `__property bool DocumentShowListButton;` |  |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |  |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |  |
+| `DocumentTabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing DocumentTabSizing;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `DocumentCloseButtons: TsgcNavigationTabCloseButtons` | [TsgcNavigationTabCloseButtons](../types/TsgcNavigationTabCloseButtons.md) | `__property TsgcNavigationTabCloseButtons DocumentCloseButtons;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `DocumentShowNewButton: Boolean` | `Boolean` | `__property bool DocumentShowNewButton;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `DocumentShowListButton: Boolean` | `Boolean` | `__property bool DocumentShowListButton;` | Copied to the tabs of every document group: tsFit (default), tcbAlways (default), False (default) and True (default). See Documents. |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | The theme of the site, see Themes. AccentColor 0 (default) uses the accent of the theme. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | The theme of the site, see Themes. AccentColor 0 (default) uses the accent of the theme. |
 | `Align` |  | `__property Align;` |  |
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
 | `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |  |
@@ -121,8 +121,8 @@ end;
 | `OnPanelClose: TsgcDockPanelCloseEvent` | [TsgcDockPanelCloseEvent](../types/TsgcDockPanelCloseEvent.md) | `__property TsgcDockPanelCloseEvent OnPanelClose;` | A panel is about to close by its close button, its menu, the close button of its tab, Shift+Esc or ClosePanel. Set aAllow to False to keep it. |
 | `OnPanelDock: TsgcDockPanelDockEvent` | [TsgcDockPanelDockEvent](../types/TsgcDockPanelDockEvent.md) | `__property TsgcDockPanelDockEvent OnPanelDock;` | Fired before every dock (aZone dzLeft to dzCenter), float (dzFloat) or auto hide change (dzNone). Set aAllow to False to refuse it. |
 | `OnPanelStateChange: TsgcDockPanelEvent` | [TsgcDockPanelEvent](../types/TsgcDockPanelEvent.md) | `__property TsgcDockPanelEvent OnPanelStateChange;` | The State of a panel changed: docked, auto hidden, floating or hidden. |
-| `OnActivePanelChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActivePanelChange;` |  |
-| `OnActiveDocumentChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActiveDocumentChange;` |  |
+| `OnActivePanelChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActivePanelChange;` | The active panel or the active document changed. |
+| `OnActiveDocumentChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnActiveDocumentChange;` | The active panel or the active document changed. |
 | `OnRestorePanel: TsgcDockPanelRestoreEvent` | [TsgcDockPanelRestoreEvent](../types/TsgcDockPanelRestoreEvent.md) | `__property TsgcDockPanelRestoreEvent OnRestorePanel;` | LoadLayout met a panel name that is not in Panels. aPanel was added with the Name, Kind and Caption of the layout: set its Control, or set aAccept to False to drop it. |
 | `OnNewDocument: TsgcDockPanelEvent` | [TsgcDockPanelEvent](../types/TsgcDockPanelEvent.md) | `__property TsgcDockPanelEvent OnNewDocument;` | The new tab button of a document group was clicked. aPanel is the active panel of that group, nil when the group is empty. |
 | `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
@@ -181,7 +181,11 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `ShowPanel` | Shows a hidden panel in its last group when that group still exists, else at its Placement. |
 | `ActivatePanel` | Selects the tab of the panel, opens the flyout of an auto hidden group, raises its float window and makes it the active panel. |
 | `SaveLayout` | The layout as JSON text, see Layout persistence. |
+| `SaveLayoutToStream` | The layout as JSON text, see Layout persistence. |
+| `SaveLayoutToFile` | The layout as JSON text, see Layout persistence. |
 | `LoadLayout` | Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor. |
+| `LoadLayoutFromStream` | Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor. |
+| `LoadLayoutFromFile` | Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor. |
 
 ## Method details
 
@@ -257,6 +261,30 @@ function SaveLayout: string;
 UnicodeString __fastcall SaveLayout();
 ```
 
+### SaveLayoutToStream
+
+The layout as JSON text, see Layout persistence.
+
+```pascal
+procedure SaveLayoutToStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveLayoutToStream(TStream * aStream);
+```
+
+### SaveLayoutToFile
+
+The layout as JSON text, see Layout persistence.
+
+```pascal
+procedure SaveLayoutToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveLayoutToFile(const UnicodeString aFileName);
+```
+
 ### LoadLayout
 
 Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor.
@@ -267,5 +295,29 @@ function LoadLayout(const aJSON: string): Boolean;
 
 ```cpp
 bool __fastcall LoadLayout(const UnicodeString aJSON);
+```
+
+### LoadLayoutFromStream
+
+Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor.
+
+```pascal
+function LoadLayoutFromStream(aStream: TStream): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayoutFromStream(TStream * aStream);
+```
+
+### LoadLayoutFromFile
+
+Applies a saved layout. False, and nothing changes, when the text is not a layout. The loaded floats are kept inside the work area of their monitor.
+
+```pascal
+function LoadLayoutFromFile(const aFileName: string): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayoutFromFile(const UnicodeString aFileName);
 ```
 

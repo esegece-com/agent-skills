@@ -34,8 +34,8 @@ A hit returns the nearest vertex of the radars of the area within the click radi
 | `string AxisX { get; set; }` | `string` | |
 | `string AxisY { get; set; }` | `string` | |
 | `TsgcChartBidAskBand BidAskBand { get; set; }` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | |
-| `double CenterX { get; }` | `double` | |
-| `double CenterY { get; }` | `double` | |
+| `double CenterX { get; }` | `double` | Centre and radius of the polar grid. |
+| `double CenterY { get; }` | `double` | Centre and radius of the polar grid. |
 | `TsgcChart Chart { get; set; }` | `TsgcChart` | |
 | `uint Color { get; set; }` | `uint` | |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | |
@@ -50,9 +50,9 @@ A hit returns the nearest vertex of the radars of the area within the click radi
 | `TsgcChartSeriesMarkers Markers { get; set; }` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | Vertex markers, visible by default. |
 | `string Name { get; set; }` | `string` | |
 | `TsgcChartCategoryItems Points { get; set; }` | [TsgcChartCategoryItems](../types/TsgcChartCategoryItems.md) | One item per spoke: **Text** names the spoke and **Value** is the radial value. |
-| `double Radius { get; }` | `double` | |
+| `double Radius { get; }` | `double` | Centre and radius of the polar grid. |
 | `bool ShowInLegend { get; set; }` | `bool` | |
-| `int SpokeCount { get; }` | `int` | |
+| `int SpokeCount { get; }` | `int` | Number of spokes. |
 | `TsgcUITextStyle SpokeLabelStyle { get; set; }` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | Font of the spoke texts; **Color** 0 uses the text colour of the theme. Used when this is the first drawn radar of its area. |
 | `double StartAngle { get; set; }` | `double` | Angle of the first spoke in degrees, 0 (default) is 12 o'clock, clockwise. Used when this is the first drawn radar of its area. |
 | `string Title { get; set; }` | `string` | |
@@ -91,9 +91,9 @@ A hit returns the nearest vertex of the radars of the area within the click radi
 | `TsgcChartPlotMode PlotMode()` | [TsgcChartPlotMode](../types/TsgcChartPlotMode.md) | |
 | `int SetValue(string aText, double aValue)` | `int` | |
 | `void SetValueAt(int aIndex, double aValue)` | `void` | |
-| `string SpokeText(int Index)` | `string` | |
+| `string SpokeText(int Index)` | `string` | Text of a spoke. |
 | `string TooltipText(TsgcChartHitInfo aHit)` | `string` | |
-| `bool VertexPoint(int aSpoke, out double aX, out double aY)` | `bool` | |
+| `bool VertexPoint(int aSpoke, out double aX, out double aY)` | `bool` | Pixel of the vertex of this series on spoke **aSpoke**. False (and the centre) for a missing spoke, a value that is not finite, or when the series was not drawn. |
 | `TsgcChartAxis XAxis()` | [TsgcChartAxis](../types/TsgcChartAxis.md) | |
 | `TsgcChartAxis YAxis()` | [TsgcChartAxis](../types/TsgcChartAxis.md) | |
 

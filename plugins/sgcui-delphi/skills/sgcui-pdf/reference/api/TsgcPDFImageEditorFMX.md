@@ -117,10 +117,10 @@ void __fastcall TMainForm::AnnotatePhoto(const String aFileName)
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Model: TsgcPDFImageEditorModel (read-only)` | [TsgcPDFImageEditorModel](../types/TsgcPDFImageEditorModel.md) | `__property TsgcPDFImageEditorModel * Model /* read-only */;` |  |
-| `Image: TBitmap (read-only)` | `TBitmap` | `__property TBitmap * Image /* read-only */;` |  |
-| `Modified: Boolean (read-only)` | `Boolean` | `__property bool Modified /* read-only */;` |  |
-| `TextFont: TFont` | `TFont` | `__property TFont * TextFont;` |  |
+| `Model: TsgcPDFImageEditorModel (read-only)` | [TsgcPDFImageEditorModel](../types/TsgcPDFImageEditorModel.md) | `__property TsgcPDFImageEditorModel * Model /* read-only */;` | The edits of the control: CropRect, Rotation, FlipHorizontal, FlipVertical, OutputWidth and OutputHeight (the size of the edited image), Annotations, UndoLimit, and the methods used in this topic. |
+| `Image: TBitmap (read-only)` | `TBitmap` | `__property TBitmap * Image /* read-only */;` | The loaded image, never changed by the edits. Read only. |
+| `Modified: Boolean (read-only)` | `Boolean` | `__property bool Modified /* read-only */;` | An edit changed the image or the annotations. |
+| `TextFont: TFont` | `TFont` | `__property TFont * TextFont;` | The name and size of new texts. The text is drawn in PenColor. |
 | `Tool: TsgcPDFImageTool` | [TsgcPDFImageTool](../types/TsgcPDFImageTool.md) | `__property TsgcPDFImageTool Tool;` | itSelect (default), itPan, itCrop, itPen, itLine, itArrow, itRectangle, itEllipse, itText or itHighlight. See Tools. |
 | `ZoomMode: TsgcPDFImageZoomMode` | [TsgcPDFImageZoomMode](../types/TsgcPDFImageZoomMode.md) | `__property TsgcPDFImageZoomMode ZoomMode;` | izmNone, izmFitPage (default), izmFitWidth or izmActualSize. |
 | `Zoom: Double` | `Double` | `__property double Zoom;` | The scale factor, 1 is the actual size, 0.05 to 32. Setting it switches ZoomMode to izmNone. |
@@ -133,40 +133,40 @@ void __fastcall TMainForm::AnnotatePhoto(const String aFileName)
 | `BackgroundColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor BackgroundColor;` | The colour around the image. Default $FFF0F0F0. |
 | `ShowBorder: Boolean` | `Boolean` | `__property bool ShowBorder;` | A one unit frame around the view. Default True. |
 | `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` | Takes the background and accent colours from the registered sgcUI theme. Default False. |
-| `Align` |  | `__property Align;` |  |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
-| `CanFocus` |  | `__property CanFocus;` |  |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
-| `Height` |  | `__property Height;` |  |
-| `HitTest` |  | `__property HitTest;` |  |
-| `Margins` |  | `__property Margins;` |  |
-| `Opacity` |  | `__property Opacity;` |  |
-| `Position` |  | `__property Position;` |  |
-| `Size` |  | `__property Size;` |  |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
-| `Width` |  | `__property Width;` |  |
-| `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
-| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
+| `Align` |  | `__property Align;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `CanFocus` |  | `__property CanFocus;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Height` |  | `__property Height;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `HitTest` |  | `__property HitTest;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Margins` |  | `__property Margins;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Opacity` |  | `__property Opacity;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Position` |  | `__property Position;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Size` |  | `__property Size;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Width` |  | `__property Width;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` | Standard FireMonkey properties. CanFocus is True by default, so the control takes the keyboard. |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
-| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |
-| `OnChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChange;` |
-| `OnZoomChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnZoomChange;` |
-| `OnToolChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnToolChange;` |
-| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSelectionChange;` |
-| `OnAnnotationAdded: TsgcPDFImageAnnotationEvent` | [TsgcPDFImageAnnotationEvent](../types/TsgcPDFImageAnnotationEvent.md) | `__property TsgcPDFImageAnnotationEvent OnAnnotationAdded;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` | Standard VCL events. |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` | Standard VCL events. |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` | Standard VCL events. |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` | Standard VCL events. |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` | Standard VCL events. |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` | Standard VCL events. |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` | Standard VCL events. |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` | Standard VCL events. |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` | Standard VCL events. |
+| `OnChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChange;` | An edit changed the image or the annotations. |
+| `OnZoomChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnZoomChange;` | Zoom changed, by the user, by code or by a fit mode. |
+| `OnToolChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnToolChange;` | Tool changed. |
+| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSelectionChange;` | The selected annotations changed. |
+| `OnAnnotationAdded: TsgcPDFImageAnnotationEvent` | [TsgcPDFImageAnnotationEvent](../types/TsgcPDFImageAnnotationEvent.md) | `__property TsgcPDFImageAnnotationEvent OnAnnotationAdded;` | The user finished drawing a new annotation, passed in aAnnotation. Set Tool to itSelect here to draw one annotation at a time. |
 
 ## Methods
 
@@ -231,6 +231,338 @@ void __fastcall SaveToFile(const UnicodeString aFileName);
 void __fastcall ExportToPDF(const UnicodeString aFileName);
 TsgcPDFPage * __fastcall ExportToPDF(TsgcPDFDocument * aDocument);
 void __fastcall SaveEditsToFile(const UnicodeString aFileName);
+void __fastcall LoadEditsFromFile(const UnicodeString aFileName);
+```
+
+| Methods | Description |
+| --- | --- |
+| `Assign` | Copies a TGraphic or a TPicture. |
+| `LoadFromFile` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
+| `LoadFromStream` | Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history. |
+| `Clear` | Removes the image and the edits. |
+| `RotateLeft` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `RotateRight` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `FlipH` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `FlipV` | Rotates by 90 degrees or mirrors the image, with the annotations. |
+| `ResetEdits` | Removes the crop, the flips, the rotation and the annotations (undoable). |
+| `DeleteSelected` | Deletes or selects annotations. |
+| `SelectAll` | Deletes or selects annotations. |
+| `ApplyCrop` | Applies or discards the rectangle of the itCrop tool. |
+| `CancelCrop` | Applies or discards the rectangle of the itCrop tool. |
+| `ZoomIn` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
+| `ZoomOut` | Multiplies or divides the zoom by 1.25 at the centre of the view. |
+| `Undo` | The undo history. |
+| `Redo` | The undo history. |
+| `CanUndo` | The undo history. |
+| `CanRedo` | The undo history. |
+| `GetResultBitmap` | A new bitmap with the edited image and the annotations at the output size. The caller frees it. |
+| `SaveToStream` | Saves the edited image as isfPNG, isfJPEG or isfBMP. PNG keeps the transparency of the image, JPEG and BMP are painted on white. |
+| `SaveToFile` | Saves the edited image. The format follows the extension: .jpg or .jpeg is JPEG (quality 90), .bmp is BMP, any other extension is PNG. |
+| `ExportToPDF` | Saves a PDF file with one page, or adds a page to a document and returns it. See Export to PDF. |
+| `SaveEditsToFile` | Saves or loads the edits as JSON. See The Edits as JSON. |
+| `LoadEditsFromFile` | Saves or loads the edits as JSON. See The Edits as JSON. |
+
+## Method details
+
+### Assign
+
+Copies a TGraphic or a TPicture.
+
+```pascal
+procedure Assign(Source: TPersistent);
+```
+
+```cpp
+void __fastcall Assign(TPersistent * Source);
+```
+
+### LoadFromFile
+
+Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history.
+
+```pascal
+procedure LoadFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString aFileName);
+```
+
+### LoadFromStream
+
+Loads a BMP, JPEG, GIF or PNG image and clears the edits and the undo history.
+
+```pascal
+procedure LoadFromStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall LoadFromStream(TStream * aStream);
+```
+
+### Clear
+
+Removes the image and the edits.
+
+```pascal
+procedure Clear;
+```
+
+```cpp
+void __fastcall Clear();
+```
+
+### RotateLeft
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure RotateLeft;
+```
+
+```cpp
+void __fastcall RotateLeft();
+```
+
+### RotateRight
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure RotateRight;
+```
+
+```cpp
+void __fastcall RotateRight();
+```
+
+### FlipH
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure FlipH;
+```
+
+```cpp
+void __fastcall FlipH();
+```
+
+### FlipV
+
+Rotates by 90 degrees or mirrors the image, with the annotations.
+
+```pascal
+procedure FlipV;
+```
+
+```cpp
+void __fastcall FlipV();
+```
+
+### ResetEdits
+
+Removes the crop, the flips, the rotation and the annotations (undoable).
+
+```pascal
+procedure ResetEdits;
+```
+
+```cpp
+void __fastcall ResetEdits();
+```
+
+### DeleteSelected
+
+Deletes or selects annotations.
+
+```pascal
+procedure DeleteSelected;
+```
+
+```cpp
+void __fastcall DeleteSelected();
+```
+
+### SelectAll
+
+Deletes or selects annotations.
+
+```pascal
+procedure SelectAll;
+```
+
+```cpp
+void __fastcall SelectAll();
+```
+
+### ApplyCrop
+
+Applies or discards the rectangle of the itCrop tool.
+
+```pascal
+procedure ApplyCrop;
+```
+
+```cpp
+void __fastcall ApplyCrop();
+```
+
+### CancelCrop
+
+Applies or discards the rectangle of the itCrop tool.
+
+```pascal
+procedure CancelCrop;
+```
+
+```cpp
+void __fastcall CancelCrop();
+```
+
+### ZoomIn
+
+Multiplies or divides the zoom by 1.25 at the centre of the view.
+
+```pascal
+procedure ZoomIn;
+```
+
+```cpp
+void __fastcall ZoomIn();
+```
+
+### ZoomOut
+
+Multiplies or divides the zoom by 1.25 at the centre of the view.
+
+```pascal
+procedure ZoomOut;
+```
+
+```cpp
+void __fastcall ZoomOut();
+```
+
+### Undo
+
+The undo history.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+The undo history.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
+### CanUndo
+
+The undo history.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
+```
+
+### CanRedo
+
+The undo history.
+
+```pascal
+function CanRedo: Boolean;
+```
+
+```cpp
+bool __fastcall CanRedo();
+```
+
+### GetResultBitmap
+
+A new bitmap with the edited image and the annotations at the output size. The caller frees it.
+
+```pascal
+function GetResultBitmap: TBitmap;
+```
+
+```cpp
+TBitmap * __fastcall GetResultBitmap();
+```
+
+### SaveToStream
+
+Saves the edited image as isfPNG, isfJPEG or isfBMP. PNG keeps the transparency of the image, JPEG and BMP are painted on white.
+
+```pascal
+procedure SaveToStream(aStream: TStream; aFormat: TsgcPDFImageSaveFormatFMX);
+```
+
+```cpp
+void __fastcall SaveToStream(TStream * aStream, TsgcPDFImageSaveFormatFMX aFormat);
+```
+
+### SaveToFile
+
+Saves the edited image. The format follows the extension: .jpg or .jpeg is JPEG (quality 90), .bmp is BMP, any other extension is PNG.
+
+```pascal
+procedure SaveToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveToFile(const UnicodeString aFileName);
+```
+
+### ExportToPDF
+
+Saves a PDF file with one page, or adds a page to a document and returns it. See Export to PDF.
+
+```pascal
+procedure ExportToPDF(const aFileName: string);
+function ExportToPDF(aDocument: TsgcPDFDocument): TsgcPDFPage;
+```
+
+```cpp
+void __fastcall ExportToPDF(const UnicodeString aFileName);
+TsgcPDFPage * __fastcall ExportToPDF(TsgcPDFDocument * aDocument);
+```
+
+### SaveEditsToFile
+
+Saves or loads the edits as JSON. See The Edits as JSON.
+
+```pascal
+procedure SaveEditsToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveEditsToFile(const UnicodeString aFileName);
+```
+
+### LoadEditsFromFile
+
+Saves or loads the edits as JSON. See The Edits as JSON.
+
+```pascal
+procedure LoadEditsFromFile(const aFileName: string);
+```
+
+```cpp
 void __fastcall LoadEditsFromFile(const UnicodeString aFileName);
 ```
 

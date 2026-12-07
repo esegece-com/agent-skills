@@ -95,7 +95,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `bool BackstageVisible { get; }` | `bool` | |
 | `TsgcRibbonController Controller { get; }` | [TsgcRibbonController](../types/TsgcRibbonController.md) | The neutral input state machine (KeyTip mode, hot, pressed and focused element). |
 | `TsgcRibbonItem EditItem { get; }` | [TsgcRibbonItem](../types/TsgcRibbonItem.md) | |
-| `bool Editing { get; }` | `bool` | |
+| `bool Editing { get; }` | `bool` | The in-place editor of edit and combo box items, and whether it is open. |
 | `uint FrameCount { get; }` | `uint` | |
 | `TopLevel HookedTopLevel { get; }` | `TopLevel` | |
 | `IList<IImage> Images { get; set; }` | `IList<IImage>` | Small images (16 x 16) of ImageIndex. Every image is converted once to ARGB and cached per size until the list changes. |
@@ -147,13 +147,13 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `bool GetCommand(int aIndex, ref TsgcUICommandInfo aInfo)` | `bool` | |
 | `bool GetCommandImage(int aIndex, out TsgcUIARGBBuffer aImage)` | `bool` | |
 | `bool HandleWindowKey(Key aKey, KeyModifiers aModifiers, bool aKeyDown)` | `bool` | |
-| `void HideBackstage()` | `void` | |
+| `void HideBackstage()` | `void` | Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu. |
 | `TsgcRibbonHit HitAtPos(double X, double Y)` | [TsgcRibbonHit](../types/TsgcRibbonHit.md) | The element at a client point: application button, tab, item, dropdown part, gallery cell or arrow, launcher, collapsed group, QAT item, customize button, minimize button, scroll button or KeyTip. |
 | `bool HitTest(Point point)` | `bool` | |
 | `Rect ItemRect(TsgcRibbonItem aItem)` | `Rect` | |
 | `bool KeyTipAltChar(char aChar)` | `bool` | |
 | `bool KeyTipAltTap()` | `bool` | |
-| `void LoadLayout(string aJSON)` | `void` | |
+| `void LoadLayout(string aJSON)` | `void` | The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence. |
 | `void LoadLayoutFromFile(string aFileName)` | `void` | |
 | `void LoadLayoutFromStream(Stream aStream)` | `void` | |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |

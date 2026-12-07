@@ -63,22 +63,22 @@ end;
 | `QATInTitleBar: Boolean (read-only)` | `Boolean` | `__property bool QATInTitleBar /* read-only */;` | True while the QAT of the ribbon is shown in the title bar (public, read-only). |
 | `Ribbon: TsgcFMXRibbon` | [TsgcFMXRibbon](../types/TsgcFMXRibbon.md) | `__property TsgcFMXRibbon * Ribbon;` | The ribbon of the form. Its QAT goes in the title bar and its theme colours the title bar. |
 | `CaptionAlignment: TsgcUIFrameCaptionAlignment` | [TsgcUIFrameCaptionAlignment](../types/TsgcUIFrameCaptionAlignment.md) | `__property TsgcUIFrameCaptionAlignment CaptionAlignment;` | fcaCenter (default for the ribbon form) centres the caption on the window and places the QAT between the icon and the caption. fcaLeft places the caption after the icon and the QAT after the caption. |
-| `Applied: Boolean (read-only)` | `Boolean` | `__property bool Applied /* read-only */;` |  |
-| `Form: TCommonCustomForm (read-only)` | `TCommonCustomForm` | `__property TCommonCustomForm * Form /* read-only */;` |  |
-| `Model: TsgcUIFormFrameModel (read-only)` | [TsgcUIFormFrameModel](../types/TsgcUIFormFrameModel.md) | `__property TsgcUIFormFrameModel * Model /* read-only */;` |  |
-| `TitleBar: TsgcUIFMXFormTitleBar (read-only)` | [TsgcUIFMXFormTitleBar](../types/TsgcUIFMXFormTitleBar.md) | `__property TsgcUIFMXFormTitleBar * TitleBar /* read-only */;` |  |
+| `Applied: Boolean (read-only)` | `Boolean` | `__property bool Applied /* read-only */;` | As in TsgcVCLRibbonForm (public, read-only). Form is a TCommonCustomForm. |
+| `Form: TCommonCustomForm (read-only)` | `TCommonCustomForm` | `__property TCommonCustomForm * Form /* read-only */;` | As in TsgcVCLRibbonForm (public, read-only). Form is a TCommonCustomForm. |
+| `Model: TsgcUIFormFrameModel (read-only)` | [TsgcUIFormFrameModel](../types/TsgcUIFormFrameModel.md) | `__property TsgcUIFormFrameModel * Model /* read-only */;` | As in TsgcVCLRibbonForm (public, read-only). Form is a TCommonCustomForm. |
+| `TitleBar: TsgcUIFMXFormTitleBar (read-only)` | [TsgcUIFMXFormTitleBar](../types/TsgcUIFMXFormTitleBar.md) | `__property TsgcUIFMXFormTitleBar * TitleBar /* read-only */;` | As in TsgcVCLRibbonForm (public, read-only). Form is a TCommonCustomForm. |
 | `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Applies the themed frame. Default True. |
 | `TitleBarHeight: Integer` | `Integer` | `__property int TitleBarHeight;` | Height of the title bar in FMX logical units. Default 32. |
-| `ShowIcon: Boolean` | `Boolean` | `__property bool ShowIcon;` |  |
-| `ShowCaption: Boolean` | `Boolean` | `__property bool ShowCaption;` |  |
+| `ShowIcon: Boolean` | `Boolean` | `__property bool ShowIcon;` | Show the window icon and the caption. Default True. |
+| `ShowCaption: Boolean` | `Boolean` | `__property bool ShowCaption;` | Show the window icon and the caption. Default True. |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | Theme of the title bar, utDefault follows the application theme. While Ribbon is assigned, the title bar follows the theme of the ribbon. |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnHitTest: TsgcUIFMXFormFrameHitEvent` | [TsgcUIFMXFormFrameHitEvent](../types/TsgcUIFMXFormFrameHitEvent.md) | `__property TsgcUIFMXFormFrameHitEvent OnHitTest;` |
-| `OnPaintTitleBar: TsgcUIFMXFormFramePaintEvent` | [TsgcUIFMXFormFramePaintEvent](../types/TsgcUIFMXFormFramePaintEvent.md) | `__property TsgcUIFMXFormFramePaintEvent OnPaintTitleBar;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnHitTest: TsgcUIFMXFormFrameHitEvent` | [TsgcUIFMXFormFrameHitEvent](../types/TsgcUIFMXFormFrameHitEvent.md) | `__property TsgcUIFMXFormFrameHitEvent OnHitTest;` | Fired for every hit test of the title bar, aX and aY in title bar client pixels. Change aHit (fhClient, fhCaption, fhMinimize, fhMaximize, fhClose, fhSysMenu, fhTop, fhTopLeft or fhTopRight) to change what the point does. |
+| `OnPaintTitleBar: TsgcUIFMXFormFramePaintEvent` | [TsgcUIFMXFormFramePaintEvent](../types/TsgcUIFMXFormFramePaintEvent.md) | `__property TsgcUIFMXFormFramePaintEvent OnPaintTitleBar;` | Fired after the default title bar is painted, to draw on top of it. aRect is in device pixels. |
 
 ## Methods
 
@@ -102,5 +102,23 @@ bool __fastcall Hooked();
 TPoint __fastcall ScreenToDevice(const TPointF &aPoint);
 TPointF __fastcall DeviceToTitleBar(const TPoint &aPoint);
 TPoint __fastcall TitleBarToDevice(float aX, float aY);
+```
+
+| Methods | Description |
+| --- | --- |
+| `UpdateFrame` | Applies or removes the frame again, for example after a change of the DWM composition. |
+
+## Method details
+
+### UpdateFrame
+
+Applies or removes the frame again, for example after a change of the DWM composition.
+
+```pascal
+procedure UpdateFrame;
+```
+
+```cpp
+void __fastcall UpdateFrame();
 ```
 

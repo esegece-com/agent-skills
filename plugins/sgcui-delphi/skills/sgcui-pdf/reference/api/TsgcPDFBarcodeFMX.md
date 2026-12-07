@@ -124,16 +124,16 @@ void __fastcall TMainForm::AddQRCodeToPDF(const String aFileName)
 | `PDF417SecurityLevel: Integer` | `Integer` | `__property int PDF417SecurityLevel;` | PDF417 security level 0 to 8, -1 (default) is automatic. |
 | `PDF417Columns: Integer` | `Integer` | `__property int PDF417Columns;` | PDF417 data columns 1 to 30, 0 (default) is automatic. |
 | `PDF417RowHeight: Integer` | `Integer` | `__property int PDF417RowHeight;` | The height of a PDF417 row in modules. Default 3. |
-| `Align` |  | `__property Align;` |  |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
-| `Height` |  | `__property Height;` |  |
-| `Margins` |  | `__property Margins;` |  |
-| `Position` |  | `__property Position;` |  |
-| `Size` |  | `__property Size;` |  |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
-| `Width` |  | `__property Width;` |  |
-| `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
-| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
+| `Align` |  | `__property Align;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Height` |  | `__property Height;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Margins` |  | `__property Margins;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Position` |  | `__property Position;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Size` |  | `__property Size;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Width` |  | `__property Width;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` | Standard FireMonkey properties. Size is published from Delphi XE7, Hint and ShowHint from Delphi XE6. |
 
 ## Events
 

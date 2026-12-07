@@ -146,3 +146,125 @@ void __fastcall SetField(const TsgcPDFAnsiString AName, int APageIndex, double A
 void __fastcall SetInvisible();
 ```
 
+| Methods | Description |
+| --- | --- |
+| `LoadCertificateFromStore` | Finds a certificate by subject name in the current user MY store. |
+| `LoadCertificateFromPFX` | Loads a certificate and private key from a PFX (PKCS#12) file. |
+| `LoadCertificateFromThumbprint` | Finds a certificate by SHA-1 thumbprint. |
+| `GetCertificateInfo` | SubjectName, IssuerName, SerialNumber, NotBefore, NotAfter and Thumbprint of the loaded certificate. |
+| `ListCertificates` | Certificates of the store. The caller frees the list. |
+| `SignDocument` | Signs a file. |
+| `SignDocumentStream` | Signs a stream. |
+| `SetField` | Visible signature field on a page. |
+| `SetInvisible` | Invisible signature. |
+
+## Method details
+
+### LoadCertificateFromStore
+
+Finds a certificate by subject name in the current user MY store.
+
+```pascal
+procedure LoadCertificateFromStore(const ASubjectName: TsgcPDFWideString);
+```
+
+```cpp
+void __fastcall LoadCertificateFromStore(const TsgcPDFWideString ASubjectName);
+```
+
+### LoadCertificateFromPFX
+
+Loads a certificate and private key from a PFX (PKCS#12) file.
+
+```pascal
+procedure LoadCertificateFromPFX(const AFileName: string; const APassword: TsgcPDFAnsiString);
+```
+
+```cpp
+void __fastcall LoadCertificateFromPFX(const UnicodeString AFileName, const TsgcPDFAnsiString APassword);
+```
+
+### LoadCertificateFromThumbprint
+
+Finds a certificate by SHA-1 thumbprint.
+
+```pascal
+procedure LoadCertificateFromThumbprint(const AThumbprint: TsgcPDFAnsiString);
+```
+
+```cpp
+void __fastcall LoadCertificateFromThumbprint(const TsgcPDFAnsiString AThumbprint);
+```
+
+### GetCertificateInfo
+
+SubjectName, IssuerName, SerialNumber, NotBefore, NotAfter and Thumbprint of the loaded certificate.
+
+```pascal
+function GetCertificateInfo: TsgcPDFCertificateInfo;
+```
+
+```cpp
+TsgcPDFCertificateInfo __fastcall GetCertificateInfo();
+```
+
+### ListCertificates
+
+Certificates of the store. The caller frees the list.
+
+```pascal
+function ListCertificates: TStringList;
+```
+
+```cpp
+TStringList * __fastcall ListCertificates();
+```
+
+### SignDocument
+
+Signs a file.
+
+```pascal
+procedure SignDocument(const AInputFile, AOutputFile: string);
+```
+
+```cpp
+void __fastcall SignDocument(const UnicodeString AInputFile, const UnicodeString AOutputFile);
+```
+
+### SignDocumentStream
+
+Signs a stream.
+
+```pascal
+procedure SignDocumentStream(AInputStream, AOutputStream: TStream);
+```
+
+```cpp
+void __fastcall SignDocumentStream(TStream * AInputStream, TStream * AOutputStream);
+```
+
+### SetField
+
+Visible signature field on a page.
+
+```pascal
+procedure SetField(const AName: TsgcPDFAnsiString; APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double);
+```
+
+```cpp
+void __fastcall SetField(const TsgcPDFAnsiString AName, int APageIndex, double ALeft, double ABottom, double ARight, double ATop);
+```
+
+### SetInvisible
+
+Invisible signature.
+
+```pascal
+procedure SetInvisible;
+```
+
+```cpp
+void __fastcall SetInvisible();
+```
+

@@ -91,32 +91,32 @@ The .NET class is **TsgcNotificationModel**, a Component that implements IsgcUIB
 | Method | Returns | Description |
 | --- | --- | --- |
 | `TsgcNotificationItem Add(string aTitle, string aBody, TsgcNotificationSeverity aSeverity, string aGroup)` | [TsgcNotificationItem](../types/TsgcNotificationItem.md) | A new unread notification with a new Id and the time now. aSeverity is nsvInfo and aGroup empty by default. Returns the item, to set more fields or add actions. |
-| `void AddBadgeObserver(IsgcUIBadgeObserver aObserver)` | `void` | |
+| `void AddBadgeObserver(IsgcUIBadgeObserver aObserver)` | `void` | IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange. |
 | `void AddObserver(TsgcNotificationEvent aEvent)` | `void` | Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first. |
 | `bool ApplyLiveMessage(TsgcUIJSONNode aNode)` | `bool` | |
 | `bool ApplyMessage(string aJSON)` | `bool` | Registered edition only. Applies one live message, see below. ApplyMessage returns False, with the model unchanged, for text that is not JSON, another "type", an unknown "op", a missing key or an unknown id, and never raises. ApplyMessageNode takes an object already parsed with sgcUICore_JSON and may raise when one of your handlers raises. |
-| `bool ApplyMessageNode(TsgcUIJSONNode aNode)` | `bool` | |
+| `bool ApplyMessageNode(TsgcUIJSONNode aNode)` | `bool` | Registered edition only. Applies one live message, see below. ApplyMessage returns False, with the model unchanged, for text that is not JSON, another "type", an unknown "op", a missing key or an unknown id, and never raises. ApplyMessageNode takes an object already parsed with sgcUICore_JSON and may raise when one of your handlers raises. |
 | `int BadgeCount()` | `int` | IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange. |
 | `void BeginUpdate()` | `void` | Group many changes: OnChange, OnUnreadCountChange and the badge observers run once, at the last EndUpdate. |
 | `void Clear()` | `void` | Removes every item (ncgCleared). |
 | `bool Dismiss(string aId)` | `bool` | Raises ncgDismissed and frees the item. False for an unknown Id. With KeepDismissed True it sets Dismissed instead of freeing the item. |
-| `void EndUpdate()` | `void` | |
+| `void EndUpdate()` | `void` | Group many changes: OnChange, OnUnreadCountChange and the badge observers run once, at the last EndUpdate. |
 | `void ExecuteAction(TsgcNotificationItem aItem, string aActionId)` | `void` | Raises OnAction. The toasts and the inbox call it for an action button. It does not mark the item read. |
 | `TsgcNotificationItem Find(string aId)` | [TsgcNotificationItem](../types/TsgcNotificationItem.md) | The item with this Id, nil when absent. |
 | `bool HighestUnreadSeverity(out TsgcNotificationSeverity aSeverity)` | `bool` | The highest severity of the unread items. False when every item is read. |
-| `void LoadFromFile(string aFileName)` | `void` | |
+| `void LoadFromFile(string aFileName)` | `void` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
 | `void LoadFromJSON(string aJSON)` | `void` | The JSON document below. LoadFromJSON replaces the items in one update and raises EsgcUIJSONError on malformed JSON or a root that is not an object, leaving the model unchanged. |
-| `void LoadFromStream(Stream aStream)` | `void` | |
+| `void LoadFromStream(Stream aStream)` | `void` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
 | `void MarkAllRead()` | `void` | Marks every item read: one ncgRead per changed item and one OnChange. |
 | `bool MarkRead(string aId)` | `bool` | Change the read state. False for an unknown Id. |
-| `bool MarkUnread(string aId)` | `bool` | |
-| `int ObserverCount()` | `int` | |
+| `bool MarkUnread(string aId)` | `bool` | Change the read state. False for an unknown Id. |
+| `int ObserverCount()` | `int` | Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first. |
 | `TsgcNotificationItem Post(string aId, string aTitle, string aBody, TsgcNotificationSeverity aSeverity, string aGroup)` | [TsgcNotificationItem](../types/TsgcNotificationItem.md) | An upsert by Id. An unknown Id adds a new notification (an empty aId gets a new Id); a known Id sets Title, Body, Severity and Group and keeps Read and Time. |
-| `void RemoveBadgeObserver(IsgcUIBadgeObserver aObserver)` | `void` | |
-| `void RemoveObserver(TsgcNotificationEvent aEvent)` | `void` | |
-| `void SaveToFile(string aFileName)` | `void` | |
-| `string SaveToJSON()` | `string` | |
+| `void RemoveBadgeObserver(IsgcUIBadgeObserver aObserver)` | `void` | IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange. |
+| `void RemoveObserver(TsgcNotificationEvent aEvent)` | `void` | Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first. |
+| `void SaveToFile(string aFileName)` | `void` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
+| `string SaveToJSON()` | `string` | The JSON document below. LoadFromJSON replaces the items in one update and raises EsgcUIJSONError on malformed JSON or a root that is not an object, leaving the model unchanged. |
 | `void SaveToStream(Stream aStream)` | `void` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
-| `int UnreadCount()` | `int` | |
+| `int UnreadCount()` | `int` | The unread items, of the whole model or of one group. |
 | `int UnreadCountOf(string aGroup)` | `int` | The unread items, of the whole model or of one group. |
 

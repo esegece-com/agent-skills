@@ -30,9 +30,9 @@ Waypoint markers get Tag = MarkerTagBase + index and the route polyline Tag = Ma
 | `MapItemCollection<Polyline> Polylines { get; set; }` | [MapItemCollection<Polyline>](../types/MapItemCollection`1.md) | Collection of the route polylines, for example Map.Polylines. |
 | `Route Route { get; }` | [Route](../types/Route.md) | The main route, its polyline and every route of the last calculation (index 0 is the main route). Read only. |
 | `uint RouteColor { get; set; }` | `uint` | Color and width of the route polyline. |
-| `Polyline RoutePolyline { get; }` | [Polyline](../types/Polyline.md) | |
-| `int RouteWidth { get; set; }` | `int` | |
-| `IReadOnlyList<Route> Routes { get; }` | `IReadOnlyList<Route>` | |
+| `Polyline RoutePolyline { get; }` | [Polyline](../types/Polyline.md) | The main route, its polyline and every route of the last calculation (index 0 is the main route). Read only. |
+| `int RouteWidth { get; set; }` | `int` | Color and width of the route polyline. |
+| `IReadOnlyList<Route> Routes { get; }` | `IReadOnlyList<Route>` | The main route, its polyline and every route of the last calculation (index 0 is the main route). Read only. |
 | `bool ShowAlternatives { get; set; }` | `bool` | Draws the alternative routes too. |
 | `uint WaypointColor { get; set; }` | `uint` | Color of the waypoint markers. |
 | `int WaypointCount { get; }` | `int` | Number of waypoints. |
@@ -54,7 +54,7 @@ Waypoint markers get Tag = MarkerTagBase + index and the route polyline Tag = Ma
 | `int AddWaypoint(double latitude, double longitude)` | `int` | Appends a waypoint and returns its index. |
 | `int AddWaypointNearestSegment(double latitude, double longitude)` | `int` | Inserts a waypoint between the two waypoints whose leg is nearest to the point, as dragging the route line does. |
 | `Task<bool> CalculateAsync(CancellationToken cancellationToken)` | `Task<bool>` | OnCalculateRoute, applied at once when handled, otherwise Directions.GetRouteAsync. The events fire in the main thread. |
-| `void ClearWaypoints()` | `void` | |
+| `void ClearWaypoints()` | `void` | Removes one or every waypoint. |
 | `Marker GetWaypointMarker(int index)` | [Marker](../types/Marker.md) | |
 | `void InsertWaypoint(int index, double latitude, double longitude)` | `void` | Inserts a waypoint. |
 | `void MoveWaypoint(int index, double latitude, double longitude)` | `void` | Moves a waypoint. |

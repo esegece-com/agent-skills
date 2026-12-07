@@ -43,20 +43,20 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | `string DataMember { get; set; }` | `string` | |
 | `object DataSource { get; set; }` | `object` | |
 | `TsgcGridDetailOptions Detail { get; }` | [TsgcGridDetailOptions](../types/TsgcGridDetailOptions.md) | Master detail rows: Active, Source, MasterKeyField, DetailKeyField, Lines and Columns. Registered edition only. See Master Detail. |
-| `int EditCol { get; }` | `int` | |
-| `int EditRow { get; }` | `int` | |
-| `Control Editor { get; }` | `Control` | |
+| `int EditCol { get; }` | `int` | The state of the open editor (SGC_GRID_EDIT). Properties. |
+| `int EditRow { get; }` | `int` | The state of the open editor (SGC_GRID_EDIT). Properties. |
+| `Control Editor { get; }` | `Control` | The state of the open editor (SGC_GRID_EDIT). Properties. |
 | `bool EditorActive { get; }` | `bool` | The state of the open editor (SGC_GRID_EDIT). Properties. |
 | `bool ExcelMode { get; set; }` | `bool` | |
 | `string FilterText { get; set; }` | `string` | Shows only the rows whose visible text contains it, case-insensitive. |
 | `bool FindOnlyMatches { get; set; }` | `bool` | Shows only the rows that contain FindText. Default False. All editions. |
 | `string FindText { get; set; }` | `string` | Public. The text of the find panel, highlighted in the cells. All editions. |
 | `int FirstDayOfWeek { get; set; }` | `int` | The first day of the week of the This week and Last week filter periods: 0 (default) follows the locale, 1 to 7 is an ISO day (1 Monday, 7 Sunday). All editions. See Column Filter. |
-| `uint FlashChangedColor { get; set; }` | `uint` | |
+| `uint FlashChangedColor { get; set; }` | `uint` | The flash colours; 0 uses the theme defaults. |
 | `bool FlashChanges { get; set; }` | `bool` | Flash changed cells, for how many milliseconds (800), on the background or on the text. |
-| `uint FlashDownColor { get; set; }` | `uint` | |
-| `int FlashDuration { get; set; }` | `int` | |
-| `TsgcGridFlashMode FlashMode { get; set; }` | [TsgcGridFlashMode](../types/TsgcGridFlashMode.md) | |
+| `uint FlashDownColor { get; set; }` | `uint` | The flash colours; 0 uses the theme defaults. |
+| `int FlashDuration { get; set; }` | `int` | Flash changed cells, for how many milliseconds (800), on the background or on the text. |
+| `TsgcGridFlashMode FlashMode { get; set; }` | [TsgcGridFlashMode](../types/TsgcGridFlashMode.md) | Flash changed cells, for how many milliseconds (800), on the background or on the text. |
 | `uint FlashUpColor { get; set; }` | `uint` | The flash colours; 0 uses the theme defaults. |
 | `int FocusedLine { get; set; }` | `int` | The focused display line, -1 for none. On a group line SelectedRow is -1. Public. |
 | `double FontSize { get; set; }` | `double` | The size of the cell text. |
@@ -65,9 +65,9 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | `int FrozenColumns { get; set; }` | `int` | The number of visible columns that do not scroll horizontally, 0 by default. See Frozen Columns. |
 | `int FrozenRows { get; set; }` | `int` | The number of lines at the top that do not scroll, 0 by default. They follow the rows pinned at the top. Not in the card view. All editions. See Frozen Columns and Pinned Rows. |
 | `bool GridLinesH { get; set; }` | `bool` | Draw the horizontal and vertical gridlines. True by default. |
-| `bool GridLinesV { get; set; }` | `bool` | |
+| `bool GridLinesV { get; set; }` | `bool` | Draw the horizontal and vertical gridlines. True by default. |
 | `int GroupIndent { get; set; }` | `int` | The indentation of each group level in DIPs, 20 by default. |
-| `int GroupPanelHeight { get; set; }` | `int` | |
+| `int GroupPanelHeight { get; set; }` | `int` | Shows the group panel above the header (False by default) and its height in DIPs (36). See Grouping. |
 | `bool GroupSummaries { get; set; }` | `bool` | Shows the column summaries in the group rows, True by default. |
 | `bool GroupsExpanded { get; set; }` | `bool` | The state of new groups, True by default. Setting it keeps the state of the current groups. |
 | `int HeaderHeight { get; set; }` | `int` | The height of the header (32) and of every row (28), in logical pixels. |
@@ -95,17 +95,17 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | `uint OverlayFrameCount { get; }` | `uint` | |
 | `string PreviewColumn { get; set; }` | `string` | The FieldName of the column the preview shows, compared case insensitive. The column can be hidden; an empty PreviewColumn shows no preview. All editions. |
 | `bool PreviewExport { get; set; }` | `bool` | True by default. While the preview is shown, the Excel, HTML and Word exports write a preview row under each data row; False leaves them out. Printing and the PDF export always draw it. All editions, the Excel and Word exports Registered only. |
-| `int PreviewIndent { get; set; }` | `int` | |
+| `int PreviewIndent { get; set; }` | `int` | The text lines of the preview, 2 by default (a value below 1 is stored as 1), and the extra space in DIPs before its text, 0 by default. All editions. |
 | `int PreviewLines { get; set; }` | `int` | The text lines of the preview, 2 by default (a value below 1 is stored as 1), and the extra space in DIPs before its text, 0 by default. All editions. |
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) | The page settings of Print, ShowPrintPreview and ExportToPDF: the paper, the orientation, the margins, the scaling, the header, the footer and the title. Published, so it is set in the Object Inspector. See Printing. |
 | `bool ReadOnly { get; set; }` | `bool` | True by default. False enables in-place editing of the Editable columns (SGC_GRID_EDIT). |
 | `TsgcGridRenderer Renderer { get; }` | [TsgcGridRenderer](../types/TsgcGridRenderer.md) | The renderer the grid paints with. Public, read only. |
 | `TsgcGridRowDragMode RowDragMode { get; set; }` | [TsgcGridRowDragMode](../types/TsgcGridRowDragMode.md) | grdNone (default) keeps the range selection. grdInternal drags the selected rows inside the application with a TsgcGridDragObject (Keys and Text), which the standard drag events of any control accept; grdOLE drags them to other applications as text, CSV and HTML. A drag starts when a press on a selected row moves past the drag threshold. All editions. |
 | `TsgcGridRowHeaderOptions RowHeader { get; set; }` | [TsgcGridRowHeaderOptions](../types/TsgcGridRowHeaderOptions.md) | The row header strip at the left of the rows (right in RTL), empty by default: grhIndicator (current row, edit and insert glyphs), grhNumbers (the position of the row in the view) and grhCheckBox (a selection check box per row and a select all box in the header corner, gsmMultiRow only). The strip never scrolls and is not printed or exported. All editions. |
-| `int RowHeight { get; set; }` | `int` | |
+| `int RowHeight { get; set; }` | `int` | The height of the header (32) and of every row (28), in logical pixels. |
 | `int RowLines { get; set; }` | `int` | The text lines of every row, 1 by default; a value below 1 is stored as 1. All rows get the same height. The cells of WordWrap columns wrap their text, the other cells stay centred. All editions. |
-| `int ScrollX { get; set; }` | `int` | |
-| `int SelectedCol { get; set; }` | `int` | |
+| `int ScrollX { get; set; }` | `int` | The first visible row (the first display line while rows are grouped) and the horizontal scroll position. Public. |
+| `int SelectedCol { get; set; }` | `int` | The selected view row and column index, -1 for none. Public. |
 | `object SelectedItem { get; set; }` | `object` | |
 | `string SelectedKey { get; }` | `string` | The key of the selected row. The selection follows its key when the view changes. Public, read only. |
 | `int SelectedRow { get; set; }` | `int` | The selected view row and column index, -1 for none. Public. |
@@ -146,7 +146,7 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | `OnBeforePaste` | [TsgcGridBeforePasteEvent](../types/TsgcGridBeforePasteEvent.md) | Before a paste: change aText or set aAllow to False. Registered edition only. |
 | `OnBeforeSheetDelete` | [TsgcGridSheetAllowEvent](../types/TsgcGridSheetAllowEvent.md) | (Sender, aIndex, var aAllow). Before DeleteSheet deletes the sheet aIndex; there is no built-in confirmation. Registered edition only. |
 | `OnCellClick` | [TsgcGridCellEvent](../types/TsgcGridCellEvent.md) | A cell was clicked or double clicked: view row and column index. |
-| `OnCellDblClick` | [TsgcGridCellEvent](../types/TsgcGridCellEvent.md) | |
+| `OnCellDblClick` | [TsgcGridCellEvent](../types/TsgcGridCellEvent.md) | A cell was clicked or double clicked: view row and column index. |
 | `OnColumnMoved` | [TsgcGridColumnMovedEvent](../types/TsgcGridColumnMovedEvent.md) | A header drag moved a column (aFromIndex, aToIndex: Columns indexes). All editions. |
 | `OnColumnResized` | [TsgcGridColumnEvent](../types/TsgcGridColumnEvent.md) | A column was resized with the mouse. |
 | `OnCreateEditor` | [TsgcWinFormsGridCreateEditorEvent](../types/TsgcWinFormsGridCreateEditorEvent.md) | Every time an in-place editor opens: assign a TWinControl to aEditor to use it instead of the built-in editor of aKind. Registered edition only. See Cell Editors. |
@@ -173,7 +173,7 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | `OnRowPinned` | [TsgcGridRowPinnedEvent](../types/TsgcGridRowPinnedEvent.md) | A row was pinned or unpinned (gppNone) by PinRow, UnpinRow or ClearPinnedRows, with aKey and aPosition. All editions. |
 | `OnSaveLayout` | [TsgcGridSaveLayoutEvent](../types/TsgcGridSaveLayoutEvent.md) | Stores the layout aLayout of the key aKey (AutoSaveLayout or SaveLayoutNow). Set aHandled to True and no file is written. All editions. |
 | `OnSelectionChange` | `EventHandler` | The selected row or cell changed. |
-| `OnSetEditorValue` | [TsgcWinFormsGridEditorValueEvent](../types/TsgcWinFormsGridEditorValueEvent.md) | |
+| `OnSetEditorValue` | [TsgcWinFormsGridEditorValueEvent](../types/TsgcWinFormsGridEditorValueEvent.md) | Read the value from a custom editor, and load the value into it. Registered edition only. |
 | `OnSheetChange` | `EventHandler` | After the active sheet changed, and after LoadFromXLSX loaded a workbook. Registered edition only. |
 | `OnSheetChanging` | [TsgcGridSheetAllowEvent](../types/TsgcGridSheetAllowEvent.md) | (Sender, aIndex, var aAllow). Before the active sheet changes to aIndex; aAllow False cancels. Registered edition only. |
 | `OnSortChange` | `EventHandler` | A header click changed the sort. |
@@ -188,26 +188,26 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | --- | --- | --- |
 | `int AddSheet(string aName)` | `int` | Adds a sheet and returns its index, -1 for an invalid or duplicate name. Registered edition only. See Sheets. |
 | `void BestFitColumn(int aCol)` | `void` | Fits the width of one column, or of every visible column, to its header and cells. All editions. |
-| `void BestFitColumns()` | `void` | |
+| `void BestFitColumns()` | `void` | Fits the width of one column, or of every visible column, to its header and cells. All editions. |
 | `bool CanMoveRows()` | `bool` | True when rows can move: AllowRowMove True, ReadOnly False, no sort, no grouping, no tree, no card view, no server or virtual mode and no write back to a DataSet. Registered edition only. |
-| `bool CanRedo()` | `bool` | |
+| `bool CanRedo()` | `bool` | True when there is a step and the grid is not ReadOnly. Registered edition only. |
 | `bool CanUndo()` | `bool` | True when there is a step and the grid is not ReadOnly. Registered edition only. |
 | `void CancelEdit()` | `void` | Closes the editor without writing (SGC_GRID_EDIT). |
 | `bool CellSelected(int aRow, int aCol)` | `bool` | True when the cell (view row, Columns index) is selected. All editions. |
 | `void ClearColumnFilter(int aCol)` | `void` | Clears the filter of one column or of every column, and raises OnFilterChange. All editions. |
-| `void ClearColumnFilters()` | `void` | |
-| `void ClearGrouping()` | `void` | |
-| `void ClearPinnedRows()` | `void` | |
-| `void ClearSelection()` | `void` | |
+| `void ClearColumnFilters()` | `void` | Clears the filter of one column or of every column, and raises OnFilterChange. All editions. |
+| `void ClearGrouping()` | `void` | Groups by the given fields (FieldName, level 0 first; unknown fields are ignored), or removes the grouping. |
+| `void ClearPinnedRows()` | `void` | Unpins one row or every row, with one OnRowPinned per key. All editions. |
+| `void ClearSelection()` | `void` | Selects every row (gsmMultiRow, gsmCellRange only), or nothing. All editions. |
 | `bool ClearSelectionFormat()` | `bool` | Removes the format of the range or the focused cell, one undo step. Registered edition only. |
 | `void ClearUndo()` | `void` | Removes every undo and redo step. Registered edition only. |
 | `void ClearValidationErrors()` | `void` | Forgets the failed writes, so their error markers go away (SGC_GRID_EDIT). |
 | `Point ClientToLogical(Point aPoint)` | `Point` | |
-| `int ColAt(int X, int Y)` | `int` | |
-| `void CollapseAll()` | `void` | |
-| `void CollapseDetail(int aRow)` | `void` | |
-| `void CollapseGroup(int aGroup)` | `void` | |
-| `void CollapseNode(int aRow)` | `void` | |
+| `int ColAt(int X, int Y)` | `int` | The view row and the column index under a point, -1 for none. |
+| `void CollapseAll()` | `void` | Expands or collapses every group, and the new groups from now on. In tree mode they act on the tree nodes (Registered edition). |
+| `void CollapseDetail(int aRow)` | `void` | Opens or closes the detail band of the master view row aRow and raises OnDetailExpandChange. Registered edition only. |
+| `void CollapseGroup(int aGroup)` | `void` | Expands or collapses one group. |
+| `void CollapseNode(int aRow)` | `void` | Expands or collapses the tree node of the view row aRow and raises OnTreeExpandChange. Registered edition only. |
 | `bool CommitEdit()` | `bool` | Converts, validates and writes the editor text; False keeps the editor open (SGC_GRID_EDIT). |
 | `void ContentChanged()` | `void` | |
 | `TsgcUIPageSource CreatePrintSource()` | [TsgcUIPageSource](../types/TsgcUIPageSource.md) | Returns a new page source (TsgcGridPrintSource) with the current content of the grid, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
@@ -223,9 +223,9 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | `void ExportToPDF(Stream aStream)` | `void` | Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export. |
 | `bool FillRange(TsgcGridCellRange aSource, TsgcGridCellRange aTarget)` | `bool` | |
 | `bool FindNext()` | `bool` | Focuses the next or previous cell that contains FindText, row by row from the focused cell, wrapping. False when there is none. All editions. |
-| `bool FindPrevious()` | `bool` | |
+| `bool FindPrevious()` | `bool` | Focuses the next or previous cell that contains FindText, row by row from the focused cell, wrapping. False when there is none. All editions. |
 | `object FooterSummary(int aCol)` | `object` | The footer value of a column (Columns index) and its text; Null and an empty string when the column has no SummaryType. |
-| `string FooterSummaryText(int aCol)` | `string` | |
+| `string FooterSummaryText(int aCol)` | `string` | The footer value of a column (Columns index) and its text; Null and an empty string when the column has no SummaryType. |
 | `bool FormatSelection(TsgcGridCellFormat aFormat, TsgcGridCellFormatParts aParts)` | `bool` | Merges the parts aParts of the TsgcGridCellFormat aFormat over every cell of the range, or the focused cell, as one undo step. False when ReadOnly or nothing changed. Registered edition only. See Cell Formatting. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
 | `void GetPinnedRows(TsgcGridPinPosition aPosition, IList<string> aKeys)` | `void` | Fills aKeys with the keys pinned at aPosition, in pin order. All editions. |
@@ -238,19 +238,19 @@ Right click the grid in the form designer. **Import columns from DB grid...** co
 | `void LinkClick(int aRow, int aCol)` | `void` | Raises OnLinkClick for a cell of a gcdLink column, as a click, the Enter key and the accessibility Invoke do. All editions. |
 | `void LoadFromXLSX(Stream aStream, string aSheetName)` | `void` | Reads a sheet of an Excel workbook into Data. In ExcelMode an empty aSheetName loads every sheet with its formulas and formats. Clears the undo history and the selection. Registered edition only. See Excel Mode. |
 | `void LoadFromXLSX(string aFileName, string aSheetName)` | `void` | Reads a sheet of an Excel workbook into Data. In ExcelMode an empty aSheetName loads every sheet with its formulas and formats. Clears the undo history and the selection. Registered edition only. See Excel Mode. |
-| `bool LoadLayoutFromFile(string aFileName)` | `bool` | |
-| `bool LoadLayoutFromStream(Stream aStream)` | `bool` | |
+| `bool LoadLayoutFromFile(string aFileName)` | `bool` | The layout in a file. Loading a missing file returns False. All editions. |
+| `bool LoadLayoutFromStream(Stream aStream)` | `bool` | The layout as UTF-8 JSON in a stream. All editions. |
 | `bool LoadLayoutFromString(string aText)` | `bool` | Applies a saved layout. False, and nothing changed, when aText is not a layout. All editions. |
 | `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` | |
 | `bool MoveRow(int aFromRow, int aToRow)` | `bool` | Moves the view row aFromRow so that it ends as the view row aToRow. One undo step. Registered edition only. See Row Reordering. |
 | `bool MoveRows(IList<string> aKeys, int aBefore)` | `bool` | Moves the rows of aKeys, in view order, before the view row aBefore (the view row count: the end). One undo step. Registered edition only. |
 | `bool MoveSheet(int aFrom, int aTo)` | `bool` | Moves a sheet. Registered edition only. |
 | `void OverlayChanged()` | `void` | |
-| `bool PasteFromClipboard()` | `bool` | |
+| `bool PasteFromClipboard()` | `bool` | Pastes tab separated text into the range or from the focused cell, as one undo step. True when cells were written. Registered edition only. See Clipboard Paste. |
 | `bool PasteText(string aText)` | `bool` | Pastes tab separated text into the range or from the focused cell, as one undo step. True when cells were written. Registered edition only. See Clipboard Paste. |
 | `void PinRow(string aKey, TsgcGridPinPosition aPosition)` | `void` | Pins the row of the data key aKey at the top (gppTop, the default) or at the bottom (gppBottom); gppNone unpins it. All editions. See Pinned Rows. |
 | `void Print(bool aShowDialog)` | `void` | Prints the grid. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
-| `bool Redo()` | `bool` | |
+| `bool Redo()` | `bool` | Undoes or redoes the last step. True when something was applied. Registered edition only. |
 | `bool RenameSheet(int aIndex, string aName)` | `bool` | Renames a sheet and rewrites the formulas that name it. Registered edition only. |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
 | `void ResetLayout()` | `void` | Restores the design layout captured before the automatic load of AutoSaveLayout, summaries included; nothing happens before one was captured. All editions. |

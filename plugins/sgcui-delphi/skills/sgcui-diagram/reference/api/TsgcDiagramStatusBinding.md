@@ -92,9 +92,9 @@ end;
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `Document: TsgcDiagramDocument (read-only)` | [TsgcDiagramDocument](../types/TsgcDiagramDocument.md) | `__property TsgcDiagramDocument * Document /* read-only */;` |  |
-| `Phase: Boolean (read-only)` | `Boolean` | `__property bool Phase /* read-only */;` |  |
-| `AccEvents: Integer (read-only)` | `Integer` | `__property int AccEvents /* read-only */;` |  |
-| `FlushCount: Integer (read-only)` | `Integer` | `__property int FlushCount /* read-only */;` |  |
+| `Phase: Boolean (read-only)` | `Boolean` | `__property bool Phase /* read-only */;` | Public, read only. The blink phase, the flushes and the accessibility events raised so far. |
+| `AccEvents: Integer (read-only)` | `Integer` | `__property int AccEvents /* read-only */;` | Public, read only. The blink phase, the flushes and the accessibility events raised so far. |
+| `FlushCount: Integer (read-only)` | `Integer` | `__property int FlushCount /* read-only */;` | Public, read only. The blink phase, the flushes and the accessibility events raised so far. |
 | `FlowStep: Integer (read-only)` | `Integer` | `__property int FlowStep /* read-only */;` | Public, read only. The step of the pipe flow animation, 0 to 9. FlowTick advances it. |
 | `ReduceMotion: Boolean` | `Boolean` | `__property bool ReduceMotion;` | Public. No Blink and no Animate, and the dashes of a flowing pipe stand still with a direction chevron; starts from the system setting. |
 | `View: TComponent` | `TComponent` | `__property TComponent * View;` | A component that implements IsgcDiagramDocumentOwner: TsgcVCLDiagramView or TsgcFMXDiagramView (in .NET the WinForms, WPF and Avalonia views). |

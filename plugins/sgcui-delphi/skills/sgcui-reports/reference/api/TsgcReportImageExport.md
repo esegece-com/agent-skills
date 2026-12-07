@@ -24,7 +24,7 @@ imgExport.SaveToFiles(oPages, 'sales_%d.png');
 | `FontManager: TsgcReportFontManager` | [TsgcReportFontManager](../types/TsgcReportFontManager.md) | `__property TsgcReportFontManager * FontManager;` | Not published (public). Resolves faces for items without an explicit face. |
 | `DPI: Integer` | `Integer` | `__property int DPI;` | Pixels per inch of the images. |
 | `PageFrom: Integer` | `Integer` | `__property int PageFrom;` | 1-based page range for SaveToFiles; 0 means the first / last page. |
-| `PageTo: Integer` | `Integer` | `__property int PageTo;` |  |
+| `PageTo: Integer` | `Integer` | `__property int PageTo;` | 1-based page range for SaveToFiles; 0 means the first / last page. |
 | `BackgroundColor: TsgcReportColor` | `TsgcReportColor` | `__property TsgcReportColor BackgroundColor;` | Fill color before rendering; sgcReportColorNone means white. |
 
 ## Methods

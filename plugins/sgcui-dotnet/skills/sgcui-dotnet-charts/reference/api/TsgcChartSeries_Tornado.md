@@ -46,7 +46,7 @@ Every render copies the pairs under the series lock and draws from that copy, so
 | `string Name { get; set; }` | `string` | |
 | `TsgcChartTornadoPairs Pairs { get; set; }` | [TsgcChartTornadoPairs](../types/TsgcChartTornadoPairs.md) | The rows, one **TsgcChartTornadoPair** each, with **Category** (string), **Left** and **Right** (Double). |
 | `uint RightColor { get; set; }` | `uint` | 0 (default) is the chart palette colour after the one of the series. |
-| `string RightTitle { get; set; }` | `string` | |
+| `string RightTitle { get; set; }` | `string` | Legend entries of the left and of the right bars, and their titles over each side; an empty **LeftTitle** uses **LegendText**. |
 | `bool ShowInLegend { get; set; }` | `bool` | |
 | `bool ShowSideTitles { get; set; }` | `bool` | Default False. True draws **LeftTitle** and **RightTitle** at the top of the plot, centred over each side. |
 | `bool SortBySpan { get; set; }` | `bool` | Default False. True puts the largest span on the top row. |

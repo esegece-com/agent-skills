@@ -62,11 +62,11 @@ Avalonia properties, the targets of bindings, styles and animations:
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `string AsHTML { get; set; }` | `string` | |
-| `string AsJSON { get; set; }` | `string` | |
-| `string AsMarkdown { get; set; }` | `string` | |
-| `string AsRTF { get; set; }` | `string` | |
-| `string AsText { get; set; }` | `string` | |
+| `string AsHTML { get; set; }` | `string` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `string AsJSON { get; set; }` | `string` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `string AsMarkdown { get; set; }` | `string` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `string AsRTF { get; set; }` | `string` | The document in that format of the format registry. Writing loads the text and replaces the document. |
+| `string AsText { get; set; }` | `string` | The document in that format of the format registry. Writing loads the text and replaces the document. |
 | `bool CaretBlinkOn { get; }` | `bool` | The blinking caret is in its visible phase. |
 | `uint Color { get; set; }` | `uint` | The paper colour, 0xAARRGGBB; 0 uses the theme background. |
 | `TsgcRichEditCommands Commands { get; }` | [TsgcRichEditCommands](../types/TsgcRichEditCommands.md) | The command layer. See Actions and Commands. |
@@ -79,23 +79,23 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `uint FrameCount { get; }` | `uint` | |
 | `bool HandlesVisible { get; set; }` | `bool` | The two touch selection handles are shown. |
 | `int MaxFPS { get; set; }` | `int` | |
-| `bool Modified { get; set; }` | `bool` | |
+| `bool Modified { get; set; }` | `bool` | True when the document changed since it was loaded or since Modified was set to False. |
 | `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The document changed. |
 | `TsgcAvaloniaRichContextMenuEvent OnContextMenu { get; set; }` | [TsgcAvaloniaRichContextMenuEvent](../types/TsgcAvaloniaRichContextMenuEvent.md) | (object Sender, Point aPoint, ref bool aHandled). The point is in DIPs of the control. |
 | `TsgcUINotifyEvent OnDocumentTextChanged { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | DocumentText was loaded or written. |
 | `TsgcRichLinkEvent OnLinkClick { get; set; }` | [TsgcRichLinkEvent](../types/TsgcRichLinkEvent.md) | (object Sender, int aLinkId, string aURL). A Ctrl+click on a link. |
 | `TsgcUINotifyEvent OnSelectionChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | The caret or the selection moved. |
 | `uint OverlayFrameCount { get; }` | `uint` | |
-| `string PlainText { get; set; }` | `string` | |
+| `string PlainText { get; set; }` | `string` | The document as plain text, one paragraph per line. Writing replaces the document. |
 | `bool ReadOnly { get; set; }` | `bool` | The user can select and copy but not edit. |
 | `TsgcRichRenderer Renderer { get; }` | [TsgcRichRenderer](../types/TsgcRichRenderer.md) | The renderer that paints the document. |
-| `bool ScrollBarVisibleH { get; }` | `bool` | |
+| `bool ScrollBarVisibleH { get; }` | `bool` | The vertical or horizontal scroll bar is shown. |
 | `bool ScrollBarVisibleV { get; }` | `bool` | The vertical or horizontal scroll bar is shown. |
-| `string SelText { get; }` | `string` | |
+| `string SelText { get; }` | `string` | The selected text as plain text. Read only. |
 | `TsgcRichSelection Selection { get; }` | [TsgcRichSelection](../types/TsgcRichSelection.md) | The current selection. |
 | `bool ShowSpelling { get; set; }` | `bool` | Draws squiggles under the words that the spell check hook rejects (Commands.OnCheckWord). |
 | `TsgcUISpellChecker SpellChecker { get; set; }` | [TsgcUISpellChecker](../types/TsgcUISpellChecker.md) | The spell checker of sgcUICore, not owned. With ShowSpelling the misspelled words are underlined, and a right click on one shows the spelling menu. See Spell Checking. |
-| `string Text { get; set; }` | `string` | |
+| `string Text { get; set; }` | `string` | The document as plain text, one paragraph per line. Writing replaces the document. |
 | `TsgcRichEditTextInputClient TextInputClient { get; }` | [TsgcRichEditTextInputClient](../types/TsgcRichEditTextInputClient.md) | |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) | The sgcUI theme of the control. |
 | `bool TouchMode { get; set; }` | `bool` | Any pointer behaves as touch: a drag pans and a tap places the caret. |
@@ -112,9 +112,9 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `void ContentChanged()` | `void` | |
 | `void CopyToClipboard()` | `void` | Clipboard. See Clipboard. |
 | `TsgcRichEditPageSource CreatePrintSource()` | [TsgcRichEditPageSource](../types/TsgcRichEditPageSource.md) | A page source with the page settings of the document. |
-| `void CutToClipboard()` | `void` | |
+| `void CutToClipboard()` | `void` | Clipboard. See Clipboard. |
 | `void Dispose()` | `void` | Releases the control. |
-| `void DocumentChanged()` | `void` | |
+| `void DocumentChanged()` | `void` | Empty the document, or report a change made outside the editing session. |
 | `bool ExecuteCommand(TsgcRichEditCommand aCommand)` | `bool` | Runs a command, with an optional value. |
 | `bool ExecuteCommand(TsgcRichEditCommand aCommand, TsgcRichCommandParam aParam)` | `bool` | Runs a command, with an optional value. |
 | `void ExportToPDF(string aFileName, bool aTagged)` | `void` | Writes a PDF; an overload takes a Stream. The application calls TsgcUIPDFExporter.Register() of esegece.sgcUICore.sgcPDF first. |
@@ -123,22 +123,22 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `int ExportToPNG(string aFileName, int aPage, double aDPI)` | `int` | Writes one page (0 based) as PNG and returns the page count; an overload takes a Stream. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
 | `bool HitTest(Point point)` | `bool` | |
-| `TsgcRichEditFormat LoadFromFile(string aFileName, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | |
-| `TsgcRichEditFormat LoadFromStream(Stream aStream, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | |
+| `TsgcRichEditFormat LoadFromFile(string aFileName, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Load the document and return the format that was read. |
+| `TsgcRichEditFormat LoadFromStream(Stream aStream, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Load the document and return the format that was read. |
 | `TsgcRichEditFormat LoadFromString(string aText, TsgcRichEditFormat aFormat)` | [TsgcRichEditFormat](../types/TsgcRichEditFormat.md) | Load the document and return the format that was read. |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |
 | `void OverlayChanged()` | `void` | |
-| `void PasteAsPlainText()` | `void` | |
-| `void PasteFromClipboard()` | `void` | |
+| `void PasteAsPlainText()` | `void` | Clipboard. See Clipboard. |
+| `void PasteFromClipboard()` | `void` | Clipboard. See Clipboard. |
 | `void Print(bool aShowDialog)` | `void` | Prints the document, with the print dialog by default. |
 | `bool PrintPreview()` | `bool` | Shows the print preview. |
-| `void Redo()` | `void` | |
+| `void Redo()` | `void` | Editing and view helpers. |
 | `void Render(DrawingContext context)` | `void` | |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
 | `void SaveToFile(string aFileName, TsgcRichEditFormat aFormat)` | `void` | Save the document; refDOCX writes a Word document. |
-| `void SaveToStream(Stream aStream, TsgcRichEditFormat aFormat)` | `void` | |
-| `string SaveToString(TsgcRichEditFormat aFormat)` | `string` | |
-| `void ScrollCaretIntoView()` | `void` | |
-| `void SelectAll()` | `void` | |
+| `void SaveToStream(Stream aStream, TsgcRichEditFormat aFormat)` | `void` | Save the document; refDOCX writes a Word document. |
+| `string SaveToString(TsgcRichEditFormat aFormat)` | `string` | Save the document; refDOCX writes a Word document. |
+| `void ScrollCaretIntoView()` | `void` | Editing and view helpers. |
+| `void SelectAll()` | `void` | Editing and view helpers. |
 | `void Undo()` | `void` | Editing and view helpers. |
 

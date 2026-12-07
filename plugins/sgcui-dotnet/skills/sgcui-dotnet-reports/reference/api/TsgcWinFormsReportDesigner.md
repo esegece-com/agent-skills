@@ -94,21 +94,21 @@ The texts of the neutral designer (palette categories, inspector captions, undo 
 | Property | Type | Description |
 | --- | --- | --- |
 | `TsgcReportDesignController Controller { get; }` | [TsgcReportDesignController](../types/TsgcReportDesignController.md) | Read-only. Mouse and keyboard handling, painting and rulers of the design surface. |
-| `TreeView DataTree { get; }` | `TreeView` | |
+| `TreeView DataTree { get; }` | `TreeView` | Read-only. The trees of the Toolbox, Outline and Data tabs. |
 | `TsgcReportDesignDocument Document { get; }` | [TsgcReportDesignDocument](../types/TsgcReportDesignDocument.md) | Read-only. The designed report with its selection and undo history. |
 | `TsgcReportEngine Engine { get; set; }` | `TsgcReportEngine` | The engine of the preview. Its `Report` is the report designed. The data sources registered with the engine are picked up when `Engine` is assigned (and by `RefreshPanels`); `AddDataSource` adds more. |
 | `string FileName { get; set; }` | `string` | The JSON file last loaded or saved. |
 | `TsgcReportImporter Importer { get; }` | [TsgcReportImporter](../types/TsgcReportImporter.md) | Read-only. The importer of the Import command and of ImportFromFile. Set its Format, DataSourceMap or ReportName before an import. Its ImportResult holds the result of the last import. |
 | `TsgcReportDesignInspector Inspector { get; }` | [TsgcReportDesignInspector](../types/TsgcReportDesignInspector.md) | Read-only. The neutral models behind the inspector, the Outline tree and the Toolbox tree. |
 | `bool Modified { get; set; }` | `bool` | The report changed since it was loaded, created or saved. |
-| `TsgcReportDesignOutline Outline { get; }` | [TsgcReportDesignOutline](../types/TsgcReportDesignOutline.md) | |
-| `TreeView OutlineTree { get; }` | `TreeView` | |
-| `TsgcReportDesignPalette Palette { get; }` | [TsgcReportDesignPalette](../types/TsgcReportDesignPalette.md) | |
+| `TsgcReportDesignOutline Outline { get; }` | [TsgcReportDesignOutline](../types/TsgcReportDesignOutline.md) | Read-only. The neutral models behind the inspector, the Outline tree and the Toolbox tree. |
+| `TreeView OutlineTree { get; }` | `TreeView` | Read-only. The trees of the Toolbox, Outline and Data tabs. |
+| `TsgcReportDesignPalette Palette { get; }` | [TsgcReportDesignPalette](../types/TsgcReportDesignPalette.md) | Read-only. The neutral models behind the inspector, the Outline tree and the Toolbox tree. |
 | `TsgcReportPreviewVCL Preview { get; }` | `TsgcReportPreviewVCL` | Read-only. The preview of the Preview tab. |
 | `bool PreviewActive { get; }` | `bool` | Read-only. True while the Preview tab is shown. |
-| `TsgcReportDesignRenderer Renderer { get; }` | [TsgcReportDesignRenderer](../types/TsgcReportDesignRenderer.md) | |
+| `TsgcReportDesignRenderer Renderer { get; }` | [TsgcReportDesignRenderer](../types/TsgcReportDesignRenderer.md) | Read-only. Mouse and keyboard handling, painting and rulers of the design surface. |
 | `TsgcReport Report { get; set; }` | `TsgcReport` | The report designed when there is no engine. When both are set, `Engine.Report` wins. |
-| `TsgcReportDesignRulerModel Ruler { get; }` | [TsgcReportDesignRulerModel](../types/TsgcReportDesignRulerModel.md) | |
+| `TsgcReportDesignRulerModel Ruler { get; }` | [TsgcReportDesignRulerModel](../types/TsgcReportDesignRulerModel.md) | Read-only. Mouse and keyboard handling, painting and rulers of the design surface. |
 | `bool Saved { get; set; }` | `bool` | The report was saved at least once. |
 | `TsgcWinFormsReportDesignSurface Surface { get; }` | `TsgcWinFormsReportDesignSurface` | Read-only. The design surface control. |
 | `TreeView ToolboxTree { get; }` | `TreeView` | Read-only. The trees of the Toolbox, Outline and Data tabs. |
@@ -130,14 +130,14 @@ The texts of the neutral designer (palette categories, inspector captions, undo 
 | `void LoadFromFile(string aFileName)` | `void` | Loads a JSON report definition. |
 | `void NewInheritedReport(string aBaseFileName)` | `void` | Starts an untitled report that inherits from the base report file aBaseFileName with no differences, and clears the undo history. A base that cannot be loaded raises `ESgcReportDefinitionError` and the designer is not changed. See Inherited reports. |
 | `void NewReport()` | `void` | Starts an empty report with one page and clears the undo history. |
-| `bool Redo()` | `bool` | |
+| `bool Redo()` | `bool` | Undoes or redoes the last change. False when there is nothing to undo or redo. |
 | `void RefreshDataSources()` | `void` | Adds every data source registered with `Engine` (`DataSourceCount` / `DataSources[]`) to the Data tree and to the inspector choices. A source already added is skipped. Called when `Engine` is assigned and by `RefreshPanels`. |
 | `void RefreshPanels()` | `void` | Picks up the data sources of `Engine` and rebuilds the inspector editors and the trees now. |
-| `void RemoveDataSource(TsgcReportDataSource aSource)` | `void` | |
+| `void RemoveDataSource(TsgcReportDataSource aSource)` | `void` | Adds or removes a `TsgcReportDataSource` of the Data tree and of the inspector choices. An added source is also registered with `Engine`. |
 | `void SaveToFile(string aFileName)` | `void` | Saves the report as a JSON report definition. A report with a base report is saved with the base name relative to the file, see Inherited reports. |
 | `void ShowDesign()` | `void` | Switches between the Design and the Preview tab. The preview prepares the report with `Engine`. |
-| `void ShowPreview()` | `void` | |
+| `void ShowPreview()` | `void` | Switches between the Design and the Preview tab. The preview prepares the report with `Engine`. |
 | `bool Undo()` | `bool` | Undoes or redoes the last change. False when there is nothing to undo or redo. |
 | `void ZoomIn()` | `void` | Zooms the design surface. |
-| `void ZoomOut()` | `void` | |
+| `void ZoomOut()` | `void` | Zooms the design surface. |
 

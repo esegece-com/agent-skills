@@ -79,15 +79,15 @@ static void SignPDF(string AInput, string AOutput)
 | `void AddDSSOCSPResponse(byte[] AData)` | `void` | |
 | `void AddDSSStream(Stream AInputStream, Stream AOutputStream)` | `void` | |
 | `void ClearDSS()` | `void` | |
-| `TsgcPDFCertificateInfo GetCertificateInfo()` | [TsgcPDFCertificateInfo](../types/TsgcPDFCertificateInfo.md) | |
-| `TsgcStringList ListCertificates()` | [TsgcStringList](../types/TsgcStringList.md) | |
-| `void LoadCertificateFromPFX(string AFileName, string APassword)` | `void` | |
-| `void LoadCertificateFromStore(string ASubjectName)` | `void` | |
-| `void LoadCertificateFromThumbprint(string AThumbprint)` | `void` | |
-| `void SetField(string AName, int APageIndex, double ALeft, double ABottom, double ARight, double ATop)` | `void` | |
-| `void SetInvisible()` | `void` | |
-| `void SignDocument(string AInputFile, string AOutputFile)` | `void` | |
-| `void SignDocumentStream(Stream AInputStream, Stream AOutputStream)` | `void` | |
+| `TsgcPDFCertificateInfo GetCertificateInfo()` | [TsgcPDFCertificateInfo](../types/TsgcPDFCertificateInfo.md) | SubjectName, IssuerName, SerialNumber, NotBefore, NotAfter and Thumbprint of the loaded certificate. |
+| `TsgcStringList ListCertificates()` | [TsgcStringList](../types/TsgcStringList.md) | Certificates of the store. The caller frees the list. |
+| `void LoadCertificateFromPFX(string AFileName, string APassword)` | `void` | Loads a certificate and private key from a PFX (PKCS#12) file. |
+| `void LoadCertificateFromStore(string ASubjectName)` | `void` | Finds a certificate by subject name in the current user MY store. |
+| `void LoadCertificateFromThumbprint(string AThumbprint)` | `void` | Finds a certificate by SHA-1 thumbprint. |
+| `void SetField(string AName, int APageIndex, double ALeft, double ABottom, double ARight, double ATop)` | `void` | Visible signature field on a page. |
+| `void SetInvisible()` | `void` | Invisible signature. |
+| `void SignDocument(string AInputFile, string AOutputFile)` | `void` | Signs a file. |
+| `void SignDocumentStream(Stream AInputStream, Stream AOutputStream)` | `void` | Signs a stream. |
 | `void TimestampDocument(string AInputFile, string AOutputFile)` | `void` | |
 | `void TimestampDocumentStream(Stream AInputStream, Stream AOutputStream)` | `void` | |
 

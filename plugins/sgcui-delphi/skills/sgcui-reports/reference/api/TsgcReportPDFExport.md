@@ -84,12 +84,12 @@ end;
 | `PDFUAPart: TsgcReportPDFUAPart` | [TsgcReportPDFUAPart](../types/TsgcReportPDFUAPart.md) | `__property TsgcReportPDFUAPart PDFUAPart;` | rpuPart1 writes PDF/UA-1, rpuPart2 writes PDF/UA-2 (PDF 2.0). Used only when PDFUA is True; with PDFUA False it is ignored. rpuPart2 needs PDFA set to rpaNone or rpaA4, combined with rpaA3b or rpaA3a it raises when the document is saved. See PDF/UA-2. |
 | `EInvoice: TsgcReportPDFEInvoice` | [TsgcReportPDFEInvoice](../types/TsgcReportPDFEInvoice.md) | `__property TsgcReportPDFEInvoice * EInvoice;` | E-invoice XML (Factur-X, ZUGFeRD, XRechnung) supplied by the application and embedded as a PDF/A-3 associated file when EInvoice.Profile is not reiNone. Assigning the property copies the settings. See EInvoice below and E-invoice PDF/A-3. |
 | `Title: string` | `string` | `__property UnicodeString Title;` | PDF document metadata. |
-| `Author: string` | `string` | `__property UnicodeString Author;` |  |
-| `Subject: string` | `string` | `__property UnicodeString Subject;` |  |
-| `Keywords: string` | `string` | `__property UnicodeString Keywords;` |  |
+| `Author: string` | `string` | `__property UnicodeString Author;` | PDF document metadata. |
+| `Subject: string` | `string` | `__property UnicodeString Subject;` | PDF document metadata. |
+| `Keywords: string` | `string` | `__property UnicodeString Keywords;` | PDF document metadata. |
 | `Language: string` | `string` | `__property UnicodeString Language;` | BCP 47 natural language, written by the tagged export. |
 | `Creator: string` | `string` | `__property UnicodeString Creator;` | PDF document metadata. |
-| `Producer: string` | `string` | `__property UnicodeString Producer;` |  |
+| `Producer: string` | `string` | `__property UnicodeString Producer;` | PDF document metadata. |
 | `Warnings: TStrings (read-only)` | `TStrings` | `__property TStrings * Warnings /* read-only */;` |  |
 
 ## Events

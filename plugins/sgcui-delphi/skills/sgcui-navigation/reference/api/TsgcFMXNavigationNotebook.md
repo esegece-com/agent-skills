@@ -82,38 +82,38 @@ To port a form from TOvcNotebook, see the table in TsgcVCLNavigationNotebook. Th
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `Pages[aIndex: Integer]: TsgcFMXNavigationNotebookPage (read-only)` | [TsgcFMXNavigationNotebookPage](../types/TsgcFMXNavigationNotebookPage.md) | `__property TsgcFMXNavigationNotebookPage * Pages[aIndex: Integer] /* read-only */;` | Public. The pages in their order and their number. |
-| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` |  |
-| `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` |  |
+| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` | Public. The pages in their order and their number. |
+| `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` | The page that is shown and its index, -1 when no page is active. Assigning them fires OnPageChange, but not OnPageChanging. |
 | `TabStrip: TsgcFMXNavigationTabs (read-only)` | [TsgcFMXNavigationTabs](../types/TsgcFMXNavigationTabs.md) | `__property TsgcFMXNavigationTabs * TabStrip /* read-only */;` | Public. The internal TsgcFMXNavigationTabs, owned by the notebook and never stored in the form file. Its tabs are rebuilt from the pages. |
-| `ActivePage: TsgcFMXNavigationNotebookPage` | [TsgcFMXNavigationNotebookPage](../types/TsgcFMXNavigationNotebookPage.md) | `__property TsgcFMXNavigationNotebookPage * ActivePage;` |  |
+| `ActivePage: TsgcFMXNavigationNotebookPage` | [TsgcFMXNavigationNotebookPage](../types/TsgcFMXNavigationNotebookPage.md) | `__property TsgcFMXNavigationNotebookPage * ActivePage;` | The page that is shown and its index, -1 when no page is active. Assigning them fires OnPageChange, but not OnPageChanging. |
 | `PageUsesTabColor: Boolean` | `Boolean` | `__property bool PageUsesTabColor;` | A page whose TabColor is set paints that colour as its background, default False. |
-| `TabPosition: TsgcNavigationTabPosition` | [TsgcNavigationTabPosition](../types/TsgcNavigationTabPosition.md) | `__property TsgcNavigationTabPosition TabPosition;` |  |
-| `TabTextOrientation: TsgcNavigationTabTextOrientation` | [TsgcNavigationTabTextOrientation](../types/TsgcNavigationTabTextOrientation.md) | `__property TsgcNavigationTabTextOrientation TabTextOrientation;` |  |
-| `TabHeight: Integer` | `Integer` | `__property int TabHeight;` |  |
-| `MultiLine: Boolean` | `Boolean` | `__property bool MultiLine;` |  |
-| `TabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing TabSizing;` |  |
-| `TabMinWidth: Integer` | `Integer` | `__property int TabMinWidth;` |  |
-| `TabMaxWidth: Integer` | `Integer` | `__property int TabMaxWidth;` |  |
-| `ShowListButton: Boolean` | `Boolean` | `__property bool ShowListButton;` |  |
+| `TabPosition: TsgcNavigationTabPosition` | [TsgcNavigationTabPosition](../types/TsgcNavigationTabPosition.md) | `__property TsgcNavigationTabPosition TabPosition;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `TabTextOrientation: TsgcNavigationTabTextOrientation` | [TsgcNavigationTabTextOrientation](../types/TsgcNavigationTabTextOrientation.md) | `__property TsgcNavigationTabTextOrientation TabTextOrientation;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `TabHeight: Integer` | `Integer` | `__property int TabHeight;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `MultiLine: Boolean` | `Boolean` | `__property bool MultiLine;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `TabSizing: TsgcNavigationTabSizing` | [TsgcNavigationTabSizing](../types/TsgcNavigationTabSizing.md) | `__property TsgcNavigationTabSizing TabSizing;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `TabMinWidth: Integer` | `Integer` | `__property int TabMinWidth;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `TabMaxWidth: Integer` | `Integer` | `__property int TabMaxWidth;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `ShowListButton: Boolean` | `Boolean` | `__property bool ShowListButton;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
 | `Images: TCustomImageList` | `TCustomImageList` | `__property TCustomImageList * Images;` | A TCustomImageList of FMX.ImgList, Delphi XE8 or later. |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |  |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |  |
-| `ActiveTabFont: TsgcUITextStyle` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | `__property TsgcUITextStyle * ActiveTabFont;` |  |
-| `Align` |  | `__property Align;` |  |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `ActiveTabFont: TsgcUITextStyle` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) | `__property TsgcUITextStyle * ActiveTabFont;` | Forwarded to the strip, see TsgcFMXNavigationTabs. |
+| `Align` |  | `__property Align;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
 | `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
-| `ClipChildren: Boolean` | `Boolean` | `__property bool ClipChildren;` |  |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
+| `ClipChildren: Boolean` | `Boolean` | `__property bool ClipChildren;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
 | `Height` |  | `__property Height;` |  |
-| `HitTest` |  | `__property HitTest;` |  |
-| `Margins` |  | `__property Margins;` |  |
-| `Opacity` |  | `__property Opacity;` |  |
-| `Padding` |  | `__property Padding;` |  |
+| `HitTest` |  | `__property HitTest;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `Margins` |  | `__property Margins;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `Opacity` |  | `__property Opacity;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `Padding` |  | `__property Padding;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
 | `PopupMenu` |  | `__property PopupMenu;` |  |
-| `Position` |  | `__property Position;` |  |
-| `Size` |  | `__property Size;` |  |
+| `Position` |  | `__property Position;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `Size` |  | `__property Size;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
 | `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
 | `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` | Delphi 10.1 Berlin and later. |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
 | `Width` |  | `__property Width;` |  |
 | `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
 | `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
@@ -124,11 +124,11 @@ To port a form from TOvcNotebook, see the table in TsgcVCLNavigationNotebook. Th
 | --- | --- | --- | --- |
 | `OnPageChanging: TsgcNavigationTabChangingEvent` | [TsgcNavigationTabChangingEvent](../types/TsgcNavigationTabChangingEvent.md) | `__property TsgcNavigationTabChangingEvent OnPageChanging;` | Another page is about to become active by a tap, a click, a key, the list menu or SelectNextPage. Set aAllow to False to keep the active page. |
 | `OnPageChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnPageChange;` | The active page changed, for any reason. |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |  |
-| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |  |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` | The usual FireMonkey layout, visibility and key members. There is no OnContextPopup and no Constraints. |
 
 ## Methods
 

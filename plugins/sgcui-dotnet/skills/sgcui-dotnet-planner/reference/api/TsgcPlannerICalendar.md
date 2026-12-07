@@ -37,9 +37,9 @@ event types that link below are documented under `reference/types/`.
 | Method | Returns | Description |
 | --- | --- | --- |
 | `void ExportToFile(string aFileName)` | `void` | Writes the data as one calendar, in UTF-8. |
-| `void ExportToStream(Stream aStream)` | `void` | |
+| `void ExportToStream(Stream aStream)` | `void` | Writes the data as one calendar, in UTF-8. |
 | `string ExportToString()` | `string` | The data as iCalendar text. |
 | `void ImportFromFile(string aFileName)` | `void` | Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning. |
-| `void ImportFromStream(Stream aStream)` | `void` | |
-| `void ImportFromString(string aText)` | `void` | |
+| `void ImportFromStream(Stream aStream)` | `void` | Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning. |
+| `void ImportFromString(string aText)` | `void` | Reads a calendar. Files and streams are UTF-8, with or without BOM. Invalid UTF-8 is read as Latin-1, with a warning. |
 

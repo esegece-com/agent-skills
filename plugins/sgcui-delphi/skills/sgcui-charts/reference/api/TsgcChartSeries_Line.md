@@ -161,30 +161,30 @@ end.
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `LineWidth: Double` | `Double` | `__property double LineWidth;` |
-| `Dash: TsgcChartDashStyle` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | `__property TsgcChartDashStyle Dash;` |
-| `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` |
-| `Smooth: Boolean` | `Boolean` | `__property bool Smooth;` |
-| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` |
-| `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |
-| `Capacity: Integer` | `Integer` | `__property int Capacity;` |
-| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |
-| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |
-| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |
-| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |
-| `Index: Integer` | `Integer` | `__property int Index;` |
-| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |
-| `Title: string` | `string` | `__property UnicodeString Title;` |
-| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |
-| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |
-| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |
-| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |
-| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |
-| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `LineWidth: Double` | `Double` | `__property double LineWidth;` | Device pixels at scale 1. Default 2. |
+| `Dash: TsgcChartDashStyle` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | `__property TsgcChartDashStyle Dash;` | `cdsSolid`, `cdsDash`, `cdsDot` or `cdsDashDot`. Default `cdsSolid`. |
+| `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` | Hidden by default (**Visible** is False). See TsgcChartSeriesMarkers below. |
+| `Smooth: Boolean` | `Boolean` | `__property bool Smooth;` | Default False. True draws a monotone cubic curve through the points (Fritsch-Carlson) instead of straight segments. The curve passes through every point and never overshoots: between two points it stays inside their Y range, so a smoothed series shows no false peak or dip. When the pixel X of the visible points are not strictly increasing or decreasing, the series falls back to straight segments. TsgcChartSeries_Area and TsgcChartSeries_RangeArea inherit it. TsgcChartSeries_StepLine ignores it. |
+| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` | Hidden by default. A vertical error bar with end caps on every point: fixed, percent, standard deviation or custom values. See Error Bars. |
+| `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |  |
+| `Capacity: Integer` | `Integer` | `__property int Capacity;` |  |
+| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |  |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |  |
+| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |  |
+| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |  |
+| `Index: Integer` | `Integer` | `__property int Index;` |  |
+| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` |  |
+| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |  |
+| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |  |
+| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |  |
+| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |  |
+| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |  |
+| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |  |
 
 ## Methods
 

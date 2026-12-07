@@ -44,10 +44,10 @@ end;
 | `ButtonBar: TsgcFMXWizardButtonBar (read-only)` | [TsgcFMXWizardButtonBar](../types/TsgcFMXWizardButtonBar.md) | `__property TsgcFMXWizardButtonBar * ButtonBar /* read-only */;` | Public, read only. The internal button bar. ButtonCount, Buttons, ButtonRect and ButtonAt describe the buttons as they are drawn. |
 | `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` | The index of the visible page. Setting it by code switches the page directly, without events. Default 0. |
 | `StepperPosition: TsgcWizardStepperPosition` | [TsgcWizardStepperPosition](../types/TsgcWizardStepperPosition.md) | `__property TsgcWizardStepperPosition StepperPosition;` | wspTop (default) shows a horizontal stepper band at the top, wspLeft a vertical band on the left, wspNone hides it. See Stepper layout. |
-| `BackCaption: string` | `string` | `__property UnicodeString BackCaption;` |  |
-| `NextCaption: string` | `string` | `__property UnicodeString NextCaption;` |  |
-| `FinishCaption: string` | `string` | `__property UnicodeString FinishCaption;` |  |
-| `CancelCaption: string` | `string` | `__property UnicodeString CancelCaption;` |  |
+| `BackCaption: string` | `string` | `__property UnicodeString BackCaption;` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `NextCaption: string` | `string` | `__property UnicodeString NextCaption;` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `FinishCaption: string` | `string` | `__property UnicodeString FinishCaption;` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `CancelCaption: string` | `string` | `__property UnicodeString CancelCaption;` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
 | `ShowCancel: Boolean` | `Boolean` | `__property bool ShowCancel;` | Shows the Cancel button. Default True. |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault (default, follows the application theme), utLight, utDark or utCustom. The wizard pushes it into the band, the button bar and the child controls of the pages. See Themes. |
 | `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | A $AARRGGBB accent for the active and completed steps, the done connectors and the default button. 0 (default) uses the accent of the theme. |
@@ -145,6 +145,7 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `Finish` | Fires OnBeforePageChange with aToIndex = PageCount and, when allowed, OnFinish. |
 | `Cancel` | Fires OnCancel. |
 | `NextPageIndex` | The next or previous page after aIndex that is not skipped, -1 when none. |
+| `PrevPageIndex` | The next or previous page after aIndex that is not skipped, -1 when none. |
 | `IsLastPage` | True when no page after the active one can be reached, so Next shows Finish. |
 | `IndexOfPage` | The index of a page, -1 when it is not a page of this wizard. |
 | `AddPage` | Creates a page with that Caption, owned by aOwner (nil uses the owner of the wizard), and places it last. |
@@ -255,6 +256,20 @@ function NextPageIndex(aIndex: Integer): Integer;
 
 ```cpp
 int __fastcall NextPageIndex(int aIndex);
+```
+
+**Returns:** Integer
+
+### PrevPageIndex
+
+The next or previous page after aIndex that is not skipped, -1 when none.
+
+```pascal
+function PrevPageIndex(aIndex: Integer): Integer;
+```
+
+```cpp
+int __fastcall PrevPageIndex(int aIndex);
 ```
 
 **Returns:** Integer

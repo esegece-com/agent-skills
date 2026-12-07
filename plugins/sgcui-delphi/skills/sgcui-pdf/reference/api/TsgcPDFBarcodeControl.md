@@ -147,8 +147,8 @@ void AddBarcodeToPDF(TsgcPDFBarcodeControl *aControl, const String aFileName)
 | `ModuleSize: Integer` | `Integer` | `__property int ModuleSize;` | Pixels per module for bfModuleSize. Default 2. It is scaled with the form on high DPI screens. |
 | `Color` |  | `__property Color;` | The background and the light modules. Default clWhite. |
 | `BarColor: TColor` | `TColor` | `__property TColor BarColor;` | The dark modules. Default clBlack. |
-| `Font: TFont` | `TFont` | `__property TFont * Font;` |  |
-| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` |  |
+| `Font: TFont` | `TFont` | `__property TFont * Font;` | The face, style and colour of the text line. Its height follows the module size (8 modules in a band of 12 modules under the bars), so Font.Size is ignored. A TrueType font is always used. |
+| `ParentFont: Boolean` | `Boolean` | `__property bool ParentFont;` | The face, style and colour of the text line. Its height follows the module size (8 modules in a band of 12 modules under the bars), so Font.Size is ignored. A TrueType font is always used. |
 | `Transparent: Boolean` | `Boolean` | `__property bool Transparent;` | Leaves the background unpainted, so the parent shows between the bars. Default False. |
 | `QRErrorLevel: TsgcPDFQRErrorLevel` | [TsgcPDFQRErrorLevel](../types/TsgcPDFQRErrorLevel.md) | `__property TsgcPDFQRErrorLevel QRErrorLevel;` | QR Code error correction: qrecL, qrecM (default), qrecQ or qrecH. |
 | `QRMode: TsgcPDFQRMode` | [TsgcPDFQRMode](../types/TsgcPDFQRMode.md) | `__property TsgcPDFQRMode QRMode;` | QR Code encoding mode: qrmByte (default), qrmAuto, qrmNumeric or qrmAlphanumeric. |
@@ -157,10 +157,10 @@ void AddBarcodeToPDF(TsgcPDFBarcodeControl *aControl, const String aFileName)
 | `PDF417SecurityLevel: Integer` | `Integer` | `__property int PDF417SecurityLevel;` | PDF417 security level 0 to 8, -1 (default) is automatic. |
 | `PDF417Columns: Integer` | `Integer` | `__property int PDF417Columns;` | PDF417 data columns 1 to 30, 0 (default) is automatic. |
 | `PDF417RowHeight: Integer` | `Integer` | `__property int PDF417RowHeight;` | The height of a PDF417 row in modules. Default 3. |
-| `Align` |  | `__property Align;` |  |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
-| `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
+| `Align` |  | `__property Align;` | Standard VCL properties. |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` | Standard VCL properties. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Standard VCL properties. |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` | Standard VCL properties. |
 
 ## Events
 

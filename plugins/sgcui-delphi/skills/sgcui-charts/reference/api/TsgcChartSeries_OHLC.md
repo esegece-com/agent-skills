@@ -110,29 +110,29 @@ end.
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `TickWidthPercent: Integer` | `Integer` | `__property int TickWidthPercent;` |
-| `LineWidth: Double` | `Double` | `__property double LineWidth;` |
-| `OHLCBuffer: TsgcChartOHLCBuffer (read-only)` | [TsgcChartOHLCBuffer](../types/TsgcChartOHLCBuffer.md) | `__property TsgcChartOHLCBuffer * OHLCBuffer /* read-only */;` |
-| `Capacity: Integer` | `Integer` | `__property int Capacity;` |
-| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |
-| `UpColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor UpColor;` |
-| `DownColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor DownColor;` |
-| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |
-| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |
-| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |
-| `Index: Integer` | `Integer` | `__property int Index;` |
-| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |
-| `Title: string` | `string` | `__property UnicodeString Title;` |
-| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |
-| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |
-| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |
-| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |
-| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |
-| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `TickWidthPercent: Integer` | `Integer` | `__property int TickWidthPercent;` | Share of the candle slot covered by the open and close ticks, 1..100. Default 70. |
+| `LineWidth: Double` | `Double` | `__property double LineWidth;` | Device pixels at scale 1. Default 1. |
+| `OHLCBuffer: TsgcChartOHLCBuffer (read-only)` | [TsgcChartOHLCBuffer](../types/TsgcChartOHLCBuffer.md) | `__property TsgcChartOHLCBuffer * OHLCBuffer /* read-only */;` |  |
+| `Capacity: Integer` | `Integer` | `__property int Capacity;` |  |
+| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |  |
+| `UpColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor UpColor;` |  |
+| `DownColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor DownColor;` |  |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |  |
+| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |  |
+| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |  |
+| `Index: Integer` | `Integer` | `__property int Index;` |  |
+| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` |  |
+| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |  |
+| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |  |
+| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |  |
+| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |  |
+| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |  |
+| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |  |
 
 ## Methods
 

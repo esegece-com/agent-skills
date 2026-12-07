@@ -56,7 +56,7 @@ Screen readers see the launcher as a list. Every shown tile is a list item, in l
 | `void BeginUpdate()` | `void` | Batch changes: one layout and one repaint at the last EndUpdate. |
 | `Point ClientToLogical(Point aPoint)` | `Point` | |
 | `void ContentChanged()` | `void` | |
-| `void EndUpdate()` | `void` | |
+| `void EndUpdate()` | `void` | Batch changes: one layout and one repaint at the last EndUpdate. |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
 | `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` | |
 | `void OverlayChanged()` | `void` | |

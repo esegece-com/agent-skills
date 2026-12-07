@@ -129,14 +129,14 @@ See Digital Signatures for the appearance fields and for a signature that is loa
 | Method | Returns | Description |
 | --- | --- | --- |
 | `void ApplyToSignature(TsgcPDFSignatureHandler AHandler)` | `void` | Sets the signature image and the vector ink of aHandler.Appearance, the ImageData and InkContent fields, and keeps the other fields. An empty pad clears both fields. See Signing a PDF with the Signature. |
-| `bool CanRedo()` | `bool` | |
+| `bool CanRedo()` | `bool` | True when Undo or Redo has something to do, to enable the buttons of a form. |
 | `bool CanUndo()` | `bool` | True when Undo or Redo has something to do, to enable the buttons of a form. |
 | `void Clear()` | `void` | Removes every stroke. Clear cannot be undone. |
 | `void DrawToPDF(TsgcPDFCanvas ACanvas, double AX, double AY, double AWidth, double AHeight, bool AKeepAspect)` | `void` | Draws the ink as filled vector paths, cropped to the ink and fitted into the rectangle of the canvas (canvas units, top left origin). aKeepAspect keeps the proportions of the signature. |
 | `bool IsEmpty()` | `bool` | True when the pad has no stroke. |
 | `void LoadFromJSON(Stream AStream)` | `void` | Loads a signature saved with SaveToJSON. |
 | `void LoadFromJSON(string AFileName)` | `void` | Loads a signature saved with SaveToJSON. |
-| `void Redo()` | `void` | |
+| `void Redo()` | `void` | Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone. |
 | `void SaveToFile(string AFileName)` | `void` | Saves by the extension of the file name: .png (scale 1, cropped to the ink), .svg or .json. Any other extension raises an exception. |
 | `void SaveToJSON(Stream AStream)` | `void` | Saves the pad size, the pen settings and every point of every stroke, with its pressure and time. |
 | `void SaveToJSON(string AFileName)` | `void` | Saves the pad size, the pen settings and every point of every stroke, with its pressure and time. |

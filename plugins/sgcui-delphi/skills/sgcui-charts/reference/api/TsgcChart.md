@@ -86,11 +86,11 @@ end;
 | `ContentRect: TsgcUIRect (read-only)` | [TsgcUIRect](../types/TsgcUIRect.md) | `__property TsgcUIRect ContentRect /* read-only */;` |  |
 | `ContentScale: Double (read-only)` | `Double` | `__property double ContentScale /* read-only */;` |  |
 | `PlotRect: TsgcUIRect (read-only)` | [TsgcUIRect](../types/TsgcUIRect.md) | `__property TsgcUIRect PlotRect /* read-only */;` | The plot rectangle computed by the last **Render**. |
-| `AreaCount: Integer (read-only)` | `Integer` | `__property int AreaCount /* read-only */;` |  |
+| `AreaCount: Integer (read-only)` | `Integer` | `__property int AreaCount /* read-only */;` | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
 | `LegendRect: TsgcUIRect (read-only)` | [TsgcUIRect](../types/TsgcUIRect.md) | `__property TsgcUIRect LegendRect /* read-only */;` |  |
 | `TitleRect: TsgcUIRect (read-only)` | [TsgcUIRect](../types/TsgcUIRect.md) | `__property TsgcUIRect TitleRect /* read-only */;` |  |
-| `LegendEntryCount: Integer (read-only)` | `Integer` | `__property int LegendEntryCount /* read-only */;` |  |
-| `LegendHiddenCount: Integer (read-only)` | `Integer` | `__property int LegendHiddenCount /* read-only */;` |  |
+| `LegendEntryCount: Integer (read-only)` | `Integer` | `__property int LegendEntryCount /* read-only */;` | The number of legend entries drawn by the last **Render**, and how many entries did not fit and are summed up by the "+N more" entry. See Legend layout and hit testing. |
+| `LegendHiddenCount: Integer (read-only)` | `Integer` | `__property int LegendHiddenCount /* read-only */;` | The number of legend entries drawn by the last **Render**, and how many entries did not fit and are summed up by the "+N more" entry. See Legend layout and hit testing. |
 | `FormatSettings: TFormatSettings` | `TFormatSettings` | `__property TFormatSettings FormatSettings;` |  |
 | `Scale: Double` | `Double` | `__property double Scale;` | HiDPI factor. The view sets it before calling **Render**; changing it raises no notification. |
 | `SeriesCount: Integer (read-only)` | `Integer` | `__property int SeriesCount /* read-only */;` | Number of series whose **Chart** property points at this chart. |
@@ -101,12 +101,12 @@ end;
 | `Drawings: TsgcChartDrawings` | [TsgcChartDrawings](../types/TsgcChartDrawings.md) | `__property TsgcChartDrawings * Drawings;` |  |
 | `Annotations: TsgcChartAnnotations` | [TsgcChartAnnotations](../types/TsgcChartAnnotations.md) | `__property TsgcChartAnnotations * Annotations;` | Text, lines, rectangles, bands and callouts anchored to data values, drawn after the series and clipped to the pane of their vertical axis. Not interactive and not saved to JSON. See Annotations. |
 | `RangeSelector: TsgcChartRangeSelector` | [TsgcChartRangeSelector](../types/TsgcChartRangeSelector.md) | `__property TsgcChartRangeSelector * RangeSelector;` | A strip below the plot with an overview of the whole data range and a window over the range of the X axis; dragging the window or its edges pans and zooms the axis and fires **OnRangeChange**. Hidden by default. See Range Selector. |
-| `Title: TsgcChartTitle` | [TsgcChartTitle](../types/TsgcChartTitle.md) | `__property TsgcChartTitle * Title;` |  |
-| `Subtitle: TsgcChartTitle` | [TsgcChartTitle](../types/TsgcChartTitle.md) | `__property TsgcChartTitle * Subtitle;` |  |
+| `Title: TsgcChartTitle` | [TsgcChartTitle](../types/TsgcChartTitle.md) | `__property TsgcChartTitle * Title;` | See Title, Legend and Margins. |
+| `Subtitle: TsgcChartTitle` | [TsgcChartTitle](../types/TsgcChartTitle.md) | `__property TsgcChartTitle * Subtitle;` | See Title, Legend and Margins. |
 | `Legend: TsgcChartLegend` | [TsgcChartLegend](../types/TsgcChartLegend.md) | `__property TsgcChartLegend * Legend;` | See Title, Legend and Margins. |
 | `Margins: TsgcChartMargins` | [TsgcChartMargins](../types/TsgcChartMargins.md) | `__property TsgcChartMargins * Margins;` | See Title, Legend and Margins. |
-| `BackgroundColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor BackgroundColor;` |  |
-| `PlotBackgroundColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor PlotBackgroundColor;` |  |
+| `BackgroundColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor BackgroundColor;` | Stored only when **Theme** is `utCustom`. Setting either one directly switches **Theme** to `utCustom`, unless the component is loading from a stream. |
+| `PlotBackgroundColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor PlotBackgroundColor;` | Stored only when **Theme** is `utCustom`. Setting either one directly switches **Theme** to `utCustom`, unless the component is loading from a stream. |
 | `Palette: TsgcChartPalette` | [TsgcChartPalette](../types/TsgcChartPalette.md) | `__property TsgcChartPalette * Palette;` | The 8 automatic series colours. See Themes and Palette. |
 | `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` | Repaint cap the views are expected to honour. Default 60. |
 | `TimeWindow: Double` | `Double` | `__property double TimeWindow;` | Seconds, default 0 (off). While non-zero, an automatic numeric or date-time bottom axis shows `[newest X - TimeWindow, newest X]` instead of the full data range. |
@@ -193,6 +193,7 @@ int __fastcall LegendEntryAt(double X, double Y, TsgcChartSeries * &aSeries, int
 | Methods | Description |
 | --- | --- |
 | `BeginUpdate` | Brackets several changes so the listeners are notified once, at **EndUpdate**, instead of after every change. |
+| `EndUpdate` | Brackets several changes so the listeners are notified once, at **EndUpdate**, instead of after every change. |
 | `Invalidate` | Notifies the listeners now, or defers the notification to the matching **EndUpdate** when an update is open. |
 | `ApplyISA101Theme` | Applies the ISA-101 high performance HMI colours (grey background, muted palette) and sets **Theme** to `utCustom`. Does nothing while the chart shows the high contrast colours. See ISA-101 high performance HMI. |
 | `AddListener` | Registers an event a view calls back through when the chart needs repainting. |
@@ -200,7 +201,11 @@ int __fastcall LegendEntryAt(double X, double Y, TsgcChartSeries * &aSeries, int
 | `Render` | Paints the background, title, subtitle, legend, axes and every visible series inside **aRect** (device pixels) of **aCanvas**. See Canvas. |
 | `FindAxis` | The axis with this Name (case insensitive), nil when none. |
 | `AxisRect` | The band the last **Render** reserved for aAxis outside the plot; an empty rectangle when unknown. |
+| `AreaRect` | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
+| `AreaMode` | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
+| `AreaAt` | The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas. |
 | `SeriesAreaRect` | Where the last **Render** drew a series, and whether it drew it at all. |
+| `IsSeriesDrawn` | Where the last **Render** drew a series, and whether it drew it at all. |
 | `LegendEntryRect` | The rectangle of a legend entry of the last **Render**; an empty rectangle when aIndex is out of range. |
 | `LegendEntryAt` | The index of the legend entry under the chart pixel X, Y, -1 when none. aSeries and aItem are the series and its legend item; nil and -1 for the "+N more" entry. See Legend layout and hit testing. |
 
@@ -216,6 +221,18 @@ procedure BeginUpdate;
 
 ```cpp
 void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+Brackets several changes so the listeners are notified once, at **EndUpdate**, instead of after every change.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
 ```
 
 ### Invalidate
@@ -306,6 +323,48 @@ TsgcUIRect __fastcall AxisRect(TsgcChartAxis * aAxis);
 
 **Returns:** TsgcUIRect
 
+### AreaRect
+
+The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas.
+
+```pascal
+function AreaRect(aIndex: Integer): TsgcUIRect;
+```
+
+```cpp
+TsgcUIRect __fastcall AreaRect(int aIndex);
+```
+
+**Returns:** Integer, TsgcUIRect, TsgcChartPlotMode, Integer
+
+### AreaMode
+
+The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas.
+
+```pascal
+function AreaMode(aIndex: Integer): TsgcChartPlotMode;
+```
+
+```cpp
+TsgcChartPlotMode __fastcall AreaMode(int aIndex);
+```
+
+**Returns:** Integer, TsgcUIRect, TsgcChartPlotMode, Integer
+
+### AreaAt
+
+The plot areas of the last **Render**, their rectangles and modes, and the area under a pixel. See Plot Areas.
+
+```pascal
+function AreaAt(X, Y: Double): Integer;
+```
+
+```cpp
+int __fastcall AreaAt(double X, double Y);
+```
+
+**Returns:** Integer, TsgcUIRect, TsgcChartPlotMode, Integer
+
 ### SeriesAreaRect
 
 Where the last **Render** drew a series, and whether it drew it at all.
@@ -316,6 +375,20 @@ function SeriesAreaRect(aSeries: TsgcChartSeries): TsgcUIRect;
 
 ```cpp
 TsgcUIRect __fastcall SeriesAreaRect(TsgcChartSeries * aSeries);
+```
+
+**Returns:** TsgcUIRect, Boolean
+
+### IsSeriesDrawn
+
+Where the last **Render** drew a series, and whether it drew it at all.
+
+```pascal
+function IsSeriesDrawn(aSeries: TsgcChartSeries): Boolean;
+```
+
+```cpp
+bool __fastcall IsSeriesDrawn(TsgcChartSeries * aSeries);
 ```
 
 **Returns:** TsgcUIRect, Boolean

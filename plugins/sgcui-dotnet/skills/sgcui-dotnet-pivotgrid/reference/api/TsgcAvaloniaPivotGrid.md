@@ -75,11 +75,11 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `int IndentWidth { get; set; }` | `int` | The indent of each row level in the compact layout, in DIPs. Default 16. |
 | `TsgcPivotSource_Table ItemsBinding { get; }` | `TsgcPivotSource_Table` | |
 | `IEnumerable ItemsSource { get; set; }` | `IEnumerable` | |
-| `int MaxColumnWidth { get; set; }` | `int` | |
+| `int MaxColumnWidth { get; set; }` | `int` | The limits of the automatic data column widths, in DIPs. Defaults 48 and 320. |
 | `int MaxFPS { get; set; }` | `int` | The highest number of frames per second the control draws. |
 | `int MinColumnWidth { get; set; }` | `int` | The limits of the automatic data column widths, in DIPs. Defaults 48 and 320. |
 | `TsgcAvaloniaPivotHitEvent OnCellClick { get; set; }` | [TsgcAvaloniaPivotHitEvent](../types/TsgcAvaloniaPivotHitEvent.md) | A click or a double click, with the hit info of the point. |
-| `TsgcAvaloniaPivotHitEvent OnCellDblClick { get; set; }` | [TsgcAvaloniaPivotHitEvent](../types/TsgcAvaloniaPivotHitEvent.md) | |
+| `TsgcAvaloniaPivotHitEvent OnCellDblClick { get; set; }` | [TsgcAvaloniaPivotHitEvent](../types/TsgcAvaloniaPivotHitEvent.md) | A click or a double click, with the hit info of the point. |
 | `TsgcAvaloniaPivotHitEvent OnColumnResized { get; set; }` | [TsgcAvaloniaPivotHitEvent](../types/TsgcAvaloniaPivotHitEvent.md) | The user resized a column by dragging the edge of its header. |
 | `TsgcAvaloniaPivotDrillDownEvent OnDrillDown { get; set; }` | [TsgcAvaloniaPivotDrillDownEvent](../types/TsgcAvaloniaPivotDrillDownEvent.md) | Enter or a double click on a cell: aRowItem, aDataCol and var aHandled. Call Pivot.DrillDown or Pivot.GetSourceRows to read the source rows, or ShowDrillDownWindow to show them. When no handler is assigned and DrillDownWindow is True, the grid opens the drill-through window itself. |
 | `TsgcAvaloniaPivotExpandEvent OnExpandChange { get; set; }` | [TsgcAvaloniaPivotExpandEvent](../types/TsgcAvaloniaPivotExpandEvent.md) | After a member was expanded or collapsed by the user: aAxis and aItem. |
@@ -122,8 +122,8 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
 | `TsgcPivotHitInfo HitTest(double X, double Y)` | [TsgcPivotHitInfo](../types/TsgcPivotHitInfo.md) | The part under a point in device pixels: Part (pvhNone, pvhCorner, pvhColumnHeader, pvhRowHeader, pvhCell, pvhExpandButton, pvhColumnResize), RowItem, DataCol and Level. |
 | `bool HitTest(Point point)` | `bool` | The part under a point in device pixels: Part (pvhNone, pvhCorner, pvhColumnHeader, pvhRowHeader, pvhCell, pvhExpandButton, pvhColumnResize), RowItem, DataCol and Level. |
-| `void LoadLayoutFromFile(string aFileName)` | `void` | |
-| `void LoadLayoutFromString(string aJSON)` | `void` | |
+| `void LoadLayoutFromFile(string aFileName)` | `void` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
+| `void LoadLayoutFromString(string aJSON)` | `void` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` | |
 | `void OverlayChanged()` | `void` | |
 | `bool PrefilterBarVisible()` | `bool` | True when the prefilter bar is shown now: ShowPrefilterBar is True and the engine has a Prefilter, enabled or not. |
@@ -131,16 +131,16 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `void Recalculate()` | `void` | Recalculates the engine now. |
 | `void Render(DrawingContext context)` | `void` | |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
-| `void SaveLayoutToFile(string aFileName)` | `void` | |
+| `void SaveLayoutToFile(string aFileName)` | `void` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
 | `string SaveLayoutToString()` | `string` | The layout of Pivot as JSON, with the column widths of the grid. Advanced edition. See Layout persistence. |
-| `void SaveToCSV(string aFileName)` | `void` | |
-| `void SaveToCSV(Stream aStream)` | `void` | |
+| `void SaveToCSV(string aFileName)` | `void` | The current view as a table. See Export. |
+| `void SaveToCSV(Stream aStream)` | `void` | The current view as a table. See Export. |
 | `void SaveToHTML(string aFileName)` | `void` | The current view as a table. See Export. |
 | `void SaveToHTML(Stream aStream)` | `void` | The current view as a table. See Export. |
-| `void SaveToJSON(string aFileName)` | `void` | |
-| `void SaveToJSON(Stream aStream)` | `void` | |
-| `void SaveToPNG(string aFileName, int aWidth, int aHeight)` | `void` | |
-| `void SaveToPNG(Stream aStream, int aWidth, int aHeight)` | `void` | |
+| `void SaveToJSON(string aFileName)` | `void` | The current view as a table. See Export. |
+| `void SaveToJSON(Stream aStream)` | `void` | The current view as a table. See Export. |
+| `void SaveToPNG(string aFileName, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
+| `void SaveToPNG(Stream aStream, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
 | `void SaveToSVG(string aFileName, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
 | `void SaveToSVG(Stream aStream, int aWidth, int aHeight)` | `void` | The whole view as an image, sizes in DIPs, 0 is the content size, up to 16384 pixels. |
 | `void SaveToXLSX(Stream aStream, string aSheetName)` | `void` | The current view as an Excel workbook, with the row layout and the column widths of the grid. With aPivotTable True it writes a live Excel PivotTable with the source rows instead. Advanced edition. See Export to XLSX. |

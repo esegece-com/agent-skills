@@ -100,14 +100,14 @@ public class BrowserForm : Form
 | `bool Enabled { get; set; }` | `bool` | Applies the themed frame, default True. False keeps the native frame. |
 | `Form Form { get; set; }` | `Form` | Public. The owner form, the framework neutral title bar model (TsgcUIFormFrameModel) and the title bar control, nil while the frame is not applied. |
 | `bool Hooked { get; }` | `bool` | |
-| `TsgcUIFormFrameModel Model { get; }` | [TsgcUIFormFrameModel](../types/TsgcUIFormFrameModel.md) | |
+| `TsgcUIFormFrameModel Model { get; }` | [TsgcUIFormFrameModel](../types/TsgcUIFormFrameModel.md) | Public. The owner form, the framework neutral title bar model (TsgcUIFormFrameModel) and the title bar control, nil while the frame is not applied. |
 | `bool ShowCaption { get; set; }` | `bool` | Paints the caption of the form, default False for the tabbed form. |
 | `bool ShowIcon { get; set; }` | `bool` | Paints the window icon at the left of the title bar, default True. A click on the icon shows the system menu. |
 | `ISite Site { get; set; }` | `ISite` | |
 | `TsgcWinFormsNavigationTabs Tabs { get; set; }` | `TsgcWinFormsNavigationTabs` | The TsgcVCLNavigationTabs of the form that moves into the title bar. |
 | `TsgcWinFormsNavigationTearOffMode TearOffMode { get; set; }` | [TsgcWinFormsNavigationTearOffMode](../types/TsgcWinFormsNavigationTearOffMode.md) | What a tab dragged off the strip does, see Tear-off below. ttmNone, ttmEvent (default) or ttmNewForm. Registered edition. |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) | The theme of the title bar. utDefault (default) follows the application theme, see Themes. |
-| `TsgcWinFormsFormTitleBar TitleBar { get; }` | [TsgcWinFormsFormTitleBar](../types/TsgcWinFormsFormTitleBar.md) | |
+| `TsgcWinFormsFormTitleBar TitleBar { get; }` | [TsgcWinFormsFormTitleBar](../types/TsgcWinFormsFormTitleBar.md) | Public. The owner form, the framework neutral title bar model (TsgcUIFormFrameModel) and the title bar control, nil while the frame is not applied. |
 | `int TitleBarHeight { get; set; }` | `int` | The height of the title bar in logical pixels, 40 by default for the tabbed form. |
 
 ## Events

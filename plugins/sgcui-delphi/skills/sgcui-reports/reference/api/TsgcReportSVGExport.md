@@ -90,7 +90,7 @@ __finally
 | `FontManager: TsgcReportFontManager` | [TsgcReportFontManager](../types/TsgcReportFontManager.md) | `__property TsgcReportFontManager * FontManager;` | Not published (public), not owned. Gives the font metrics of items without an explicit face, as in the PDF export. |
 | `Warnings: TStrings (read-only)` | `TStrings` | `__property TStrings * Warnings /* read-only */;` | Public, read-only. Messages of the last export, for example pictures that cannot be read. |
 | `PageFrom: Integer` | `Integer` | `__property int PageFrom;` | 1-based page range for SaveToFiles and PageCount; 0 means the first / last page. |
-| `PageTo: Integer` | `Integer` | `__property int PageTo;` |  |
+| `PageTo: Integer` | `Integer` | `__property int PageTo;` | 1-based page range for SaveToFiles and PageCount; 0 means the first / last page. |
 | `BackgroundColor: TsgcReportColor` | `TsgcReportColor` | `__property TsgcReportColor BackgroundColor;` | Fill of the page. sgcReportColorNone writes no background, so the page is transparent. |
 | `ImageDPI: Integer` | `Integer` | `__property int ImageDPI;` | Pixels per inch of the PNG pictures of custom items whose renderer gives no SVG. |
 | `Title: string` | `string` | `__property UnicodeString Title;` | The title element of every document; an empty Title writes none. |

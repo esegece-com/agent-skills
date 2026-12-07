@@ -50,16 +50,16 @@ end;
 
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Ribbon: TsgcFMXRibbon (read-only)` | [TsgcFMXRibbon](../types/TsgcFMXRibbon.md) | `__property TsgcFMXRibbon * Ribbon /* read-only */;` |
-| `Nav: TsgcFMXRibbonBackstageNav (read-only)` | [TsgcFMXRibbonBackstageNav](../types/TsgcFMXRibbonBackstageNav.md) | `__property TsgcFMXRibbonBackstageNav * Nav /* read-only */;` |
-| `Pages[Index: Integer]: TsgcFMXRibbonBackstagePage (read-only)` | [TsgcFMXRibbonBackstagePage](../types/TsgcFMXRibbonBackstagePage.md) | `__property TsgcFMXRibbonBackstagePage * Pages[Index: Integer] /* read-only */;` |
-| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` |
-| `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` |
-| `ActivePage: TsgcFMXRibbonBackstagePage` | [TsgcFMXRibbonBackstagePage](../types/TsgcFMXRibbonBackstagePage.md) | `__property TsgcFMXRibbonBackstagePage * ActivePage;` |
-| `Color: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor Color;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Ribbon: TsgcFMXRibbon (read-only)` | [TsgcFMXRibbon](../types/TsgcFMXRibbon.md) | `__property TsgcFMXRibbon * Ribbon /* read-only */;` | The ribbon that uses it and the left strip (public, read-only). |
+| `Nav: TsgcFMXRibbonBackstageNav (read-only)` | [TsgcFMXRibbonBackstageNav](../types/TsgcFMXRibbonBackstageNav.md) | `__property TsgcFMXRibbonBackstageNav * Nav /* read-only */;` | The ribbon that uses it and the left strip (public, read-only). |
+| `Pages[Index: Integer]: TsgcFMXRibbonBackstagePage (read-only)` | [TsgcFMXRibbonBackstagePage](../types/TsgcFMXRibbonBackstagePage.md) | `__property TsgcFMXRibbonBackstagePage * Pages[Index: Integer] /* read-only */;` | The pages (public, read-only). |
+| `PageCount: Integer (read-only)` | `Integer` | `__property int PageCount /* read-only */;` | The pages (public, read-only). |
+| `ActivePageIndex: Integer` | `Integer` | `__property int ActivePageIndex;` | Index of the page shown (public). |
+| `ActivePage: TsgcFMXRibbonBackstagePage` | [TsgcFMXRibbonBackstagePage](../types/TsgcFMXRibbonBackstagePage.md) | `__property TsgcFMXRibbonBackstagePage * ActivePage;` | The page shown (published). |
+| `Color: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor Color;` | Background of the page area. Default White. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Default False. |
 
 ## Methods
 
@@ -74,6 +74,37 @@ C++Builder
 
 ```cpp
 void __fastcall ExecuteCommand(int aIndex);
+bool __fastcall HandleKey(unsigned short &Key, wchar_t &KeyChar, TShiftState Shift);
+```
+
+| Methods | Description |
+| --- | --- |
+| `ExecuteCommand` | Runs command aIndex of the ribbon BackstageCommands: an rbkPage command selects Pages[PageIndex], an rbkCommand fires OnBackstageCommand and closes the backstage. |
+| `HandleKey` | The keys of the open backstage: Esc hides the KeyTips, then the backstage; F10 toggles the KeyTips; letters and digits, with Alt or while the KeyTips are shown, run the command of their KeyTip. |
+
+## Method details
+
+### ExecuteCommand
+
+Runs command aIndex of the ribbon BackstageCommands: an rbkPage command selects Pages[PageIndex], an rbkCommand fires OnBackstageCommand and closes the backstage.
+
+```pascal
+procedure ExecuteCommand(aIndex: Integer);
+```
+
+```cpp
+void __fastcall ExecuteCommand(int aIndex);
+```
+
+### HandleKey
+
+The keys of the open backstage: Esc hides the KeyTips, then the backstage; F10 toggles the KeyTips; letters and digits, with Alt or while the KeyTips are shown, run the command of their KeyTip.
+
+```pascal
+function HandleKey(var Key: Word; var KeyChar: WideChar; Shift: TShiftState): Boolean;
+```
+
+```cpp
 bool __fastcall HandleKey(unsigned short &Key, wchar_t &KeyChar, TShiftState Shift);
 ```
 

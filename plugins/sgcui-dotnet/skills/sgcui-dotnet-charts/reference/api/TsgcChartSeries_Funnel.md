@@ -33,7 +33,7 @@ A hit on a stage or its outside label fills **Index** and **SubIndex** with the 
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | |
 | `int DrawnCount { get; }` | `int` | Number of drawn stages. |
 | `CultureInfo FormatCulture { get; }` | `CultureInfo` | |
-| `TsgcUIRect FunnelRect { get; }` | [TsgcUIRect](../types/TsgcUIRect.md) | |
+| `TsgcUIRect FunnelRect { get; }` | [TsgcUIRect](../types/TsgcUIRect.md) | The horizontal centre, the bounding rectangle of the shape, the top of the neck and its width. |
 | `int Gap { get; set; }` | `int` | Space between two stages, device pixels at scale 1. Default 2. |
 | `int Index { get; set; }` | `int` | |
 | `TsgcChartCategoryItems Items { get; }` | [TsgcChartCategoryItems](../types/TsgcChartCategoryItems.md) | |
@@ -43,8 +43,8 @@ A hit on a stage or its outside label fills **Index** and **SubIndex** with the 
 | `TsgcChartLastValueMarker LastValueMarker { get; set; }` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | |
 | `string Name { get; set; }` | `string` | |
 | `double NeckHeightPercent { get; set; }` | `double` | Height of the neck, percent of the funnel height. Default 25. |
-| `double NeckTop { get; }` | `double` | |
-| `double NeckWidth { get; }` | `double` | |
+| `double NeckTop { get; }` | `double` | The horizontal centre, the bounding rectangle of the shape, the top of the neck and its width. |
+| `double NeckWidth { get; }` | `double` | The horizontal centre, the bounding rectangle of the shape, the top of the neck and its width. |
 | `double NeckWidthPercent { get; set; }` | `double` | Width of the neck, percent of the funnel width. Default 30. |
 | `int PercentDecimals { get; set; }` | `int` | Default 1. |
 | `bool ProportionalHeight { get; set; }` | `bool` | False (default): equal stage heights. True: heights by value. |

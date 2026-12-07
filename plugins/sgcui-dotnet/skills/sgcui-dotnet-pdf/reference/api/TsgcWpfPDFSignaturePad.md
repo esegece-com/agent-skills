@@ -108,13 +108,13 @@ Dependency properties, the targets of bindings, styles and animations:
 | Property | Type | Description |
 | --- | --- | --- |
 | `Color BackgroundColor { get; set; }` | `Color` | The colour of the pad on the screen. Default TAlphaColorRec.White. The exported images use Model.BackgroundColor, which is transparent by default. |
-| `bool CanRedo { get; }` | `bool` | |
-| `bool CanUndo { get; }` | `bool` | |
+| `bool CanRedo { get; }` | `bool` | True when Undo or Redo has something to do, to enable the buttons of a form. |
+| `bool CanUndo { get; }` | `bool` | True when Undo or Redo has something to do, to enable the buttons of a form. |
 | `Color GuideColor { get; set; }` | `Color` | The colour of the base line, the X mark and GuideText. Default TAlphaColorRec.Gray. |
 | `string GuideText { get; set; }` | `string` | The text on the base line. Default 'Sign here', translated with the sgcPDF language strings. |
-| `bool IsEmpty { get; }` | `bool` | |
+| `bool IsEmpty { get; }` | `bool` | True when the pad has no stroke. |
 | `double MinWidthRatio { get; set; }` | `double` | The thinnest line, for fast strokes, as a ratio of PenWidth. Default 0.5, the value is kept between 0.05 and 1. |
-| `TsgcPDFSignaturePadModel Model { get; }` | [TsgcPDFSignaturePadModel](../types/TsgcPDFSignaturePadModel.md) | |
+| `TsgcPDFSignaturePadModel Model { get; }` | [TsgcPDFSignaturePadModel](../types/TsgcPDFSignaturePadModel.md) | The strokes and the export settings, read only. PenColor, PenWidth and the sensitivity properties of the control write to it. Model.BackgroundColor ($AARRGGBB) is the background of the exported images. |
 | `Color PenColor { get; set; }` | `Color` | The colour of the ink. Default TAlphaColorRec.Black. The ink is always opaque. |
 | `double PenWidth { get; set; }` | `double` | The full width of the pen in logical units. Default 2.5. |
 | `bool PressureSensitive { get; set; }` | `bool` | The width follows the pressure that CurrentPressure returns. Default True. |
@@ -130,24 +130,24 @@ Dependency properties, the targets of bindings, styles and animations:
 | --- | --- | --- |
 | `OnChange` | [TNotifyEvent](../types/TNotifyEvent.md) | The signature changed: a stroke ended, or Undo, Redo, Clear, LoadFromJSON or a pen property changed it. |
 | `OnStrokeBegin` | [TNotifyEvent](../types/TNotifyEvent.md) | The user started or finished a stroke. |
-| `OnStrokeEnd` | [TNotifyEvent](../types/TNotifyEvent.md) | |
+| `OnStrokeEnd` | [TNotifyEvent](../types/TNotifyEvent.md) | The user started or finished a stroke. |
 
 ## Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `void ApplyToSignature(TsgcPDFSignatureHandler AHandler)` | `void` | |
-| `void Clear()` | `void` | |
-| `void DrawToPDF(TsgcPDFCanvas ACanvas, double AX, double AY, double AWidth, double AHeight, bool AKeepAspect)` | `void` | |
-| `void LoadFromJSON(Stream AStream)` | `void` | |
-| `void LoadFromJSON(string AFileName)` | `void` | |
-| `void Redo()` | `void` | |
-| `void SaveToFile(string AFileName)` | `void` | |
-| `void SaveToJSON(Stream AStream)` | `void` | |
-| `void SaveToJSON(string AFileName)` | `void` | |
-| `void SaveToPNG(Stream AStream, double AScale, bool ACropToInk)` | `void` | |
-| `void SaveToPNG(string AFileName, double AScale, bool ACropToInk)` | `void` | |
-| `void SaveToSVG(Stream AStream, bool ACropToInk)` | `void` | |
-| `void SaveToSVG(string AFileName, bool ACropToInk)` | `void` | |
-| `void Undo()` | `void` | |
+| `void ApplyToSignature(TsgcPDFSignatureHandler AHandler)` | `void` | Sets the signature image and the vector ink of aHandler.Appearance, the ImageData and InkContent fields, and keeps the other fields. An empty pad clears both fields. See Signing a PDF with the Signature. |
+| `void Clear()` | `void` | Removes every stroke. Clear cannot be undone. |
+| `void DrawToPDF(TsgcPDFCanvas ACanvas, double AX, double AY, double AWidth, double AHeight, bool AKeepAspect)` | `void` | Draws the ink as filled vector paths, cropped to the ink and fitted into the rectangle of the canvas (canvas units, top left origin). aKeepAspect keeps the proportions of the signature. |
+| `void LoadFromJSON(Stream AStream)` | `void` | Loads a signature saved with SaveToJSON. |
+| `void LoadFromJSON(string AFileName)` | `void` | Loads a signature saved with SaveToJSON. |
+| `void Redo()` | `void` | Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone. |
+| `void SaveToFile(string AFileName)` | `void` | Saves by the extension of the file name: .png (scale 1, cropped to the ink), .svg or .json. Any other extension raises an exception. |
+| `void SaveToJSON(Stream AStream)` | `void` | Saves the pad size, the pen settings and every point of every stroke, with its pressure and time. |
+| `void SaveToJSON(string AFileName)` | `void` | Saves the pad size, the pen settings and every point of every stroke, with its pressure and time. |
+| `void SaveToPNG(Stream AStream, double AScale, bool ACropToInk)` | `void` | Saves an 8 bit RGBA PNG with aScale image pixels per pad pixel. By default the image is cropped to the ink, and it is transparent unless Model.BackgroundColor has an alpha. |
+| `void SaveToPNG(string AFileName, double AScale, bool ACropToInk)` | `void` | Saves an 8 bit RGBA PNG with aScale image pixels per pad pixel. By default the image is cropped to the ink, and it is transparent unless Model.BackgroundColor has an alpha. |
+| `void SaveToSVG(Stream AStream, bool ACropToInk)` | `void` | Saves an SVG with one stroked path per segment and round caps. The viewBox is the whole pad, or the ink rectangle when aCropToInk is True. |
+| `void SaveToSVG(string AFileName, bool ACropToInk)` | `void` | Saves an SVG with one stroked path per segment and round caps. The viewBox is the whole pad, or the ink rectangle when aCropToInk is True. |
+| `void Undo()` | `void` | Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone. |
 

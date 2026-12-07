@@ -83,8 +83,8 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `SeriesCount: Integer (read-only)` | `Integer` | `__property int SeriesCount /* read-only */;` |  |
-| `Series[Index: Integer]: TsgcChartSeries (read-only)` | [TsgcChartSeries](../types/TsgcChartSeries.md) | `__property TsgcChartSeries * Series[Index: Integer] /* read-only */;` |  |
+| `SeriesCount: Integer (read-only)` | `Integer` | `__property int SeriesCount /* read-only */;` | Public, read only. The series created by the link, owned by it. |
+| `Series[Index: Integer]: TsgcChartSeries (read-only)` | [TsgcChartSeries](../types/TsgcChartSeries.md) | `__property TsgcChartSeries * Series[Index: Integer] /* read-only */;` | Public, read only. The series created by the link, owned by it. |
 | `Categories: TStrings (read-only)` | `TStrings` | `__property TStrings * Categories /* read-only */;` | Public, read only. The category texts of the last build. |
 | `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` | The chart that receives the series. |
 | `Table: TComponent` | `TComponent` | `__property TComponent * Table;` | A component that implements `IsgcUITable`, such as a pivot grid or an sgcGrid grid. Assigning a component that does not implement it raises an exception. |
@@ -136,6 +136,7 @@ void __fastcall LoadChartSettings(TsgcUIJSONNode * aNode);
 | `GetTable` | Returns the bound table, nil when none is bound. |
 | `Rebuild` | Rebuilds the series now, even when TableVersion did not change. |
 | `SaveChartSettings` | Writes or applies the link and chart settings as one JSON object (IsgcUIChartSettings). Registered editions. |
+| `LoadChartSettings` | Writes or applies the link and chart settings as one JSON object (IsgcUIChartSettings). Registered editions. |
 
 ## Method details
 
@@ -185,5 +186,17 @@ procedure SaveChartSettings(aWriter: TsgcUIJSONWriter);
 
 ```cpp
 void __fastcall SaveChartSettings(TsgcUIJSONWriter * aWriter);
+```
+
+### LoadChartSettings
+
+Writes or applies the link and chart settings as one JSON object (IsgcUIChartSettings). Registered editions.
+
+```pascal
+procedure LoadChartSettings(aNode: TsgcUIJSONNode);
+```
+
+```cpp
+void __fastcall LoadChartSettings(TsgcUIJSONNode * aNode);
 ```
 

@@ -115,7 +115,7 @@ void __fastcall TMainForm::SignWithSignature(const String aInput, const String a
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Model: TsgcPDFSignaturePadModel (read-only)` | [TsgcPDFSignaturePadModel](../types/TsgcPDFSignaturePadModel.md) | `__property TsgcPDFSignaturePadModel * Model /* read-only */;` |  |
+| `Model: TsgcPDFSignaturePadModel (read-only)` | [TsgcPDFSignaturePadModel](../types/TsgcPDFSignaturePadModel.md) | `__property TsgcPDFSignaturePadModel * Model /* read-only */;` | The strokes and the export settings, read only. PenColor, PenWidth and the sensitivity properties of the control write to it. Model.BackgroundColor ($AARRGGBB) is the background of the exported images. |
 | `PenColor: TAlphaColor` | `TAlphaColor` | `__property TAlphaColor PenColor;` | The colour of the ink. Default TAlphaColorRec.Black. The ink is always opaque. |
 | `PenWidth: Double` | `Double` | `__property double PenWidth;` | The full width of the pen in logical units. Default 2.5. |
 | `MinWidthRatio: Double` | `Double` | `__property double MinWidthRatio;` | The thinnest line, for fast strokes, as a ratio of PenWidth. Default 0.5, the value is kept between 0.05 and 1. |
@@ -130,36 +130,36 @@ void __fastcall TMainForm::SignWithSignature(const String aInput, const String a
 | `ReadOnly: Boolean` | `Boolean` | `__property bool ReadOnly;` | Ignores mouse, touch, pen and keyboard input. Default False. The methods keep working. |
 | `UseUITheme: Boolean` | `Boolean` | `__property bool UseUITheme;` | True takes the background, guide and border colours from the application theme when the sgcUIPDF bridge (unit sgcUIPDF_Theme) is linked, and follows its changes. Default False. |
 | `TextSettings: TsgcPDFSignatureTextSettingsFMX` | [TsgcPDFSignatureTextSettingsFMX](../types/TsgcPDFSignatureTextSettingsFMX.md) | `__property TsgcPDFSignatureTextSettingsFMX * TextSettings;` | The family, size and style of GuideText (TextSettings.Font). Its colour is GuideColor. |
-| `Align` |  | `__property Align;` |  |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
-| `Height` |  | `__property Height;` |  |
-| `Margins` |  | `__property Margins;` |  |
-| `Position` |  | `__property Position;` |  |
-| `Size` |  | `__property Size;` |  |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
-| `Width` |  | `__property Width;` |  |
-| `Hint: string` | `string` | `__property UnicodeString Hint;` |  |
-| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
+| `Align` |  | `__property Align;` | Standard FireMonkey properties. |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` | Standard FireMonkey properties. |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Standard FireMonkey properties. |
+| `Height` |  | `__property Height;` | Standard FireMonkey properties. |
+| `Margins` |  | `__property Margins;` | Standard FireMonkey properties. |
+| `Position` |  | `__property Position;` | Standard FireMonkey properties. |
+| `Size` |  | `__property Size;` | Standard FireMonkey properties. |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` | Standard FireMonkey properties. |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` | Standard FireMonkey properties. |
+| `Width` |  | `__property Width;` | Standard FireMonkey properties. |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` | Standard FireMonkey properties. |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` | Standard FireMonkey properties. |
 
 ## Events
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `OnChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChange;` | The signature changed: a stroke ended, or Undo, Redo, Clear, LoadFromJSON or a pen property changed it. |
-| `OnStrokeBegin: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStrokeBegin;` |  |
-| `OnStrokeEnd: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStrokeEnd;` |  |
-| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |  |
-| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |  |
-| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |  |
-| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |  |
-| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |  |
-| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |  |
-| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |  |
-| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |  |
-| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |  |
-| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` |  |
+| `OnStrokeBegin: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStrokeBegin;` | The user started or finished a stroke. |
+| `OnStrokeEnd: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStrokeEnd;` | The user started or finished a stroke. |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` | Standard FireMonkey events. |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` | Standard FireMonkey events. |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` | Standard FireMonkey events. |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` | Standard FireMonkey events. |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` | Standard FireMonkey events. |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` | Standard FireMonkey events. |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` | Standard FireMonkey events. |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` | Standard FireMonkey events. |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` | Standard FireMonkey events. |
+| `OnResize: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnResize;` | Standard FireMonkey events. |
 
 ## Methods
 
@@ -211,9 +211,186 @@ static void __fastcall BuildSegmentPath(const TsgcPDFSignatureSegment &aSegment,
 
 | Methods | Description |
 | --- | --- |
+| `Clear` | Removes every stroke. Clear cannot be undone. |
+| `Undo` | Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone. |
+| `Redo` | Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone. |
+| `CanUndo` | True when Undo or Redo has something to do, to enable the buttons of a form. |
+| `CanRedo` | True when Undo or Redo has something to do, to enable the buttons of a form. |
+| `IsEmpty` | True when the pad has no stroke. |
+| `SaveToPNG` | Saves an 8 bit RGBA PNG with aScale image pixels per pad pixel. By default the image is cropped to the ink, and it is transparent unless Model.BackgroundColor has an alpha. |
+| `SaveToSVG` | Saves an SVG with one stroked path per segment and round caps. The viewBox is the whole pad, or the ink rectangle when aCropToInk is True. |
+| `SaveToJSON` | Saves the pad size, the pen settings and every point of every stroke, with its pressure and time. |
+| `LoadFromJSON` | Loads a signature saved with SaveToJSON. |
+| `SaveToFile` | Saves by the extension of the file name: .png (scale 1, cropped to the ink), .svg or .json. Any other extension raises an exception. |
+| `ApplyToSignature` | Sets the signature image and the vector ink of aHandler.Appearance, the ImageData and InkContent fields, and keeps the other fields. An empty pad clears both fields. See Signing a PDF with the Signature. |
+| `DrawToPDF` | Draws the ink as filled vector paths, cropped to the ink and fitted into the rectangle of the canvas (canvas units, top left origin). aKeepAspect keeps the proportions of the signature. |
 | `BuildSegmentPath` | Builds the filled outline of a segment of the model (in pad units) into aPath: the two offset sides joined by round caps, or a circle for a dot. Use it to paint a signature on any FireMonkey canvas. |
 
 ## Method details
+
+### Clear
+
+Removes every stroke. Clear cannot be undone.
+
+```pascal
+procedure Clear;
+```
+
+```cpp
+void __fastcall Clear();
+```
+
+### Undo
+
+Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone.
+
+```pascal
+procedure Undo;
+```
+
+```cpp
+void __fastcall Undo();
+```
+
+### Redo
+
+Removes the last stroke, or draws again the last stroke removed. A new stroke drops the strokes that can be redone.
+
+```pascal
+procedure Redo;
+```
+
+```cpp
+void __fastcall Redo();
+```
+
+### CanUndo
+
+True when Undo or Redo has something to do, to enable the buttons of a form.
+
+```pascal
+function CanUndo: Boolean;
+```
+
+```cpp
+bool __fastcall CanUndo();
+```
+
+### CanRedo
+
+True when Undo or Redo has something to do, to enable the buttons of a form.
+
+```pascal
+function CanRedo: Boolean;
+```
+
+```cpp
+bool __fastcall CanRedo();
+```
+
+### IsEmpty
+
+True when the pad has no stroke.
+
+```pascal
+function IsEmpty: Boolean;
+```
+
+```cpp
+bool __fastcall IsEmpty();
+```
+
+### SaveToPNG
+
+Saves an 8 bit RGBA PNG with aScale image pixels per pad pixel. By default the image is cropped to the ink, and it is transparent unless Model.BackgroundColor has an alpha.
+
+```pascal
+procedure SaveToPNG(aStream: TStream; aScale: Double = 1; aCropToInk: Boolean = True);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1; aCropToInk: Boolean = True);
+```
+
+```cpp
+void __fastcall SaveToPNG(TStream * aStream, double aScale = 1, bool aCropToInk = True);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1, bool aCropToInk = True);
+```
+
+### SaveToSVG
+
+Saves an SVG with one stroked path per segment and round caps. The viewBox is the whole pad, or the ink rectangle when aCropToInk is True.
+
+```pascal
+procedure SaveToSVG(aStream: TStream; aCropToInk: Boolean = False);
+procedure SaveToSVG(const aFileName: string; aCropToInk: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToSVG(TStream * aStream, bool aCropToInk = False);
+void __fastcall SaveToSVG(const UnicodeString aFileName, bool aCropToInk = False);
+```
+
+### SaveToJSON
+
+Saves the pad size, the pen settings and every point of every stroke, with its pressure and time.
+
+```pascal
+procedure SaveToJSON(aStream: TStream);
+procedure SaveToJSON(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveToJSON(TStream * aStream);
+void __fastcall SaveToJSON(const UnicodeString aFileName);
+```
+
+### LoadFromJSON
+
+Loads a signature saved with SaveToJSON.
+
+```pascal
+procedure LoadFromJSON(aStream: TStream);
+procedure LoadFromJSON(const aFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromJSON(TStream * aStream);
+void __fastcall LoadFromJSON(const UnicodeString aFileName);
+```
+
+### SaveToFile
+
+Saves by the extension of the file name: .png (scale 1, cropped to the ink), .svg or .json. Any other extension raises an exception.
+
+```pascal
+procedure SaveToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveToFile(const UnicodeString aFileName);
+```
+
+### ApplyToSignature
+
+Sets the signature image and the vector ink of aHandler.Appearance, the ImageData and InkContent fields, and keeps the other fields. An empty pad clears both fields. See Signing a PDF with the Signature.
+
+```pascal
+procedure ApplyToSignature(aHandler: TsgcPDFSignatureHandler);
+```
+
+```cpp
+void __fastcall ApplyToSignature(TsgcPDFSignatureHandler * aHandler);
+```
+
+### DrawToPDF
+
+Draws the ink as filled vector paths, cropped to the ink and fitted into the rectangle of the canvas (canvas units, top left origin). aKeepAspect keeps the proportions of the signature.
+
+```pascal
+procedure DrawToPDF(aCanvas: TsgcPDFCanvas; aX, aY, aWidth, aHeight: Double; aKeepAspect: Boolean = True);
+```
+
+```cpp
+void __fastcall DrawToPDF(TsgcPDFCanvas * aCanvas, double aX, double aY, double aWidth, double aHeight, bool aKeepAspect = True);
+```
 
 ### BuildSegmentPath
 

@@ -3,6 +3,10 @@
 namespace: esegece.sgcWebSockets
 assembly: esegece.sgcWebSockets
 
+## Overview
+
+Thread safe cache of the signing keys (JWKS) of an OpenID Connect issuer.
+
 ## Properties
 
 | Property | Type |

@@ -323,17 +323,34 @@ void __fastcall RemoveBadgeObserver(const _di_IsgcUIBadgeObserver aObserver);
 | Methods | Description |
 | --- | --- |
 | `AddObserver` | Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first. |
+| `RemoveObserver` | Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first. |
+| `ObserverCount` | Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first. |
+| `BeginUpdate` | Group many changes: OnChange, OnUnreadCountChange and the badge observers run once, at the last EndUpdate. |
+| `EndUpdate` | Group many changes: OnChange, OnUnreadCountChange and the badge observers run once, at the last EndUpdate. |
 | `Add` | A new unread notification with a new Id and the time now. aSeverity is nsvInfo and aGroup empty by default. Returns the item, to set more fields or add actions. |
 | `Post` | An upsert by Id. An unknown Id adds a new notification (an empty aId gets a new Id); a known Id sets Title, Body, Severity and Group and keeps Read and Time. |
 | `Find` | The item with this Id, nil when absent. |
 | `MarkRead` | Change the read state. False for an unknown Id. |
+| `MarkUnread` | Change the read state. False for an unknown Id. |
 | `MarkAllRead` | Marks every item read: one ncgRead per changed item and one OnChange. |
 | `Dismiss` | Raises ncgDismissed and frees the item. False for an unknown Id. With KeepDismissed True it sets Dismissed instead of freeing the item. |
 | `Restore` | Restores a dismissed item. Returns a Boolean. |
 | `Clear` | Removes every item (ncgCleared). |
 | `ExecuteAction` | Raises OnAction. The toasts and the inbox call it for an action button. It does not mark the item read. |
+| `UnreadCount` | The unread items, of the whole model or of one group. |
+| `UnreadCountOf` | The unread items, of the whole model or of one group. |
 | `HighestUnreadSeverity` | The highest severity of the unread items. False when every item is read. |
+| `SaveToJSON` | The JSON document below. LoadFromJSON replaces the items in one update and raises EsgcUIJSONError on malformed JSON or a root that is not an object, leaving the model unchanged. |
+| `LoadFromJSON` | The JSON document below. LoadFromJSON replaces the items in one update and raises EsgcUIJSONError on malformed JSON or a root that is not an object, leaving the model unchanged. |
+| `SaveToStream` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
+| `LoadFromStream` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
+| `SaveToFile` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
+| `LoadFromFile` | The same document as UTF-8 without BOM. A BOM is skipped on load. |
 | `ApplyMessage` | Registered edition only. Applies one live message, see below. ApplyMessage returns False, with the model unchanged, for text that is not JSON, another "type", an unknown "op", a missing key or an unknown id, and never raises. ApplyMessageNode takes an object already parsed with sgcUICore_JSON and may raise when one of your handlers raises. |
+| `ApplyMessageNode` | Registered edition only. Applies one live message, see below. ApplyMessage returns False, with the model unchanged, for text that is not JSON, another "type", an unknown "op", a missing key or an unknown id, and never raises. ApplyMessageNode takes an object already parsed with sgcUICore_JSON and may raise when one of your handlers raises. |
+| `BadgeCount` | IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange. |
+| `AddBadgeObserver` | IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange. |
+| `RemoveBadgeObserver` | IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange. |
 
 ## Method details
 
@@ -347,6 +364,54 @@ procedure AddObserver(const aEvent: TsgcNotificationEvent);
 
 ```cpp
 void __fastcall AddObserver(const TsgcNotificationEvent aEvent);
+```
+
+### RemoveObserver
+
+Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first.
+
+```pascal
+procedure RemoveObserver(const aEvent: TsgcNotificationEvent);
+```
+
+```cpp
+void __fastcall RemoveObserver(const TsgcNotificationEvent aEvent);
+```
+
+### ObserverCount
+
+Multicast observers of type TsgcNotificationEvent. Adding the same handler twice keeps one, and the last added is told first.
+
+```pascal
+function ObserverCount: Integer;
+```
+
+```cpp
+int __fastcall ObserverCount();
+```
+
+### BeginUpdate
+
+Group many changes: OnChange, OnUnreadCountChange and the badge observers run once, at the last EndUpdate.
+
+```pascal
+procedure BeginUpdate;
+```
+
+```cpp
+void __fastcall BeginUpdate();
+```
+
+### EndUpdate
+
+Group many changes: OnChange, OnUnreadCountChange and the badge observers run once, at the last EndUpdate.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
 ```
 
 ### Add
@@ -395,6 +460,18 @@ function MarkRead(const aId: string): Boolean;
 
 ```cpp
 bool __fastcall MarkRead(const UnicodeString aId);
+```
+
+### MarkUnread
+
+Change the read state. False for an unknown Id.
+
+```pascal
+function MarkUnread(const aId: string): Boolean;
+```
+
+```cpp
+bool __fastcall MarkUnread(const UnicodeString aId);
 ```
 
 ### MarkAllRead
@@ -457,6 +534,30 @@ procedure ExecuteAction(aItem: TsgcNotificationItem; const aActionId: string);
 void __fastcall ExecuteAction(TsgcNotificationItem * aItem, const UnicodeString aActionId);
 ```
 
+### UnreadCount
+
+The unread items, of the whole model or of one group.
+
+```pascal
+function UnreadCount: Integer;
+```
+
+```cpp
+int __fastcall UnreadCount();
+```
+
+### UnreadCountOf
+
+The unread items, of the whole model or of one group.
+
+```pascal
+function UnreadCountOf(const aGroup: string): Integer;
+```
+
+```cpp
+int __fastcall UnreadCountOf(const UnicodeString aGroup);
+```
+
 ### HighestUnreadSeverity
 
 The highest severity of the unread items. False when every item is read.
@@ -469,6 +570,78 @@ function HighestUnreadSeverity(out aSeverity: TsgcNotificationSeverity): Boolean
 bool __fastcall HighestUnreadSeverity(TsgcNotificationSeverity &aSeverity);
 ```
 
+### SaveToJSON
+
+The JSON document below. LoadFromJSON replaces the items in one update and raises EsgcUIJSONError on malformed JSON or a root that is not an object, leaving the model unchanged.
+
+```pascal
+function SaveToJSON: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveToJSON();
+```
+
+### LoadFromJSON
+
+The JSON document below. LoadFromJSON replaces the items in one update and raises EsgcUIJSONError on malformed JSON or a root that is not an object, leaving the model unchanged.
+
+```pascal
+procedure LoadFromJSON(const aJSON: string);
+```
+
+```cpp
+void __fastcall LoadFromJSON(const UnicodeString aJSON);
+```
+
+### SaveToStream
+
+The same document as UTF-8 without BOM. A BOM is skipped on load.
+
+```pascal
+procedure SaveToStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall SaveToStream(TStream * aStream);
+```
+
+### LoadFromStream
+
+The same document as UTF-8 without BOM. A BOM is skipped on load.
+
+```pascal
+procedure LoadFromStream(aStream: TStream);
+```
+
+```cpp
+void __fastcall LoadFromStream(TStream * aStream);
+```
+
+### SaveToFile
+
+The same document as UTF-8 without BOM. A BOM is skipped on load.
+
+```pascal
+procedure SaveToFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall SaveToFile(const UnicodeString aFileName);
+```
+
+### LoadFromFile
+
+The same document as UTF-8 without BOM. A BOM is skipped on load.
+
+```pascal
+procedure LoadFromFile(const aFileName: string);
+```
+
+```cpp
+void __fastcall LoadFromFile(const UnicodeString aFileName);
+```
+
 ### ApplyMessage
 
 Registered edition only. Applies one live message, see below. ApplyMessage returns False, with the model unchanged, for text that is not JSON, another "type", an unknown "op", a missing key or an unknown id, and never raises. ApplyMessageNode takes an object already parsed with sgcUICore_JSON and may raise when one of your handlers raises.
@@ -479,5 +652,53 @@ function ApplyMessage(const aJSON: string): Boolean;
 
 ```cpp
 bool __fastcall ApplyMessage(const UnicodeString aJSON);
+```
+
+### ApplyMessageNode
+
+Registered edition only. Applies one live message, see below. ApplyMessage returns False, with the model unchanged, for text that is not JSON, another "type", an unknown "op", a missing key or an unknown id, and never raises. ApplyMessageNode takes an object already parsed with sgcUICore_JSON and may raise when one of your handlers raises.
+
+```pascal
+function ApplyMessageNode(aNode: TsgcUIJSONNode): Boolean;
+```
+
+```cpp
+bool __fastcall ApplyMessageNode(TsgcUIJSONNode * aNode);
+```
+
+### BadgeCount
+
+IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange.
+
+```pascal
+function BadgeCount: Integer;
+```
+
+```cpp
+int __fastcall BadgeCount();
+```
+
+### AddBadgeObserver
+
+IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange.
+
+```pascal
+procedure AddBadgeObserver(const aObserver: IsgcUIBadgeObserver);
+```
+
+```cpp
+void __fastcall AddBadgeObserver(const _di_IsgcUIBadgeObserver aObserver);
+```
+
+### RemoveBadgeObserver
+
+IsgcUIBadgeSource: BadgeCount is the unread count, and the badge observers are told after OnUnreadCountChange.
+
+```pascal
+procedure RemoveBadgeObserver(const aObserver: IsgcUIBadgeObserver);
+```
+
+```cpp
+void __fastcall RemoveBadgeObserver(const _di_IsgcUIBadgeObserver aObserver);
 ```
 

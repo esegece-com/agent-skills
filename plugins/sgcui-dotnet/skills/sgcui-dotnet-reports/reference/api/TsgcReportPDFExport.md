@@ -75,21 +75,21 @@ public static void SavePDFA4(TsgcReportPDFExport pdfExport, TsgcReportPreparedPa
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `string Author { get; set; }` | `string` | |
+| `string Author { get; set; }` | `string` | PDF document metadata. |
 | `bool Compress { get; set; }` | `bool` | Object streams and a compressed cross-reference; content streams are always compressed. |
 | `string Creator { get; set; }` | `string` | PDF document metadata. |
 | `TsgcReportPDFEInvoice EInvoice { get; set; }` | [TsgcReportPDFEInvoice](../types/TsgcReportPDFEInvoice.md) | E-invoice XML (Factur-X, ZUGFeRD, XRechnung) supplied by the application and embedded as a PDF/A-3 associated file when EInvoice.Profile is not reiNone. Assigning the property copies the settings. See EInvoice below and E-invoice PDF/A-3. |
 | `DateTime FixedCreationDate { get; set; }` | `DateTime` | Not published (public). Pins PDF/A creation and modification dates for byte-identical output. |
 | `string FixedDocumentID { get; set; }` | `string` | Not published (public). Pins the /ID to the MD5 of this value. |
 | `TsgcReportFontManager FontManager { get; set; }` | [TsgcReportFontManager](../types/TsgcReportFontManager.md) | Not published (public). See Fonts. |
-| `string Keywords { get; set; }` | `string` | |
+| `string Keywords { get; set; }` | `string` | PDF document metadata. |
 | `string Language { get; set; }` | `string` | BCP 47 natural language, written by the tagged export. |
 | `TsgcReportPDFDocumentEvent OnAfterRender { get; set; }` | [TsgcReportPDFDocumentEvent](../types/TsgcReportPDFDocumentEvent.md) | Fires once every page is rendered, before the document is saved. |
 | `TsgcReportPDFAMode PDFA { get; set; }` | [TsgcReportPDFAMode](../types/TsgcReportPDFAMode.md) | rpaNone, rpaA3b, rpaA3a or rpaA4 (PDF/A-4, written as PDF 2.0). See PDF/A. |
 | `bool PDFUA { get; set; }` | `bool` | Writes the PDF/UA structure tree (part 1 unless PDFUAPart says otherwise); combinable with PDFA. rpaA4 is tagged only when PDFUA is True. See Accessibility. |
 | `TsgcReportPDFUAPart PDFUAPart { get; set; }` | [TsgcReportPDFUAPart](../types/TsgcReportPDFUAPart.md) | rpuPart1 writes PDF/UA-1, rpuPart2 writes PDF/UA-2 (PDF 2.0). Used only when PDFUA is True; with PDFUA False it is ignored. rpuPart2 needs PDFA set to rpaNone or rpaA4, combined with rpaA3b or rpaA3a it raises when the document is saved. See PDF/UA-2. |
-| `string Producer { get; set; }` | `string` | |
-| `string Subject { get; set; }` | `string` | |
+| `string Producer { get; set; }` | `string` | PDF document metadata. |
+| `string Subject { get; set; }` | `string` | PDF document metadata. |
 | `string Title { get; set; }` | `string` | PDF document metadata. |
 | `TsgcStringList Warnings { get; }` | [TsgcStringList](../types/TsgcStringList.md) | |
 

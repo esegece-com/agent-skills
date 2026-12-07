@@ -34,18 +34,18 @@ end;
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Controller: TsgcSplashController (read-only)` | [TsgcSplashController](../types/TsgcSplashController.md) | `__property TsgcSplashController * Controller /* read-only */;` |  |
-| `Window: TsgcFMXSplashWindow (read-only)` | [TsgcFMXSplashWindow](../types/TsgcFMXSplashWindow.md) | `__property TsgcFMXSplashWindow * Window /* read-only */;` |  |
+| `Controller: TsgcSplashController (read-only)` | [TsgcSplashController](../types/TsgcSplashController.md) | `__property TsgcSplashController * Controller /* read-only */;` | Public, read only. The framework neutral controller and the window while it shows. |
+| `Window: TsgcFMXSplashWindow (read-only)` | [TsgcFMXSplashWindow](../types/TsgcFMXSplashWindow.md) | `__property TsgcFMXSplashWindow * Window /* read-only */;` | Public, read only. The framework neutral controller and the window while it shows. |
 | `AutoShow: Boolean` | `Boolean` | `__property bool AutoShow;` | Shows the splash at run time while the owner form is created and hides it once the form is shown. True by default. |
 | `Logo: TBitmap` | `TBitmap` | `__property TBitmap * Logo;` | The image at the top, up to 96 by 96 pixels. |
-| `Title: string` | `string` | `__property UnicodeString Title;` |  |
-| `Version: string` | `string` | `__property UnicodeString Version;` |  |
-| `Message: string` | `string` | `__property UnicodeString Message;` |  |
-| `Footer: string` | `string` | `__property UnicodeString Footer;` |  |
-| `ShowProgress: Boolean` | `Boolean` | `__property bool ShowProgress;` |  |
-| `Progress: Integer` | `Integer` | `__property int Progress;` |  |
-| `Width: Integer` | `Integer` | `__property int Width;` |  |
-| `Height: Integer` | `Integer` | `__property int Height;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` | The texts. An empty Message shows "Loading". |
+| `Version: string` | `string` | `__property UnicodeString Version;` | The texts. An empty Message shows "Loading". |
+| `Message: string` | `string` | `__property UnicodeString Message;` | The texts. An empty Message shows "Loading". |
+| `Footer: string` | `string` | `__property UnicodeString Footer;` | The texts. An empty Message shows "Loading". |
+| `ShowProgress: Boolean` | `Boolean` | `__property bool ShowProgress;` | The progress bar, hidden by default. Progress -1 (default) slides a segment, 0 to 100 fills the bar. |
+| `Progress: Integer` | `Integer` | `__property int Progress;` | The progress bar, hidden by default. Progress -1 (default) slides a segment, 0 to 100 fills the bar. |
+| `Width: Integer` | `Integer` | `__property int Width;` | 480 by 300 by default. |
+| `Height: Integer` | `Integer` | `__property int Height;` | 480 by 300 by default. |
 | `MinimumTime: Integer` | `Integer` | `__property int MinimumTime;` | The minimum time on screen in milliseconds, 1000 by default. |
 | `Animate: Boolean` | `Boolean` | `__property bool Animate;` | Fades out in 200 ms. True by default. |
 | `Topmost: Boolean` | `Boolean` | `__property bool Topmost;` | Keeps the splash above the windows of other applications. False by default. |

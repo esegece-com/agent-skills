@@ -59,7 +59,7 @@ In .NET the class is TsgcReportTextExport (namespace esegece.sgcReports), part o
 | `double LineHeight { get; set; }` | `double` | Points per row (6 lines per inch). |
 | `Component Owner { get; }` | `Component` | |
 | `int PageFrom { get; set; }` | `int` | 1-based page range; 0 means all pages. |
-| `int PageTo { get; set; }` | `int` | |
+| `int PageTo { get; set; }` | `int` | 1-based page range; 0 means all pages. |
 | `bool WriteBOM { get; set; }` | `bool` | Writes a UTF-8 byte order mark at the start of the stream or file. |
 
 ## Methods

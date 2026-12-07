@@ -155,6 +155,8 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `LoadFromGrid` | Reads the column filters and the filter condition of the grid into the tree. |
 | `LoadFromAI` | Fills the tree with the filters of the last question of the AI (LastOps) as a root AND. Call aAI.Reset before Apply, so the AI filter does not stay on top. |
 | `Clear` | Empties the tree. |
+| `AddCondition` | Add a condition or a group at the focused node, like Insert and Ctrl+Insert. |
+| `AddGroup` | Add a condition or a group at the focused node, like Insert and Ctrl+Insert. |
 | `RemoveFocused` | Removes the focused node (never the root). |
 | `AsText` | The readable, localized text form of the tree. |
 | `SQLWhere` | The tree as an SQL WHERE clause without the WHERE word, '' when empty or invalid. aParams (TsgcUIFilterSQLParams) gets the parameter values; nil writes literals. |
@@ -208,6 +210,30 @@ procedure Clear;
 
 ```cpp
 void __fastcall Clear();
+```
+
+### AddCondition
+
+Add a condition or a group at the focused node, like Insert and Ctrl+Insert.
+
+```pascal
+function AddCondition: TsgcUIFilterCondition;
+```
+
+```cpp
+TsgcUIFilterCondition * __fastcall AddCondition();
+```
+
+### AddGroup
+
+Add a condition or a group at the focused node, like Insert and Ctrl+Insert.
+
+```pascal
+function AddGroup: TsgcUIFilterGroup;
+```
+
+```cpp
+TsgcUIFilterGroup * __fastcall AddGroup();
 ```
 
 ### RemoveFocused

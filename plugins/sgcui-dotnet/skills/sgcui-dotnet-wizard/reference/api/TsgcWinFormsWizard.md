@@ -23,9 +23,9 @@ event types that link below are documented under `reference/types/`.
 | `int ActivePageIndex { get; set; }` | `int` | The index of the visible page. Setting it by code switches the page directly, without events. Default 0. |
 | `string BackCaption { get; set; }` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
 | `TsgcWinFormsWizardButtonBar ButtonBar { get; }` | `TsgcWinFormsWizardButtonBar` | Public, read only. The internal button bar. ButtonCount, Buttons, ButtonRect and ButtonAt describe the buttons as they are drawn. |
-| `string CancelCaption { get; set; }` | `string` | |
-| `string FinishCaption { get; set; }` | `string` | |
-| `string NextCaption { get; set; }` | `string` | |
+| `string CancelCaption { get; set; }` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `string FinishCaption { get; set; }` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
+| `string NextCaption { get; set; }` | `string` | The captions of the buttons. Defaults Back, Next, Finish and Cancel. They are stored only when changed. See Button captions. |
 | `TsgcWizardPageChangeEvent OnBeforePageChange { get; set; }` | [TsgcWizardPageChangeEvent](../types/TsgcWizardPageChangeEvent.md) | Before every change by Next, Back, GoToPage, Finish or a click on a step. aFromIndex, aToIndex and var aAllow: set aAllow to False to stay on the page. aToIndex = PageCount means Finish. See Validation. |
 | `TsgcUINotifyEvent OnCancel { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | Cancel, the Cancel button or Escape. |
 | `TsgcUINotifyEvent OnFinish { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | After Finish was allowed. See Finish and Cancel. |
@@ -65,6 +65,6 @@ event types that link below are documented under `reference/types/`.
 | `bool IsLastPage()` | `bool` | True when no page after the active one can be reached, so Next shows Finish. |
 | `bool Next()` | `bool` | Moves to the next page that is not skipped, firing OnBeforePageChange and OnPageChanged. On the last page it calls Finish. True when the page changed or the wizard finished. |
 | `int NextPageIndex(int aIndex)` | `int` | The next or previous page after aIndex that is not skipped, -1 when none. |
-| `int PrevPageIndex(int aIndex)` | `int` | |
+| `int PrevPageIndex(int aIndex)` | `int` | The next or previous page after aIndex that is not skipped, -1 when none. |
 | `bool SummaryEdit(TsgcWinFormsWizardPage aPage)` | `bool` | The Edit link of the summary: fires OnSummaryEdit and, when allowed, changes to aPage. Next then returns to the summary. |
 

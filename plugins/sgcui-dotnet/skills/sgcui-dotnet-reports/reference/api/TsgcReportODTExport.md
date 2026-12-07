@@ -77,20 +77,20 @@ In .NET the class is TsgcReportODTExport (namespace esegece.sgcReports) with the
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `string Author { get; set; }` | `string` | |
+| `string Author { get; set; }` | `string` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
 | `double ColumnTolerance { get; set; }` | `double` | |
 | `char DecimalSeparator { get; set; }` | `char` | |
 | `bool DetectNumbers { get; set; }` | `bool` | |
 | `bool ExcludePageBands { get; set; }` | `bool` | |
 | `DateTime FixedDateTime { get; set; }` | `DateTime` | The time stored in the ZIP entries and in the creation date and date of the metadata. 0 uses the current time. Set it for byte identical output. |
 | `HashSet<TsgcReportBandType> IncludeBandTypes { get; set; }` | `HashSet<TsgcReportBandType>` | |
-| `string Keywords { get; set; }` | `string` | |
+| `string Keywords { get; set; }` | `string` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
 | `TsgcReportODTMode Mode { get; set; }` | [TsgcReportODTMode](../types/TsgcReportODTMode.md) | omFixed or omFlow, see above. |
 | `Component Owner { get; }` | `Component` | |
 | `int PageFrom { get; set; }` | `int` | |
 | `int PageTo { get; set; }` | `int` | |
 | `int RasterDPI { get; set; }` | `int` | Pixels per inch of the pictures of barcodes, custom items, SVG pictures and converted GIF and BMP pictures, kept between 36 and 1200. |
-| `string Subject { get; set; }` | `string` | |
+| `string Subject { get; set; }` | `string` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
 | `char ThousandSeparator { get; set; }` | `char` | |
 | `string Title { get; set; }` | `string` | Metadata of the document. Author is the initial creator and the creator, Keywords gives one keyword per item separated by ; or a comma. Empty values are not written. |
 | `TsgcStringList Warnings { get; }` | [TsgcStringList](../types/TsgcStringList.md) | Public, read-only. Messages of the last export, for example pictures that cannot be embedded or custom items that cannot be rendered. |

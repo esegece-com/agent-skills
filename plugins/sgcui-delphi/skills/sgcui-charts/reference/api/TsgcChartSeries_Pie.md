@@ -271,7 +271,9 @@ bool __fastcall GetDataCategories(TsgcChartAxis * aAxis, TStrings * aList);
 | `IndexOfText` | Index of the first item with this text (case sensitive), -1 when none. |
 | `ItemCount` | Number of items. |
 | `BeginUpdate` | The writes between them repaint the chart once, at the last **EndUpdate**. |
+| `EndUpdate` | The writes between them repaint the chart once, at the last **EndUpdate**. |
 | `BeginReload` | Mark and sweep: the last **EndReload** deletes the items that were not written since the first **BeginReload**, so a reload keeps the colours and flags of the items that remain. It is also an update, with one repaint at the end. |
+| `EndReload` | Mark and sweep: the last **EndReload** deletes the items that were not written since the first **BeginReload**, so a reload keeps the colours and flags of the items that remain. It is also an update, with one repaint at the end. |
 | `GetSnapshot` | Copies the items into **aSnap** under the lock when they changed since the last copy. |
 
 ## Method details
@@ -394,6 +396,18 @@ procedure BeginUpdate;
 void __fastcall BeginUpdate();
 ```
 
+### EndUpdate
+
+The writes between them repaint the chart once, at the last **EndUpdate**.
+
+```pascal
+procedure EndUpdate;
+```
+
+```cpp
+void __fastcall EndUpdate();
+```
+
 ### BeginReload
 
 Mark and sweep: the last **EndReload** deletes the items that were not written since the first **BeginReload**, so a reload keeps the colours and flags of the items that remain. It is also an update, with one repaint at the end.
@@ -404,6 +418,18 @@ procedure BeginReload;
 
 ```cpp
 void __fastcall BeginReload();
+```
+
+### EndReload
+
+Mark and sweep: the last **EndReload** deletes the items that were not written since the first **BeginReload**, so a reload keeps the colours and flags of the items that remain. It is also an update, with one repaint at the end.
+
+```pascal
+procedure EndReload;
+```
+
+```cpp
+void __fastcall EndReload();
 ```
 
 ### GetSnapshot

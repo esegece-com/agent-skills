@@ -78,8 +78,8 @@ end;
 | `Model: TsgcRibbonModel (read-only)` | [TsgcRibbonModel](../types/TsgcRibbonModel.md) | `__property TsgcRibbonModel * Model /* read-only */;` | The model of the ribbon. See TsgcRibbonModel. |
 | `Controller: TsgcRibbonController (read-only)` | [TsgcRibbonController](../types/TsgcRibbonController.md) | `__property TsgcRibbonController * Controller /* read-only */;` | The neutral input state machine (KeyTip mode, hot, pressed and focused element). |
 | `Popup: TsgcVCLRibbonPopup (read-only)` | [TsgcVCLRibbonPopup](../types/TsgcVCLRibbonPopup.md) | `__property TsgcVCLRibbonPopup * Popup /* read-only */;` | The popup window of collapsed groups, the minimized tab and the gallery dropdown, nil before the first popup. |
-| `Editor: TsgcVCLRibbonEdit (read-only)` | [TsgcVCLRibbonEdit](../types/TsgcVCLRibbonEdit.md) | `__property TsgcVCLRibbonEdit * Editor /* read-only */;` |  |
-| `Editing: Boolean (read-only)` | `Boolean` | `__property bool Editing /* read-only */;` |  |
+| `Editor: TsgcVCLRibbonEdit (read-only)` | [TsgcVCLRibbonEdit](../types/TsgcVCLRibbonEdit.md) | `__property TsgcVCLRibbonEdit * Editor /* read-only */;` | The in-place editor of edit and combo box items, and whether it is open. |
+| `Editing: Boolean (read-only)` | `Boolean` | `__property bool Editing /* read-only */;` | The in-place editor of edit and combo box items, and whether it is open. |
 | `FormHook: TsgcVCLRibbonFormHook (read-only)` | [TsgcVCLRibbonFormHook](../types/TsgcVCLRibbonFormHook.md) | `__property TsgcVCLRibbonFormHook * FormHook /* read-only */;` | The hook of the parent form that receives the KeyTip keys, nil when none. |
 | `QATHost: TControl` | `TControl` | `__property TControl * QATHost;` | The control that shows the QAT outside the ribbon, set by TsgcVCLRibbonForm to its title bar QAT. While it is assigned and the QAT is above, the ribbon lays the QAT out in the rectangle of the host (Model.QATExternalRect), does not reserve the QAT row and repaints the host with itself. Used by the ribbon form, you do not set it yourself. |
 | `Tabs: TsgcRibbonTabs` | [TsgcRibbonTabs](../types/TsgcRibbonTabs.md) | `__property TsgcRibbonTabs * Tabs;` | The tabs, in display order. See TsgcRibbonTab. |
@@ -203,7 +203,11 @@ TsgcUIAccElement * __fastcall GetAccRoot();
 | `HitAtPos` | The element at a client point: application button, tab, item, dropdown part, gallery cell or arrow, launcher, collapsed group, QAT item, customize button, minimize button, scroll button or KeyTip. |
 | `ClosePopups` | Closes the popup and the in-place editor. |
 | `EndEdit` | Ends the in-place editor; aCommit sets the item Text and fires OnItemTextChange. |
+| `ShowBackstage` | Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu. |
+| `HideBackstage` | Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu. |
 | `BuildQATMenu` | Fills the QAT customize menu. aItem nil lists the items that have a Name, checked when they are in the QAT; otherwise Add to or Remove from Quick Access Toolbar for aItem. Then Show below (above) the Ribbon and Minimize the Ribbon. |
+| `SaveLayout` | The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence. |
+| `LoadLayout` | The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence. |
 
 ## Method details
 
@@ -255,6 +259,30 @@ procedure EndEdit(aCommit: Boolean);
 void __fastcall EndEdit(bool aCommit);
 ```
 
+### ShowBackstage
+
+Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu.
+
+```pascal
+procedure ShowBackstage;
+```
+
+```cpp
+void __fastcall ShowBackstage();
+```
+
+### HideBackstage
+
+Runs the application button action: the backstage when it has commands or pages, otherwise ApplicationMenu.
+
+```pascal
+procedure HideBackstage;
+```
+
+```cpp
+void __fastcall HideBackstage();
+```
+
 ### BuildQATMenu
 
 Fills the QAT customize menu. aItem nil lists the items that have a Name, checked when they are in the QAT; otherwise Add to or Remove from Quick Access Toolbar for aItem. Then Show below (above) the Ribbon and Minimize the Ribbon.
@@ -265,5 +293,29 @@ function BuildQATMenu(aItem: TsgcRibbonItem): TPopupMenu;
 
 ```cpp
 TPopupMenu * __fastcall BuildQATMenu(TsgcRibbonItem * aItem);
+```
+
+### SaveLayout
+
+The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence.
+
+```pascal
+function SaveLayout: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveLayout();
+```
+
+### LoadLayout
+
+The user layout as JSON: minimized, QAT position, active tab and QAT items. Also SaveLayoutToFile, LoadLayoutFromFile, SaveLayoutToStream and LoadLayoutFromStream. See Layout persistence.
+
+```pascal
+procedure LoadLayout(const aJSON: string);
+```
+
+```cpp
+void __fastcall LoadLayout(const UnicodeString aJSON);
 ```
 

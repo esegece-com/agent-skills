@@ -3,20 +3,94 @@
 kind: class
 unit: sgcPDF_Signatures
 
+## Overview
+
+**Unit:** sgcPDF_Signatures
+
+Signs PDF documents with an X.509 certificate and its private key. The signature is a detached PKCS#7 (CMS) signature (*/SubFilter /adbe.pkcs7.detached*) created through the Windows CryptoAPI, and it is added as an incremental update so the original bytes stay unchanged.
+
+### Certificate
+
+| Method | Description |
+| --- | --- |
+| LoadCertificateFromPFX(const AFileName: string; const APassword: AnsiString) | Loads a certificate and private key from a PFX (PKCS#12) file. |
+| LoadCertificateFromStore(const ASubjectName: WideString) | Finds a certificate by subject name in the current user MY store. |
+| LoadCertificateFromThumbprint(const AThumbprint: AnsiString) | Finds a certificate by SHA-1 thumbprint. |
+| ListCertificates: TStringList | Certificates of the store. The caller frees the list. |
+| GetCertificateInfo: TsgcPDFCertificateInfo | SubjectName, IssuerName, SerialNumber, NotBefore, NotAfter and Thumbprint of the loaded certificate. |
+
+### Signing
+
+| Method | Description |
+| --- | --- |
+| SetField(const AName: AnsiString; APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double) | Visible signature field on a page. |
+| SetInvisible | Invisible signature. |
+| SignDocument(const AInputFile, AOutputFile: string) | Signs a file. |
+| SignDocumentStream(AInputStream, AOutputStream: TStream) | Signs a stream. |
+
+**Events**
+
+TsgcPDFSignatureHandler has no events.
+
+### Example
+
+```pascal
+procedure SignPDF(const AInput, AOutput: string);
+var
+  oSigner: TsgcPDFSignatureHandler;
+begin
+  oSigner := TsgcPDFSignatureHandler.Create;
+  try
+    oSigner.LoadCertificateFromPFX('signer.pfx', 'test123');
+    WriteLn('Signing as ', string(oSigner.GetCertificateInfo.SubjectName));
+    oSigner.Reason := 'Document approval';
+    oSigner.Location := 'Barcelona';
+    oSigner.HashAlgorithm := shaSHA256;
+    // visible signature field on page 1: Left, Bottom, Right, Top
+    oSigner.SetField('Signature1', 0, 50, 50, 250, 100);
+    oSigner.SignDocument(AInput, AOutput);
+  finally
+    oSigner.Free;
+  end;
+end;
+```
+
+```cpp
+void SignPDF(const String AInput, const String AOutput)
+{
+  TsgcPDFSignatureHandler *oSigner = new TsgcPDFSignatureHandler();
+  try
+  {
+    oSigner->LoadCertificateFromPFX("signer.pfx", "test123");
+    std::wcout << L"Signing as " << String(oSigner->GetCertificateInfo().SubjectName).c_str() << std::endl;
+    oSigner->Reason = "Document approval";
+    oSigner->Location = "Barcelona";
+    oSigner->HashAlgorithm = shaSHA256;
+    // visible signature field on page 1: Left, Bottom, Right, Top
+    oSigner->SetField("Signature1", 0, 50, 50, 250, 100);
+    oSigner->SignDocument(AInput, AOutput);
+  }
+  __finally
+  {
+    delete oSigner;
+  }
+}
+```
+
 ## Properties
 
-| Delphi | Type |
-| --- | --- |
-| `Name: TsgcPDFWideString` | `TsgcPDFWideString` |
-| `Appearance: TsgcPDFSignatureAppearance` | [TsgcPDFSignatureAppearance](./TsgcPDFSignatureAppearance.md) |
-| `CertInfo: TsgcPDFCertificateInfo (read-only)` | [TsgcPDFCertificateInfo](./TsgcPDFCertificateInfo.md) |
-| `SignerName: TsgcPDFWideString` | `TsgcPDFWideString` |
-| `Reason: TsgcPDFWideString` | `TsgcPDFWideString` |
-| `Location: TsgcPDFWideString` | `TsgcPDFWideString` |
-| `ContactInfo: TsgcPDFAnsiString` | `TsgcPDFAnsiString` |
-| `HashAlgorithm: TsgcPDFSignatureHashAlgorithm` | [TsgcPDFSignatureHashAlgorithm](./TsgcPDFSignatureHashAlgorithm.md) |
-| `SubFilter: TsgcPDFSignatureSubFilter` | [TsgcPDFSignatureSubFilter](./TsgcPDFSignatureSubFilter.md) |
-| `PlaceholderSize: Integer` | `Integer` |
+| Delphi | Type | Description |
+| --- | --- | --- |
+| `Name: TsgcPDFWideString` | `TsgcPDFWideString` |  |
+| `Appearance: TsgcPDFSignatureAppearance` | [TsgcPDFSignatureAppearance](./TsgcPDFSignatureAppearance.md) | Visible signature appearance: ShowName, ShowDate, ShowReason, ShowLocation, Text, FontName, FontSize, ImageData (a PNG or JPEG image) and InkContent (vector ink). See Signature Appearance with a Handwritten Signature. |
+| `CertInfo: TsgcPDFCertificateInfo (read-only)` | [TsgcPDFCertificateInfo](./TsgcPDFCertificateInfo.md) | Information of the loaded certificate. |
+| `SignerName: TsgcPDFWideString` | `TsgcPDFWideString` | Name of the signer written in the signature. Same as Name. |
+| `Reason: TsgcPDFWideString` | `TsgcPDFWideString` | Reason for signing. |
+| `Location: TsgcPDFWideString` | `TsgcPDFWideString` | Place of signing. |
+| `ContactInfo: TsgcPDFAnsiString` | `TsgcPDFAnsiString` | Contact information. |
+| `HashAlgorithm: TsgcPDFSignatureHashAlgorithm` | [TsgcPDFSignatureHashAlgorithm](./TsgcPDFSignatureHashAlgorithm.md) | shaSHA1, shaSHA256 (default), shaSHA384 or shaSHA512. |
+| `SubFilter: TsgcPDFSignatureSubFilter` | [TsgcPDFSignatureSubFilter](./TsgcPDFSignatureSubFilter.md) |  |
+| `PlaceholderSize: Integer` | `Integer` |  |
 
 ## Events
 
@@ -45,5 +119,127 @@ procedure AddDSSDocument(const AInputFile, AOutputFile: string);
 procedure AddDSSStream(AInputStream, AOutputStream: TStream);
 procedure SetField(const AName: TsgcPDFAnsiString; APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double);
 procedure SetInvisible;
+```
+
+| Methods | Description |
+| --- | --- |
+| `LoadCertificateFromStore` | Finds a certificate by subject name in the current user MY store. |
+| `LoadCertificateFromPFX` | Loads a certificate and private key from a PFX (PKCS#12) file. |
+| `LoadCertificateFromThumbprint` | Finds a certificate by SHA-1 thumbprint. |
+| `GetCertificateInfo` | SubjectName, IssuerName, SerialNumber, NotBefore, NotAfter and Thumbprint of the loaded certificate. |
+| `ListCertificates` | Certificates of the store. The caller frees the list. |
+| `SignDocument` | Signs a file. |
+| `SignDocumentStream` | Signs a stream. |
+| `SetField` | Visible signature field on a page. |
+| `SetInvisible` | Invisible signature. |
+
+## Method details
+
+### LoadCertificateFromStore
+
+Finds a certificate by subject name in the current user MY store.
+
+```pascal
+procedure LoadCertificateFromStore(const ASubjectName: TsgcPDFWideString);
+```
+
+```cpp
+void __fastcall LoadCertificateFromStore(const TsgcPDFWideString ASubjectName);
+```
+
+### LoadCertificateFromPFX
+
+Loads a certificate and private key from a PFX (PKCS#12) file.
+
+```pascal
+procedure LoadCertificateFromPFX(const AFileName: string; const APassword: TsgcPDFAnsiString);
+```
+
+```cpp
+void __fastcall LoadCertificateFromPFX(const UnicodeString AFileName, const TsgcPDFAnsiString APassword);
+```
+
+### LoadCertificateFromThumbprint
+
+Finds a certificate by SHA-1 thumbprint.
+
+```pascal
+procedure LoadCertificateFromThumbprint(const AThumbprint: TsgcPDFAnsiString);
+```
+
+```cpp
+void __fastcall LoadCertificateFromThumbprint(const TsgcPDFAnsiString AThumbprint);
+```
+
+### GetCertificateInfo
+
+SubjectName, IssuerName, SerialNumber, NotBefore, NotAfter and Thumbprint of the loaded certificate.
+
+```pascal
+function GetCertificateInfo: TsgcPDFCertificateInfo;
+```
+
+```cpp
+TsgcPDFCertificateInfo __fastcall GetCertificateInfo();
+```
+
+### ListCertificates
+
+Certificates of the store. The caller frees the list.
+
+```pascal
+function ListCertificates: TStringList;
+```
+
+```cpp
+TStringList * __fastcall ListCertificates();
+```
+
+### SignDocument
+
+Signs a file.
+
+```pascal
+procedure SignDocument(const AInputFile, AOutputFile: string);
+```
+
+```cpp
+void __fastcall SignDocument(const UnicodeString AInputFile, const UnicodeString AOutputFile);
+```
+
+### SignDocumentStream
+
+Signs a stream.
+
+```pascal
+procedure SignDocumentStream(AInputStream, AOutputStream: TStream);
+```
+
+```cpp
+void __fastcall SignDocumentStream(TStream * AInputStream, TStream * AOutputStream);
+```
+
+### SetField
+
+Visible signature field on a page.
+
+```pascal
+procedure SetField(const AName: TsgcPDFAnsiString; APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double);
+```
+
+```cpp
+void __fastcall SetField(const TsgcPDFAnsiString AName, int APageIndex, double ALeft, double ABottom, double ARight, double ATop);
+```
+
+### SetInvisible
+
+Invisible signature.
+
+```pascal
+procedure SetInvisible;
+```
+
+```cpp
+void __fastcall SetInvisible();
 ```
 

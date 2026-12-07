@@ -63,7 +63,7 @@ static class RangeAreaSample
 | `int Capacity { get; set; }` | `int` | |
 | `TsgcChart Chart { get; set; }` | `TsgcChart` | |
 | `uint Color { get; set; }` | `uint` | |
-| `TsgcChartDashStyle Dash { get; set; }` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | |
+| `TsgcChartDashStyle Dash { get; set; }` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) | Inherited. Width and dash pattern of the high and low lines. Set **LineWidth** to 0 to show the fill only. |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | Default `dmNone`. |
 | `TsgcChartErrorBars ErrorBars { get; set; }` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | |
 | `double FillOpacity { get; set; }` | `double` | Opacity of the band fill, 0 to 1. Default 0.35. |

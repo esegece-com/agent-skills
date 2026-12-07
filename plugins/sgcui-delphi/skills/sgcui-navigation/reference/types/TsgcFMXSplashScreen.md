@@ -3,26 +3,52 @@
 kind: class
 unit: sgcNavigation_Busy_FMX
 
+## Overview
+
+**Unit:** sgcNavigation_Busy_FMX. **Package:** sgcNavigationFMX (runtime), on the **SGC Navigation** palette page. .NET: TsgcWpfSplashScreen and TsgcAvaloniaSplashScreen.
+
+The FireMonkey splash screen: a non visual component that shows a themed window with a logo, a title, a version, a message and a progress bar while the application starts, and fades it out. See Splash Screen for the behaviour in detail.
+
+The splash screen is in every edition of sgcNavigation, Community included.
+
+On the desktop the splash is a borderless transparent form centred on the main screen. On Android and iOS it is a full screen form that shows after the launch screen of the system. With AutoShow the splash shows while the owner form is created and hides through the OnShow event of that form, which it chains, so an OnShow handler of the form still runs.
+
+### Example
+
+```pascal
+procedure TMainForm.FormCreate(Sender: TObject);
+begin
+  // sgcSplash, a TsgcFMXSplashScreen with AutoShow True, is on screen here
+  sgcSplash.ShowProgress := True;
+  sgcSplash.Message := 'Opening the database';
+  sgcSplash.Progress := 40;
+  OpenDatabase;
+  sgcSplash.Message := 'Loading the settings';
+  sgcSplash.Progress := 90;
+  LoadSettings;
+end;
+```
+
 ## Properties
 
-| Delphi | Type |
-| --- | --- |
-| `Controller: TsgcSplashController (read-only)` | `TsgcSplashController` |
-| `Window: TsgcFMXSplashWindow (read-only)` | `TsgcFMXSplashWindow` |
-| `AutoShow: Boolean` | `Boolean` |
-| `Logo: TBitmap` | `TBitmap` |
-| `Title: string` | `string` |
-| `Version: string` | `string` |
-| `Message: string` | `string` |
-| `Footer: string` | `string` |
-| `ShowProgress: Boolean` | `Boolean` |
-| `Progress: Integer` | `Integer` |
-| `Width: Integer` | `Integer` |
-| `Height: Integer` | `Integer` |
-| `MinimumTime: Integer` | `Integer` |
-| `Animate: Boolean` | `Boolean` |
-| `Topmost: Boolean` | `Boolean` |
-| `Theme: TsgcUITheme` | `TsgcUITheme` |
+| Delphi | Type | Description |
+| --- | --- | --- |
+| `Controller: TsgcSplashController (read-only)` | `TsgcSplashController` | Public, read only. The framework neutral controller and the window while it shows. |
+| `Window: TsgcFMXSplashWindow (read-only)` | `TsgcFMXSplashWindow` | Public, read only. The framework neutral controller and the window while it shows. |
+| `AutoShow: Boolean` | `Boolean` | Shows the splash at run time while the owner form is created and hides it once the form is shown. True by default. |
+| `Logo: TBitmap` | `TBitmap` | The image at the top, up to 96 by 96 pixels. |
+| `Title: string` | `string` | The texts. An empty Message shows "Loading". |
+| `Version: string` | `string` | The texts. An empty Message shows "Loading". |
+| `Message: string` | `string` | The texts. An empty Message shows "Loading". |
+| `Footer: string` | `string` | The texts. An empty Message shows "Loading". |
+| `ShowProgress: Boolean` | `Boolean` | The progress bar, hidden by default. Progress -1 (default) slides a segment, 0 to 100 fills the bar. |
+| `Progress: Integer` | `Integer` | The progress bar, hidden by default. Progress -1 (default) slides a segment, 0 to 100 fills the bar. |
+| `Width: Integer` | `Integer` | 480 by 300 by default. |
+| `Height: Integer` | `Integer` | 480 by 300 by default. |
+| `MinimumTime: Integer` | `Integer` | The minimum time on screen in milliseconds, 1000 by default. |
+| `Animate: Boolean` | `Boolean` | Fades out in 200 ms. True by default. |
+| `Topmost: Boolean` | `Boolean` | Keeps the splash above the windows of other applications. False by default. |
+| `Theme: TsgcUITheme` | `TsgcUITheme` | utDefault (default) follows the application theme and preset. |
 
 ## Methods
 
@@ -31,5 +57,62 @@ procedure Show;
 procedure Hide;
 function Showing: Boolean;
 function RightToLeft: Boolean;
+```
+
+| Methods | Description |
+| --- | --- |
+| `Show` | Shows the splash. |
+| `Hide` | Hides the splash once MinimumTime has passed, with a fade. |
+| `Showing` | True while the splash is on screen. |
+| `RightToLeft` | True when the splash is mirrored. |
+
+## Method details
+
+### Show
+
+Shows the splash.
+
+```pascal
+procedure Show;
+```
+
+```cpp
+void __fastcall Show();
+```
+
+### Hide
+
+Hides the splash once MinimumTime has passed, with a fade.
+
+```pascal
+procedure Hide;
+```
+
+```cpp
+void __fastcall Hide();
+```
+
+### Showing
+
+True while the splash is on screen.
+
+```pascal
+function Showing: Boolean;
+```
+
+```cpp
+bool __fastcall Showing();
+```
+
+### RightToLeft
+
+True when the splash is mirrored.
+
+```pascal
+function RightToLeft: Boolean;
+```
+
+```cpp
+bool __fastcall RightToLeft();
 ```
 
