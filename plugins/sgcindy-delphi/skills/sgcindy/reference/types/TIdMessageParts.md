@@ -9,7 +9,7 @@ unit: IdMessageParts
 | --- | --- |
 | `AttachmentCount: integer (read-only)` | `integer` |
 | `AttachmentEncoding: string` | `string` |
-| `Items[Index[Index: Integer]: TIdMessagePart` | [TIdMessagePart](./TIdMessagePart.md) |
+| `Items[Index: Integer]: TIdMessagePart` | [TIdMessagePart](./TIdMessagePart.md) |
 | `MessageEncoderInfo: TObject (read-only)` | `TObject` |
 | `OwnerMessage: TPersistent (read-only)` | `TPersistent` |
 | `RelatedPartCount: integer (read-only)` | `integer` |

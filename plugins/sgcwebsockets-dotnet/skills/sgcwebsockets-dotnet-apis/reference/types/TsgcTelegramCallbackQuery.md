@@ -7,10 +7,16 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `string ChatId { get; }` | `string` |
-| `string ChatInstance { get; }` | `string` |
-| `string Id { get; }` | `string` |
-| `long MessageId { get; }` | `long` |
-| `TsgcTelegramCallbackQueryPayloadData PayloadData { get; }` | `TsgcTelegramCallbackQueryPayloadData` |
-| `long SenderUserId { get; }` | `long` |
+| `string ChatId { get; set; }` | `string` |
+| `string ChatInstance { get; set; }` | `string` |
+| `string Id { get; set; }` | `string` |
+| `long MessageId { get; set; }` | `long` |
+| `TsgcTelegramCallbackQueryPayloadData PayLoadData { get; set; }` | `TsgcTelegramCallbackQueryPayloadData` |
+| `long SenderUserId { get; set; }` | `long` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void ReadJson(string aJson)` | `void` |
 

@@ -12,5 +12,11 @@ assembly: esegece.sgcWebSockets
 | `string DatabaseFile { get; set; }` | `string` |
 | `bool Enabled { get; set; }` | `bool` |
 | `string LocationsFile { get; set; }` | `string` |
-| `int Mode { get; set; }` | `int` |
+| `TsgcFirewallGeoIPMode Mode { get; set; }` | [TsgcFirewallGeoIPMode](TsgcFirewallGeoIPMode.md) |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallGeoIP aSource)` | `void` |
 

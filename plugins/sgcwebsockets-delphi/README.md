@@ -2,7 +2,7 @@
 
 Public API reference, uses-clause mapping, edition availability, and usage examples for the eSeGeCe sgcWebSockets library for Delphi and C++Builder. For developers who do not have the library source.
 
-Version 2026.9.0. Part of the eSeGeCe Agent Skills marketplace.
+Version 2026.11.0. Part of the eSeGeCe Agent Skills marketplace.
 
 ## Install
 

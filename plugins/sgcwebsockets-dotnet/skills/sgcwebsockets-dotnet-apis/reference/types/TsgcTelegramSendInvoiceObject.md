@@ -18,3 +18,9 @@ assembly: esegece.sgcWebSockets
 | `bool SendPhoneNumberToProvider { get; set; }` | `bool` |
 | `int Total { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `string Write()` | `string` |
+

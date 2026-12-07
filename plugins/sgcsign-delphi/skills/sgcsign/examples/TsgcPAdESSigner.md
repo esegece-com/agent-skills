@@ -9,13 +9,79 @@ Source demo: `PAdES` (file `frmMain.pas`)
 uses
   Windows, Messages, SysUtils, Classes,
   Graphics, Controls, Forms, Dialogs,
-  StdCtrls, ExtCtrls,
+  StdCtrls, ExtCtrls, ComCtrls,
   // sgcSign
   sgcSign_Types, sgcSign_Interfaces, sgcSign_Classes,
   sgcSign_PAdES, sgcSign_KeyProvider_WinCertStore,
   sgcSign_KeyProvider_PEM, sgcSign_KeyProvider_PFX;
 
   vSigner: TsgcPAdESSigner;
+
+procedure TFormMain.ApplyVisibleSignature(aSigner: TsgcPAdESSigner);
+var
+  oVisible: TsgcPAdESVisibleSignature;
+  vPages: string;
+  vPage: Integer;
+begin
+  if Trim(edFieldName.Text) <> '' then
+    aSigner.SignatureFieldName := Trim(edFieldName.Text);
+
+  oVisible := aSigner.VisibleSignature;
+  oVisible.Enabled := chkVisible.Checked;
+
+  vPages := Trim(edPages.Text);
+  if TryStrToInt(vPages, vPage) then
+  begin
+    oVisible.Page := vPage;
+    oVisible.Pages := '';
+  end
+  else
+    oVisible.Pages := vPages;
+
+  oVisible.Anchor := TsgcPAdESSignatureAnchor(cbAnchor.ItemIndex);
+  oVisible.MarginX := StrToInt(Trim(edMarginX.Text));
+  oVisible.MarginY := StrToInt(Trim(edMarginY.Text));
+  oVisible.Left := StrToInt(Trim(edLeft.Text));
+  oVisible.Bottom := StrToInt(Trim(edBottom.Text));
+  oVisible.Right := StrToInt(Trim(edRight.Text));
+  oVisible.Top := StrToInt(Trim(edTop.Text));
+
+  oVisible.Reason := edReason.Text;
+  oVisible.Location := edLocation.Text;
+  oVisible.Text.Assign(memoText.Lines);
+  if Trim(edDateFormat.Text) <> '' then
+    oVisible.DateFormat := edDateFormat.Text;
+  oVisible.TimeZone := TsgcPAdESDateTimeZone(cbTimeZone.ItemIndex);
+  oVisible.Transparent := chkTransparent.Checked;
+  oVisible.WordWrap := chkWordWrap.Checked;
+  if Trim(edImageFile.Text) <> '' then
+    oVisible.ImageFile := Trim(edImageFile.Text);
+  oVisible.ImagePosition := TsgcPAdESImagePosition(cbImagePosition.ItemIndex);
+  oVisible.QRCode := edQRCode.Text;
+  oVisible.QRCodePosition := TsgcPAdESQRCodePosition
+    (cbQRCodePosition.ItemIndex);
+
+  if not oVisible.Enabled then
+  begin
+    Log('Visible signature: disabled, field "' + aSigner.SignatureFieldName +
+      '"');
+    Exit;
+  end;
+
+  if oVisible.Pages <> '' then
+    vPages := oVisible.Pages
+  else
+    vPages := IntToStr(oVisible.Page);
+  Log('Visible signature: pages ' + vPages + ', anchor ' + cbAnchor.Text +
+    ', margins ' + IntToStr(oVisible.MarginX) + '/' +
+    IntToStr(oVisible.MarginY) + ', rect ' + IntToStr(oVisible.Left) + ',' +
+    IntToStr(oVisible.Bottom) + ',' + IntToStr(oVisible.Right) + ',' +
+    IntToStr(oVisible.Top) + ', field "' + aSigner.SignatureFieldName + '"');
+  Log('  date "' + oVisible.DateFormat + '" (' + cbTimeZone.Text +
+    '), transparent ' + BoolToStr(oVisible.Transparent, True) +
+    ', word wrap ' + BoolToStr(oVisible.WordWrap, True) + ', image "' +
+    oVisible.ImageFile + '", QR code "' + oVisible.QRCode + '"');
+end;
 
 procedure TFormMain.btnSignClick(Sender: TObject);
 var
@@ -41,6 +107,9 @@ begin
     Log('ERROR: File not found: ' + edInputFile.Text);
     Exit;
   end;
+
+  if not ValidateVisibleSignature then
+    Exit;
 
   if rgCertSource.ItemIndex = 0 then
   begin
@@ -125,6 +194,7 @@ begin
       vSigner.Reason := 'Demo signature';
       vSigner.Location := 'Spain';
       vSigner.SignerName := 'sgcSign Demo';
+      ApplyVisibleSignature(vSigner);
 
       vOutputFile := ChangeFileExt(edInputFile.Text, '_signed.pdf');
       vSigner.SignPDFFile(edInputFile.Text, vOutputFile);

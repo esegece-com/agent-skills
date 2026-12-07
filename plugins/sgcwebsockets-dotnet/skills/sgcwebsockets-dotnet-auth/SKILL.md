@@ -4,7 +4,7 @@ description: Use for authentication and authorisation in C# or .NET with sgcWebS
 compatibility: Requires .NET Framework 2.0 to 4.5, .NET Core 1.0 to 3.0, .NET 5 to 9, or .NET Standard 1.6 or 2.0. A valid eSeGeCe license is required.
 metadata:
   author: eSeGeCe
-  version: "2026.9.0"
+  version: "2026.11.0"
   product: sgcWebSockets .NET
 ---
 

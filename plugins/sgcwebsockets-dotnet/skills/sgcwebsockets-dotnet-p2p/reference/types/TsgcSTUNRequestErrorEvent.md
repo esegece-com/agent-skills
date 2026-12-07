@@ -6,14 +6,14 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcSTUNRequestErrorEvent(object Sender, TsgcSocketConnection Socket, TsgcSTUN_Message Request, TsgcSTUN_Message Response, bool Accept);
+delegate void TsgcSTUNRequestErrorEvent(object Sender, TsgcUDPSocket aSocket, TsgcSTUN_Message aRequest, TsgcSTUN_Message aResponse, ref bool Accept);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `Socket` | [TsgcSocketConnection](TsgcSocketConnection.md) |
-| `Request` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
-| `Response` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
+| `aSocket` | [TsgcUDPSocket](TsgcUDPSocket.md) |
+| `aRequest` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
+| `aResponse` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
 | `Accept` | `bool` |
 

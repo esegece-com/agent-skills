@@ -1,4 +1,4 @@
-# TsgcWSBitmexUnSubscribedEvent
+# TsgcWSBitmexUnsubscribedEvent
 
 namespace: esegece.sgcWebSockets
 assembly: esegece.sgcWebSockets
@@ -6,11 +6,11 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSBitmexUnSubscribedEvent(object Sender, string Channel);
+delegate void TsgcWSBitmexUnsubscribedEvent(object Sender, string aChannel);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `Channel` | `string` |
+| `aChannel` | `string` |
 

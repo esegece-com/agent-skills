@@ -21,7 +21,7 @@ Add `sgcHTML_ThemeBuilder` to your `uses` clause. Property and event types that 
 | `BorderColor: string` | `string` | `__property UnicodeString BorderColor;` |
 | `FontFamily: string` | `string` | `__property UnicodeString FontFamily;` |
 | `BorderRadius: string` | `string` | `__property UnicodeString BorderRadius;` |
-| `Mode: TsgcHTMLThemeMode` | [TsgcHTMLThemeMode](../types/TsgcHTMLThemeMode.md) | `__property TsgcHTMLThemeMode * Mode;` |
+| `Mode: TsgcHTMLThemeMode` | [TsgcHTMLThemeMode](../types/TsgcHTMLThemeMode.md) | `__property TsgcHTMLThemeMode Mode;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods

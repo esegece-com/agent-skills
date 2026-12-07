@@ -1,7 +1,7 @@
 # TsgcHTTP2Client
 
 unit: sgcHTTP
-Edition: Standard
+Edition: Enterprise
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -13,13 +13,13 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `Host: String` | `String` | `__property UnicodeString Host;` | IP address or DNS name of the HTTP/2 server the client will connect to. |
 | `Port: Integer` | `Integer` | `__property int Port;` | TCP port used to connect to the HTTP/2 server. |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` | Maximum time in milliseconds the client waits for the TCP/TLS connection and HTTP/2 preface to complete. |
-| `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` | Maximum time in milliseconds to wait for a synchronous HTTP/2 response before raising a timeout. |
+| `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` | Maximum time in milliseconds that a synchronous HTTP/2 request waits without receiving any data for its response. |
 | `TLS: Boolean` | `Boolean` | `__property bool TLS;` | Enables a secure TLS connection, which is normally required by HTTP/2 servers. |
 | `Proxy: TsgcTCPProxy_Options` | [TsgcTCPProxy_Options](../types/TsgcTCPProxy_Options.md) | `__property TsgcTCPProxy_Options * Proxy;` | Routes the HTTP/2 connection through an HTTP CONNECT tunnel or SOCKS proxy server. |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` | Selects the IP protocol version (IPv4 or IPv6) used for the HTTP/2 TCP connection. |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` | Selects the IP protocol version (IPv4 or IPv6) used for the HTTP/2 TCP connection. |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` | Controls how HTTP/2 events are dispatched to the main thread. |
 | `LogFile: TsgcTCPLogFile` | [TsgcTCPLogFile](../types/TsgcTCPLogFile.md) | `__property TsgcTCPLogFile * LogFile;` | Persists inbound and outbound HTTP/2 frames to a file, useful for wire-level debugging. |
-| `HeartBeat` |  | `__property HeartBeat;` | Sends periodic HTTP/2 PING frames to keep the connection alive. |
+| `HeartBeat: TsgcTCPHeartBeat_Options` | [TsgcTCPHeartBeat_Options](../types/TsgcTCPHeartBeat_Options.md) | `__property TsgcTCPHeartBeat_Options * HeartBeat;` | Sends periodic HTTP/2 PING frames to keep the connection alive. |
 | `WatchDog: TsgcTCPWatchDog_Options` | [TsgcTCPWatchDog_Options](../types/TsgcTCPWatchDog_Options.md) | `__property TsgcTCPWatchDog_Options * WatchDog;` | Automatically reconnects to the HTTP/2 server after an unexpected disconnection. |
 | `Throttle: TsgcTCPThrottle` | [TsgcTCPThrottle](../types/TsgcTCPThrottle.md) | `__property TsgcTCPThrottle * Throttle;` | Limits the number of bits per second sent or received by the HTTP/2 socket. |
 | `TLSOptions: TsgcTCPTLS_Options` | [TsgcTCPTLS_Options](../types/TsgcTCPTLS_Options.md) | `__property TsgcTCPTLS_Options * TLSOptions;` | Configures certificates, TLS version, ALPN, IOHandler and other secure-connection details used for HTTP/2 over TLS. |
@@ -35,9 +35,9 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `Connection: TsgcTCPConnection (read-only)` | [TsgcTCPConnection](../types/TsgcTCPConnection.md) | `__property TsgcTCPConnection * Connection /* read-only */;` |  |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |  |
 | `WriteTimeout: Integer` | `Integer` | `__property int WriteTimeout;` |  |
-| `TCPMode: TsgcTCPMode` | [TsgcTCPMode](../types/TsgcTCPMode.md) | `__property TsgcTCPMode * TCPMode;` |  |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |  |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |  |
+| `TCPMode: TsgcTCPMode` | [TsgcTCPMode](../types/TsgcTCPMode.md) | `__property TsgcTCPMode TCPMode;` |  |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |  |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |  |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 
@@ -56,9 +56,9 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | `OnHTTP2PendingRequests: TsgcHTTP2ClientPendingRequestsEvent` | [TsgcHTTP2ClientPendingRequestsEvent](../types/TsgcHTTP2ClientPendingRequestsEvent.md) | `__property TsgcHTTP2ClientPendingRequestsEvent OnHTTP2PendingRequests;` | Fires after a disconnection when there are pending requests so the application can reconnect or clear the queue. |
 | `OnHTTP2Authorization: TsgcHTTP2ClientAuthorizationEvent` | [TsgcHTTP2ClientAuthorizationEvent](../types/TsgcHTTP2ClientAuthorizationEvent.md) | `__property TsgcHTTP2ClientAuthorizationEvent OnHTTP2Authorization;` | Fires when the server requires authentication so the application can supply credentials or a bearer token. |
 | `OnHTTP2BeforeRequest: TsgcHTTPClientBeforeRequestEvent` | [TsgcHTTPClientBeforeRequestEvent](../types/TsgcHTTPClientBeforeRequestEvent.md) | `__property TsgcHTTPClientBeforeRequestEvent OnHTTP2BeforeRequest;` | Fires just before request headers are sent so the application can add or modify them. |
-| `OnSSLGetHandler: TsgcTCPOnSSLGetHandler` | [TsgcTCPOnSSLGetHandler](../types/TsgcTCPOnSSLGetHandler.md) | `__property TsgcTCPOnSSLGetHandler * OnSSLGetHandler;` | Fires before the SSL handler is created so a custom handler instance can be supplied. |
-| `OnSSLAfterCreateHandler: TsgcTCPOnSSLAfterCreateHandler` | [TsgcTCPOnSSLAfterCreateHandler](../types/TsgcTCPOnSSLAfterCreateHandler.md) | `__property TsgcTCPOnSSLAfterCreateHandler * OnSSLAfterCreateHandler;` | Fires after the SSL handler has been created so its properties can be customized. |
-| `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | `__property TsgcOnSSLVerifyPeer * OnSSLVerifyPeer;` |  |
+| `OnSSLGetHandler: TsgcTCPOnSSLGetHandler` | [TsgcTCPOnSSLGetHandler](../types/TsgcTCPOnSSLGetHandler.md) | `__property TsgcTCPOnSSLGetHandler OnSSLGetHandler;` | Fires before the SSL handler is created so a custom handler instance can be supplied. |
+| `OnSSLAfterCreateHandler: TsgcTCPOnSSLAfterCreateHandler` | [TsgcTCPOnSSLAfterCreateHandler](../types/TsgcTCPOnSSLAfterCreateHandler.md) | `__property TsgcTCPOnSSLAfterCreateHandler OnSSLAfterCreateHandler;` | Fires after the SSL handler has been created so its properties can be customized. |
+| `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | `__property TsgcOnSSLVerifyPeer OnSSLVerifyPeer;` |  |
 | `OnSChannelVerifyPeer: TsgcSChannelOnVerifyPeerEvent` | [TsgcSChannelOnVerifyPeerEvent](../types/TsgcSChannelOnVerifyPeerEvent.md) | `__property TsgcSChannelOnVerifyPeerEvent OnSChannelVerifyPeer;` |  |
 | `OnAndroidTLSVerifyPeer: TsgcAndroidTLSOnVerifyPeerEvent` | [TsgcAndroidTLSOnVerifyPeerEvent](../types/TsgcAndroidTLSOnVerifyPeerEvent.md) | `__property TsgcAndroidTLSOnVerifyPeerEvent OnAndroidTLSVerifyPeer;` |  |
 | `OnAppleTLSVerifyPeer: TsgcAppleTLSOnVerifyPeerEvent` | [TsgcAppleTLSOnVerifyPeerEvent](../types/TsgcAppleTLSOnVerifyPeerEvent.md) | `__property TsgcAppleTLSOnVerifyPeerEvent OnAppleTLSVerifyPeer;` |  |
@@ -94,6 +94,7 @@ function GetFuture(const aURL: string): IsgcFuture<string>;
 function PostFuture(const aURL: string; aData: TStream): IsgcFuture<string>;
 procedure AddCommand(const aCommand: TsgcTCPCommands);
 procedure AddBytes(const ABytes: TIdBytes);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -108,24 +109,25 @@ void __fastcall OptionsAsync(const UnicodeString aURL);
 UnicodeString __fastcall Options(const UnicodeString aURL);
 void __fastcall GetAsync(const UnicodeString aURL);
 UnicodeString __fastcall Get(const UnicodeString aURL);
-void __fastcall PostAsync(const UnicodeString aURL, const TStream * aSource, long long aCorrelationId = 0);
-UnicodeString __fastcall Post(const UnicodeString aURL, const TStream * aSource);
-void __fastcall PutAsync(const UnicodeString aURL, const TStream * aSource);
-UnicodeString __fastcall Put(const UnicodeString aURL, const TStream * aSource);
-void __fastcall PatchAsync(const UnicodeString aURL, const TStream * aSource);
-UnicodeString __fastcall Patch(const UnicodeString aURL, const TStream * aSource);
-void __fastcall QueryAsync(const UnicodeString aURL, const TStream * aSource);
-UnicodeString __fastcall Query(const UnicodeString aURL, const TStream * aSource);
+void __fastcall PostAsync(const UnicodeString aURL, TStream * const aSource, long long aCorrelationId = 0);
+UnicodeString __fastcall Post(const UnicodeString aURL, TStream * const aSource);
+void __fastcall PutAsync(const UnicodeString aURL, TStream * const aSource);
+UnicodeString __fastcall Put(const UnicodeString aURL, TStream * const aSource);
+void __fastcall PatchAsync(const UnicodeString aURL, TStream * const aSource);
+UnicodeString __fastcall Patch(const UnicodeString aURL, TStream * const aSource);
+void __fastcall QueryAsync(const UnicodeString aURL, TStream * const aSource);
+UnicodeString __fastcall Query(const UnicodeString aURL, TStream * const aSource);
 void __fastcall TraceAsync(const UnicodeString aURL);
 UnicodeString __fastcall Trace(const UnicodeString aURL);
 void __fastcall Head(const UnicodeString aURL);
 void __fastcall Ping();
-void __fastcall Close(Th2ErrorCodes * aCode = h2erNO_ERROR, const UnicodeString aDescription = '');
+void __fastcall Close(Th2ErrorCodes aCode = h2erNO_ERROR, const UnicodeString aDescription = '');
 void __fastcall Disconnect();
 IsgcFuture<string> __fastcall GetFuture(const UnicodeString aURL);
 IsgcFuture<string> __fastcall PostFuture(const UnicodeString aURL, TStream * aData);
-void __fastcall AddCommand(const TsgcTCPCommands * aCommand);
-void __fastcall AddBytes(const TIdBytes * ABytes);
+void __fastcall AddCommand(const TsgcTCPCommands aCommand);
+void __fastcall AddBytes(const TIdBytes ABytes);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

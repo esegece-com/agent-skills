@@ -29,6 +29,7 @@ unit: sgcWebSocket_Protocol_Broker_Client
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](./TsgcWSErrorEvent.md) |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](./TsgcExceptionEvent.md) |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](./TsgcWSSendBufferFullEvent.md) |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](./TsgcWSQueueDrainedEvent.md) |
 
 ## Methods
 
@@ -37,6 +38,7 @@ procedure DoRegisterProtocol(aObject: TsgcWSProtocol);
 procedure DoUnRegisterProtocol(aObject: TsgcWSProtocol);
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
 procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;

@@ -7,7 +7,7 @@ unit: IdDICTCommon
 
 | Delphi | Type |
 | --- | --- |
-| `Items[AIndex[AIndex: Integer]: TIdDefinition` | [TIdDefinition](./TIdDefinition.md) |
+| `Items[AIndex: Integer]: TIdDefinition` | [TIdDefinition](./TIdDefinition.md) |
 
 ## Methods
 

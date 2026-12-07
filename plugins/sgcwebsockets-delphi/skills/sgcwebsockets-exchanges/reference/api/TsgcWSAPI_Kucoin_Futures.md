@@ -32,6 +32,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -73,6 +74,7 @@ function UnSubscribeMarginMode(const aAck: Boolean = False): Integer;
 function SubscribeCrossMarginLeverage(const aAck: Boolean = False): Integer;
 function UnSubscribeCrossMarginLeverage(const aAck : Boolean = False): Integer;
 procedure Ping;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -97,8 +99,8 @@ int __fastcall SubscribeSystemAnnouncements(const UnicodeString aSymbol, bool aA
 int __fastcall UnSubscribeSystemAnnouncements(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall SubscribeTransactionStatistics(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall UnSubscribeTransactionStatistics(const UnicodeString aSymbol, bool aAck = False);
-int __fastcall SubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines * aKlines, bool aAck = False);
-int __fastcall UnSubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines * aKlines, bool aAck = False);
+int __fastcall SubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines aKlines, bool aAck = False);
+int __fastcall UnSubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines aKlines, bool aAck = False);
 int __fastcall SubscribeFundingFeeSettlement(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall UnSubscribeFundingFeeSettlement(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall SubscribeTradeOrders(const bool aAck = False);
@@ -114,6 +116,7 @@ int __fastcall UnSubscribeMarginMode(const bool aAck = False);
 int __fastcall SubscribeCrossMarginLeverage(const bool aAck = False);
 int __fastcall UnSubscribeCrossMarginLeverage(const bool aAck = False);
 void __fastcall Ping();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

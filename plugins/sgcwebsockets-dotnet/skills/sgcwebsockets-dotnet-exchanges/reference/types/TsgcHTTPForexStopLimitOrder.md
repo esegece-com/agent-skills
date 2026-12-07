@@ -13,7 +13,7 @@ assembly: esegece.sgcWebSockets
 | `double BidPrice { get; set; }` | `double` |
 | `TsgcForexDirection Direction { get; set; }` | [TsgcForexDirection](TsgcForexDirection.md) |
 | `DateTime ExpiryDateTimeUTC { get; set; }` | `DateTime` |
-| `TsgcHTTPForexIfDone IfDone { get; set; }` | [TsgcHTTPForexIfDone](TsgcHTTPForexIfDone.md) |
+| `TsgcHTTPForexIfDone IfDone { get; }` | [TsgcHTTPForexIfDone](TsgcHTTPForexIfDone.md) |
 | `long MarketId { get; set; }` | `long` |
 | `string MarketName { get; set; }` | `string` |
 | `long OcoOrder { get; set; }` | `long` |

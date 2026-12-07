@@ -7,7 +7,7 @@ unit: sgcHTML_Component_PivotTable
 
 | Delphi | Type |
 | --- | --- |
-| `Field[aIndex[aIndex: Integer]: TsgcHTMLPivotField (read-only)` | [TsgcHTMLPivotField](./TsgcHTMLPivotField.md) |
+| `Field[aIndex: Integer]: TsgcHTMLPivotField (read-only)` | [TsgcHTMLPivotField](./TsgcHTMLPivotField.md) |
 
 ## Methods
 

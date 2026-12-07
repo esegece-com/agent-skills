@@ -14,6 +14,7 @@ unit: sgcWebSocket_Server_Base
 | `Session: TsgcWSAuthenticationServer_Session` | [TsgcWSAuthenticationServer_Session](./TsgcWSAuthenticationServer_Session.md) |
 | `Basic: TsgcWSAuthenticationServer_Basic` | [TsgcWSAuthenticationServer_Basic](./TsgcWSAuthenticationServer_Basic.md) |
 | `JWT: TsgcWSAuthenticationServer_JWT` | [TsgcWSAuthenticationServer_JWT](./TsgcWSAuthenticationServer_JWT.md) |
+| `Negotiate: TsgcWSAuthenticationServer_Negotiate` | [TsgcWSAuthenticationServer_Negotiate](./TsgcWSAuthenticationServer_Negotiate.md) |
 | `OAuth: TsgcWSAuthenticationServer_OAuth` | [TsgcWSAuthenticationServer_OAuth](./TsgcWSAuthenticationServer_OAuth.md) |
 | `WebAuthn: TsgcWSAuthenticationServer_WebAuthn` | [TsgcWSAuthenticationServer_WebAuthn](./TsgcWSAuthenticationServer_WebAuthn.md) |
 | `Enabled: Boolean` | `Boolean` |

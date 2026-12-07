@@ -18,12 +18,12 @@ uses
 
 procedure TfrmWebSocketClient.btnCoinbaseGetOrderBookClick(Sender: TObject);
 begin
-  DoLog(COINBASE.REST_API.GetPublicProductBook(txtCoinbaseProductId.Text));
+  DoLog(COINBASE.REST_API.GetProductBook(txtCoinbaseProductId.Text));
 end;
 
 procedure TfrmWebSocketClient.btnCoinbaseGetProductClick(Sender: TObject);
 begin
-  DoLog(COINBASE.REST_API.GetPublicProduct(txtCoinbaseProductId.Text));
+  DoLog(COINBASE.REST_API.GetProduct(txtCoinbaseProductId.Text));
 end;
 
 procedure TfrmWebSocketClient.btnCoinbaseListOrdersClick(Sender: TObject);
@@ -33,18 +33,19 @@ end;
 
 procedure TfrmWebSocketClient.btnCoinbaseGetProductsClick(Sender: TObject);
 begin
-  DoLog(COINBASE.REST_API.GetPublicProducts);
+  DoLog(COINBASE.REST_API.ListProducts);
 end;
 
 procedure TfrmWebSocketClient.btnCoinbaseGetCandlesClick(Sender: TObject);
 begin
-  DoLog(COINBASE.REST_API.GetPublicProductCandles(txtCoinbaseProductId.Text,
-    Trunc(Now), Now, cgr5m));
+  DoLog(COINBASE.REST_API.GetProductCandles(txtCoinbaseProductId.Text,
+    IntToStr(DateTimeToUnix(Trunc(Now))), IntToStr(DateTimeToUnix(Now)),
+    'FIVE_MINUTE'));
 end;
 
 procedure TfrmWebSocketClient.btnCoinbaseGetTradesClick(Sender: TObject);
 begin
-  DoLog(COINBASE.REST_API.GetTrades(txtCoinbaseProductId.Text));
+  DoLog(COINBASE.REST_API.GetMarketTrades(txtCoinbaseProductId.Text));
 end;
 
 procedure TfrmWebSocketClient.btnCoinbaseLimitOrderClick(Sender: TObject);

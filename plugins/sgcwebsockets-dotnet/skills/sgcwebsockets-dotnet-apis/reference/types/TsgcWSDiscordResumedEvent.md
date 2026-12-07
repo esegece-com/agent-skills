@@ -6,11 +6,11 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSDiscordResumedEvent(object Sender, string RawMessage);
+delegate void TsgcWSDiscordResumedEvent(object Sender, string RawData);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `RawMessage` | `string` |
+| `RawData` | `string` |
 

@@ -10,14 +10,14 @@ Add `IdDNSResolver` to your `uses` clause. Property and event types that link be
 | --- | --- | --- |
 | `DNSHeader: TDNSHeader (read-only)` | [TDNSHeader](../types/TDNSHeader.md) | `__property TDNSHeader * DNSHeader /* read-only */;` |
 | `QueryResult: TQueryResult (read-only)` | [TQueryResult](../types/TQueryResult.md) | `__property TQueryResult * QueryResult /* read-only */;` |
-| `InternalQuery: TIdBytes` | `TIdBytes` | `__property TIdBytes * InternalQuery;` |
-| `PlainTextResult: TIdBytes` | `TIdBytes` | `__property TIdBytes * PlainTextResult;` |
-| `QueryType: TQueryType` | `TQueryType` | `__property TQueryType * QueryType;` |
+| `InternalQuery: TIdBytes` | `TIdBytes` | `__property TIdBytes InternalQuery;` |
+| `PlainTextResult: TIdBytes` | `TIdBytes` | `__property TIdBytes PlainTextResult;` |
+| `QueryType: TQueryType` | `TQueryType` | `__property TQueryType QueryType;` |
 | `WaitingTime: integer` | `integer` | `__property int WaitingTime;` |
 | `AllowRecursiveQueries: boolean` | `boolean` | `__property bool AllowRecursiveQueries;` |
 | `Host: string` | `string` | `__property UnicodeString Host;` |
-| `Port: TIdPort` | `TIdPort` | `__property TIdPort * Port;` |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
+| `Port: TIdPort` | `TIdPort` | `__property TIdPort Port;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |
 | `Greeting: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * Greeting;` |
 | `LastCmdResult: TIdReply (read-only)` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * LastCmdResult /* read-only */;` |
 | `ManagedIOHandler: Boolean` | `Boolean` | `__property bool ManagedIOHandler;` |
@@ -70,26 +70,26 @@ C++Builder
 
 ```cpp
 void __fastcall ClearInternalQuery();
-void __fastcall ParseAnswers(TDNSHeader * DNSHeader, TIdBytes * Answer, bool ResetResult = True);
+void __fastcall ParseAnswers(TDNSHeader * DNSHeader, TIdBytes Answer, bool ResetResult = True);
 void __fastcall CreateQuery(UnicodeString ADomain, TIdRR_SOA * SOARR, int QueryClass = Class_IN);
-void __fastcall FillResult(TIdBytes * AResult, bool checkID = true, bool ResetResult = true);
-void __fastcall FillResultWithOutCheckId(TIdBytes * AResult);
+void __fastcall FillResult(TIdBytes AResult, bool checkID = true, bool ResetResult = true);
+void __fastcall FillResultWithOutCheckId(TIdBytes AResult);
 void __fastcall Resolve(UnicodeString ADomain, TIdRR_SOA * SOARR = nil, int QClass = Class_IN);
-void __fastcall CreateIOHandler(TIdIOHandlerClass * ABaseType = nil);
+void __fastcall CreateIOHandler(TIdIOHandlerClass ABaseType = nil);
 void __fastcall CheckForGracefulDisconnect(bool ARaiseExceptionIfDisconnected = True);
-Int16 __fastcall CheckResponse(const Int16 AResponse, const array of Int16 AAllowedResponses);
+Int16 __fastcall CheckResponse(const Int16 AResponse, const Int16 *AAllowedResponses, const NativeInt AAllowedResponses_High);
 bool __fastcall Connected();
 void __fastcall Disconnect();
 void __fastcall DisconnectNotifyPeer();
-void __fastcall GetInternalResponse(IIdTextEncoding AEncoding = nil);
-Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, IIdTextEncoding AEncoding = nil);
+void __fastcall GetInternalResponse(_di_IIdTextEncoding AEncoding = nil);
+Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall RaiseExceptionForLastCmdResult();
-Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, IIdTextEncoding AEncoding = nil);
+Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall WriteHeader(TStrings * AHeader);
 void __fastcall WriteRFCStrings(TStrings * AStrings);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

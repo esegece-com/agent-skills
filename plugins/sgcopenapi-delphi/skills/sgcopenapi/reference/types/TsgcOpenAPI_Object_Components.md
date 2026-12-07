@@ -16,8 +16,10 @@ unit: sgcOpenAPI_Classes
 | `SecuritySchemes: TsgcOpenAPI_Object_Security_Schemes` | [TsgcOpenAPI_Object_Security_Schemes](./TsgcOpenAPI_Object_Security_Schemes.md) |
 | `Links: TsgcOpenAPI_Object_Links` | [TsgcOpenAPI_Object_Links](./TsgcOpenAPI_Object_Links.md) |
 | `Callbacks: TsgcOpenAPI_Object_Callbacks` | [TsgcOpenAPI_Object_Callbacks](./TsgcOpenAPI_Object_Callbacks.md) |
+| `PathItems: TsgcOpenAPI_Object_Paths` | [TsgcOpenAPI_Object_Paths](./TsgcOpenAPI_Object_Paths.md) |
 | `Initialized: Boolean` | `Boolean` |
 | `_Ref: string` | `string` |
+| `Extensions: TStringList (read-only)` | `TStringList` |
 
 ## Methods
 

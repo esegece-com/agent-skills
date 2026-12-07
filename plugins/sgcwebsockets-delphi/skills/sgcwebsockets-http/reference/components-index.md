@@ -13,17 +13,18 @@ Add the listed `unit` to your `uses` clause to use a component.
 
 | Component | unit | edition |
 | --- | --- | --- |
-| [TsgcHTTP2Client](api/TsgcHTTP2Client.md) | sgcHTTP | Standard |
-| [TsgcGRPCClient](api/TsgcGRPCClient.md) | sgcHTTP | Standard |
+| [TsgcSSEClient](api/TsgcSSEClient.md) | sgcHTTP_SSE_Client | Standard |
+| [TsgcHTTP2Client](api/TsgcHTTP2Client.md) | sgcHTTP | Enterprise |
+| [TsgcGRPCClient](api/TsgcGRPCClient.md) | sgcHTTP | Enterprise |
 
 ## sgcHTTP_REST_Reg
 
 | Component | unit | edition |
 | --- | --- | --- |
-| [TsgcHTTPRESTServer](api/TsgcHTTPRESTServer.md) | sgcHTTP_REST_Server | Standard |
-| [TsgcHTTPServer_Users](api/TsgcHTTPServer_Users.md) | sgcHTTP_REST_Server_Users | Standard |
-| [TsgcHTTPServer_Tenancy](api/TsgcHTTPServer_Tenancy.md) | sgcHTTP_REST_Server_Tenancy | Standard |
-| [TsgcHTTPServerStats](api/TsgcHTTPServerStats.md) | sgcHTTP_REST_Server_Stats | Standard |
+| [TsgcHTTPRESTServer](api/TsgcHTTPRESTServer.md) | sgcHTTP_REST_Server | Professional |
+| [TsgcHTTPServer_Users](api/TsgcHTTPServer_Users.md) | sgcHTTP_REST_Server_Users | Professional |
+| [TsgcHTTPServer_Tenancy](api/TsgcHTTPServer_Tenancy.md) | sgcHTTP_REST_Server_Tenancy | Professional |
+| [TsgcHTTPServerStats](api/TsgcHTTPServerStats.md) | sgcHTTP_REST_Server_Stats | Professional |
 
 ## sgcNetwork_Reg
 
@@ -37,7 +38,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 
 | Component | unit | edition |
 | --- | --- | --- |
-| [TsgcWSAPIServer_OpenAPI](api/TsgcWSAPIServer_OpenAPI.md) | sgcWebSocket_Server_API_OpenAPI | Standard |
+| [TsgcWSAPIServer_OpenAPI](api/TsgcWSAPIServer_OpenAPI.md) | sgcWebSocket_Server_API_OpenAPI | Enterprise |
 
 ## sgcQUIC_Reg
 

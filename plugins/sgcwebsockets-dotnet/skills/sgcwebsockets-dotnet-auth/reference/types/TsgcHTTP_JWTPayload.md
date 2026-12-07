@@ -7,6 +7,7 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
+| `string JSONText { get; }` | `string` |
 | `string aud { get; set; }` | `string` |
 | `long exp { get; set; }` | `long` |
 | `long iat { get; set; }` | `long` |
@@ -14,4 +15,12 @@ assembly: esegece.sgcWebSockets
 | `string jti { get; set; }` | `string` |
 | `long nbf { get; set; }` | `long` |
 | `string sub { get; set; }` | `string` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void AddKeyValue(string aKey, string aValue)` | `void` |
+| `void AddKeyValue(string aKey, bool aValue)` | `void` |
+| `void ClearKeyValues()` | `void` |
 

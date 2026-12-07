@@ -7,7 +7,7 @@ unit: IdSocketHandle
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TIdSocketHandle` | [TIdSocketHandle](./TIdSocketHandle.md) |
+| `Items[Index: Integer]: TIdSocketHandle` | [TIdSocketHandle](./TIdSocketHandle.md) |
 | `DefaultPort: TIdPort` | `TIdPort` |
 
 ## Methods

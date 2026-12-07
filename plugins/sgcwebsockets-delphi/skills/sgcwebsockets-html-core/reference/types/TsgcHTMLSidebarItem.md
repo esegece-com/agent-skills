@@ -14,3 +14,9 @@ unit: sgcHTML_Component_Sidebar
 | `Divider: Boolean` | `Boolean` |
 | `Header: Boolean` | `Boolean` |
 
+## Methods
+
+```pascal
+procedure Assign(aSource: TPersistent);
+```
+

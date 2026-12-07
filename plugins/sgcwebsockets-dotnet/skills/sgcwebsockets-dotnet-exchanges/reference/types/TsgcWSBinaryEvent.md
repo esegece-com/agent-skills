@@ -6,11 +6,11 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSBinaryEvent(TsgcWSConnection Connection, byte[] Bytes);
+delegate void TsgcWSBinaryEvent(TsgcWSConnection Connection, MemoryStream Data);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
-| `Bytes` | `byte[]` |
+| `Data` | `MemoryStream` |
 

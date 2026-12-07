@@ -8,7 +8,7 @@ unit: sgcHTML_Nodes
 | Delphi | Type |
 | --- | --- |
 | `Count: Integer (read-only)` | `Integer` |
-| `Items[aIndex[aIndex: Integer]: TsgcHTMLNode (read-only)` | `TsgcHTMLNode` |
+| `Items[aIndex: Integer]: TsgcHTMLNode (read-only)` | `TsgcHTMLNode` |
 | `HTML: string (read-only)` | `string` |
 
 ## Methods

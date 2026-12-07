@@ -15,4 +15,6 @@ unit: sgcHTML_Component_Diagram
 | `Height: Integer` | `Integer` |
 | `Color: TsgcHTMLColor` | [TsgcHTMLColor](./TsgcHTMLColor.md) |
 | `Shape: TsgcHTMLDiagramNodeShape` | [TsgcHTMLDiagramNodeShape](./TsgcHTMLDiagramNodeShape.md) |
+| `Subtitle: string` | `string` |
+| `ImageURL: string` | `string` |
 

@@ -11,5 +11,5 @@ assembly: esegece.sgcWebSockets
 | `string AuthToken { get; set; }` | `string` |
 | `bool Enabled { get; set; }` | `bool` |
 | `TsgcHTTPComponentClient_JWT JWT { get; set; }` | `TsgcHTTPComponentClient_JWT` |
-| `TsgcHTTPComponentClient_OAuth2 OAuth { get; set; }` | `TsgcHTTPComponentClient_OAuth2` |
+| `TsgcHTTPComponentClient_OAuth OAuth { get; set; }` | `TsgcHTTPComponentClient_OAuth` |
 

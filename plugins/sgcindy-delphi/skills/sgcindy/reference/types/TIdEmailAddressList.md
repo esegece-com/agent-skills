@@ -7,7 +7,7 @@ unit: IdEMailAddress
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TIdEMailAddressItem` | [TIdEMailAddressItem](./TIdEMailAddressItem.md) |
+| `Items[Index: Integer]: TIdEMailAddressItem` | [TIdEMailAddressItem](./TIdEMailAddressItem.md) |
 | `EMailAddresses: string` | `string` |
 
 ## Methods

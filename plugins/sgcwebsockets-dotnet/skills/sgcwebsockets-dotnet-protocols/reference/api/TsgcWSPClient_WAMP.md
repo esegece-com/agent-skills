@@ -11,36 +11,35 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSProtocol_Broker_Client Broker { get; set; }` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `string Guid { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
-| `OnCallError` | [TsgcWSWAMPCallErrorEvent](../types/TsgcWSWAMPCallErrorEvent.md) |
-| `OnCallProgressResult` | [TsgcWSWAMPCallResultEvent](../types/TsgcWSWAMPCallResultEvent.md) |
-| `OnCallResult` | [TsgcWSWAMPCallResultEvent](../types/TsgcWSWAMPCallResultEvent.md) |
+| `OnCallError` | [TsgcWSCallErrorEvent](../types/TsgcWSCallErrorEvent.md) |
+| `OnCallProgressResult` | [TsgcWSCallProgresslResultEvent](../types/TsgcWSCallProgresslResultEvent.md) |
+| `OnCallResult` | [TsgcWSCallResultEvent](../types/TsgcWSCallResultEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnEvent` | [TsgcWSWAMPEventEvent](../types/TsgcWSWAMPEventEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnEvent` | [TsgcWSEvent](../types/TsgcWSEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
-| `OnWAMPCallError` | [TsgcWSWAMPCallErrorEvent](../types/TsgcWSWAMPCallErrorEvent.md) |
-| `OnWAMPCallResult` | [TsgcWSWAMPCallResultEvent](../types/TsgcWSWAMPCallResultEvent.md) |
-| `OnWAMPEvent` | [TsgcWSWAMPEventEvent](../types/TsgcWSWAMPEventEvent.md) |
-| `OnWAMPWelcome` | [TsgcWSWAMPWelcomeEvent](../types/TsgcWSWAMPWelcomeEvent.md) |
-| `OnWelcome` | [TsgcWSWAMPWelcomeFullEvent](../types/TsgcWSWAMPWelcomeFullEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnRawMessage` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
+| `OnWelcome` | [TsgcWSWelcomeEvent](../types/TsgcWSProtocol_WAMP_Client.TsgcWSWelcomeEvent.md) |
 
 ## Methods
 
@@ -48,8 +47,15 @@ event types that link below are documented under `reference/types/`.
 | --- | --- |
 | `void Call(string aCallId, string aProcURI, string aArguments)` | `void` |
 | `void CancelCall(string aCallId)` | `void` |
+| `void Dispose()` | `void` |
+| `void EnterCS()` | `void` |
+| `void LeaveCS()` | `void` |
 | `void Prefix(string aPrefix, string aURI)` | `void` |
 | `void Publish(string aTopicURI, string aEvent, string aExclude, string aEligible)` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 | `void Subscribe(string aTopicURI)` | `void` |
 | `void UnSubscribe(string aTopicURI)` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

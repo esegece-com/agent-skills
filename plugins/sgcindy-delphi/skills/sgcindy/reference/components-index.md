@@ -75,6 +75,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TIdQotdUDPServer](api/TIdQotdUDPServer.md) | IdQOTDUDPServer |
 | [TIdRexecServer](api/TIdRexecServer.md) | IdRexecServer |
 | [TIdRSHServer](api/TIdRSHServer.md) | IdRSHServer |
+| [TIdSMTPServer](api/TIdSMTPServer.md) | IdSMTPServer |
 | [TIdSocksServer](api/TIdSocksServer.md) | IdSocksServer |
 | [TIdSyslogServer](api/TIdSyslogServer.md) | IdSysLogServer |
 | [TIdSystatServer](api/TIdSystatServer.md) | IdSystatServer |

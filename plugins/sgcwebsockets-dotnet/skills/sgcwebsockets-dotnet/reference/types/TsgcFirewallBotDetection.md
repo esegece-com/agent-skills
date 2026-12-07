@@ -8,10 +8,16 @@ assembly: esegece.sgcWebSockets
 | Property | Type |
 | --- | --- |
 | `int CacheDurationSec { get; set; }` | `int` |
-| `TsgcFirewallBotDNSBL DNSBL { get; set; }` | `TsgcFirewallBotDNSBL` |
+| `TsgcFirewallBotDNSBL DNSBL { get; }` | [TsgcFirewallBotDNSBL](TsgcFirewallBotDNSBL.md) |
 | `int DNSTimeoutMS { get; set; }` | `int` |
-| `TsgcFirewallBotDatacenter Datacenter { get; set; }` | `TsgcFirewallBotDatacenter` |
+| `TsgcFirewallBotDatacenter Datacenter { get; }` | [TsgcFirewallBotDatacenter](TsgcFirewallBotDatacenter.md) |
 | `bool Enabled { get; set; }` | `bool` |
 | `string KnownBotsFile { get; set; }` | `string` |
-| `TsgcFirewallBotReverseDNS ReverseDNS { get; set; }` | `TsgcFirewallBotReverseDNS` |
+| `TsgcFirewallBotReverseDNS ReverseDNS { get; }` | [TsgcFirewallBotReverseDNS](TsgcFirewallBotReverseDNS.md) |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallBotDetection aSource)` | `void` |
 

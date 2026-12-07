@@ -12,3 +12,10 @@ unit: sgcAMQP_Classes
 | `FailClassId: TsgcAMQPClass` | `TsgcAMQPClass` |
 | `FailMethodId: TsgcAMQPMethod` | `TsgcAMQPMethod` |
 
+## Methods
+
+```pascal
+procedure Read(const aBytes: TBytes);
+function Write: TBytes;
+```
+

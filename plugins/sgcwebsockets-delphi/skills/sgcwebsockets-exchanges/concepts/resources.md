@@ -18,12 +18,30 @@ You normally do not reference these files directly; the server components emit t
 
 - `bootstrap.bundle.min.js` - Bootstrap UI assets
 - `bootstrap.min.css` - Bootstrap UI assets
+- `bootstrap.rtl.min.css` - Bootstrap UI assets
+- `bootstrap-icons.min.css` - Bootstrap UI assets
 - `chart.umd.min.js` - Chart.js charting
 - `htmx.min.js` - htmx runtime
+- `htmx-ext-head-support.min.js` - htmx runtime
+- `htmx-ext-sse.min.js` - htmx runtime
 - `htmx-ext-ws.min.js` - htmx runtime
 - `sgcHTMLResources.bat` - compiled sgcHTML resources
 - `sgcHTMLResources.rc` - compiled sgcHTML resources
 - `sgcHTMLResources.RES` - compiled sgcHTML resources
+- `sgcHTMLResources_BootstrapIcons.rc` - compiled sgcHTML resources
+- `sgcHTMLResources_BootstrapIcons.RES` - compiled sgcHTML resources
+- `sgcHTMLResources_CodeMirror.rc` - compiled sgcHTML resources
+- `sgcHTMLResources_CodeMirror.RES` - compiled sgcHTML resources
+- `sgcHTMLResources_Leaflet.rc` - compiled sgcHTML resources
+- `sgcHTMLResources_Leaflet.RES` - compiled sgcHTML resources
+- `sgcHTMLResources_MarkerCluster.rc` - compiled sgcHTML resources
+- `sgcHTMLResources_MarkerCluster.RES` - compiled sgcHTML resources
+- `sgcHTMLResources_PDFJS.rc` - compiled sgcHTML resources
+- `sgcHTMLResources_PDFJS.RES` - compiled sgcHTML resources
+- `sgcHTMLResources_Quill.rc` - compiled sgcHTML resources
+- `sgcHTMLResources_Quill.RES` - compiled sgcHTML resources
+- `sgcHTMLResources_Sortable.rc` - compiled sgcHTML resources
+- `sgcHTMLResources_Sortable.RES` - compiled sgcHTML resources
 - `sgcHTMX.min.js` - htmx runtime
 
 ## WebRTC
@@ -73,4 +91,23 @@ You normally do not reference these files directly; the server components emit t
 - `sgcResources.bat` - resource build script
 - `sgcResources.rc` - resource compiler script
 - `sgcResources.RES` - compiled binary resources
+
+## Other
+
+- `codemirror.min.js`
+- `idiomorph-ext.min.js`
+- `jbig2_nowasm_fallback.js`
+- `leaflet.css`
+- `leaflet.js`
+- `leaflet.markercluster.js`
+- `MarkerCluster.css`
+- `MarkerCluster.Default.css`
+- `openjpeg_nowasm_fallback.js`
+- `pdf.min.js`
+- `pdf.worker.min.js`
+- `quill.bubble.css`
+- `quill.js`
+- `quill.snow.css`
+- `sgcLeafletIcons.js`
+- `Sortable.min.js`
 

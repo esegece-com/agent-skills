@@ -1,7 +1,7 @@
 # TsgcSignHTTPOptions
 
 kind: class
-unit: sgcSign_WinHTTP
+unit: sgcSign_HTTP
 
 ## Properties
 
@@ -12,6 +12,7 @@ unit: sgcSign_WinHTTP
 | `UserAgent: string` | `string` |
 | `IgnoreCertificateErrors: Boolean` | `Boolean` |
 | `MinTLSVersion: TsgcSignHTTPTLSVersion` | [TsgcSignHTTPTLSVersion](./TsgcSignHTTPTLSVersion.md) |
+| `MaxResponseSize: Integer` | `Integer` |
 
 ## Methods
 

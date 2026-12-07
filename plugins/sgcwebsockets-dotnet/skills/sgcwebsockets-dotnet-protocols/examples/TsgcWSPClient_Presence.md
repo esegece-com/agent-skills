@@ -26,17 +26,16 @@ using esegece.sgcWebSockets;
             PresenceClient.OnConnect += PresenceClientConnect;
             PresenceClient.OnDisconnect += PresenceClientDisconnect;
             PresenceClient.OnError += PresenceClientError;
-            // TODO: Not available in current API
-            // PresenceClient.OnNewMember += PresenceClientNewMember;
-            // PresenceClient.OnRemoveMember += PresenceClientRemoveMember;
-            // PresenceClient.OnNewChannelMember += PresenceClientNewChannelMember;
-            // PresenceClient.OnRemoveChannelMember += PresenceClientRemoveChannelMember;
-            // PresenceClient.OnPublishMsg += PresenceClientPublishMsg;
-            // PresenceClient.OnGetMembers += PresenceClientGetMembers;
-            // PresenceClient.OnErrorMemberChannel += PresenceClientErrorMemberChannel;
-            // PresenceClient.OnErrorPublishMsg += PresenceClientErrorPublishMsg;
-            // PresenceClient.OnChannelInvitation += PresenceClientChannelInvitation;
-            // PresenceClient.OnChannelInvitationResponse += PresenceClientChannelInvitationResponse;
+            PresenceClient.OnNewMember += PresenceClientNewMember;
+            PresenceClient.OnRemoveMember += PresenceClientRemoveMember;
+            PresenceClient.OnNewChannelMember += PresenceClientNewChannelMember;
+            PresenceClient.OnRemoveChannelMember += PresenceClientRemoveChannelMember;
+            PresenceClient.OnPublishMsg += PresenceClientPublishMsg;
+            PresenceClient.OnGetMembers += PresenceClientGetMembers;
+            PresenceClient.OnErrorMemberChannel += PresenceClientErrorMemberChannel;
+            PresenceClient.OnErrorPublishMsg += PresenceClientErrorPublishMsg;
+            PresenceClient.OnChannelInvitation += PresenceClientChannelInvitation;
+            PresenceClient.OnChannelInvitationResponse += PresenceClientChannelInvitationResponse;
 
             btnConnect.Click += btnConnectClick;
             btnDisconnect.Click += btnDisconnectClick;

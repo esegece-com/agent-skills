@@ -3,9 +3,9 @@
 namespace: esegece.sgcWebSockets
 assembly: esegece.sgcWebSockets
 
-## Properties
+## Methods
 
-| Property | Type |
+| Method | Returns |
 | --- | --- |
-| `List<TsgcWSSUBACK> Items { get; set; }` | `List<TsgcWSSUBACK>` |
+| `TsgcWSSUBACK Item(int i)` | `TsgcWSSUBACK` |
 

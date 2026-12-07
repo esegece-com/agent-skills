@@ -62,8 +62,8 @@ begin
       // for B-T profiles the TSA supplies the xades:SignatureTimeStamp.
       vTSA.URL := cTSAURL;
       vSigner.TSAClient := vTSA;
-      vSigner.AdditionalCertificates.Add(cLtRootCert);
-      vSigner.CRLFiles.Add(cLtRootCRL);
+      vSigner.AdditionalCertificates.Add(TestCertsPath + cLtRootCertName);
+      vSigner.CRLFiles.Add(TestCertsPath + cLtRootCRLName);
       Log('Signing with ' + vCC + ' employment profile...');
       vSignedXML := vSigner.SignXML(vSourceXML);
       FLastSignedXML := vSignedXML;

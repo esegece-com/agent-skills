@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `string BotURL { get; set; }` | `string` |
 | `string Token { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSDiscordBot_Options aSource)` | `void` |
+

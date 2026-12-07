@@ -4,7 +4,7 @@ description: Use when writing Delphi or FPC code that uses the eSeGeCe sgcIndy l
 compatibility: Requires Delphi 7 to Delphi 13, or Free Pascal. A valid eSeGeCe license is required.
 metadata:
   author: eSeGeCe
-  version: "2026.8.0"
+  version: "2026.11.0"
   product: sgcIndy
 ---
 

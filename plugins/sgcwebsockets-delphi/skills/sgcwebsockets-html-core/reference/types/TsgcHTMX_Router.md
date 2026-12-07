@@ -14,5 +14,7 @@ unit: sgcHTMX_Router
 
 ```pascal
 function HandleRequest(const aPath, aMethod, aGuid: string; const aParams: TStringList): string;
+function FindRoute(const aRequest: TsgcHTMXDispatchRequest; const aUnfiltered: Boolean): TsgcHTMX_Route;
+function HandleRoute(const aRoute: TsgcHTMX_Route; const aRequest: TsgcHTMXDispatchRequest; const aGuid: string; const aSession: TsgcHTMLSession): string;
 ```
 

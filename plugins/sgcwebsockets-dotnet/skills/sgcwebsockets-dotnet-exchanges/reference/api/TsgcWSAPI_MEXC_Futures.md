@@ -11,76 +11,82 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `string LastError { get; }` | `string` |
+| `DateTime LastPong { get; }` | `DateTime` |
 | `TsgcWSMEXC_API_Options MEXCAPI { get; set; }` | [TsgcWSMEXC_API_Options](../types/TsgcWSMEXC_API_Options.md) |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcHTTP_API_MEXC_Futures_Rest REST_API { get; set; }` | [TsgcHTTP_API_MEXC_Futures_Rest](../types/TsgcHTTP_API_MEXC_Futures_Rest.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcHTTP_API_MEXC_Futures REST_API { get; set; }` | [TsgcHTTP_API_MEXC_Futures](../types/TsgcHTTP_API_MEXC_Futures.md) |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHTTPException` | [TsgcWSMEXCHTTPExceptionEvent](../types/TsgcWSMEXCHTTPExceptionEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
-| `OnMEXCError` | [TsgcWSMEXCFuturesErrorEvent](../types/TsgcWSMEXCFuturesErrorEvent.md) |
-| `OnMEXCLogin` | [TsgcWSMEXCFuturesLoginEvent](../types/TsgcWSMEXCFuturesLoginEvent.md) |
-| `OnMEXCMessage` | [TsgcWSMEXCFuturesMessageEvent](../types/TsgcWSMEXCFuturesMessageEvent.md) |
-| `OnMEXCSubscribed` | [TsgcWSMEXCFuturesSubscribedEvent](../types/TsgcWSMEXCFuturesSubscribedEvent.md) |
-| `OnMEXCUnsubscribed` | [TsgcWSMEXCFuturesUnsubscribedEvent](../types/TsgcWSMEXCFuturesUnsubscribedEvent.md) |
+| `OnMEXCError` | [TsgcWSMEXCFUTErrorEvent](../types/TsgcWSMEXCFUTErrorEvent.md) |
+| `OnMEXCException` | [TsgcWSMEXCExceptionEvent](../types/TsgcWSMEXCExceptionEvent.md) |
+| `OnMEXCLogin` | [TsgcWSMEXFUTCLoginEvent](../types/TsgcWSMEXFUTCLoginEvent.md) |
+| `OnMEXCMessage` | [TsgcWSMEXCFUTMessageEvent](../types/TsgcWSMEXCFUTMessageEvent.md) |
+| `OnMEXCSubscribed` | [TsgcWSMEXCFUTSubscribedEvent](../types/TsgcWSMEXCFUTSubscribedEvent.md) |
+| `OnMEXCUnsubscribed` | [TsgcWSMEXCFUTUnsubscribedEvent](../types/TsgcWSMEXCFUTUnsubscribedEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int Ping()` | `int` |
-| `int SubscribeDeal(string Symbol)` | `int` |
-| `int SubscribeDepth(string Symbol, bool Compress)` | `int` |
-| `int SubscribeDepthFull(string Symbol, int Level)` | `int` |
-| `int SubscribeFairPrice(string Symbol)` | `int` |
-| `int SubscribeFundingRate(string Symbol)` | `int` |
-| `int SubscribeIndexPrice(string Symbol)` | `int` |
-| `int SubscribeKLine(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int SubscribeKline(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int SubscribePersonalADLLevel()` | `int` |
-| `int SubscribePersonalAsset()` | `int` |
-| `int SubscribePersonalOrder()` | `int` |
-| `int SubscribePersonalOrderDeal()` | `int` |
-| `int SubscribePersonalPlanOrder()` | `int` |
-| `int SubscribePersonalPosition()` | `int` |
-| `int SubscribePersonalRiskLimit()` | `int` |
-| `int SubscribePersonalStopOrder()` | `int` |
-| `int SubscribePersonalStopPlanOrder()` | `int` |
-| `int SubscribeTicker(string Symbol)` | `int` |
-| `int SubscribeTickers()` | `int` |
-| `int UnSubscribeDeal(string Symbol)` | `int` |
-| `int UnSubscribeDepth(string Symbol, bool Compress)` | `int` |
-| `int UnSubscribeDepthFull(string Symbol, int Level)` | `int` |
-| `int UnSubscribeFairPrice(string Symbol)` | `int` |
-| `int UnSubscribeFundingRate(string Symbol)` | `int` |
-| `int UnSubscribeIndexPrice(string Symbol)` | `int` |
-| `int UnSubscribeKLine(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int UnSubscribeKline(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int UnSubscribePersonalADLLevel()` | `int` |
-| `int UnSubscribePersonalAsset()` | `int` |
-| `int UnSubscribePersonalOrder()` | `int` |
-| `int UnSubscribePersonalOrderDeal()` | `int` |
-| `int UnSubscribePersonalPlanOrder()` | `int` |
-| `int UnSubscribePersonalPosition()` | `int` |
-| `int UnSubscribePersonalRiskLimit()` | `int` |
-| `int UnSubscribePersonalStopOrder()` | `int` |
-| `int UnSubscribePersonalStopPlanOrder()` | `int` |
-| `int UnSubscribeTicker(string Symbol)` | `int` |
-| `int UnSubscribeTickers()` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void Ping()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void SubscribeDeal(string aSymbol)` | `void` |
+| `void SubscribeDepth(string aSymbol, bool aCompress)` | `void` |
+| `void SubscribeDepthFull(string aSymbol, int aLevel)` | `void` |
+| `void SubscribeFairPrice(string aSymbol)` | `void` |
+| `void SubscribeFundingRate(string aSymbol)` | `void` |
+| `void SubscribeIndexPrice(string aSymbol)` | `void` |
+| `void SubscribeKline(string aSymbol, TsgcWSMEXCKlineInterval aInterval)` | `void` |
+| `void SubscribePersonalADLLevel()` | `void` |
+| `void SubscribePersonalAsset()` | `void` |
+| `void SubscribePersonalOrder()` | `void` |
+| `void SubscribePersonalOrderDeal()` | `void` |
+| `void SubscribePersonalPlanOrder()` | `void` |
+| `void SubscribePersonalPosition()` | `void` |
+| `void SubscribePersonalRiskLimit()` | `void` |
+| `void SubscribePersonalStopOrder()` | `void` |
+| `void SubscribePersonalStopPlanOrder()` | `void` |
+| `void SubscribeTicker(string aSymbol)` | `void` |
+| `void SubscribeTickers()` | `void` |
+| `void UnSubscribeDeal(string aSymbol)` | `void` |
+| `void UnSubscribeDepth(string aSymbol, bool aCompress)` | `void` |
+| `void UnSubscribeDepthFull(string aSymbol, int aLevel)` | `void` |
+| `void UnSubscribeFairPrice(string aSymbol)` | `void` |
+| `void UnSubscribeFundingRate(string aSymbol)` | `void` |
+| `void UnSubscribeIndexPrice(string aSymbol)` | `void` |
+| `void UnSubscribeKline(string aSymbol, TsgcWSMEXCKlineInterval aInterval)` | `void` |
+| `void UnSubscribePersonalADLLevel()` | `void` |
+| `void UnSubscribePersonalAsset()` | `void` |
+| `void UnSubscribePersonalOrder()` | `void` |
+| `void UnSubscribePersonalOrderDeal()` | `void` |
+| `void UnSubscribePersonalPlanOrder()` | `void` |
+| `void UnSubscribePersonalPosition()` | `void` |
+| `void UnSubscribePersonalRiskLimit()` | `void` |
+| `void UnSubscribePersonalStopOrder()` | `void` |
+| `void UnSubscribePersonalStopPlanOrder()` | `void` |
+| `void UnSubscribeTicker(string aSymbol)` | `void` |
+| `void UnSubscribeTickers()` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

@@ -6,14 +6,14 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSMQTTPublishExEvent(TsgcWSConnection Connection, string Topic, string Text, byte[] Bytes, TsgcWSMQTTPublishProperties PublishProperties);
+delegate void TsgcWSMQTTPublishExEvent(TsgcWSConnection Connection, string aTopic, TsgcWSMQTTPublishData aData, TsgcWSMQTTPublishProperties PublishProperties, TsgcWSMQTTMessage aMessage);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
-| `Topic` | `string` |
-| `Text` | `string` |
-| `Bytes` | `byte[]` |
+| `aTopic` | `string` |
+| `aData` | [TsgcWSMQTTPublishData](TsgcWSMQTTPublishData.md) |
 | `PublishProperties` | [TsgcWSMQTTPublishProperties](TsgcWSMQTTPublishProperties.md) |
+| `aMessage` | [TsgcWSMQTTMessage](TsgcWSMQTTMessage.md) |
 

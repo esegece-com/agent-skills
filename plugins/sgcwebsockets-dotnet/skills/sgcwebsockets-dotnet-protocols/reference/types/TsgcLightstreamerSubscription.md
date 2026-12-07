@@ -19,6 +19,7 @@ assembly: esegece.sgcWebSockets
 | `string RequestedSnapshot { get; set; }` | `string` |
 | `string Schema { get; set; }` | `string` |
 | `string Selector { get; set; }` | `string` |
+| `int SnapshotCount { get; }` | `int` |
 | `bool SnapshotReceived { get; set; }` | `bool` |
 | `int SubscriptionId { get; set; }` | `int` |
 

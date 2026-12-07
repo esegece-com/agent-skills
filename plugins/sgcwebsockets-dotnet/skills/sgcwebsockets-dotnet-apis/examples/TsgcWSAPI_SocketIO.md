@@ -11,6 +11,8 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
+using System.IO;
 using System.Windows.Forms;
 using esegece.sgcWebSockets;
 

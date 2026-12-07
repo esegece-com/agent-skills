@@ -32,8 +32,8 @@ using esegece.sgcWebSockets;
             OKX.OnDisconnect += OKXDisconnect;
             OKX.OnOKXConnect += OKXOKXConnect;
             OKX.OnOKXError += OKXOKXError;
-            OKX.OnOKXMessageChanged += OKXOKXMessage;
+            OKX.OnOKXMessage += OKXOKXMessage;
             OKX.OnOKXSubscribed += OKXOKXSubscribed;
-            OKX.OnOKXUnSubscribed += OKXOKXUnsubscribed;
+            OKX.OnOKXUnsubscribed += OKXOKXUnsubscribed;
         }
 ```

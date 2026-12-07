@@ -11,27 +11,27 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `string FormatCurrency { get; set; }` | `string` |
 | `TsgcWSKrakenFutures_Options Kraken { get; set; }` | [TsgcWSKrakenFutures_Options](../types/TsgcWSKrakenFutures_Options.md) |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `TsgcHTTP_API_Kraken_Futures_Rest REST_API { get; set; }` | [TsgcHTTP_API_Kraken_Futures_Rest](../types/TsgcHTTP_API_Kraken_Futures_Rest.md) |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnKrakenData` | [TsgcWSKrakenDataEvent](../types/TsgcWSKrakenDataEvent.md) |
 | `OnKrakenFuturesConnect` | [TsgcWSKrakenFuturesConnectEvent](../types/TsgcWSKrakenFuturesConnectEvent.md) |
 | `OnKrakenFuturesError` | [TsgcWSKrakenFuturesErrorEvent](../types/TsgcWSKrakenFuturesErrorEvent.md) |
@@ -39,36 +39,42 @@ event types that link below are documented under `reference/types/`.
 | `OnKrakenFuturesUnSubscribed` | [TsgcWSKrakenFuturesUnSubscribedEvent](../types/TsgcWSKrakenFuturesUnSubscribedEvent.md) |
 | `OnKrakenHTTPException` | [TsgcWSKrakenHTTPExceptionEvent](../types/TsgcWSKrakenHTTPExceptionEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int Ping()` | `int` |
-| `int SubscribeAccountBalanceAndMargins()` | `int` |
-| `int SubscribeAccountLog()` | `int` |
-| `int SubscribeBook(string ProductIds)` | `int` |
-| `int SubscribeFills()` | `int` |
-| `int SubscribeHeartBeat()` | `int` |
-| `int SubscribeHeartbeat()` | `int` |
-| `int SubscribeNotifications()` | `int` |
-| `int SubscribeOpenOrders()` | `int` |
-| `int SubscribeOpenOrdersVerbose()` | `int` |
-| `int SubscribeOpenPositions()` | `int` |
-| `int SubscribeTicker(string ProductIds)` | `int` |
-| `int SubscribeTickerLite(string ProductIds)` | `int` |
-| `int SubscribeTrade(string ProductIds)` | `int` |
-| `int UnSubscribeAccountBalanceAndMargins()` | `int` |
-| `int UnSubscribeAccountLog()` | `int` |
-| `int UnSubscribeBook(string ProductIds)` | `int` |
-| `int UnSubscribeFills()` | `int` |
-| `int UnSubscribeHeartBeat()` | `int` |
-| `int UnSubscribeHeartbeat()` | `int` |
-| `int UnSubscribeNotifications()` | `int` |
-| `int UnSubscribeOpenOrders()` | `int` |
-| `int UnSubscribeOpenOrdersVerbose()` | `int` |
-| `int UnSubscribeOpenPositions()` | `int` |
-| `int UnSubscribeTicker(string ProductIds)` | `int` |
-| `int UnSubscribeTickerLite(string ProductIds)` | `int` |
-| `int UnSubscribeTrade(string ProductIds)` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void Ping()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void SubscribeAccountBalanceAndMargins()` | `void` |
+| `void SubscribeAccountLog()` | `void` |
+| `void SubscribeBook(string[] aProductIds)` | `void` |
+| `void SubscribeFills()` | `void` |
+| `void SubscribeHeartbeat()` | `void` |
+| `void SubscribeNotifications()` | `void` |
+| `void SubscribeOpenOrders()` | `void` |
+| `void SubscribeOpenOrdersVerbose()` | `void` |
+| `void SubscribeOpenPositions()` | `void` |
+| `void SubscribeTicker(string[] aProductIds)` | `void` |
+| `void SubscribeTickerLite(string[] aProductIds)` | `void` |
+| `void SubscribeTrade(string[] aProductIds)` | `void` |
+| `void UnSubscribeAccountBalanceAndMargins()` | `void` |
+| `void UnSubscribeAccountLog()` | `void` |
+| `void UnSubscribeBook(string[] aProductIds)` | `void` |
+| `void UnSubscribeFills()` | `void` |
+| `void UnSubscribeHeartbeat()` | `void` |
+| `void UnSubscribeNotifications()` | `void` |
+| `void UnSubscribeOpenOrders()` | `void` |
+| `void UnSubscribeOpenOrdersVerbose()` | `void` |
+| `void UnSubscribeOpenPositions()` | `void` |
+| `void UnSubscribeTicker(string[] aProductIds)` | `void` |
+| `void UnSubscribeTickerLite(string[] aProductIds)` | `void` |
+| `void UnSubscribeTrade(string[] aProductIds)` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

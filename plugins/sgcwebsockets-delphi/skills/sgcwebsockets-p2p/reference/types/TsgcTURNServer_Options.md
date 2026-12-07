@@ -9,6 +9,8 @@ unit: sgcP2P_TURN_Server
 | --- | --- |
 | `Allocation: TsgcTURNServer_Allocation` | [TsgcTURNServer_Allocation](./TsgcTURNServer_Allocation.md) |
 | `Authentication: TsgcSTUNServer_Authentication` | [TsgcSTUNServer_Authentication](./TsgcSTUNServer_Authentication.md) |
+| `Fingerprint: Boolean` | `Boolean` |
+| `Software: Boolean` | `Boolean` |
 
 ## Methods
 

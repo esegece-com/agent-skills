@@ -7,5 +7,6 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
+| `List<string> CustomHeaders { get; set; }` | `List<string>` |
 | `bool Enabled { get; set; }` | `bool` |
 

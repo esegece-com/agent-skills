@@ -25,11 +25,11 @@ Add `sgcWebSocket_CircuitBreaker` to your `uses` clause. Property and event type
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnStateChange: TsgcCircuitBreakerOnStateChange` | [TsgcCircuitBreakerOnStateChange](../types/TsgcCircuitBreakerOnStateChange.md) | `__property TsgcCircuitBreakerOnStateChange * OnStateChange;` | Fired when a circuit transitions between Closed, Open and HalfOpen. |
-| `OnCallRejected: TsgcCircuitBreakerOnCallRejected` | [TsgcCircuitBreakerOnCallRejected](../types/TsgcCircuitBreakerOnCallRejected.md) | `__property TsgcCircuitBreakerOnCallRejected * OnCallRejected;` | Fired when the breaker refuses a call because the circuit is Open or the HalfOpen trial budget is exhausted. |
-| `OnFallback: TsgcCircuitBreakerOnFallback` | [TsgcCircuitBreakerOnFallback](../types/TsgcCircuitBreakerOnFallback.md) | `__property TsgcCircuitBreakerOnFallback * OnFallback;` | Fired just before a fallback response is returned while the circuit is Open; the handler may replace the payload. |
-| `OnFailureRecorded: TsgcCircuitBreakerOnFailureRecorded` | [TsgcCircuitBreakerOnFailureRecorded](../types/TsgcCircuitBreakerOnFailureRecorded.md) | `__property TsgcCircuitBreakerOnFailureRecorded * OnFailureRecorded;` | Fired every time a failure is recorded against a circuit, after Classification has accepted it. |
-| `OnSlowCall: TsgcCircuitBreakerOnSlowCall` | [TsgcCircuitBreakerOnSlowCall](../types/TsgcCircuitBreakerOnSlowCall.md) | `__property TsgcCircuitBreakerOnSlowCall * OnSlowCall;` | Fired when a successful call exceeds Thresholds.SlowCallDurationMs. |
+| `OnStateChange: TsgcCircuitBreakerOnStateChange` | [TsgcCircuitBreakerOnStateChange](../types/TsgcCircuitBreakerOnStateChange.md) | `__property TsgcCircuitBreakerOnStateChange OnStateChange;` | Fired when a circuit transitions between Closed, Open and HalfOpen. |
+| `OnCallRejected: TsgcCircuitBreakerOnCallRejected` | [TsgcCircuitBreakerOnCallRejected](../types/TsgcCircuitBreakerOnCallRejected.md) | `__property TsgcCircuitBreakerOnCallRejected OnCallRejected;` | Fired when the breaker refuses a call because the circuit is Open or the HalfOpen trial budget is exhausted. |
+| `OnFallback: TsgcCircuitBreakerOnFallback` | [TsgcCircuitBreakerOnFallback](../types/TsgcCircuitBreakerOnFallback.md) | `__property TsgcCircuitBreakerOnFallback OnFallback;` | Fired just before a fallback response is returned while the circuit is Open; the handler may replace the payload. |
+| `OnFailureRecorded: TsgcCircuitBreakerOnFailureRecorded` | [TsgcCircuitBreakerOnFailureRecorded](../types/TsgcCircuitBreakerOnFailureRecorded.md) | `__property TsgcCircuitBreakerOnFailureRecorded OnFailureRecorded;` | Fired every time a failure is recorded against a circuit, after Classification has accepted it. |
+| `OnSlowCall: TsgcCircuitBreakerOnSlowCall` | [TsgcCircuitBreakerOnSlowCall](../types/TsgcCircuitBreakerOnSlowCall.md) | `__property TsgcCircuitBreakerOnSlowCall OnSlowCall;` | Fired when a successful call exceeds Thresholds.SlowCallDurationMs. |
 
 ## Methods
 
@@ -71,12 +71,12 @@ void __fastcall ForceOpen(const UnicodeString aKey);
 void __fastcall ForceClose(const UnicodeString aKey);
 void __fastcall Reset(const UnicodeString aKey);
 void __fastcall ResetAll();
-TsgcCircuitState * __fastcall GetState(const UnicodeString aKey);
+TsgcCircuitState __fastcall GetState(const UnicodeString aKey);
 bool __fastcall IsCallAllowed(const UnicodeString aKey);
 double __fastcall GetFailureRate(const UnicodeString aKey);
 long long __fastcall GetTotalCalls(const UnicodeString aKey);
 System::TDateTime __fastcall GetLastStateChange(const UnicodeString aKey);
-TsgcCircuitBreakerKeyArray * __fastcall GetOpenBreakers();
+TsgcCircuitBreakerKeyArray __fastcall GetOpenBreakers();
 void __fastcall SaveStateToFile(const UnicodeString aFileName);
 void __fastcall LoadStateFromFile(const UnicodeString aFileName);
 bool __fastcall IsConnectionAllowed(const UnicodeString aIP);

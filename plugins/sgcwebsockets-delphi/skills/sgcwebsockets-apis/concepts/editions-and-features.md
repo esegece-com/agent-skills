@@ -24,18 +24,18 @@ Available in Standard and higher.
 | [TsgcHTTPGoogleCloud_Calendar_Client](../reference/api/TsgcHTTPGoogleCloud_Calendar_Client.md) | sgcHTTP |
 | [TsgcHTTPGoogleCloud_FCM_Client](../reference/api/TsgcHTTPGoogleCloud_FCM_Client.md) | sgcHTTP |
 | [TsgcTDLib_Telegram](../reference/api/TsgcTDLib_Telegram.md) | sgcLibs |
-| [TsgcWhatsApp_Client](../reference/api/TsgcWhatsApp_Client.md) | sgcLibs |
 | [TsgcWSAPI_Pusher](../reference/api/TsgcWSAPI_Pusher.md) | sgcWebSocket_APIs |
 | [TsgcWSAPI_SignalR](../reference/api/TsgcWSAPI_SignalR.md) | sgcWebSocket_APIs |
 | [TsgcWSAPI_SignalRCore](../reference/api/TsgcWSAPI_SignalRCore.md) | sgcWebSocket_APIs |
 | [TsgcWSAPI_SocketIO](../reference/api/TsgcWSAPI_SocketIO.md) | sgcWebSocket_APIs |
-| [TsgcWSAPI_OpenAI](../reference/api/TsgcWSAPI_OpenAI.md) | sgcWebSocket_APIs |
 
 ## Professional
 
 Available in Professional and higher.
 
-_No components at this edition in the current build._
+| Component | unit |
+| --- | --- |
+| [TsgcWhatsApp_Client](../reference/api/TsgcWhatsApp_Client.md) | sgcLibs |
 
 ## Enterprise
 
@@ -45,6 +45,7 @@ Available in Enterprise and higher.
 | --- | --- |
 | [TsgcWSAPIServer_WebPush](../reference/api/TsgcWSAPIServer_WebPush.md) | sgcWebSocket_Server_APIs |
 | [TsgcWebPush_Client](../reference/api/TsgcWebPush_Client.md) | sgcHTTP |
+| [TsgcWSAPI_OpenAI](../reference/api/TsgcWSAPI_OpenAI.md) | sgcWebSocket_APIs |
 
 ## All-Access
 

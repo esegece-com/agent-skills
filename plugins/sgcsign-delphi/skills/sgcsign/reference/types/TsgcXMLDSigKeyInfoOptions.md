@@ -10,6 +10,7 @@ unit: sgcSign_XMLDSig
 | `Enabled: Boolean` | `Boolean` |
 | `Items: TsgcXMLKeyInfoItems` | `TsgcXMLKeyInfoItems` |
 | `Id: string` | `string` |
+| `SecurityTokenReference: TsgcXMLDSigSecurityTokenReference` | `TsgcXMLDSigSecurityTokenReference` |
 
 ## Methods
 

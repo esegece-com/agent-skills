@@ -9,11 +9,11 @@ Add `IdHL7` to your `uses` clause. Property and event types that link below are 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `ObjTag: TObject` | `TObject` | `__property TObject * ObjTag;` |
-| `Status: TIdHL7Status (read-only)` | [TIdHL7Status](../types/TIdHL7Status.md) | `__property TIdHL7Status * Status /* read-only */;` |
+| `Status: TIdHL7Status (read-only)` | [TIdHL7Status](../types/TIdHL7Status.md) | `__property TIdHL7Status Status /* read-only */;` |
 | `StatusDesc: String (read-only)` | `String` | `__property UnicodeString StatusDesc /* read-only */;` |
 | `IsServer: Boolean (read-only)` | `Boolean` | `__property bool IsServer /* read-only */;` |
-| `DefStringEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property IIdTextEncoding DefStringEncoding;` |
-| `DefAnsiEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property IIdTextEncoding DefAnsiEncoding;` |
+| `DefStringEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property _di_IIdTextEncoding DefStringEncoding;` |
+| `DefAnsiEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property _di_IIdTextEncoding DefAnsiEncoding;` |
 | `IsServerExecuting: Boolean (read-only)` | `Boolean` | `__property bool IsServerExecuting /* read-only */;` |
 | `Address: String` | `String` | `__property UnicodeString Address;` |
 | `Port: Word` | `Word` | `__property unsigned short Port;` |
@@ -25,7 +25,7 @@ Add `IdHL7` to your `uses` clause. Property and event types that link below are 
 | `IPMask: String` | `String` | `__property UnicodeString IPMask;` |
 | `ReconnectDelay: LongWord` | `LongWord` | `__property unsigned int ReconnectDelay;` |
 | `ConnectionTimeout: UInt32` | `UInt32` | `__property UInt32 ConnectionTimeout;` |
-| `CommunicationMode: THL7CommunicationMode` | [THL7CommunicationMode](../types/THL7CommunicationMode.md) | `__property THL7CommunicationMode * CommunicationMode;` |
+| `CommunicationMode: THL7CommunicationMode` | [THL7CommunicationMode](../types/THL7CommunicationMode.md) | `__property THL7CommunicationMode CommunicationMode;` |
 | `IsListener: Boolean` | `Boolean` | `__property bool IsListener;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
@@ -74,13 +74,13 @@ void __fastcall Start();
 void __fastcall PreStop();
 void __fastcall Stop();
 void __fastcall WaitForConnection(UInt32 AMaxLength);
-TSendResponse * __fastcall AsynchronousSend(const UnicodeString AMsg, TIdTCPConnection * ASyncConnection = nil);
-TSendResponse * __fastcall SynchronousSend(const UnicodeString AMsg, UnicodeString &VReply);
-void __fastcall CheckSynchronousSendResult(TSendResponse * AResult, const UnicodeString AMsg);
+TSendResponse __fastcall AsynchronousSend(const UnicodeString AMsg, TIdTCPConnection * ASyncConnection = nil);
+TSendResponse __fastcall SynchronousSend(const UnicodeString AMsg, UnicodeString &VReply);
+void __fastcall CheckSynchronousSendResult(TSendResponse AResult, const UnicodeString AMsg);
 void __fastcall SendMessage(const UnicodeString AMsg);
-TSendResponse * __fastcall GetReply(UnicodeString &VReply);
-IInterface __fastcall GetMessage(UnicodeString &VMsg);
-void __fastcall SendReply(IInterface AMsgHnd, const UnicodeString AReply);
+TSendResponse __fastcall GetReply(UnicodeString &VReply);
+_di_IInterface __fastcall GetMessage(UnicodeString &VMsg);
+void __fastcall SendReply(_di_IInterface AMsgHnd, const UnicodeString AReply);
 bool __fastcall HasClientConnection();
 void __fastcall Disconnect();
 void __fastcall RemoveFreeNotification(TComponent * AComponent);

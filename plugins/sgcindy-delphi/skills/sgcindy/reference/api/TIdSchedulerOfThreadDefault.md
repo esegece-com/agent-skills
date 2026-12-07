@@ -8,9 +8,9 @@ Add `IdSchedulerOfThreadDefault` to your `uses` clause. Property and event types
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `ThreadClass: TIdThreadWithTaskClass` | [TIdThreadWithTaskClass](../types/TIdThreadWithTaskClass.md) | `__property TIdThreadWithTaskClass * ThreadClass;` |
+| `ThreadClass: TIdThreadWithTaskClass` | [TIdThreadWithTaskClass](../types/TIdThreadWithTaskClass.md) | `__property TIdThreadWithTaskClass ThreadClass;` |
 | `MaxThreads: Integer` | `Integer` | `__property int MaxThreads;` |
-| `ThreadPriority: TIdThreadPriority` | `TIdThreadPriority` | `__property TIdThreadPriority * ThreadPriority;` |
+| `ThreadPriority: TIdThreadPriority` | `TIdThreadPriority` | `__property TIdThreadPriority ThreadPriority;` |
 | `ActiveYarns: TIdYarnThreadList (read-only)` | `TIdYarnThreadList` | `__property TIdYarnThreadList * ActiveYarns /* read-only */;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 

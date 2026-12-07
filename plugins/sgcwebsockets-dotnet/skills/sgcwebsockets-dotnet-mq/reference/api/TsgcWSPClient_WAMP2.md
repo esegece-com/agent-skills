@@ -11,40 +11,43 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSProtocol_Broker_Client Broker { get; set; }` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `string Guid { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
-| `OnWAMP2Abort` | [TsgcWSWAMP2AbortEvent](../types/TsgcWSWAMP2AbortEvent.md) |
-| `OnWAMP2Challenge` | [TsgcWSWAMP2ChallengeEvent](../types/TsgcWSWAMP2ChallengeEvent.md) |
-| `OnWAMP2Error` | [TsgcWSWAMP2ErrorEvent](../types/TsgcWSWAMP2ErrorEvent.md) |
-| `OnWAMP2Event` | [TsgcWSWAMP2EventEvent](../types/TsgcWSWAMP2EventEvent.md) |
-| `OnWAMP2GoodBye` | [TsgcWSWAMP2GoodByeEvent](../types/TsgcWSWAMP2GoodByeEvent.md) |
-| `OnWAMP2Published` | [TsgcWSWAMP2PublishedEvent](../types/TsgcWSWAMP2PublishedEvent.md) |
-| `OnWAMP2Registered` | [TsgcWSWAMP2RegisteredEvent](../types/TsgcWSWAMP2RegisteredEvent.md) |
-| `OnWAMP2Result` | [TsgcWSWAMP2ResultEvent](../types/TsgcWSWAMP2ResultEvent.md) |
-| `OnWAMP2Session` | [TsgcWSWAMP2SessionEvent](../types/TsgcWSWAMP2SessionEvent.md) |
-| `OnWAMP2Subscribed` | [TsgcWSWAMP2SubscribedEvent](../types/TsgcWSWAMP2SubscribedEvent.md) |
-| `OnWAMP2UnRegistered` | [TsgcWSWAMP2UnRegisteredEvent](../types/TsgcWSWAMP2UnRegisteredEvent.md) |
-| `OnWAMP2UnSubscribed` | [TsgcWSWAMP2UnSubscribedEvent](../types/TsgcWSWAMP2UnSubscribedEvent.md) |
-| `OnWAMP2Welcome` | [TsgcWSWAMP2WelcomeEvent](../types/TsgcWSWAMP2WelcomeEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnRawMessage` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
+| `OnWAMPAbort` | [TsgcWSAbortEvent](../types/TsgcWSAbortEvent.md) |
+| `OnWAMPChallenge` | [TsgcWSChallengeEvent](../types/TsgcWSChallengeEvent.md) |
+| `OnWAMPError` | [TsgcWSErrorEvent](../types/TsgcWSProtocol_WAMP2_Client.TsgcWSErrorEvent.md) |
+| `OnWAMPEvent` | [TsgcWSEventEvent](../types/TsgcWSEventEvent.md) |
+| `OnWAMPGoodBye` | [TsgcWSGoodByeEvent](../types/TsgcWSGoodByeEvent.md) |
+| `OnWAMPPublished` | [TsgcWSPublishedEvent](../types/TsgcWSPublishedEvent.md) |
+| `OnWAMPRegistered` | [TsgcWSRegisteredEvent](../types/TsgcWSRegisteredEvent.md) |
+| `OnWAMPResult` | [TsgcWSResultEvent](../types/TsgcWSResultEvent.md) |
+| `OnWAMPSession` | [TsgcWSSessionEvent](../types/TsgcWSProtocol_WAMP2_Client.TsgcWSSessionEvent.md) |
+| `OnWAMPSubscribed` | [TsgcWSSubscribedEvent](../types/TsgcWSSubscribedEvent.md) |
+| `OnWAMPUnRegistered` | [TsgcWSUnRegisteredEvent](../types/TsgcWSUnRegisteredEvent.md) |
+| `OnWAMPUnsubscribed` | [TsgcWSUnsubscribedEvent](../types/TsgcWSUnsubscribedEvent.md) |
+| `OnWAMPWelcome` | [TsgcWSWelcomeEvent](../types/TsgcWSProtocol_WAMP2_Client.TsgcWSWelcomeEvent.md) |
 
 ## Methods
 
@@ -52,13 +55,20 @@ event types that link below are documented under `reference/types/`.
 | --- | --- |
 | `void Abort(string aDetails, string aReason)` | `void` |
 | `void Call(string aProcedure, string aArguments, string aArgumentsKw, string aOptions, long aRequestId)` | `void` |
+| `void Dispose()` | `void` |
+| `void EnterCS()` | `void` |
 | `void GoodBye(string aDetails, string aReason)` | `void` |
 | `void Invocation(long aRegistrationId, string aDetails, string aArguments, string aArgumentsKw, long aRequestId)` | `void` |
 | `void InvocationError(long aRequestId, string aDetails, string aTopic, string aArguments, string aArgumentsKw)` | `void` |
+| `void LeaveCS()` | `void` |
 | `void Publish(string aTopic, string aArguments, string aArgumentsKw, string aOptions, long aRequestId)` | `void` |
+| `void QueueClear()` | `void` |
 | `void RegisterCall(string aProcedure, string aOptions, long aRequestId)` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 | `void Subscribe(string aTopic, string aOptions, long aRequestId)` | `void` |
 | `void UnRegisterCall(long aRegistrationId, long aRequestId)` | `void` |
 | `void UnSubscribe(long aSubscriptionId, long aRequestId)` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 | `void Yield(string aOptions, string aArguments, string aArgumentsKw, long aRequestId)` | `void` |
 

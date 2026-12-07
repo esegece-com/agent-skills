@@ -26,6 +26,7 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `WebSocketProtection: TsgcFirewallWebSocketProtection` | [TsgcFirewallWebSocketProtection](../types/TsgcFirewallWebSocketProtection.md) | `__property TsgcFirewallWebSocketProtection * WebSocketProtection;` | WebSocket-specific validation for allowed origins, maximum frame size and allowed subprotocols. |
 | `CustomRules: TsgcFirewallRules` | [TsgcFirewallRules](../types/TsgcFirewallRules.md) | `__property TsgcFirewallRules * CustomRules;` | User-defined rule engine that combines IP, country, message and violation-count conditions with a configurable action. |
 | `BotDetection: TsgcFirewallBotDetection` | [TsgcFirewallBotDetection](../types/TsgcFirewallBotDetection.md) | `__property TsgcFirewallBotDetection * BotDetection;` | IP-based bot detection that classifies connections as verified crawlers, datacenter hosts, suspected bots, blocklisted or human. |
+| `ForwardedHeaders: TsgcFirewallForwardedHeaders` | [TsgcFirewallForwardedHeaders](../types/TsgcFirewallForwardedHeaders.md) | `__property TsgcFirewallForwardedHeaders * ForwardedHeaders;` | Resolves the real client address from the X-Forwarded-For and X-Real-IP request headers when the server runs behind a trusted reverse proxy. |
 | `Stats: TsgcFirewallStats (read-only)` | [TsgcFirewallStats](../types/TsgcFirewallStats.md) | `__property TsgcFirewallStats * Stats /* read-only */;` |  |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
 
@@ -33,12 +34,12 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnFiltered: TsgcFirewallOnFiltered` | [TsgcFirewallOnFiltered](../types/TsgcFirewallOnFiltered.md) | `__property TsgcFirewallOnFiltered * OnFiltered;` | Fires when the firewall makes a filtering decision on a connection or message. |
-| `OnViolation: TsgcFirewallOnViolation` | [TsgcFirewallOnViolation](../types/TsgcFirewallOnViolation.md) | `__property TsgcFirewallOnViolation * OnViolation;` | Fires when the firewall detects a specific security violation. |
-| `OnResolveCountry: TsgcFirewallOnResolveCountry` | [TsgcFirewallOnResolveCountry](../types/TsgcFirewallOnResolveCountry.md) | `__property TsgcFirewallOnResolveCountry * OnResolveCountry;` | Fires during GeoIP evaluation so the application can supply a custom country code for an IP. |
-| `OnThreatScoreChanged: TsgcFirewallOnThreatScoreChanged` | [TsgcFirewallOnThreatScoreChanged](../types/TsgcFirewallOnThreatScoreChanged.md) | `__property TsgcFirewallOnThreatScoreChanged * OnThreatScoreChanged;` | Fires when the cumulative threat score of an IP is updated. |
-| `OnBotDetected: TsgcFirewallOnBotDetected` | [TsgcFirewallOnBotDetected](../types/TsgcFirewallOnBotDetected.md) | `__property TsgcFirewallOnBotDetected * OnBotDetected;` | Fires when bot detection classifies an IP, reporting the verdict and the matched bot name. |
-| `OnResolveBot: TsgcFirewallOnResolveBot` | [TsgcFirewallOnResolveBot](../types/TsgcFirewallOnResolveBot.md) | `__property TsgcFirewallOnResolveBot * OnResolveBot;` | Fires during bot detection so the application can supply a custom classification for an IP, overriding the built-in resolver. |
+| `OnFiltered: TsgcFirewallOnFiltered` | [TsgcFirewallOnFiltered](../types/TsgcFirewallOnFiltered.md) | `__property TsgcFirewallOnFiltered OnFiltered;` | Fires when the firewall makes a filtering decision on a connection or message. |
+| `OnViolation: TsgcFirewallOnViolation` | [TsgcFirewallOnViolation](../types/TsgcFirewallOnViolation.md) | `__property TsgcFirewallOnViolation OnViolation;` | Fires when the firewall detects a specific security violation. |
+| `OnResolveCountry: TsgcFirewallOnResolveCountry` | [TsgcFirewallOnResolveCountry](../types/TsgcFirewallOnResolveCountry.md) | `__property TsgcFirewallOnResolveCountry OnResolveCountry;` | Fires during GeoIP evaluation so the application can supply a custom country code for an IP. |
+| `OnThreatScoreChanged: TsgcFirewallOnThreatScoreChanged` | [TsgcFirewallOnThreatScoreChanged](../types/TsgcFirewallOnThreatScoreChanged.md) | `__property TsgcFirewallOnThreatScoreChanged OnThreatScoreChanged;` | Fires when the cumulative threat score of an IP is updated. |
+| `OnBotDetected: TsgcFirewallOnBotDetected` | [TsgcFirewallOnBotDetected](../types/TsgcFirewallOnBotDetected.md) | `__property TsgcFirewallOnBotDetected OnBotDetected;` | Fires when bot detection classifies an IP, reporting the verdict and the matched bot name. |
+| `OnResolveBot: TsgcFirewallOnResolveBot` | [TsgcFirewallOnResolveBot](../types/TsgcFirewallOnResolveBot.md) | `__property TsgcFirewallOnResolveBot OnResolveBot;` | Fires during bot detection so the application can supply a custom classification for an IP, overriding the built-in resolver. |
 
 ## Methods
 
@@ -46,6 +47,7 @@ Delphi
 
 ```pascal
 function IsConnectionAllowed(const aIP: string): Boolean;
+function IsForwardedIPAllowed(const aIP: string): Boolean;
 function IsMessageAllowed(const aIP: string; const aMessage: string): Boolean;
 procedure RegisterConnection(const aIP: string);
 procedure UnregisterConnection(const aIP: string);
@@ -68,12 +70,14 @@ function GetThreatScore(const aIP: string): Integer;
 procedure ResetThreatScore(const aIP: string);
 function GetTopThreats(aCount: Integer): TStringList;
 function GetBotClassification(const aIP: string): TsgcBotClassification;
+function ResolveClientIP(const aPeerIP: string; aHeaders: TStrings) : string;
 ```
 
 C++Builder
 
 ```cpp
 bool __fastcall IsConnectionAllowed(const UnicodeString aIP);
+bool __fastcall IsForwardedIPAllowed(const UnicodeString aIP);
 bool __fastcall IsMessageAllowed(const UnicodeString aIP, const UnicodeString aMessage);
 void __fastcall RegisterConnection(const UnicodeString aIP);
 void __fastcall UnregisterConnection(const UnicodeString aIP);
@@ -95,12 +99,14 @@ bool __fastcall IsSubprotocolAllowed(const UnicodeString aSubprotocol);
 int __fastcall GetThreatScore(const UnicodeString aIP);
 void __fastcall ResetThreatScore(const UnicodeString aIP);
 TStringList * __fastcall GetTopThreats(int aCount);
-TsgcBotClassification * __fastcall GetBotClassification(const UnicodeString aIP);
+TsgcBotClassification __fastcall GetBotClassification(const UnicodeString aIP);
+UnicodeString __fastcall ResolveClientIP(const UnicodeString aPeerIP, TStrings * aHeaders);
 ```
 
 | Methods | Description |
 | --- | --- |
 | `IsConnectionAllowed` | Core handshake filter. Evaluates every enabled connection-time protection module (bans, whitelist, blacklist, rate limit, GeoIP, custom rules) and returns whether the connection should be accepted. |
+| `IsForwardedIPAllowed` | Per-request verdict for an address resolved from the forwarded headers. Applies the address-identity checks and deliberately leaves out the connection-scoped ones. |
 | `IsMessageAllowed` | Core per-message filter. Runs the enabled content-inspection modules (SQL injection, XSS, path traversal, command injection, payload limit, flood protection, custom rules) and returns whether the message should be delivered. |
 | `RegisterConnection` | Records a new accepted connection for the given IP, incrementing the per-IP counters used by RateLimit and feeding the ThreatScore decay window. |
 | `UnregisterConnection` | Decrements the per-IP connection counter when a previously registered connection closes, freeing capacity for RateLimit. |
@@ -121,4 +127,5 @@ TsgcBotClassification * __fastcall GetBotClassification(const UnicodeString aIP)
 | `IsSubprotocolAllowed` | Checks the requested WebSocket subprotocol name against WebSocketProtection.AllowedSubprotocols and returns whether it is accepted. |
 | `ResetThreatScore` | Clears the accumulated threat score for a single IP, giving it a clean slate against AutoBanThreshold without affecting other IPs. |
 | `GetBotClassification` | Returns the bot classification for an IP address, using the result cache or triggering an asynchronous lookup on a cache miss. |
+| `ResolveClientIP` | Returns the real client address for a request received through a trusted reverse proxy, or the peer address unchanged when the forwarded headers cannot be trusted. |
 

@@ -11,102 +11,116 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcWSAMQPClient_Options AMQPOptions { get; set; }` | [TsgcWSAMQPClient_Options](../types/TsgcWSAMQPClient_Options.md) |
+| `TsgcWSAMQP_Options AMQPOptions { get; set; }` | [TsgcWSAMQP_Options](../types/TsgcWSAMQP_Options.md) |
 | `TsgcWSAMQPAuthentication_Options Authentication { get; set; }` | [TsgcWSAMQPAuthentication_Options](../types/TsgcWSAMQPAuthentication_Options.md) |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSProtocol_Broker_Client Broker { get; set; }` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) |
+| `TsgcAMQPChannelThreads Channels { get; }` | [TsgcAMQPChannelThreads](../types/TsgcAMQPChannelThreads.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `string Guid { get; set; }` | `string` |
 | `TsgcWSAMQPHeartBeat_Options HeartBeat { get; set; }` | [TsgcWSAMQPHeartBeat_Options](../types/TsgcWSAMQPHeartBeat_Options.md) |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnAMQPAuthentication` | [TsgcWSAMQPAuthenticationEvent](../types/TsgcWSAMQPAuthenticationEvent.md) |
-| `OnAMQPBasicCancelConsume` | [TsgcWSAMQPBasicCancelConsumeEvent](../types/TsgcWSAMQPBasicCancelConsumeEvent.md) |
-| `OnAMQPBasicConsume` | [TsgcWSAMQPBasicConsumeEvent](../types/TsgcWSAMQPBasicConsumeEvent.md) |
-| `OnAMQPBasicDeliver` | [TsgcWSAMQPBasicDeliverEvent](../types/TsgcWSAMQPBasicDeliverEvent.md) |
-| `OnAMQPBasicGetEmpty` | [TsgcWSAMQPBasicGetEmptyEvent](../types/TsgcWSAMQPBasicGetEmptyEvent.md) |
-| `OnAMQPBasicGetOk` | [TsgcWSAMQPBasicGetOkEvent](../types/TsgcWSAMQPBasicGetOkEvent.md) |
-| `OnAMQPBasicQoS` | [TsgcWSAMQPBasicQoSEvent](../types/TsgcWSAMQPBasicQoSEvent.md) |
-| `OnAMQPBasicRecoverOk` | [TsgcWSAMQPBasicRecoverOkEvent](../types/TsgcWSAMQPBasicRecoverOkEvent.md) |
-| `OnAMQPBasicReturn` | [TsgcWSAMQPBasicReturnEvent](../types/TsgcWSAMQPBasicReturnEvent.md) |
-| `OnAMQPChallenge` | [TsgcWSAMQPChallengeEvent](../types/TsgcWSAMQPChallengeEvent.md) |
-| `OnAMQPChannelClose` | [TsgcWSAMQPChannelCloseEvent](../types/TsgcWSAMQPChannelCloseEvent.md) |
-| `OnAMQPChannelFlow` | [TsgcWSAMQPChannelFlowEvent](../types/TsgcWSAMQPChannelFlowEvent.md) |
-| `OnAMQPChannelOpen` | [TsgcWSAMQPChannelOpenEvent](../types/TsgcWSAMQPChannelOpenEvent.md) |
-| `OnAMQPConnect` | [TsgcWSAMQPConnectEvent](../types/TsgcWSAMQPConnectEvent.md) |
-| `OnAMQPDisconnect` | [TsgcWSAMQPDisconnectEvent](../types/TsgcWSAMQPDisconnectEvent.md) |
-| `OnAMQPException` | [TsgcWSAMQPExceptionEvent](../types/TsgcWSAMQPExceptionEvent.md) |
-| `OnAMQPExchangeDeclare` | [TsgcWSAMQPExchangeDeclareEvent](../types/TsgcWSAMQPExchangeDeclareEvent.md) |
-| `OnAMQPExchangeDelete` | [TsgcWSAMQPExchangeDeleteEvent](../types/TsgcWSAMQPExchangeDeleteEvent.md) |
-| `OnAMQPHeartBeat` | [TsgcWSAMQPHeartBeatEvent](../types/TsgcWSAMQPHeartBeatEvent.md) |
-| `OnAMQPQueueBind` | [TsgcWSAMQPQueueBindEvent](../types/TsgcWSAMQPQueueBindEvent.md) |
-| `OnAMQPQueueDeclare` | [TsgcWSAMQPQueueDeclareEvent](../types/TsgcWSAMQPQueueDeclareEvent.md) |
-| `OnAMQPQueueDelete` | [TsgcWSAMQPQueueDeleteEvent](../types/TsgcWSAMQPQueueDeleteEvent.md) |
-| `OnAMQPQueuePurge` | [TsgcWSAMQPQueuePurgeEvent](../types/TsgcWSAMQPQueuePurgeEvent.md) |
-| `OnAMQPQueueUnBind` | [TsgcWSAMQPQueueUnBindEvent](../types/TsgcWSAMQPQueueUnBindEvent.md) |
-| `OnAMQPTransactionOk` | [TsgcWSAMQPTransactionOkEvent](../types/TsgcWSAMQPTransactionOkEvent.md) |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
+| `OnAMQPAuthentication` | [TsgcAMQPAuthenticationEvent](../types/TsgcAMQPAuthenticationEvent.md) |
+| `OnAMQPBasicCancelConsume` | [TsgcAMQPBasicCancelConsumeEvent](../types/TsgcAMQPBasicCancelConsumeEvent.md) |
+| `OnAMQPBasicConsume` | [TsgcAMQPBasicConsumeEvent](../types/TsgcAMQPBasicConsumeEvent.md) |
+| `OnAMQPBasicDeliver` | [TsgcAMQPBasicDeliverEvent](../types/TsgcAMQPBasicDeliverEvent.md) |
+| `OnAMQPBasicGetEmpty` | [TsgcAMQPBasicGetEmptyEvent](../types/TsgcAMQPBasicGetEmptyEvent.md) |
+| `OnAMQPBasicGetOk` | [TsgcAMQPBasicGetOkEvent](../types/TsgcAMQPBasicGetOkEvent.md) |
+| `OnAMQPBasicQoS` | [TsgcAMQPBasicQoSEvent](../types/TsgcAMQPBasicQoSEvent.md) |
+| `OnAMQPBasicRecoverOk` | [TsgcAMQPBasicRecoverOkEvent](../types/TsgcAMQPBasicRecoverOkEvent.md) |
+| `OnAMQPBasicReturn` | [TsgcAMQPBasicReturnEvent](../types/TsgcAMQPBasicReturnEvent.md) |
+| `OnAMQPChallenge` | [TsgcAMQPChallengeEvent](../types/TsgcAMQPChallengeEvent.md) |
+| `OnAMQPChannelClose` | [TsgcAMQPChannelCloseEvent](../types/TsgcAMQPChannelCloseEvent.md) |
+| `OnAMQPChannelFlow` | [TsgcAMQPChannelFlowEvent](../types/TsgcAMQPChannelFlowEvent.md) |
+| `OnAMQPChannelOpen` | [TsgcAMQPChannelOpenEvent](../types/TsgcAMQPChannelOpenEvent.md) |
+| `OnAMQPConnect` | [TsgcAMQPConnectEvent](../types/TsgcAMQPConnectEvent.md) |
+| `OnAMQPDisconnect` | [TsgcAMQPDisconnectEvent](../types/TsgcAMQPDisconnectEvent.md) |
+| `OnAMQPException` | [TsgcAMQPExceptionEvent](../types/TsgcAMQPExceptionEvent.md) |
+| `OnAMQPExchangeDeclare` | [TsgcAMQPExchangeDeclareEvent](../types/TsgcAMQPExchangeDeclareEvent.md) |
+| `OnAMQPExchangeDelete` | [TsgcAMQPExchangeDeleteEvent](../types/TsgcAMQPExchangeDeleteEvent.md) |
+| `OnAMQPHeartBeat` | [TsgcAMQPHeartBeatEvent](../types/TsgcAMQPHeartBeatEvent.md) |
+| `OnAMQPQueueBind` | [TsgcAMQPQueueBindEvent](../types/TsgcAMQPQueueBindEvent.md) |
+| `OnAMQPQueueDeclare` | [TsgcAMQPQueueDeclareEvent](../types/TsgcAMQPQueueDeclareEvent.md) |
+| `OnAMQPQueueDelete` | [TsgcAMQPQueueDeleteEvent](../types/TsgcAMQPQueueDeleteEvent.md) |
+| `OnAMQPQueuePurge` | [TsgcAMQPQueuePurgeEvent](../types/TsgcAMQPQueuePurgeEvent.md) |
+| `OnAMQPQueueUnBind` | [TsgcAMQPQueueUnBindEvent](../types/TsgcAMQPQueueUnBindEvent.md) |
+| `OnAMQPTransactionOk` | [TsgcAMQPTransactionOkEvent](../types/TsgcAMQPTransactionOkEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `void AckMessage(string Channel, ulong DeliveryTag, bool Multiple)` | `void` |
-| `void BindQueue(string Channel, string Queue, string Exchange, string RoutingKey, bool NoWait, string Arguments)` | `void` |
-| `bool BindQueueEx(string Channel, string Queue, string Exchange, string RoutingKey, bool NoWait, int Timeout, string Arguments)` | `bool` |
-| `void CancelConsume(string Channel, string ConsumerTag, bool NoWait)` | `void` |
-| `bool CancelConsumeEx(string Channel, string ConsumerTag, int Timeout)` | `bool` |
-| `void Close(ushort ReplyCode, string ReplyText, TsgcAMQPClass FailClassId, TsgcAMQPMethod FailMethodId)` | `void` |
-| `void CloseChannel(string Channel, ushort ReplyCode, string ReplyText, TsgcAMQPClass FailClassId, TsgcAMQPMethod FailMethodId)` | `void` |
-| `bool CloseChannelEx(string Channel, ushort ReplyCode, string ReplyText, TsgcAMQPClass FailClassId, TsgcAMQPMethod FailMethodId, int Timeout)` | `bool` |
-| `bool CloseEx(ushort ReplyCode, string ReplyText, TsgcAMQPClass FailClassId, TsgcAMQPMethod FailMethodId)` | `bool` |
-| `void CommitTransaction(string Channel)` | `void` |
-| `bool CommitTransactionEx(string Channel, int Timeout)` | `bool` |
-| `void Consume(string Channel, string Queue, string ConsumerTag, bool NoLocal, bool NoAck, bool Exclusive, bool NoWait, string Arguments)` | `void` |
-| `bool ConsumeEx(string Channel, string Queue, string ConsumerTag, bool NoLocal, bool NoAck, bool Exclusive, int Timeout, string Arguments)` | `bool` |
-| `void DeclareExchange(string Channel, string Exchange, string ExchangeType, bool Passive, bool Durable, bool AutoDelete, bool Internal, bool NoWait, string Arguments)` | `void` |
-| `bool DeclareExchangeEx(string Channel, string Exchange, string ExchangeType, bool Passive, bool Durable, bool AutoDelete, bool Internal, bool NoWait, int Timeout, string Arguments)` | `bool` |
-| `void DeclareQueue(string Channel, string Queue, bool Passive, bool Durable, bool Exclusive, bool AutoDelete, bool NoWait, string Arguments)` | `void` |
-| `bool DeclareQueueEx(string Channel, string Queue, bool Passive, bool Durable, bool Exclusive, bool AutoDelete, bool NoWait, int Timeout, string Arguments)` | `bool` |
-| `void DeleteExchange(string Channel, string Exchange, bool IfUnused, bool NoWait)` | `void` |
-| `bool DeleteExchangeEx(string Channel, string Exchange, bool IfUnused, bool NoWait, int Timeout)` | `bool` |
-| `void DeleteQueue(string Channel, string Queue, bool IfUnused, bool IfEmpty, bool NoWait)` | `void` |
-| `bool DeleteQueueEx(string Channel, string Queue, bool IfUnused, bool IfEmpty, bool NoWait, int Timeout)` | `bool` |
-| `void DisableChannel(string Channel)` | `void` |
-| `bool DisableChannelEx(string Channel, int Timeout)` | `bool` |
-| `void EnableChannel(string Channel)` | `void` |
-| `bool EnableChannelEx(string Channel, int Timeout)` | `bool` |
-| `void GetMessage(string Channel, string Queue, bool NoAck)` | `void` |
-| `bool GetMessageEx(string Channel, string Queue, int Timeout)` | `bool` |
-| `void OpenChannel(string Channel)` | `void` |
-| `bool OpenChannelEx(string Channel, int Timeout)` | `bool` |
-| `void PublishMessage(string Channel, string Exchange, string RoutingKey, string Message, bool Mandatory, bool Immediate)` | `void` |
-| `void PurgeQueue(string Channel, string Queue, bool NoWait)` | `void` |
-| `bool PurgeQueueEx(string Channel, string Queue, bool NoWait, int Timeout)` | `bool` |
-| `void Recover(string Channel, bool Requeue)` | `void` |
-| `void RecoverAsync(string Channel, bool Requeue)` | `void` |
-| `bool RecoverEx(string Channel, bool Requeue, int Timeout)` | `bool` |
-| `void RejectMessage(string Channel, ulong DeliveryTag, bool Requeue)` | `void` |
-| `void RollbackTransaction(string Channel)` | `void` |
-| `bool RollbackTransactionEx(string Channel, int Timeout)` | `bool` |
-| `void SelectTransaction(string Channel)` | `void` |
-| `bool SelectTransactionEx(string Channel, int Timeout)` | `bool` |
-| `void SetQoS(string Channel, uint PrefetchSize, ushort PrefetchCount, bool Global)` | `void` |
-| `bool SetQoSEx(string Channel, uint PrefetchSize, ushort PrefetchCount, bool Global, int Timeout)` | `bool` |
-| `void UnBindQueue(string Channel, string Queue, string Exchange, string RoutingKey, string Arguments)` | `void` |
-| `bool UnBindQueueEx(string Channel, string Queue, string Exchange, string RoutingKey, int Timeout, string Arguments)` | `bool` |
+| `void AckMessage(string aChannel, long aDeliveryTag, bool aMultiple)` | `void` |
+| `void BindQueue(string aChannel, string aQueue, string aExchange, string aRoutingKey, bool aNoWait, string aArguments)` | `void` |
+| `bool BindQueueEx(string aChannel, string aQueue, string aExchange, string aRoutingKey, bool aNoWait, int aTimeout, string aArguments)` | `bool` |
+| `void CancelConsume(string aChannel, string aConsumerTag, bool aNoWait)` | `void` |
+| `bool CancelConsumeEx(string aChannel, string aConsumerTag, int aTimeout)` | `bool` |
+| `void Close(int aReplyCode, string aReplyText, TsgcAMQPClass aFailClassId, TsgcAMQPMethod aFailMethodId)` | `void` |
+| `void Close()` | `void` |
+| `void CloseChannel(string aChannel, int aReplyCode, string aReplyText, TsgcAMQPClass aFailClassId, TsgcAMQPMethod aFailMethodId)` | `void` |
+| `bool CloseChannelEx(string aChannel, int aReplyCode, string aReplyText, TsgcAMQPClass aFailClassId, TsgcAMQPMethod aFailMethodId, int aTimeout)` | `bool` |
+| `bool CloseEx(int aReplyCode, string aReplyText, TsgcAMQPClass aFailClassId, TsgcAMQPMethod aFailMethodId)` | `bool` |
+| `void CommitTransaction(string aChannel)` | `void` |
+| `bool CommitTransactionEx(string aChannel, int aTimeout)` | `bool` |
+| `void Consume(string aChannel, string aQueue, string aConsumerTag, bool aNoLocal, bool aNoAck, bool aExclusive, bool aNoWait, string aArguments)` | `void` |
+| `bool ConsumeEx(string aChannel, string aQueue, string aConsumerTag, bool aNoLocal, bool aNoAck, bool aExclusive, int aTimeout, string aArguments)` | `bool` |
+| `void DeclareExchange(string aChannel, string aExchange, string aExchangeType, bool aPassive, bool aDurable, bool aAutoDelete, bool aInternal, bool aNoWait, string aArguments)` | `void` |
+| `bool DeclareExchangeEx(string aChannel, string aExchange, string aExchangeType, bool aPassive, bool aDurable, bool aAutoDelete, bool aInternal, bool aNoWait, int aTimeout, string aArguments)` | `bool` |
+| `void DeclareQueue(string aChannel, string aQueue, bool aPassive, bool aDurable, bool aExclusive, bool aAutoDelete, bool aNoWait, string aArguments)` | `void` |
+| `bool DeclareQueueEx(string aChannel, string aQueue, bool aPassive, bool aDurable, bool aExclusive, bool aAutoDelete, bool aNoWait, int aTimeout, string aArguments)` | `bool` |
+| `void DeleteExchange(string aChannel, string aExchange, bool aIfUnused, bool aNoWait)` | `void` |
+| `bool DeleteExchangeEx(string aChannel, string aExchange, bool aIfUnused, bool aNoWait, int aTimeout)` | `bool` |
+| `void DeleteQueue(string aChannel, string aQueue, bool aIfUnused, bool aIfEmpty, bool aNoWait)` | `void` |
+| `bool DeleteQueueEx(string aChannel, string aQueue, bool aIfUnused, bool aIfEmpty, bool aNoWait, int aTimeout)` | `bool` |
+| `void DisableChannel(string aChannel)` | `void` |
+| `bool DisableChannelEx(string aChannel, int aTimeout)` | `bool` |
+| `void Dispose()` | `void` |
+| `void EnableChannel(string aChannel)` | `void` |
+| `bool EnableChannelEx(string aChannel, int aTimeout)` | `bool` |
+| `void EnterCS()` | `void` |
+| `void GetMessage(string aChannel, string aQueue, bool aNoAck)` | `void` |
+| `bool GetMessageEx(string aChannel, string aQueue, int aTimeout)` | `bool` |
+| `void LeaveCS()` | `void` |
+| `void OpenChannel(string aChannel)` | `void` |
+| `bool OpenChannelEx(string aChannel, int aTimeout)` | `bool` |
+| `void PublishMessage(string aChannel, string aExchange, string aRoutingKey, string aMessage, bool aMandatory, bool aImmediate)` | `void` |
+| `void PublishMessage(string aChannel, string aExchange, string aRoutingKey, Stream aMessage, bool aMandatory, bool aImmediate)` | `void` |
+| `void PublishMessage(string aChannel, string aExchange, string aRoutingKey, TsgcAMQPBasicProperties aHeader, string aMessage, bool aMandatory, bool aImmediate)` | `void` |
+| `void PublishMessage(string aChannel, string aExchange, string aRoutingKey, TsgcAMQPBasicProperties aHeader, Stream aMessage, bool aMandatory, bool aImmediate)` | `void` |
+| `void PurgeQueue(string aChannel, string aQueue, bool aNoWait)` | `void` |
+| `bool PurgeQueueEx(string aChannel, string aQueue, bool aNoWait, int aTimeout)` | `bool` |
+| `void QueueClear()` | `void` |
+| `void Recover(string aChannel, bool aRequeue)` | `void` |
+| `void RecoverAsync(string aChannel, bool aRequeue)` | `void` |
+| `bool RecoverEx(string aChannel, bool aRequeue, int aTimeout)` | `bool` |
+| `void RejectMessage(string aChannel, long aDeliveryTag, bool aRequeue)` | `void` |
+| `void RollbackTransaction(string aChannel)` | `void` |
+| `bool RollbackTransactionEx(string aChannel, int aTimeout)` | `bool` |
+| `void SelectTransaction(string aChannel)` | `void` |
+| `bool SelectTransactionEx(string aChannel, int aTimeout)` | `bool` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void SetQoS(string aChannel, int aPrefetchSize, int aPrefetchCount, bool aGlobal)` | `void` |
+| `bool SetQoSEx(string aChannel, int aPrefetchSize, int aPrefetchCount, bool aGlobal, int aTimeout)` | `bool` |
+| `void UnBindQueue(string aChannel, string aQueue, string aExchange, string aRoutingKey, string aArguments)` | `void` |
+| `bool UnBindQueueEx(string aChannel, string aQueue, string aExchange, string aRoutingKey, int aTimeout, string aArguments)` | `bool` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

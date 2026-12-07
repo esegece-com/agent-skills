@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `int MaxRetries { get; set; }` | `int` |
 | `int RTO { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcUDPRetransmission_Options aSource)` | `void` |
+

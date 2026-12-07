@@ -7,7 +7,7 @@ unit: sgcKafka_Classes
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: TsgcKafkaListIndex]: TsgcKafkaMessage (read-only)` | [TsgcKafkaMessage](./TsgcKafkaMessage.md) |
+| `Items[Index: TsgcKafkaListIndex]: TsgcKafkaMessage (read-only)` | [TsgcKafkaMessage](./TsgcKafkaMessage.md) |
 
 ## Methods
 

@@ -10,28 +10,28 @@ Add `sgcIoT` to your `uses` clause. Property and event types that link below are
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
-| `Certificate` |  | `__property Certificate;` |
+| `Certificate: TsgcIoTComponent_Client_Certificate` | [TsgcIoTComponent_Client_Certificate](../types/TsgcIoTComponent_Client_Certificate.md) | `__property TsgcIoTComponent_Client_Certificate * Certificate;` |
 | `Amazon: TsgcIoT_Amazon_MQTT_Client_Options` | [TsgcIoT_Amazon_MQTT_Client_Options](../types/TsgcIoT_Amazon_MQTT_Client_Options.md) | `__property TsgcIoT_Amazon_MQTT_Client_Options * Amazon;` |
 | `MQTTHeartBeat: TsgcWSMQTTHeartBeat_Options` | [TsgcWSMQTTHeartBeat_Options](../types/TsgcWSMQTTHeartBeat_Options.md) | `__property TsgcWSMQTTHeartBeat_Options * MQTTHeartBeat;` |
 | `MQTTAuthentication: TsgcWSMQTTAuthentication_Options` | [TsgcWSMQTTAuthentication_Options](../types/TsgcWSMQTTAuthentication_Options.md) | `__property TsgcWSMQTTAuthentication_Options * MQTTAuthentication;` |
-| `WatchDog` |  | `__property WatchDog;` |
-| `LogFile` |  | `__property LogFile;` |
+| `WatchDog: TsgcWSWatchDogClient_Options` | [TsgcWSWatchDogClient_Options](../types/TsgcWSWatchDogClient_Options.md) | `__property TsgcWSWatchDogClient_Options * WatchDog;` |
+| `LogFile: TsgcWSLogFile` | [TsgcWSLogFile](../types/TsgcWSLogFile.md) | `__property TsgcWSLogFile * LogFile;` |
 | `SignatureV4: TsgcIoT_Amazon_MQTT_Signature_V4_Options` | [TsgcIoT_Amazon_MQTT_Signature_V4_Options](../types/TsgcIoT_Amazon_MQTT_Signature_V4_Options.md) | `__property TsgcIoT_Amazon_MQTT_Signature_V4_Options * SignatureV4;` |
 | `CustomAuthentication: TsgcIoT_Amazon_MQTT_Custom_Authentication_Options` | [TsgcIoT_Amazon_MQTT_Custom_Authentication_Options](../types/TsgcIoT_Amazon_MQTT_Custom_Authentication_Options.md) | `__property TsgcIoT_Amazon_MQTT_Custom_Authentication_Options * CustomAuthentication;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
 
 ## Events
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnConnect` |  | `__property OnConnect;` |
-| `OnDisconnect` |  | `__property OnDisconnect;` |
-| `OnException` |  | `__property OnException;` |
-| `OnError` |  | `__property OnError;` |
+| `OnConnect: TsgcIoTConnectEvent` | `TsgcIoTConnectEvent` | `__property TsgcIoTConnectEvent OnConnect;` |
+| `OnDisconnect: TsgcIoTDisconnectEvent` | `TsgcIoTDisconnectEvent` | `__property TsgcIoTDisconnectEvent OnDisconnect;` |
+| `OnException: TsgcIoTExceptionEvent` | `TsgcIoTExceptionEvent` | `__property TsgcIoTExceptionEvent OnException;` |
+| `OnError: TsgcIoTErrorEvent` | `TsgcIoTErrorEvent` | `__property TsgcIoTErrorEvent OnError;` |
 | `OnMQTTBeforeConnect: TsgcIoTMQTTBeforeConnectEvent` | `TsgcIoTMQTTBeforeConnectEvent` | `__property TsgcIoTMQTTBeforeConnectEvent OnMQTTBeforeConnect;` |
 | `OnMQTTConnect: TsgcIoTMQTTConnectEvent` | `TsgcIoTMQTTConnectEvent` | `__property TsgcIoTMQTTConnectEvent OnMQTTConnect;` |
 | `OnMQTTPublish: TsgcIoTMQTTPublishEvent` | `TsgcIoTMQTTPublishEvent` | `__property TsgcIoTMQTTPublishEvent OnMQTTPublish;` |
@@ -113,10 +113,10 @@ void __fastcall SubscribeCreateKeysAndCertificateError(const UnicodeString aPayl
 void __fastcall RegisterThing(const UnicodeString aTemplateName, const UnicodeString aPayload, const UnicodeString aPayloadFormat = 'json');
 void __fastcall SubscribeRegisterThingResponse(const UnicodeString aTemplateName, const UnicodeString aPayloadFormat = 'json');
 void __fastcall SubscribeRegisterThingError(const UnicodeString aTemplateName, const UnicodeString aPayloadFormat = 'json');
-void __fastcall Subscribe(const UnicodeString aTopic, TawsIoTQoS * aQoS = awsIoTQoS0);
-void __fastcall Publish(const UnicodeString aTopic, const UnicodeString aText, TawsIoTQoS * aQoS = awsIoTQoS0);
+void __fastcall Subscribe(const UnicodeString aTopic, TawsIoTQoS aQoS = awsIoTQoS0);
+void __fastcall Publish(const UnicodeString aTopic, const UnicodeString aText, TawsIoTQoS aQoS = awsIoTQoS0);
 void __fastcall UnSubscribe(const UnicodeString aTopic);
-bool __fastcall PublishAndWait(const UnicodeString aTopic, const UnicodeString aText, TmqttQoS * aQoS = mtqsAtMostOnce, bool aRetain = False, const int aTimeout = 10000);
+bool __fastcall PublishAndWait(const UnicodeString aTopic, const UnicodeString aText, TmqttQoS aQoS = mtqsAtMostOnce, bool aRetain = False, const int aTimeout = 10000);
 bool __fastcall Disconnect(int aTimeout = 10000);
 ```
 

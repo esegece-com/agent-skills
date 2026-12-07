@@ -75,7 +75,7 @@ void __fastcall Disconnect();
 bool __fastcall Active();
 unsigned int __fastcall OpenChannel(const UnicodeString aChannelType = 'session');
 void __fastcall CloseChannel(unsigned int aChannelId);
-void __fastcall SendChannelData(unsigned int aChannelId, const TIdBytes * aData);
+void __fastcall SendChannelData(unsigned int aChannelId, const TIdBytes aData);
 void __fastcall RequestPTY(unsigned int aChannelId, const UnicodeString aTerminal = 'xterm', unsigned int aColumns = 80, unsigned int aRows = 24, unsigned int aPixelWidth = 0, unsigned int aPixelHeight = 0);
 void __fastcall RequestShell(unsigned int aChannelId);
 void __fastcall RequestExec(unsigned int aChannelId, const UnicodeString aCommand);

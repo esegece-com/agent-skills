@@ -40,8 +40,8 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `WriteTimeoutInterval: Integer` | `Integer` | `__property int WriteTimeoutInterval;` |  |
 | `HTTPCompression: TsgcHTTPCompression_Options` | [TsgcHTTPCompression_Options](../types/TsgcHTTPCompression_Options.md) | `__property TsgcHTTPCompression_Options * HTTPCompression;` |  |
 | `Bindings: TsgcWSBindings` | [TsgcWSBindings](../types/TsgcWSBindings.md) | `__property TsgcWSBindings * Bindings;` |  |
-| `ConnectionsByGUID[const[const Guid: String]: TsgcWSConnectionServer_Base (read-only)` | [TsgcWSConnectionServer_Base](../types/TsgcWSConnectionServer_Base.md) | `__property TsgcWSConnectionServer_Base * ConnectionsByGUID[const[const Guid: String] /* read-only */;` |  |
-| `Connections[Index[Index: Integer]: TsgcWSConnectionServer_Base (read-only)` | [TsgcWSConnectionServer_Base](../types/TsgcWSConnectionServer_Base.md) | `__property TsgcWSConnectionServer_Base * Connections[Index[Index: Integer] /* read-only */;` |  |
+| `ConnectionsByGUID[const Guid: String]: TsgcWSConnectionServer_Base (read-only)` | [TsgcWSConnectionServer_Base](../types/TsgcWSConnectionServer_Base.md) | `__property TsgcWSConnectionServer_Base * ConnectionsByGUID[const Guid: String] /* read-only */;` |  |
+| `Connections[Index: Integer]: TsgcWSConnectionServer_Base (read-only)` | [TsgcWSConnectionServer_Base](../types/TsgcWSConnectionServer_Base.md) | `__property TsgcWSConnectionServer_Base * Connections[Index: Integer] /* read-only */;` |  |
 | `Count: Integer (read-only)` | `Integer` | `__property int Count /* read-only */;` |  |
 | `MaxMessageSize: Int64` | `Int64` | `__property long long MaxMessageSize;` | Maximum size in bytes of an inbound WebSocket message; protects the server from memory-exhaustion attacks. |
 | `FallBack: TsgcWSFallBack_Options` | [TsgcWSFallBack_Options](../types/TsgcWSFallBack_Options.md) | `__property TsgcWSFallBack_Options * FallBack;` |  |
@@ -56,7 +56,7 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | --- | --- | --- | --- |
 | `OnStartup: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStartup;` | Fires after the HTTP API server has started and is ready to accept connections. |
 | `OnShutdown: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShutdown;` | Fires after the HTTP API server has stopped and no more requests are accepted. |
-| `OnBeforeBinding: TsgcWSHTTPAPIBeforeBinding` | [TsgcWSHTTPAPIBeforeBinding](../types/TsgcWSHTTPAPIBeforeBinding.md) | `__property TsgcWSHTTPAPIBeforeBinding * OnBeforeBinding;` | Fires before the server binds to the configured URL, so the list of bindings can be inspected or customized. |
+| `OnBeforeBinding: TsgcWSHTTPAPIBeforeBinding` | [TsgcWSHTTPAPIBeforeBinding](../types/TsgcWSHTTPAPIBeforeBinding.md) | `__property TsgcWSHTTPAPIBeforeBinding OnBeforeBinding;` | Fires before the server binds to the configured URL, so the list of bindings can be inspected or customized. |
 | `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` | Fires every time a WebSocket connection is established with a client. |
 | `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` | Fires every time a client sends a text message and it is received by the server. |
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` | Fires every time a client sends a binary message and it is received by the server. |
@@ -66,18 +66,20 @@ Add `sgcWebSocket` to your `uses` clause. Property and event types that link bel
 | `OnHandshake: TsgcWSHandshakeEvent` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) | `__property TsgcWSHandshakeEvent OnHandshake;` | Fires after the handshake is evaluated on the server side and before the response is sent. |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fires whenever an unhandled exception is raised while processing a client connection. |
 | `OnAuthentication: TsgcWSAuthenticationEvent` | [TsgcWSAuthenticationEvent](../types/TsgcWSAuthenticationEvent.md) | `__property TsgcWSAuthenticationEvent OnAuthentication;` | Fires when authentication is enabled so the application can check user and password and accept or reject the connection. |
+| `OnNegotiateAuthentication: TsgcWSNegotiateAuthenticationEvent` | [TsgcWSNegotiateAuthenticationEvent](../types/TsgcWSNegotiateAuthenticationEvent.md) | `__property TsgcWSNegotiateAuthenticationEvent OnNegotiateAuthentication;` | Fires when a Kerberos or NTLM (Negotiate) exchange completes so the application can accept or reject the authenticated principal. |
 | `OnUnknownProtocol: TsgcWSUnknownProtocolEvent` | [TsgcWSUnknownProtocolEvent](../types/TsgcWSUnknownProtocolEvent.md) | `__property TsgcWSUnknownProtocolEvent OnUnknownProtocol;` | Not currently supported by the HTTP API server; declared for API compatibility with TsgcWebSocketServer. |
 | `OnAsynchronous: TsgcWSHTTPAPIAsynchronousEvent` | [TsgcWSHTTPAPIAsynchronousEvent](../types/TsgcWSHTTPAPIAsynchronousEvent.md) | `__property TsgcWSHTTPAPIAsynchronousEvent OnAsynchronous;` | Fires when an asynchronous send operation initiated by the HTTP API server has completed. |
 | `OnBeforeHeartBeat: TsgcWSOnBeforeHeartBeatEvent` | [TsgcWSOnBeforeHeartBeatEvent](../types/TsgcWSOnBeforeHeartBeatEvent.md) | `__property TsgcWSOnBeforeHeartBeatEvent OnBeforeHeartBeat;` | Fires before each HeartBeat ping so the application can implement a custom keep-alive. |
-| `OnBeforeForwardHTTP: TsgcWSHTTPAPIBeforeForwardHTTP` | [TsgcWSHTTPAPIBeforeForwardHTTP](../types/TsgcWSHTTPAPIBeforeForwardHTTP.md) | `__property TsgcWSHTTPAPIBeforeForwardHTTP * OnBeforeForwardHTTP;` | Fires before an HTTP request is dispatched so it can be forwarded (reverse-proxied) to another HTTP server. |
-| `OnAfterForwardHTTP: TsgcWSHTTPAPIAfterForwardHTTP` | [TsgcWSHTTPAPIAfterForwardHTTP](../types/TsgcWSHTTPAPIAfterForwardHTTP.md) | `__property TsgcWSHTTPAPIAfterForwardHTTP * OnAfterForwardHTTP;` | Fires after an HTTP request has been forwarded so the application can inspect the result or an error returned by the upstream server. |
+| `OnBeforeForwardHTTP: TsgcWSHTTPAPIBeforeForwardHTTP` | [TsgcWSHTTPAPIBeforeForwardHTTP](../types/TsgcWSHTTPAPIBeforeForwardHTTP.md) | `__property TsgcWSHTTPAPIBeforeForwardHTTP OnBeforeForwardHTTP;` | Fires before an HTTP request is dispatched so it can be forwarded (reverse-proxied) to another HTTP server. |
+| `OnAfterForwardHTTP: TsgcWSHTTPAPIAfterForwardHTTP` | [TsgcWSHTTPAPIAfterForwardHTTP](../types/TsgcWSHTTPAPIAfterForwardHTTP.md) | `__property TsgcWSHTTPAPIAfterForwardHTTP OnAfterForwardHTTP;` | Fires after an HTTP request has been forwarded so the application can inspect the result or an error returned by the upstream server. |
 | `OnHTTPRequest: TsgcWSHTTPAPIRequestEvent` | [TsgcWSHTTPAPIRequestEvent](../types/TsgcWSHTTPAPIRequestEvent.md) | `__property TsgcWSHTTPAPIRequestEvent OnHTTPRequest;` | Fires when the server receives an HTTP request so the application can build the response. |
-| `OnTCPConnect: TsgcWSHTTPAPITCPConnect` | [TsgcWSHTTPAPITCPConnect](../types/TsgcWSHTTPAPITCPConnect.md) | `__property TsgcWSHTTPAPITCPConnect * OnTCPConnect;` | Fires after a client connects at TCP level and before the WebSocket handshake, so the connection can be accepted or rejected. |
+| `OnTCPConnect: TsgcWSHTTPAPITCPConnect` | [TsgcWSHTTPAPITCPConnect](../types/TsgcWSHTTPAPITCPConnect.md) | `__property TsgcWSHTTPAPITCPConnect OnTCPConnect;` | Fires after a client connects at TCP level and before the WebSocket handshake, so the connection can be accepted or rejected. |
 | `OnHTTPUploadBeforeSaveFile: TsgcWSHTTPUploadBeforeSaveFileEvent` | [TsgcWSHTTPUploadBeforeSaveFileEvent](../types/TsgcWSHTTPUploadBeforeSaveFileEvent.md) | `__property TsgcWSHTTPUploadBeforeSaveFileEvent OnHTTPUploadBeforeSaveFile;` | Fires before a file extracted from a multipart/form-data upload is saved to disk so the name and path can be customized. |
 | `OnHTTPUploadAfterSaveFile: TsgcWSHTTPUploadAfterSaveFileEvent` | [TsgcWSHTTPUploadAfterSaveFileEvent](../types/TsgcWSHTTPUploadAfterSaveFileEvent.md) | `__property TsgcWSHTTPUploadAfterSaveFileEvent OnHTTPUploadAfterSaveFile;` | Fires after a file extracted from a multipart/form-data upload has been saved to disk. |
 | `OnHTTPUploadReadInput: TsgcWSHTTPUploadReadInputEvent` | [TsgcWSHTTPUploadReadInputEvent](../types/TsgcWSHTTPUploadReadInputEvent.md) | `__property TsgcWSHTTPUploadReadInputEvent OnHTTPUploadReadInput;` | Fires when the multipart/form-data decoder reads a non-file input field so its value can be captured. |
-| `OnHTTPUploadBeforeCreatePostStream: TsgcWSHTTPBeforeCreatePostStream` | [TsgcWSHTTPBeforeCreatePostStream](../types/TsgcWSHTTPBeforeCreatePostStream.md) | `__property TsgcWSHTTPBeforeCreatePostStream * OnHTTPUploadBeforeCreatePostStream;` | Fires after the request headers have been read and before the POST stream is created so the upload can be accepted or rejected. |
+| `OnHTTPUploadBeforeCreatePostStream: TsgcWSHTTPBeforeCreatePostStream` | [TsgcWSHTTPBeforeCreatePostStream](../types/TsgcWSHTTPBeforeCreatePostStream.md) | `__property TsgcWSHTTPBeforeCreatePostStream OnHTTPUploadBeforeCreatePostStream;` | Fires after the request headers have been read and before the POST stream is created so the upload can be accepted or rejected. |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -88,6 +90,7 @@ function ShareList: TList;
 procedure UnShareList;
 function LockList:;
 procedure UnLockList;
+procedure ReloadCertificates;
 procedure DisconnectAll;
 procedure OnServerAuthenticationEvent(Connection: TsgcWSConnection; aUser, aPassword: String; var Authenticated: Boolean);
 procedure Start;
@@ -102,6 +105,7 @@ procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
 procedure EnterCS;
 procedure LeaveCS;
 function AssignedCS: Boolean;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -112,6 +116,7 @@ TList * __fastcall ShareList();
 void __fastcall UnShareList();
 void __fastcall LockList();
 void __fastcall UnLockList();
+void __fastcall ReloadCertificates();
 void __fastcall DisconnectAll();
 void __fastcall OnServerAuthenticationEvent(TsgcWSConnection * Connection, UnicodeString aUser, UnicodeString aPassword, bool &Authenticated);
 void __fastcall Start();
@@ -126,6 +131,7 @@ void __fastcall UnRegisterProtocol(TsgcWSProtocol * aObject);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 bool __fastcall AssignedCS();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 
@@ -133,6 +139,7 @@ void __fastcall QueueClear();
 | --- | --- |
 | `ShareList` | Acquires a shared (read-only) lock on the internal connection list and returns it for concurrent enumeration. |
 | `UnShareList` | Releases the shared (read-only) lock previously acquired by ShareList. |
+| `ReloadCertificates` | Rebinds the renewed TLS certificate of the HTTP.sys SSL bindings without stopping the server; established connections are not affected. |
 | `DisconnectAll` | Disconnects every active WebSocket connection while keeping the HTTP.sys server listening for new connections. |
 | `Start` | Starts the HTTP.sys server from a secondary thread so the calling thread is not blocked while URL groups and bindings are registered. |
 | `Stop` | Stops the HTTP.sys server from a secondary thread so the calling thread is not blocked while connections are closed and the request queue is released. |

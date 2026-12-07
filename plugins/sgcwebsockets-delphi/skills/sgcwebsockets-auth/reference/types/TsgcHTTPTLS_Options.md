@@ -9,6 +9,7 @@ unit: sgcHTTP_Client
 | --- | --- |
 | `ALPNProtocols: TStringList` | `TStringList` |
 | `IOHandler: TwsTLSIOHandler` | `TwsTLSIOHandler` |
+| `NativeTLS_Options: TsgcSocketNativeTLS_Options` | `TsgcSocketNativeTLS_Options` |
 | `OpenSSL_Options: TsgcOpenSSLClient_Options` | `TsgcOpenSSLClient_Options` |
 | `SChannel_Options: TsgcSChannelClient_Options` | `TsgcSChannelClient_Options` |
 | `Preset: TsgcTLSPreset` | `TsgcTLSPreset` |

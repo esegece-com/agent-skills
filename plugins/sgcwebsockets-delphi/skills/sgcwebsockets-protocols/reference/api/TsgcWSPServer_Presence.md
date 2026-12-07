@@ -9,34 +9,43 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `Acknowledgment` |  | `__property Acknowledgment;` | Configures server-side message acknowledgement and retry behavior. |
+| `Acknowledgment: TsgcWSAckServer_Options` | [TsgcWSAckServer_Options](../types/TsgcWSAckServer_Options.md) | `__property TsgcWSAckServer_Options * Acknowledgment;` | Configures server-side message acknowledgement and retry behavior. |
 | `EncodeBase64: Boolean` | `Boolean` | `__property bool EncodeBase64;` | If True, string values are base64-encoded before being placed into JSON frames. |
-| `Server` |  | `__property Server;` | WebSocket server component hosting the Presence subprotocol. |
-| `Broker` |  | `__property Broker;` | Optional TsgcWSPServer_Broker that lets several server-side subprotocols share a single WebSocket server instead of each subprotocol owning its own Server. |
+| `Server: TsgcWSComponent_Server` | [TsgcWSComponent_Server](../types/TsgcWSComponent_Server.md) | `__property TsgcWSComponent_Server * Server;` | WebSocket server component hosting the Presence subprotocol. |
+| `Broker: TsgcWSProtocol_Broker_Server` | [TsgcWSProtocol_Broker_Server](../types/TsgcWSProtocol_Broker_Server.md) | `__property TsgcWSProtocol_Broker_Server * Broker;` | Optional TsgcWSPServer_Broker that lets several server-side subprotocols share a single WebSocket server instead of each subprotocol owning its own Server. |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier assigned to this Presence protocol instance. |
-| `Version` |  | `__property Version;` | Read-only version of the sgcWebSockets library. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only version of the sgcWebSockets library. |
+| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
+| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
 ## Events
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnConnect` |  | `__property OnConnect;` | Fired when a client completes the WebSocket handshake for the Presence protocol. |
-| `OnDisconnect` |  | `__property OnDisconnect;` | Fired when a client disconnects from the Presence protocol. |
-| `OnError` |  | `__property OnError;` | Fired when a transport-level error is reported for a connection. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fired for every raw frame received before the Presence protocol parses it. |
-| `OnException` |  | `__property OnException;` | Fired when an unhandled exception is caught while processing a Presence message. |
-| `OnBeforeNewMember: TsgcWSPresenceBeforeNewMember` | [TsgcWSPresenceBeforeNewMember](../types/TsgcWSPresenceBeforeNewMember.md) | `__property TsgcWSPresenceBeforeNewMember * OnBeforeNewMember;` | Fired before a client joins as a Presence member; set Accept to False to reject. |
+| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` | Fired when a client completes the WebSocket handshake for the Presence protocol. |
+| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` | Fired when a client disconnects from the Presence protocol. |
+| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` | Fired when a transport-level error is reported for a connection. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fired for every raw frame received before the Presence protocol parses it. |
+| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fired when an unhandled exception is caught while processing a Presence message. |
+| `OnBeforeNewMember: TsgcWSPresenceBeforeNewMember` | [TsgcWSPresenceBeforeNewMember](../types/TsgcWSPresenceBeforeNewMember.md) | `__property TsgcWSPresenceBeforeNewMember OnBeforeNewMember;` | Fired before a client joins as a Presence member; set Accept to False to reject. |
 | `OnNewMember: TsgcWSPresenceNewMemberEvent` | [TsgcWSPresenceNewMemberEvent](../types/TsgcWSPresenceNewMemberEvent.md) | `__property TsgcWSPresenceNewMemberEvent OnNewMember;` | Fired after a new member has been accepted and added to the member list. |
 | `OnRemoveMember: TsgcWSPresenceRemoveMemberEvent` | [TsgcWSPresenceRemoveMemberEvent](../types/TsgcWSPresenceRemoveMemberEvent.md) | `__property TsgcWSPresenceRemoveMemberEvent OnRemoveMember;` | Fired when a member disconnects or is removed from the Presence protocol. |
-| `OnBeforeNewChannel: TsgcWSPresenceBeforeNewChannel` | [TsgcWSPresenceBeforeNewChannel](../types/TsgcWSPresenceBeforeNewChannel.md) | `__property TsgcWSPresenceBeforeNewChannel * OnBeforeNewChannel;` | Fired before a new channel is created; set Accept to False to reject it. |
-| `OnNewChannel: TsgcWSPresenceNewChannel` | [TsgcWSPresenceNewChannel](../types/TsgcWSPresenceNewChannel.md) | `__property TsgcWSPresenceNewChannel * OnNewChannel;` | Fired after a new channel has been accepted and registered. |
-| `OnBeforeNewChannelMember: TsgcWSPresenceBeforeNewMemberChannel` | [TsgcWSPresenceBeforeNewMemberChannel](../types/TsgcWSPresenceBeforeNewMemberChannel.md) | `__property TsgcWSPresenceBeforeNewMemberChannel * OnBeforeNewChannelMember;` | Fired before a member is added to an existing channel; set Accept to False to refuse. |
+| `OnBeforeNewChannel: TsgcWSPresenceBeforeNewChannel` | [TsgcWSPresenceBeforeNewChannel](../types/TsgcWSPresenceBeforeNewChannel.md) | `__property TsgcWSPresenceBeforeNewChannel OnBeforeNewChannel;` | Fired before a new channel is created; set Accept to False to reject it. |
+| `OnNewChannel: TsgcWSPresenceNewChannel` | [TsgcWSPresenceNewChannel](../types/TsgcWSPresenceNewChannel.md) | `__property TsgcWSPresenceNewChannel OnNewChannel;` | Fired after a new channel has been accepted and registered. |
+| `OnBeforeNewChannelMember: TsgcWSPresenceBeforeNewMemberChannel` | [TsgcWSPresenceBeforeNewMemberChannel](../types/TsgcWSPresenceBeforeNewMemberChannel.md) | `__property TsgcWSPresenceBeforeNewMemberChannel OnBeforeNewChannelMember;` | Fired before a member is added to an existing channel; set Accept to False to refuse. |
 | `OnNewChannelMember: TsgcWSPresenceNewMemberChannelEvent` | [TsgcWSPresenceNewMemberChannelEvent](../types/TsgcWSPresenceNewMemberChannelEvent.md) | `__property TsgcWSPresenceNewMemberChannelEvent OnNewChannelMember;` | Fired after a member has successfully joined a channel. |
 | `OnRemoveChannelMember: TsgcWSPresenceRemoveMemberChannelEvent` | [TsgcWSPresenceRemoveMemberChannelEvent](../types/TsgcWSPresenceRemoveMemberChannelEvent.md) | `__property TsgcWSPresenceRemoveMemberChannelEvent OnRemoveChannelMember;` | Fired when a member leaves a channel, whether by unsubscribing or disconnecting. |
 | `OnBeforePublishMsg: TsgcWSPresenceBeforePublishMsgEvent` | [TsgcWSPresenceBeforePublishMsgEvent](../types/TsgcWSPresenceBeforePublishMsgEvent.md) | `__property TsgcWSPresenceBeforePublishMsgEvent OnBeforePublishMsg;` | Fired before a client-published message is relayed; set Accept to False to drop it. |
 | `OnBeforeSendMembers: TsgcWSPresenceBeforeSendMembersEvent` | [TsgcWSPresenceBeforeSendMembersEvent](../types/TsgcWSPresenceBeforeSendMembersEvent.md) | `__property TsgcWSPresenceBeforeSendMembersEvent OnBeforeSendMembers;` | Fired before the channel member list is sent to a subscriber; set Accept to False to suppress it. |
 | `OnErrorMemberChannel: TsgcWSPresenceMemberChannelErrorEvent` | [TsgcWSPresenceMemberChannelErrorEvent](../types/TsgcWSPresenceMemberChannelErrorEvent.md) | `__property TsgcWSPresenceMemberChannelErrorEvent OnErrorMemberChannel;` | Fired when a member- or channel-related operation is rejected. |
 | `OnErrorPublishMsg: TsgcWSPresencePublishMsgErrorEvent` | [TsgcWSPresencePublishMsgErrorEvent](../types/TsgcWSPresencePublishMsgErrorEvent.md) | `__property TsgcWSPresencePublishMsgErrorEvent OnErrorPublishMsg;` | Fired when a publish request from a client is rejected. |
+| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |  |
+| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |  |
+| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |  |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -47,6 +56,10 @@ procedure Broadcast(const aText: string; const aChannel: string = '');
 function ClusterProtocolName: string;
 procedure InjectClusterMessage(const aMsg: TsgcWSClusterMessage);
 procedure SetCluster(const aCluster: TObject);
+procedure EnterCS;
+procedure LeaveCS;
+procedure BeforeDestruction;
+procedure QueueClear;
 ```
 
 C++Builder
@@ -54,8 +67,12 @@ C++Builder
 ```cpp
 void __fastcall Broadcast(const UnicodeString aText, const UnicodeString aChannel = '');
 UnicodeString __fastcall ClusterProtocolName();
-void __fastcall InjectClusterMessage(const TsgcWSClusterMessage * aMsg);
-void __fastcall SetCluster(const TObject * aCluster);
+void __fastcall InjectClusterMessage(TsgcWSClusterMessage * const aMsg);
+void __fastcall SetCluster(TObject * const aCluster);
+void __fastcall EnterCS();
+void __fastcall LeaveCS();
+void __fastcall BeforeDestruction();
+void __fastcall QueueClear();
 ```
 
 | Methods | Description |

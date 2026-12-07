@@ -8,11 +8,12 @@ Add `sgcSign_CAdES` to your `uses` clause. Property and event types that link be
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property IsgcKeyProvider KeyProvider;` |
-| `TSAClient: IsgcTSAClient` | [IsgcTSAClient](../types/IsgcTSAClient.md) | `__property IsgcTSAClient TSAClient;` |
-| `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property IsgcOCSPClient OCSPClient;` |
-| `Level: TsgcCAdESLevel` | [TsgcCAdESLevel](../types/TsgcCAdESLevel.md) | `__property TsgcCAdESLevel * Level;` |
+| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property _di_IsgcKeyProvider KeyProvider;` |
+| `TSAClient: IsgcTSAClient` | [IsgcTSAClient](../types/IsgcTSAClient.md) | `__property _di_IsgcTSAClient TSAClient;` |
+| `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property _di_IsgcOCSPClient OCSPClient;` |
+| `Level: TsgcCAdESLevel` | [TsgcCAdESLevel](../types/TsgcCAdESLevel.md) | `__property TsgcCAdESLevel Level;` |
 | `Detached: Boolean` | `Boolean` | `__property bool Detached;` |
+| `HashAlgorithm: TsgcHashAlgorithm` | [TsgcHashAlgorithm](../types/TsgcHashAlgorithm.md) | `__property TsgcHashAlgorithm HashAlgorithm;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods

@@ -1,46 +1,34 @@
 # Examples Catalog
 
-Every shipped sgcWebSockets demo, grouped by category. Each entry lists the components it uses (linked to their API page) and the demo `dir` (under `delphi\Demos`).
+Every shipped demo. Each entry lists the components it uses (linked to their API page) and the demo `dir`.
 
-Total demos: 64
-
-## WebSocket Quick Start
+Total demos: 104
 
 ### Server and Client Chat
 
-A complete WebSocket chat application with server and client, featuring SSL/TLS, authentication, compression, and browser integration
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `01.WebSocket_Quick_Start/01.Server_and_Client_Chat`
 
 ### WebSocket Clients APIs
 
-Multi-protocol WebSocket client showcasing MQTT, STOMP, SignalR, SignalR Core, Socket.IO, Pusher, Discord, and AWS AppSync integrations
-
-Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcWSPClient_MQTT, TsgcWSPClient_STOMP_RabbitMQ, TsgcWSAPI_SignalR, TsgcWSAPI_SignalRCore, TsgcWSAPI_SocketIO, TsgcWSAPI_Pusher, TsgcWSAPI_Discord
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `01.WebSocket_Quick_Start/02.WebSocket_Clients_APIs`
 
 ### Real Time Monitor
 
-Server-side monitoring dashboard that pushes simulated CPU, memory, and network metrics to browser clients via the sgc pub/sub protocol
-
-Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md), TsgcWSPServer_sgc
+Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `01.WebSocket_Quick_Start/03.Real_Time_Monitor`
 
 ### WebSocket Streams
 
-Binary stream broadcasting demo where the server sends random bitmap images to all connected clients in real time
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `01.WebSocket_Quick_Start/04.WebSocket_Streams`
 
 ### Upload File
-
-WebSocket server that receives file uploads from browser clients using fragmented binary messages
 
 Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
@@ -48,179 +36,113 @@ Demo: `01.WebSocket_Quick_Start/05.Upload_File`
 
 ### Authentication
 
-WebSocket server demonstrating URL-based authentication with username/password validation
-
 Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `01.WebSocket_Quick_Start/06.Authentication`
 
 ### Firemonkey Server and Client
 
-Cross-platform WebSocket chat using FireMonkey (FMX) framework, supporting Windows and Android deployment
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `01.WebSocket_Quick_Start/07.Firemonkey_Server_and_Client`
 
 ### Client Test
 
-WebSocket client for testing connections to various public and private WebSocket servers with TLS support
-
 Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `01.WebSocket_Quick_Start/08.Client_Test`
 
-### C++Builder Server and Client
-
-Chat server and client written in C++Builder, demonstrating sgcWebSockets usage from C++ with SSL, authentication, compression, and HTTP/2
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
-
-Demo: `01.WebSocket_Quick_Start/09.CBuilder_Server_and_Client`
-
-### Library Application
-
-Demonstrates packaging sgcWebSockets server and client into a shared DLL, consumed by separate server and client applications
-
-Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
-
-Demo: `01.WebSocket_Quick_Start/10.Library_Application`
-
 ### Simple Game
 
-Multiplayer game room system using WebSocket subscriptions for room-based messaging between two players
-
-Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `01.WebSocket_Quick_Start/11.Simple_Game`
 
 ### Groups
 
-Server-side group management with hierarchical group names and wildcard broadcasting to group members
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `01.WebSocket_Quick_Start/12.Groups`
 
 ### Groups Users
 
-Groups with user authentication, custom user data objects, and department-based group assignment
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `01.WebSocket_Quick_Start/14.Groups_Users`
 
-## WebSocket Protocols
-
 ### SGC Generic PubSub Protocol
 
-Client/Server demo showcasing the sgc proprietary protocol with publish/subscribe, RPC, notifications, QoS, and transactions
-
-Components: TsgcWSPClient_sgc, TsgcWSPServer_sgc, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `02.WebSocket_Protocols/01.SGC_Generic_PubSub_Protocol`
 
-### Send & Receive Files Protocol
+### Send Receive Files Protocol
 
-Bidirectional file transfer between client and server with progress tracking, QoS, and broadcast support
-
-Components: TsgcWSPClient_Files, TsgcWSPServer_Files, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `02.WebSocket_Protocols/02.Send_Receive_Files_Protocol`
 
 ### Presence Protocol
 
-Real-time member presence tracking with channels, invitations, and publish/subscribe messaging
-
-Components: TsgcWSPClient_Presence, TsgcWSPServer_Presence, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `02.WebSocket_Protocols/03.Presence_Protocol`
 
 ### WAMP Protocol
 
-WebSocket Application Messaging Protocol with PubSub, RPC, progressive calls, and URI prefixes
-
-Components: TsgcWSPClient_WAMP, TsgcWSPServer_WAMP, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `02.WebSocket_Protocols/04.WAMP_Protocol`
 
 ### DataSet Quotes Protocol
 
-Real-time stock quotes synchronization between server and clients using the DataSet protocol
-
-Components: TsgcWSPClient_Dataset, TsgcWSPServer_Dataset, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `02.WebSocket_Protocols/05.DataSet_Quotes_Protocol`
 
-### DataSet Tickets Protocol
+### delphi
 
-Full ticketing CRUD application with bidirectional dataset synchronization, authentication, and browser support
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
-Components: TsgcWSPClient_Dataset, TsgcWSPServer_Dataset, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
-
-Demo: `02.WebSocket_Protocols/06.Dataset_Tickets_Protocol`
-
-### SignalR Server and Client
-
-Delphi SignalR client connecting to a C# SignalR server with hub messaging and group membership
-
-Components: TsgcWSAPI_SignalR, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
-
-Demo: `02.WebSocket_Protocols/07.SignalR_Server_and_Client`
+Demo: `02.WebSocket_Protocols/07.SignalR_Server_and_Client/delphi`
 
 ### MQTT Client
 
-MQTT 3.1.1 client over WebSocket with subscribe, publish, QoS levels, retain, and ping support
-
-Components: TsgcWSPClient_MQTT, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `02.WebSocket_Protocols/08.MQTT_Client`
 
 ### Binance Trade Futures
 
-Binance COIN-M Futures trading demo with REST API orders and WebSocket ticker streaming
-
-Components: TsgcWSAPI_Binance_Futures, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `02.WebSocket_Protocols/09.Binance_Trade_Futures`
 
-### AMQP 0.9.1 Client
+### AMQP1 Client
 
-Full-featured AMQP 0.9.1 client with channels, exchanges, queues, publishing, consuming, QoS, and transactions
-
-Components: TsgcWSPClient_AMQP, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcTCPClient
-
-Demo: `02.WebSocket_Protocols/10.AMQP_Client`
-
-### AMQP 1.0 Client
-
-AMQP 1.0 client with sessions, sender/receiver links, Azure Service Bus CBS authentication, and message delivery states
-
-Components: TsgcWSPClient_AMQP1, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `02.WebSocket_Protocols/11.AMQP1_Client`
 
-### E2EE (End-to-End Encryption)
+### E2EE
 
-Encrypted direct messaging and group chat with public key exchange, delivery acknowledgments, and user/group management
-
-Components: TsgcWSPClient_E2EE, TsgcWSPServer_E2EE, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `02.WebSocket_Protocols/12.E2EE`
 
-### Kafka Client
+### MultiNode Clustering
 
-Apache Kafka protocol client with producer, consumer, admin, and offset management using the native Kafka wire protocol
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md), [TsgcWSCluster](../reference/api/TsgcWSCluster.md)
 
-Components: TsgcWSPClient_Kafka, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Demo: `02.WebSocket_Protocols/14.MultiNode_Clustering`
 
-Demo: `02.WebSocket_Protocols/13.Kafka`
+### MessageHistory Recovery
 
-## WebSocket High Performance Server
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
-### HTTP.SYS WebSocket Server
+Demo: `02.WebSocket_Protocols/15.MessageHistory_Recovery`
 
-High-performance WebSocket chat server using the Windows HTTP Server API (http.sys) kernel-mode driver
+### HTTP SYS WebSocket Server
 
 Components: [TsgcWebSocketServer_HTTPAPI](../reference/api/TsgcWebSocketServer_HTTPAPI.md)
 
@@ -228,57 +150,47 @@ Demo: `03.WebSocket_High_Performance_Server/01.HTTP_SYS_WebSocket_Server`
 
 ### Indy IOCP Server
 
-High-performance WebSocket server using Indy with Windows I/O Completion Ports (IOCP) for scalable asynchronous I/O
-
 Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `03.WebSocket_High_Performance_Server/02.Indy_IOCP_Server`
 
 ### Indy EPOLL Server
 
-Console-based WebSocket echo server using Indy with EPOLL I/O handler for high-performance Linux deployments
-
 Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `03.WebSocket_High_Performance_Server/03.Indy_EPOLL_Server`
 
-### WebSocket Benchmark Suite
-
-Comprehensive benchmarking tool for measuring WebSocket server throughput, latency, and connection scalability across Indy and HTTPAPI backends
-
-Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcWSHTTPServer, TsgcWSServer_HTTPAPI
-
-Demo: `03.WebSocket_High_Performance_Server/04.Benchmark`
-
-## WebSocket Other Samples
-
 ### KendoUI Grid
 
-Real-time editable data grid using Telerik KendoUI with WebSocket-powered CRUD operations and live push updates
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcJSON
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `04.WebSocket_Other_Samples/01.KendoUI_Grid`
 
-### SQLite Dataset Synchronization
+### Client
 
-Real-time dataset synchronization between server and client applications over WebSockets using FireDAC and SQLite
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
-Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcWSPServer_Dataset, TsgcWSPClient_Dataset
+Demo: `04.WebSocket_Other_Samples/02.SQLLite/MultipleDatabase/Client`
 
-Demo: `04.WebSocket_Other_Samples/02.SQLLite`
+### Server
 
-### Load Balancer Server
+Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
-WebSocket load balancer that distributes client connections across 3 backend servers with SSL/TLS, HTTP/2, and broadcast support
+Demo: `04.WebSocket_Other_Samples/02.SQLLite/MultipleDatabase/Server`
 
-Components: [TsgcWebSocketLoadBalancerServer](../reference/api/TsgcWebSocketLoadBalancerServer.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+### SingleDatabase
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
+
+Demo: `04.WebSocket_Other_Samples/02.SQLLite/SingleDatabase`
+
+### LoadBalancer Server
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketLoadBalancerServer](../reference/api/TsgcWebSocketLoadBalancerServer.md)
 
 Demo: `04.WebSocket_Other_Samples/03.LoadBalancer_Server`
 
-### Server-Sent Events
-
-WebSocket server with SSE fallback that broadcasts the current server time to all connected browser clients every 500ms
+### ServerSentEvents
 
 Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
@@ -286,47 +198,23 @@ Demo: `04.WebSocket_Other_Samples/04.ServerSentEvents`
 
 ### Proxy Server
 
-WebSocket proxy server that bridges browser WebSocket connections to a backend TCP echo server
-
-Components: [TsgcWebSocketProxyServer](../reference/api/TsgcWebSocketProxyServer.md), TIdECHOServer
+Components: [TsgcWebSocketProxyServer](../reference/api/TsgcWebSocketProxyServer.md)
 
 Demo: `04.WebSocket_Other_Samples/05.Proxy_Server`
 
 ### FMX MQTT Client
 
-Cross-platform FireMonkey MQTT client with subscribe, publish, and unsubscribe support using the MQTT 3.1.1 protocol
-
-Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcWSPClient_MQTT
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `04.WebSocket_Other_Samples/06.FMX_MQTT_Client`
 
 ### DevExtreme Grid
 
-Real-time stock quotes grid using DevExtreme and the sgcWebSockets Dataset protocol with live data updates every 250ms
-
-Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md), TsgcWSPServer_Dataset
+Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `04.WebSocket_Other_Samples/07.DevExtreme_Grid`
 
-### Binance Console
-
-Console application that streams real-time BNB/BTC ticker data from the Binance WebSocket API
-
-Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcWSAPI_Binance
-
-Demo: `04.WebSocket_Other_Samples/08.Binance_Console`
-
-### MQTT Console
-
-Console-based MQTT client that connects to a RabbitMQ broker via WebSocket transport, subscribes to a topic, and prints received messages
-
-Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcWSPClient_MQTT
-
-Demo: `04.WebSocket_Other_Samples/09.MQTT_Console`
-
-### Stream Video
-
-HTTP video streaming server that serves MP4 files to browser clients with support for range requests and progressive playback
+### StreamVideo
 
 Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
@@ -334,203 +222,409 @@ Demo: `04.WebSocket_Other_Samples/10.StreamVideo`
 
 ### Users
 
-User-to-user messaging system with named user registration and targeted message delivery over WebSockets
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcJSON, TsgcQueueCommon
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `04.WebSocket_Other_Samples/11.Users`
 
 ### Forward HTTP
 
-HTTP request forwarding (reverse proxy) that conditionally routes requests from a front-end server to a back-end server
-
 Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `04.WebSocket_Other_Samples/12.Forward_HTTP`
 
-### Firewall Demo
-
-Comprehensive WebSocket firewall with IP filtering, content inspection, GeoIP blocking, threat scoring, and custom rule engine
+### Firewall
 
 Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketFirewall](../reference/api/TsgcWebSocketFirewall.md)
 
 Demo: `04.WebSocket_Other_Samples/13.Firewall`
 
-## AI
+### RateLimiter
 
-### OpenAI RealTime API
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWSRateLimiter](../reference/api/TsgcWSRateLimiter.md)
 
-Live audio transcription using the OpenAI RealTime WebSocket API with microphone input and streaming results
+Demo: `04.WebSocket_Other_Samples/14.RateLimiter`
 
-Components: TsgcWSAPI_OpenAI, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcAudioRecorderWave
+### CircuitBreaker
+
+Components: [TsgcWSCircuitBreaker](../reference/api/TsgcWSCircuitBreaker.md)
+
+Demo: `04.WebSocket_Other_Samples/15.CircuitBreaker`
+
+### APIKeyManager
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWSAPIKeyManager](../reference/api/TsgcWSAPIKeyManager.md)
+
+Demo: `04.WebSocket_Other_Samples/16.APIKeyManager`
+
+### Binance
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/01.Binance`
+
+### Bitstamp
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/02.Bitstamp`
+
+### Huobi
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/03.Huobi`
+
+### Cex
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/04.Cex`
+
+### CexPlus
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/05.CexPlus`
+
+### Bitmex
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/06.Bitmex`
+
+### Kraken
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/08.Kraken`
+
+### Coinbase
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/09.Coinbase`
+
+### ThreeCommas
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/10.ThreeCommas`
+
+### Kucoin
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/11.Kucoin`
+
+### OKX
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/12.OKX`
+
+### XTB
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/13.XTB`
+
+### Bybit
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/14.Bybit`
+
+### MEXC
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/15.MEXC`
+
+### Bitget
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/16.Bitget`
+
+### GateIO
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/17.GateIO`
+
+### Deribit
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/18.Deribit`
+
+### CryptoCom
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/19.CryptoCom`
+
+### HTX
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/20.HTX`
+
+### Bitfinex
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/21.Bitfinex`
+
+### Forex
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `05.Crypto/22.Forex`
+
+### RealTime
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `15.AI/01.QuickStart/06.RealTime`
 
 ### MCP Server
 
-Model Context Protocol server exposing Tools, Prompts, and Resources over HTTP/SSE with authentication support
-
-Components: TsgcWSAPIServer_MCP, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `15.AI/03.MCP/01.MCP_Server`
 
-## HTTP Protocol
+### PostQuantum TLS
 
-### HTTP/2 Server and Client
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
-A complete HTTP/2 server and client demonstrating request/response, performance comparison with HTTP/1.1, latency testing, and httpbin.org API integration.
+Demo: `18.Cryptography/08.PostQuantum_TLS`
 
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcHTTP2Client
+### HTTP2 Server And Client
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/01.HTTP2_Server_And_Client`
 
 ### OAuth2 Authentication
 
-OAuth2 client and server demonstrating authorization code flow, PKCE, client credentials, token refresh, and DPoP (RFC 9449) with multiple provider presets.
-
-Components: TsgcHTTP_OAuth2_Client, TsgcHTTP_OAuth2_Server, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/02.OAuth2_Authentication`
 
-### JWT Authentication
+### JWT
 
-JSON Web Token (JWT) server and client demonstrating token-based WebSocket authentication with configurable algorithms, issuer, expiration, and validity windows.
-
-Components: TsgcHTTP_JWT_Server, TsgcHTTP_JWT_Client, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/05.JWT`
 
 ### HTTP Post Big File
 
-HTTP server demonstrating large file upload via browser POST, using file-stream persistence to handle big uploads without exhausting memory.
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/06.HTTP_Post_Big_File`
 
-### OAuth2 Server Provider
+### OAuth2 ServerProvider
 
-HTTP server acting as an OAuth2 resource server, integrating Azure AD as the identity provider to protect private endpoints with token-based access control.
-
-Components: TsgcHTTP_OAuth2_Server_Provider, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/08.OAuth2_ServerProvider`
 
 ### WebPush Notifications
 
-Web Push notification server using VAPID authentication, supporting browser subscription management and broadcast notifications to Chrome, Edge, Firefox, and Safari.
-
-Components: TsgcWSAPIServer_WebPush, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/11.WebPush_Notifications`
 
 ### WebAuthn
 
-WebAuthn/FIDO2 passwordless authentication server with passkey registration, authentication, and FIDO Metadata Service (MDS) integration.
-
-Components: TsgcWSAPIServer_WebAuthn, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/12.WebAuthn`
 
-### HTTP/2 Large File Transfer
+### HTTP2 LargeFile Transfer
 
-HTTP/2 server and client for transferring large files (1+ GB) with both synchronous and asynchronous download modes, progress tracking, and speed measurement.
-
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcHTTP2Client
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
 Demo: `20.HTTP_Protocol/13.HTTP2_LargeFile_Transfer`
 
-### OpenAPI Server (Spec-First)
+### FastCGI SCGI Gateway
 
-OpenAPI 3.0 server loading a Petstore specification file, with automatic routing, request validation, Swagger UI, and CORS support.
+Components: [TsgcHTTPGateway](../reference/api/TsgcHTTPGateway.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
-Components: TsgcWSServer_API_OpenAPI, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+Demo: `20.HTTP_Protocol/18.FastCGI_SCGI_Gateway`
 
-Demo: `20.HTTP_Protocol/15.OpenAPI_Server_SpecFirst`
+### OpenAPI Server CodeFirst
 
-### OpenAPI Server (Code-First)
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
-Code-first OpenAPI server using Delphi RTTI attributes to define API contracts, automatically generating the OpenAPI 3.0 spec from annotated service classes.
+Demo: `23.OpenAPI/01.OpenAPI_Server_CodeFirst`
 
-Components: TsgcWSServer_API_OpenAPI, TsgcOpenAPICodeFirstScanner, [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+### OpenAPI Server SpecFirst
 
-Demo: `20.HTTP_Protocol/16.OpenAPI_Server_CodeFirst`
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
-## Mobile
+Demo: `23.OpenAPI/02.OpenAPI_Server_SpecFirst`
 
-### Mobile WebSocket Client
+### REST Server
 
-A cross-platform FireMonkey WebSocket chat client for mobile devices (Android, iOS) and desktop
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `24.REST/01.REST_Server`
+
+### REST Server OpenAPI
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `24.REST/02.REST_Server_OpenAPI`
+
+### Mobile Client
 
 Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
 Demo: `25.Mobile/01.Mobile Client`
 
-### Android Notification Service
+### NotificationService
 
-An Android background service that maintains a WebSocket connection and delivers incoming messages as local notifications
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
-Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TNotificationCenter
+Demo: `25.Mobile/02.Android_Service/NotificationService`
 
-Demo: `25.Mobile/02.Android_Service`
+### Native Android TLS Client
 
-## WebRTC Protocol
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
-### AppRTC Video Chat Server
+Demo: `25.Mobile/03.Native_Android_TLS_Client`
 
-WebSocket-based signaling server implementing the AppRTC protocol for browser-to-browser video chat
+### Native iOS TLS Client
 
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcWSPServer_AppRTC
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
-Demo: `30.WebRTC_Protocol/01.AppRTC`
+Demo: `25.Mobile/04.Native_iOS_TLS_Client`
 
-### WebRTC Video Server
+### Passkeys
 
-WebSocket signaling server with the WebRTC protocol for channel-based peer-to-peer video communication
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcWSPServer_WebRTC
+Demo: `26.Authentication/01.Passkeys`
 
-Demo: `30.WebRTC_Protocol/03.WebRTC`
+### SAML ServiceProvider
 
-### RTCMultiConnection Server
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
-Multi-party WebRTC server supporting video conferencing, screen sharing, video broadcasting, and audio conferencing via Socket.IO signaling
+Demo: `26.Authentication/03.SAML_ServiceProvider`
 
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcWSAPIServer_RTCMultiConnection
+### Client
 
-Demo: `30.WebRTC_Protocol/04.RTCMultiConnection`
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
 
-## P2P
+Demo: `30.WebRTC_Protocol/01.WebRTC/Client`
 
-### ICE Client & Signaling Server
+### Server
 
-Interactive Connectivity Establishment (RFC 8445) - gather, exchange, and test ICE candidates to find the best P2P connection path
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
 
-Components: TsgcICEClient, TsgcTURNClient, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
+Demo: `30.WebRTC_Protocol/01.WebRTC/Server`
+
+### ICE
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `35.P2P/04.ICE`
 
 ### RTCPeerConnection
 
-High-level P2P connection component with integrated WebSocket signaling, ICE negotiation, optional DTLS, and text messaging
-
-Components: TsgcRTCPeerConnection, TsgcWSPServer_RTCPeerConnection, [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
+Components: [TsgcWebSocketServer](../reference/api/TsgcWebSocketServer.md)
 
 Demo: `35.P2P/05.RTCPeerConnection`
 
-### WebRTC Conference Server
+### HelloWorld
 
-Signaling server with rooms, members, chat relay and SDP/ICE relay, plus an embedded STUN/TURN server for the multi-party WebRTC conference demo
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
-Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md), TsgcTURNServer, TsgcJSON
+Demo: `60.HTML/00.QuickStart/01.HelloWorld`
 
-Demo: `35.P2P/09.WebRTC_Conference/Server`
+### Components
 
-### WebRTC Conference Client
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
 
-Multi-party WebRTC conference with no browser: rooms, group chat over data channels, file transfer, audio, camera video and screen sharing
+Demo: `60.HTML/00.QuickStart/02.Components`
 
-Components: TsgcRTCPeerConnection, TsgcRTCDataChannel, TsgcRTCTrack, [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), TsgcScreenCapture_Win, TsgcWindowCapture_Win
+### Events
 
-Demo: `35.P2P/09.WebRTC_Conference/Client`
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/00.QuickStart/03.Events`
+
+### Forms
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/00.QuickStart/04.Forms`
+
+### Database
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/00.QuickStart/05.Database`
+
+### Pages
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/00.QuickStart/06.Pages`
+
+### SCADA IoT
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md)
+
+Demo: `60.HTML/01.RunTime/21.SCADA_IoT`
+
+### MCPApp
+
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/19.MCPApp`
+
+### Instruments
+
+Components: [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/20.Instruments`
+
+### SCADA IoT
+
+Components: [TsgcWebSocketClient](../reference/api/TsgcWebSocketClient.md), [TsgcWebSocketHTTPServer](../reference/api/TsgcWebSocketHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/21.SCADA_IoT`
+
+### ServerEvents
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/23.ServerEvents`
+
+### FormValidation
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/24.FormValidation`
+
+### QueryBuilder
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/25.QueryBuilder`
+
+### Scheduler
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/26.Scheduler`
+
+### Workbench
+
+Components: [TsgcHTTPServer](../reference/api/TsgcHTTPServer.md)
+
+Demo: `60.HTML/02.DesignTime/27.Workbench`
 

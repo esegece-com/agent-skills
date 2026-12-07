@@ -15,8 +15,11 @@ Add `sgcSign_KeyProvider_Azure` to your `uses` clause. Property and event types 
 | `AccountName: string` | `string` | `__property UnicodeString AccountName;` |
 | `CertificateProfileName: string` | `string` | `__property UnicodeString CertificateProfileName;` |
 | `Endpoint: string` | `string` | `__property UnicodeString Endpoint;` |
-| `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType * ProviderType /* read-only */;` |
-| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet * IssuerLookup;` |
+| `IsLoaded: Boolean (read-only)` | `Boolean` | `__property bool IsLoaded /* read-only */;` |
+| `HasSignHashAlgorithm: Boolean (read-only)` | `Boolean` | `__property bool HasSignHashAlgorithm /* read-only */;` |
+| `SignHashAlgorithm: TsgcHashAlgorithm` | [TsgcHashAlgorithm](../types/TsgcHashAlgorithm.md) | `__property TsgcHashAlgorithm SignHashAlgorithm;` |
+| `ProviderType: TsgcKeyProviderType (read-only)` | [TsgcKeyProviderType](../types/TsgcKeyProviderType.md) | `__property TsgcKeyProviderType ProviderType /* read-only */;` |
+| `IssuerLookup: TsgcIssuerLookupSet` | `TsgcIssuerLookupSet` | `__property TsgcIssuerLookupSet IssuerLookup;` |
 | `IssuerFiles: TStrings` | `TStrings` | `__property TStrings * IssuerFiles;` |
 | `HTTPOptions: TsgcSignHTTPOptions` | [TsgcSignHTTPOptions](../types/TsgcSignHTTPOptions.md) | `__property TsgcSignHTTPOptions * HTTPOptions;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
@@ -33,15 +36,21 @@ Delphi
 
 ```pascal
 procedure Connect;
+function SupportsSignDigest: Boolean;
 function GetIssuerCertificate: TBytes;
 function GetCertificateChain: TsgcCertificateChain;
+function SignDigest(const aDigest: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
+function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm) : TBytes;
 ```
 
 C++Builder
 
 ```cpp
 void __fastcall Connect();
+bool __fastcall SupportsSignDigest();
 System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
-TsgcCertificateChain * __fastcall GetCertificateChain();
+TsgcCertificateChain __fastcall GetCertificateChain();
+System::DynamicArray<System::Byte> __fastcall SignDigest(const System::DynamicArray<System::Byte> aDigest, TsgcHashAlgorithm aHashAlg);
+System::DynamicArray<System::Byte> __fastcall SignDataWithHash(const System::DynamicArray<System::Byte> aData, TsgcHashAlgorithm aHashAlg);
 ```
 

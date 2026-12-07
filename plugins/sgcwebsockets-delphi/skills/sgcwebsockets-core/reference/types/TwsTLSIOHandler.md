@@ -6,6 +6,6 @@ unit: sgcWebSocket_Types
 ## Values
 
 ```pascal
-(iohOpenSSL, iohSChannel, iohAndroidTLS, iohAppleTLS)
+(iohOpenSSL, iohSChannel, iohAndroidTLS, iohAppleTLS, iohNativeTLS)
 ```
 

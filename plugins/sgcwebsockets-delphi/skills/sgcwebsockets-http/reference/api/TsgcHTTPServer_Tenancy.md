@@ -1,7 +1,7 @@
 # TsgcHTTPServer_Tenancy
 
 unit: sgcHTTP_REST_Server_Tenancy
-Edition: Standard
+Edition: Professional
 
 Add `sgcHTTP_REST_Server_Tenancy` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -14,14 +14,14 @@ Add `sgcHTTP_REST_Server_Tenancy` to your `uses` clause. Property and event type
 | `HeaderName: string` | `string` | `__property UnicodeString HeaderName;` | Name of the request header read when Resolution is trHeader. |
 | `HostSuffix: string` | `string` | `__property UnicodeString HostSuffix;` | Part of the host name that is not the tenant, removed from the right of the host when Resolution is trHost. |
 | `PathSegmentIndex: Integer` | `Integer` | `__property int PathSegmentIndex;` | Zero based index of the path segment that holds the tenant when Resolution is trPath. |
-| `Resolution: TsgcHTTPTenantResolution` | [TsgcHTTPTenantResolution](../types/TsgcHTTPTenantResolution.md) | `__property TsgcHTTPTenantResolution * Resolution;` | Selects how the tenant of every request is resolved: from the host name, the request path, a request header or a JWT claim. |
+| `Resolution: TsgcHTTPTenantResolution` | [TsgcHTTPTenantResolution](../types/TsgcHTTPTenantResolution.md) | `__property TsgcHTTPTenantResolution Resolution;` | Selects how the tenant of every request is resolved: from the host name, the request path, a request header or a JWT claim. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
 
 ## Events
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnResolveTenant: TsgcHTTPTenantOnResolveTenant` | [TsgcHTTPTenantOnResolveTenant](../types/TsgcHTTPTenantOnResolveTenant.md) | `__property TsgcHTTPTenantOnResolveTenant * OnResolveTenant;` | Fires after the built-in resolution has run so the application can replace the resolved tenant with its own value. |
+| `OnResolveTenant: TsgcHTTPTenantOnResolveTenant` | [TsgcHTTPTenantOnResolveTenant](../types/TsgcHTTPTenantOnResolveTenant.md) | `__property TsgcHTTPTenantOnResolveTenant OnResolveTenant;` | Fires after the built-in resolution has run so the application can replace the resolved tenant with its own value. |
 
 ## Methods
 

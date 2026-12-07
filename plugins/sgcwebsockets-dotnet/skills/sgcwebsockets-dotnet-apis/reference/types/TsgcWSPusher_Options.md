@@ -15,3 +15,9 @@ assembly: esegece.sgcWebSockets
 | `bool TLS { get; set; }` | `bool` |
 | `string Version { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSPusher_Options aSource)` | `void` |
+

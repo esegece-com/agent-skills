@@ -38,6 +38,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -69,22 +70,23 @@ procedure UnSubscribeAccountBalanceAndMargins;
 procedure SubscribeNotifications;
 procedure UnSubscribeNotifications;
 procedure Ping;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
 C++Builder
 
 ```cpp
-void __fastcall SubscribeTicker(const Array of Const aProductIds);
-void __fastcall UnSubscribeTicker(const Array of Const aProductIds);
-void __fastcall SubscribeTrade(const Array of Const aProductIds);
-void __fastcall UnSubscribeTrade(const Array of Const aProductIds);
+void __fastcall SubscribeTicker(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
+void __fastcall UnSubscribeTicker(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
+void __fastcall SubscribeTrade(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
+void __fastcall UnSubscribeTrade(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
 void __fastcall SubscribeHeartbeat();
 void __fastcall UnSubscribeHeartbeat();
-void __fastcall SubscribeTickerLite(const Array of Const aProductIds);
-void __fastcall UnSubscribeTickerLite(const Array of Const aProductIds);
-void __fastcall SubscribeBook(const Array of Const aProductIds);
-void __fastcall UnSubscribeBook(const Array of Const aProductIds);
+void __fastcall SubscribeTickerLite(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
+void __fastcall UnSubscribeTickerLite(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
+void __fastcall SubscribeBook(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
+void __fastcall UnSubscribeBook(const System::TVarRec *aProductIds, const NativeInt aProductIds_High);
 void __fastcall SubscribeOpenOrdersVerbose();
 void __fastcall UnSubscribeOpenOrdersVerbose();
 void __fastcall SubscribeOpenPositions();
@@ -100,6 +102,7 @@ void __fastcall UnSubscribeAccountBalanceAndMargins();
 void __fastcall SubscribeNotifications();
 void __fastcall UnSubscribeNotifications();
 void __fastcall Ping();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

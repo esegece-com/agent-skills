@@ -14,3 +14,9 @@ assembly: esegece.sgcWebSockets
 | `string StreamingHost { get; set; }` | `string` |
 | `string UserName { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSForexCredentials aSource)` | `void` |
+

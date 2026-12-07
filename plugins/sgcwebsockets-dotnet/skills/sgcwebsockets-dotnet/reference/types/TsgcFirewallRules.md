@@ -10,3 +10,9 @@ assembly: esegece.sgcWebSockets
 | `bool Enabled { get; set; }` | `bool` |
 | `List<TsgcFirewallRuleItem> Rules { get; set; }` | `List<TsgcFirewallRuleItem>` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallRules aSource)` | `void` |
+

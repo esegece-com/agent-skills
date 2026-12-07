@@ -12,7 +12,7 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | Starts or stops the STUN server; set to True to begin listening for Binding Requests. |
 | `Host: string` | `string` | `__property UnicodeString Host;` | Local IP address or host name the STUN server binds to when Active is set to True. |
 | `Port: Integer` | `Integer` | `__property int Port;` | UDP port the STUN server listens on; defaults to 3478 as reserved by RFC 5389. |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` | Address family used by the listening socket; defaults to IPv4. |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` | Address family used by the listening socket; defaults to IPv4. |
 | `STUNOptions: TsgcSTUNServer_Options` | [TsgcSTUNServer_Options](../types/TsgcSTUNServer_Options.md) | `__property TsgcSTUNServer_Options * STUNOptions;` | Server-side STUN options: FINGERPRINT, SOFTWARE, Authentication and the attributes added to Binding Responses. |
 | `LogFile: TsgcSTUNLogFile` | [TsgcSTUNLogFile](../types/TsgcSTUNLogFile.md) | `__property TsgcSTUNLogFile * LogFile;` | Appends every STUN message received or sent by the server to a file for debugging. |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` | Selects how threaded server events are synchronized with the main VCL/FMX thread. |

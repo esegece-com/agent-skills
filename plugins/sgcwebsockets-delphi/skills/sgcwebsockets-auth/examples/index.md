@@ -1,74 +1,102 @@
 # Examples Catalog
 
-Every shipped sgcWebSockets demo, grouped by category. Each entry lists the components it uses (linked to their API page) and the demo `dir` (under `delphi\Demos`).
+Every shipped demo. Each entry lists the components it uses (linked to their API page) and the demo `dir`.
 
-Total demos: 8
-
-## HTTP Protocol
+Total demos: 16
 
 ### OAuth2 Authentication
 
-OAuth2 client and server demonstrating authorization code flow, PKCE, client credentials, token refresh, and DPoP (RFC 9449) with multiple provider presets.
-
-Components: [TsgcHTTP_OAuth2_Client](../reference/api/TsgcHTTP_OAuth2_Client.md), [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md), TsgcWebSocketHTTPServer
+Components: [TsgcHTTP_OAuth2_Client](../reference/api/TsgcHTTP_OAuth2_Client.md), [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
 
 Demo: `20.HTTP_Protocol/02.OAuth2_Authentication`
 
-### JWT Authentication
+### JWT
 
-JSON Web Token (JWT) server and client demonstrating token-based WebSocket authentication with configurable algorithms, issuer, expiration, and validity windows.
-
-Components: [TsgcHTTP_JWT_Server](../reference/api/TsgcHTTP_JWT_Server.md), [TsgcHTTP_JWT_Client](../reference/api/TsgcHTTP_JWT_Client.md), TsgcWebSocketHTTPServer, TsgcWebSocketClient
+Components: [TsgcHTTP_JWT_Client](../reference/api/TsgcHTTP_JWT_Client.md), [TsgcHTTP_JWT_Server](../reference/api/TsgcHTTP_JWT_Server.md)
 
 Demo: `20.HTTP_Protocol/05.JWT`
 
 ### Apple Push Notifications
 
-Send Apple Push Notifications (APNs) via HTTP/2 using either certificate-based or token-based (JWT ES256) authentication with SChannel TLS.
-
-Components: TsgcHTTP2Client, [TsgcHTTP_JWT_Client](../reference/api/TsgcHTTP_JWT_Client.md)
+Components: [TsgcHTTP_JWT_Client](../reference/api/TsgcHTTP_JWT_Client.md)
 
 Demo: `20.HTTP_Protocol/07.Apple_Push_Notifications`
 
-### OAuth2 Server Provider
+### OAuth2 ServerProvider
 
-HTTP server acting as an OAuth2 resource server, integrating Azure AD as the identity provider to protect private endpoints with token-based access control.
-
-Components: [TsgcHTTP_OAuth2_Server_Provider](../reference/api/TsgcHTTP_OAuth2_Server_Provider.md), TsgcWebSocketHTTPServer
+Components: [TsgcHTTP_OAuth2_Server_Provider](../reference/api/TsgcHTTP_OAuth2_Server_Provider.md)
 
 Demo: `20.HTTP_Protocol/08.OAuth2_ServerProvider`
 
 ### WebAuthn
 
-WebAuthn/FIDO2 passwordless authentication server with passkey registration, authentication, and FIDO Metadata Service (MDS) integration.
-
-Components: [TsgcWSAPIServer_WebAuthn](../reference/api/TsgcWSAPIServer_WebAuthn.md), TsgcWebSocketHTTPServer
+Components: [TsgcWSAPIServer_WebAuthn](../reference/api/TsgcWSAPIServer_WebAuthn.md)
 
 Demo: `20.HTTP_Protocol/12.WebAuthn`
 
-## DataSnap
+### REST Server SQLite CRUD
 
-### DataSnap Server (HTTP API)
+Components: [TsgcHTTP_JWT_Client](../reference/api/TsgcHTTP_JWT_Client.md), [TsgcHTTP_JWT_Server](../reference/api/TsgcHTTP_JWT_Server.md)
 
-A DataSnap WebBroker Bridge server using the Windows HTTP API (http.sys) with integrated WebSocket and OAuth2 support
+Demo: `24.REST/04.REST_Server_SQLite_CRUD`
 
-Components: TsgcWSServer_HTTPAPI_WebBrokerBridge, [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
+### Passkeys
+
+Components: [TsgcWSAPIServer_WebAuthn](../reference/api/TsgcWSAPIServer_WebAuthn.md)
+
+Demo: `26.Authentication/01.Passkeys`
+
+### TOTP
+
+Components: [TsgcTOTPAuthenticator](../reference/api/TsgcTOTPAuthenticator.md)
+
+Demo: `26.Authentication/02.TOTP`
+
+### SAML ServiceProvider
+
+Components: [TsgcSAMLServiceProvider](../reference/api/TsgcSAMLServiceProvider.md)
+
+Demo: `26.Authentication/03.SAML_ServiceProvider`
+
+### OpenID Connect
+
+Components: [TsgcHTTP_OIDC_Client](../reference/api/TsgcHTTP_OIDC_Client.md)
+
+Demo: `26.Authentication/04.OpenID_Connect`
+
+### LDAP ActiveDirectory
+
+Components: [TsgcLDAPClient](../reference/api/TsgcLDAPClient.md)
+
+Demo: `26.Authentication/05.LDAP_ActiveDirectory`
+
+### Mail OAuth2
+
+Components: [TsgcMailOAuth2](../reference/api/TsgcMailOAuth2.md)
+
+Demo: `26.Authentication/06.Mail_OAuth2`
+
+### Server HTTPAPI
+
+Components: [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
 
 Demo: `40.DataSnap/Server_HTTPAPI`
 
-### DataSnap Server (Indy HTTP)
+### Server Indy HTTP
 
-A DataSnap WebBroker Bridge server using Indy HTTP with configurable SSL/TLS, OpenSSL versions, and OAuth2 authentication
-
-Components: TsgcWSHTTPWebBrokerBridgeServer, [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
+Components: [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
 
 Demo: `40.DataSnap/Server_Indy_HTTP`
 
-### DataSnap Server (Indy HTTP/2)
+### Server Indy HTTP HTML
 
-A DataSnap WebBroker Bridge server using HTTP/2 with SSL/TLS, WebSocket echo, OAuth2, and a companion DataSnap TCP client
+Components: [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
 
-Components: TsgcWSHTTP2WebBrokerBridgeServer, [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
+Demo: `40.DataSnap/Server_Indy_HTTP_HTML`
+
+### Server Indy HTTP2
+
+Components: [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md)
 
 Demo: `40.DataSnap/Server_Indy_HTTP2`
 

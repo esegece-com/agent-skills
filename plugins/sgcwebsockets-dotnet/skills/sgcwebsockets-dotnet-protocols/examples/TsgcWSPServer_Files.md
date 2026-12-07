@@ -15,6 +15,7 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using System.IO;
 using esegece.sgcWebSockets;
+            using var dialog = new FolderBrowserDialog { SelectedPath = server_files.Files.SaveDirectory };
 
         TsgcWSPServer_Files server_files;
         public FRMServerFiles()
@@ -29,6 +30,10 @@ using esegece.sgcWebSockets;
             server_files = new TsgcWSPServer_Files();
             server_files.Server = server;
             server_files.Files.QoS.Level = TwsQoS.qosLevel2;
+            server_files.Files.SaveDirectory = Path.Combine(Application.StartupPath, "received");
+            Directory.CreateDirectory(server_files.Files.SaveDirectory);
+            txtSaveDir.Text = server_files.Files.SaveDirectory;
+            txtSaveDir.ReadOnly = true;
 
             server_files.OnConnect += OnConnectEvent;
             server_files.OnDisconnect += OnDisconnectEvent;

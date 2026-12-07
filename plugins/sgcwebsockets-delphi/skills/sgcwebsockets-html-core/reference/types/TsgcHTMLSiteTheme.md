@@ -12,3 +12,9 @@ unit: sgcHTML_Component_Site
 | `Primary: string` | `string` |
 | `SidebarDark: Boolean` | `Boolean` |
 
+## Methods
+
+```pascal
+procedure Assign(aSource: TPersistent);
+```
+

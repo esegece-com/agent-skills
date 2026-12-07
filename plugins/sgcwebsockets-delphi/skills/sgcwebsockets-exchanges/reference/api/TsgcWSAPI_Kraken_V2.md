@@ -41,6 +41,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -73,6 +74,7 @@ procedure CancelAllOrdersAfter(aTimeout: Integer);
 procedure BatchAdd(const aSymbol: String; const aOrders: Array of TsgcWSKrakenV2Order);
 procedure BatchCancel(const aOrderIds: Array of Const);
 procedure Ping;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -80,16 +82,16 @@ C++Builder
 
 ```cpp
 UnicodeString __fastcall GetSymbolV2(const UnicodeString aSymbol);
-void __fastcall SubscribeTicker(const Array of Const aSymbols);
-void __fastcall UnSubscribeTicker(const Array of Const aSymbols);
-void __fastcall SubscribeBook(const Array of Const aSymbols, TsgcWSKrakenDepth * aDepth);
-void __fastcall UnSubscribeBook(const Array of Const aSymbols, TsgcWSKrakenDepth * aDepth);
-void __fastcall SubscribeLevel3(const Array of Const aSymbols, TsgcWSKrakenDepth * aDepth);
-void __fastcall UnSubscribeLevel3(const Array of Const aSymbols, TsgcWSKrakenDepth * aDepth);
-void __fastcall SubscribeOHLC(const Array of Const aSymbols, TsgcWSKrakenInterval * aInterval);
-void __fastcall UnSubscribeOHLC(const Array of Const aSymbols, TsgcWSKrakenInterval * aInterval);
-void __fastcall SubscribeTrade(const Array of Const aSymbols);
-void __fastcall UnSubscribeTrade(const Array of Const aSymbols);
+void __fastcall SubscribeTicker(const System::TVarRec *aSymbols, const NativeInt aSymbols_High);
+void __fastcall UnSubscribeTicker(const System::TVarRec *aSymbols, const NativeInt aSymbols_High);
+void __fastcall SubscribeBook(const System::TVarRec *aSymbols, const NativeInt aSymbols_High, TsgcWSKrakenDepth aDepth);
+void __fastcall UnSubscribeBook(const System::TVarRec *aSymbols, const NativeInt aSymbols_High, TsgcWSKrakenDepth aDepth);
+void __fastcall SubscribeLevel3(const System::TVarRec *aSymbols, const NativeInt aSymbols_High, TsgcWSKrakenDepth aDepth);
+void __fastcall UnSubscribeLevel3(const System::TVarRec *aSymbols, const NativeInt aSymbols_High, TsgcWSKrakenDepth aDepth);
+void __fastcall SubscribeOHLC(const System::TVarRec *aSymbols, const NativeInt aSymbols_High, TsgcWSKrakenInterval aInterval);
+void __fastcall UnSubscribeOHLC(const System::TVarRec *aSymbols, const NativeInt aSymbols_High, TsgcWSKrakenInterval aInterval);
+void __fastcall SubscribeTrade(const System::TVarRec *aSymbols, const NativeInt aSymbols_High);
+void __fastcall UnSubscribeTrade(const System::TVarRec *aSymbols, const NativeInt aSymbols_High);
 void __fastcall SubscribeInstrument();
 void __fastcall UnSubscribeInstrument();
 void __fastcall SubscribeExecutions(bool aSnapshot = True);
@@ -99,12 +101,13 @@ void __fastcall UnSubscribeBalances();
 void __fastcall AddOrder(TsgcWSKrakenV2Order * aOrder);
 void __fastcall AmendOrder(const UnicodeString aOrderId, const UnicodeString aOrderQty = '', const UnicodeString aLimitPrice = '', const UnicodeString aTriggerPrice = '', const UnicodeString aDisplayQty = '');
 void __fastcall EditOrder(const UnicodeString aOrderId, const UnicodeString aSymbol, const UnicodeString aOrderQty = '', const UnicodeString aLimitPrice = '', const UnicodeString aTriggerPrice = '');
-void __fastcall CancelOrder(const Array of Const aOrderIds);
+void __fastcall CancelOrder(const System::TVarRec *aOrderIds, const NativeInt aOrderIds_High);
 void __fastcall CancelAll();
 void __fastcall CancelAllOrdersAfter(int aTimeout);
-void __fastcall BatchAdd(const UnicodeString aSymbol, const Array of TsgcWSKrakenV2Order aOrders);
-void __fastcall BatchCancel(const Array of Const aOrderIds);
+void __fastcall BatchAdd(const UnicodeString aSymbol, const TsgcWSKrakenV2Order * *aOrders, const NativeInt aOrders_High);
+void __fastcall BatchCancel(const System::TVarRec *aOrderIds, const NativeInt aOrderIds_High);
 void __fastcall Ping();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

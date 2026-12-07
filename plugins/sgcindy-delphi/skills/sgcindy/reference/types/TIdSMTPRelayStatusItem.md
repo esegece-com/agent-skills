@@ -11,5 +11,5 @@ unit: IdSMTPRelay
 | `ExceptionMessage: String` | `String` |
 | `Sent: Boolean` | `Boolean` |
 | `ReplyCode: Integer` | `Integer` |
-| `EnhancedCode: TIdSMTPEnhancedCode` | `TIdSMTPEnhancedCode` |
+| `EnhancedCode: TIdSMTPEnhancedCode` | [TIdSMTPEnhancedCode](./TIdSMTPEnhancedCode.md) |
 

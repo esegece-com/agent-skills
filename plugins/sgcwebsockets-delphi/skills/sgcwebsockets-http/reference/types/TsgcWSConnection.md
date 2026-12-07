@@ -9,6 +9,7 @@ unit: sgcWebSocket_Classes
 | --- | --- |
 | `Extensions: TsgcWSExtensions` | [TsgcWSExtensions](./TsgcWSExtensions.md) |
 | `QueueOptions: TsgcWSQueueOptions` | [TsgcWSQueueOptions](./TsgcWSQueueOptions.md) |
+| `PendingCount: Integer (read-only)` | `Integer` |
 | `CloseCode: Integer` | `Integer` |
 | `MsgError: String` | `String` |
 | `Specification: TwsSpecification` | [TwsSpecification](./TwsSpecification.md) |
@@ -36,6 +37,7 @@ unit: sgcWebSocket_Classes
 | `Active: Boolean (read-only)` | `Boolean` |
 | `Guid: String (read-only)` | `String` |
 | `IP: String (read-only)` | `String` |
+| `PeerIP: String (read-only)` | `String` |
 | `LocalIP: String (read-only)` | `String` |
 | `LocalPort: Integer (read-only)` | `Integer` |
 | `Port: Integer (read-only)` | `Integer` |
@@ -75,6 +77,8 @@ procedure WriteData(const aText: string; const aSize: Integer = 0; const aStream
 function WriteAndWaitData(const aText: String; const aTimeOut: Integer = 10000): string;
 procedure AddTCPEndOfFrame(aByte: Byte);
 procedure ClearTCPEndOfFrame;
+procedure BeforeDestruction;
+procedure SetResolvedIP(const aIP: String);
 procedure Free;
 ```
 

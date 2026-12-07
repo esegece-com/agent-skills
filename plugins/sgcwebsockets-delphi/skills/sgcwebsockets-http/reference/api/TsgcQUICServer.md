@@ -9,19 +9,20 @@ Add `sgcQUIC` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `QUICOptions: TsgcQUICServerOptions` | [TsgcQUICServerOptions](../types/TsgcQUICServerOptions.md) | `__property TsgcQUICServerOptions * QUICOptions;` | Server configuration: the mandatory TLS certificate and private key, the connection limit and the idle timeout. |
+| `QUICOptions: TsgcQUICServerOptions` | [TsgcQUICServerOptions](../types/TsgcQUICServerOptions.md) | `__property TsgcQUICServerOptions * QUICOptions;` | Server configuration: the mandatory TLS certificate and private key, and the connection limit. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | The sgcWebSockets library version this component was built from. |
+| `QUICMode: TsgcQUICMode (read-only)` | [TsgcQUICMode](../types/TsgcQUICMode.md) | `__property TsgcQUICMode QUICMode /* read-only */;` | Read-only. The QUIC engine the server selected when it started. |
 | `Connections: TObjectList<TsgcQUICServerConnection> (read-only)` | `TObjectList` | `__property TObjectList<TsgcQUICServerConnection> * Connections /* read-only */;` | The list of QUIC connections currently accepted by the server. |
 | `AlwaysMultiStream: Boolean` | `Boolean` | `__property bool AlwaysMultiStream;` | Enables multi-stream mode, so the server accepts and reads every stream the peer opens, not just the first one. |
 | `LogFile: TsgcUDPLogFile` | [TsgcUDPLogFile](../types/TsgcUDPLogFile.md) | `__property TsgcUDPLogFile * LogFile;` |  |
 | `WatchDog: TsgcUDPWatchDogServer_Options` | [TsgcUDPWatchDogServer_Options](../types/TsgcUDPWatchDogServer_Options.md) | `__property TsgcUDPWatchDogServer_Options * WatchDog;` |  |
-| `Host: String` | `String` | `__property UnicodeString Host;` | Bind address for the listener. The QUIC listener is IPv4 only, so this value must resolve to an IPv4 address. |
+| `Host: String` | `String` | `__property UnicodeString Host;` | Bind address for the listener. It accepts an IPv4 address, an IPv6 address or a host name, and binds every interface when it is left empty. |
 | `Port: Integer` | `Integer` | `__property int Port;` | UDP port the server binds to and listens on for incoming QUIC connections. |
 | `Bindings: TIdSocketHandles` | [TIdSocketHandles](../types/TIdSocketHandles.md) | `__property TIdSocketHandles * Bindings;` |  |
 | `DTLS: Boolean` | `Boolean` | `__property bool DTLS;` |  |
 | `DTLSOptions: TsgcUDPDTLS_Options` | [TsgcUDPDTLS_Options](../types/TsgcUDPDTLS_Options.md) | `__property TsgcUDPDTLS_Options * DTLSOptions;` |  |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |  |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |  |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |  |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |  |
 | `WriteTimeout: Integer` | `Integer` | `__property int WriteTimeout;` |  |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |  |
@@ -57,6 +58,7 @@ function AddBinding(const aIPAddress: string; aPort: Integer; const aName: strin
 function RemoveBinding(const aIPAddress: string; aPort: Integer): Boolean;
 function GetBinding(const aIPAddress: string; aPort: Integer) : TIdSocketHandle;
 procedure ReStart;
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 ```
@@ -67,15 +69,16 @@ C++Builder
 int __fastcall ConnectionCount();
 void __fastcall Start();
 void __fastcall Stop();
-void __fastcall WriteData(const TsgcQUICServerConnection * aConnection, const System::DynamicArray<System::Byte> aData);
-TsgcQUICServerStream * __fastcall OpenStream(const TsgcQUICServerConnection * aConnection, bool aUnidirectional);
-void __fastcall WriteStreamData(const TsgcQUICServerStream * aStream, const System::DynamicArray<System::Byte> aData);
-void __fastcall ConcludeStream(const TsgcQUICServerConnection * aConnection, const TsgcQUICServerStream * aStream);
+void __fastcall WriteData(TsgcQUICServerConnection * const aConnection, const System::DynamicArray<System::Byte> aData);
+TsgcQUICServerStream * __fastcall OpenStream(TsgcQUICServerConnection * const aConnection, bool aUnidirectional);
+void __fastcall WriteStreamData(TsgcQUICServerStream * const aStream, const System::DynamicArray<System::Byte> aData);
+void __fastcall ConcludeStream(TsgcQUICServerConnection * const aConnection, TsgcQUICServerStream * const aStream);
 void __fastcall ClearDTLS();
 TIdSocketHandle * __fastcall AddBinding(const UnicodeString aIPAddress, int aPort, const UnicodeString aName = '');
 bool __fastcall RemoveBinding(const UnicodeString aIPAddress, int aPort);
 TIdSocketHandle * __fastcall GetBinding(const UnicodeString aIPAddress, int aPort);
 void __fastcall ReStart();
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 ```

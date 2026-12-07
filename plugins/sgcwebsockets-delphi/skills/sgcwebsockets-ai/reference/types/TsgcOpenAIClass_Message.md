@@ -7,21 +7,21 @@ unit: sgcHTTP_API_OpenAI
 
 | Delphi | Type |
 | --- | --- |
-| `Id` |  |
+| `Id: string` | `string` |
 | `_Object: string` | `string` |
-| `CreatedAt` |  |
-| `ThreadId` |  |
-| `Status` |  |
+| `CreatedAt: Integer` | `Integer` |
+| `ThreadId: string` | `string` |
+| `Status: string` | `string` |
 | `IncompleteDetails: string` | `string` |
 | `CompletedAt: Integer` | `Integer` |
 | `IncompleteAt: Integer` | `Integer` |
-| `Role` |  |
-| `Content` |  |
+| `Role: string` | `string` |
+| `Content: TsgcOpenAIArray_MessageContent` | `TsgcOpenAIArray_MessageContent` |
 | `AssistantId: string` | `string` |
 | `RunId: string` | `string` |
-| `Attachments` |  |
+| `Attachments: TsgcOpenAIArray_Message_Attachments` | `TsgcOpenAIArray_Message_Attachments` |
 | `ContentText: string` | `string` |
-| `MetaData` |  |
+| `MetaData: TStringList` | `TStringList` |
 | `AsString: string (read-only)` | `string` |
 | `Raw: string (read-only)` | `string` |
 

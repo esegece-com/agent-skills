@@ -15,7 +15,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | The component version (read-only). |
 | `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -37,6 +37,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -68,6 +69,7 @@ procedure DoKafkaErrorEvent(const aErrorCode: Integer; const aErrorMessage: stri
 procedure DoKafkaRebalanceEvent(const aGroupId, aMemberId: string; aGenerationId: Integer);
 procedure DoKafkaProduceEvent(const aTopic: string; aPartition: Integer; aOffset: Int64; aErrorCode: SmallInt);
 procedure WriteData(const aText: String);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -78,8 +80,8 @@ C++Builder
 ```cpp
 void __fastcall Produce(const UnicodeString aTopic, const UnicodeString aValue, const UnicodeString aKey = '', int aPartition = -1);
 void __fastcall ProduceBytes(const UnicodeString aTopic, const System::DynamicArray<System::Byte> aValue, const System::DynamicArray<System::Byte> aKey, int aPartition = -1);
-TsgcKafkaProduceResponse * __fastcall ProduceMessages(const UnicodeString aTopic, int aPartition, const TsgcKafkaMessages * aMessages);
-void __fastcall Subscribe(const array of string aTopics);
+TsgcKafkaProduceResponse __fastcall ProduceMessages(const UnicodeString aTopic, int aPartition, TsgcKafkaMessages * const aMessages);
+void __fastcall Subscribe(const UnicodeString *aTopics, const NativeInt aTopics_High);
 void __fastcall Unsubscribe();
 TsgcKafkaMessages * __fastcall Poll(int aTimeoutMs = 1000);
 void __fastcall CommitSync();
@@ -90,17 +92,18 @@ long long __fastcall GetLatestOffset(const UnicodeString aTopic, int aPartition)
 long long __fastcall GetEarliestOffset(const UnicodeString aTopic, int aPartition);
 void __fastcall CreateTopic(const UnicodeString aTopicName, int aNumPartitions = 1, int aReplicationFactor = 1);
 void __fastcall DeleteTopic(const UnicodeString aTopicName);
-TsgcKafkaMetadataResponse * __fastcall GetMetadata(const array of string aTopics);
-TsgcKafkaListGroupsResponse * __fastcall ListGroups();
-TsgcKafkaDescribeGroupsResponse * __fastcall DescribeGroups(const array of string aGroupIds);
-TsgcKafkaApiVersionsResponse * __fastcall GetApiVersions();
+TsgcKafkaMetadataResponse * __fastcall GetMetadata(const UnicodeString *aTopics, const NativeInt aTopics_High);
+TsgcKafkaListGroupsResponse __fastcall ListGroups();
+TsgcKafkaDescribeGroupsResponse __fastcall DescribeGroups(const UnicodeString *aGroupIds, const NativeInt aGroupIds_High);
+TsgcKafkaApiVersionsResponse __fastcall GetApiVersions();
 void __fastcall DoKafkaConnectEvent();
 void __fastcall DoKafkaDisconnectEvent(int aCode);
-void __fastcall DoKafkaMessageEvent(const TsgcKafkaMessage * aMessage);
+void __fastcall DoKafkaMessageEvent(TsgcKafkaMessage * const aMessage);
 void __fastcall DoKafkaErrorEvent(const int aErrorCode, const UnicodeString aErrorMessage);
 void __fastcall DoKafkaRebalanceEvent(const UnicodeString aGroupId, const UnicodeString aMemberId, int aGenerationId);
 void __fastcall DoKafkaProduceEvent(const UnicodeString aTopic, int aPartition, long long aOffset, short aErrorCode);
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

@@ -10,3 +10,9 @@ assembly: esegece.sgcWebSockets
 | `bool Enabled { get; set; }` | `bool` |
 | `List<string> IPs { get; set; }` | `List<string>` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallIPList aSource)` | `void` |
+

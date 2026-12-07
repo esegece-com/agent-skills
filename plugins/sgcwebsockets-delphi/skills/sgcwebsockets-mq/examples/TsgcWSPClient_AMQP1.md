@@ -70,7 +70,7 @@ begin
   WSClient.TLSOptions.VerifyCertificate := False;
   WSClient.TLSOptions.VerifyDepth := 0;
   WSClient.TLSOptions.Version := tlsUndefined;
-  WSClient.TLSOptions.IOHandler := iohOpenSSL;
+  WSClient.TLSOptions.IOHandler := iohNativeTLS;
   WSClient.TLSOptions.OpenSSL_Options.APIVersion := oslAPI_1_0;
   WSClient.TLSOptions.OpenSSL_Options.LibPath := oslpNone;
   WSClient.TLSOptions.OpenSSL_Options.UnixSymLinks := oslsSymLinksDefault;

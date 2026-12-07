@@ -14,7 +14,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string with the sgcWebSockets build version of the WAMP 2.0 subprotocol component. |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -28,7 +28,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` | Fires when the router sends a binary WebSocket frame, typically carrying a MsgPack-serialised WAMP message. |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` | Fires for each fragment of a multi-frame WebSocket message before reassembly. |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` | Fires when the component detects a transport or protocol-level error condition. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fires before WAMP 2.0 decoding, giving the application first look at every incoming text frame with an option to suppress further processing. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fires before WAMP 2.0 decoding, giving the application first look at every incoming text frame with an option to suppress further processing. |
 | `OnWAMPSession: TsgcWSSessionEvent` | [TsgcWSSessionEvent](../types/TsgcWSSessionEvent.md) | `__property TsgcWSSessionEvent OnWAMPSession;` | Fires before the client sends the initial `HELLO` message so the application can supply realm and session details. |
 | `OnWAMPWelcome: TsgcWSWelcomeEvent` | [TsgcWSWelcomeEvent](../types/TsgcWSWelcomeEvent.md) | `__property TsgcWSWelcomeEvent OnWAMPWelcome;` | Fires when the router confirms the session with a `WELCOME` message carrying the assigned session id. |
 | `OnWAMPAbort: TsgcWSAbortEvent` | [TsgcWSAbortEvent](../types/TsgcWSAbortEvent.md) | `__property TsgcWSAbortEvent OnWAMPAbort;` | Fires when the router aborts the opening of a WAMP session by sending an `ABORT` message. |
@@ -44,6 +44,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnWAMPError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnWAMPError;` | Fires when the router returns an `ERROR` message in response to any outgoing WAMP request. |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -61,6 +62,7 @@ procedure UnRegisterCall(const aRegistrationId: Int64; const aRequestId: Int64 =
 procedure Invocation(const aRegistrationId: Int64; const aDetails: String = ''; const aArguments: String = ''; const aArgumentsKw: String = ''; const aRequestId: Int64 = 0);
 procedure InvocationError(const aRequestId: Int64; const aDetails: String = '{}'; const aTopic: String = ''; const aArguments: String = ''; const aArgumentsKw: String = '');
 procedure WriteData(const aText: String);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -80,6 +82,7 @@ void __fastcall UnRegisterCall(const long long aRegistrationId, const long long 
 void __fastcall Invocation(const long long aRegistrationId, const UnicodeString aDetails = '', const UnicodeString aArguments = '', const UnicodeString aArgumentsKw = '', const long long aRequestId = 0);
 void __fastcall InvocationError(const long long aRequestId, const UnicodeString aDetails = '{}', const UnicodeString aTopic = '', const UnicodeString aArguments = '', const UnicodeString aArgumentsKw = '');
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

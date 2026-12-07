@@ -19,3 +19,9 @@ assembly: esegece.sgcWebSockets
 | `string SupportedDiffs { get; set; }` | `string` |
 | `string User { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcLightstreamerOptions aSource)` | `void` |
+

@@ -13,4 +13,8 @@ unit: sgcHTML_Component_Scheduler
 | `Color: TsgcHTMLColor` | [TsgcHTMLColor](./TsgcHTMLColor.md) |
 | `Description: string` | `string` |
 | `AllDay: Boolean` | `Boolean` |
+| `EventID: string` | `string` |
+| `ResourceID: string` | `string` |
+| `RecurrenceRule: string` | `string` |
+| `RecurrenceExceptions: string` | `string` |
 

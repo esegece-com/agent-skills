@@ -8,17 +8,17 @@ Add `IdDiscardUDPServer` to your `uses` clause. Property and event types that li
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort * DefaultPort;` |
-| `ThreadClass: TIdUDPListenerThreadClass` | [TIdUDPListenerThreadClass](../types/TIdUDPListenerThreadClass.md) | `__property TIdUDPListenerThreadClass * ThreadClass;` |
+| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort DefaultPort;` |
+| `ThreadClass: TIdUDPListenerThreadClass` | [TIdUDPListenerThreadClass](../types/TIdUDPListenerThreadClass.md) | `__property TIdUDPListenerThreadClass ThreadClass;` |
 | `Bindings: TIdSocketHandles` | [TIdSocketHandles](../types/TIdSocketHandles.md) | `__property TIdSocketHandles * Bindings;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `ThreadedEvent: boolean` | `boolean` | `__property bool ThreadedEvent;` |
 | `Binding: TIdSocketHandle (read-only)` | [TIdSocketHandle](../types/TIdSocketHandle.md) | `__property TIdSocketHandle * Binding /* read-only */;` |
 | `ReceiveTimeout: Integer` | `Integer` | `__property int ReceiveTimeout;` |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
 | `BufferSize: Integer` | `Integer` | `__property int BufferSize;` |
 | `BroadcastEnabled: Boolean` | `Boolean` | `__property bool BroadcastEnabled;` |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |
 | `WorkTarget: TIdComponent` | [TIdComponent](../types/TIdComponent.md) | `__property TIdComponent * WorkTarget;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
@@ -51,14 +51,14 @@ procedure RemoveFreeNotification(AComponent: TComponent);
 C++Builder
 
 ```cpp
-void __fastcall Broadcast(const UnicodeString AData, const TIdPort * APort, const UnicodeString AIP = '', IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ASrcEncoding = nil);
-int __fastcall ReceiveBuffer(TIdBytes * &ABuffer, UnicodeString &VPeerIP, TIdPort * &VPeerPort, int AMSec = IdTimeoutDefault);
-UnicodeString __fastcall ReceiveString(const int AMSec = IdTimeoutDefault, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-void __fastcall Send(const UnicodeString AHost, const TIdPort * APort, const UnicodeString AData, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ASrcEncoding = nil);
-void __fastcall SendBuffer(const UnicodeString AHost, const TIdPort * APort, const TIdIPVersion * AIPVersion, const TIdBytes * ABuffer);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall Broadcast(const UnicodeString AData, const TIdPort APort, const UnicodeString AIP = '', _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
+int __fastcall ReceiveBuffer(TIdBytes &ABuffer, UnicodeString &VPeerIP, TIdPort &VPeerPort, int AMSec = IdTimeoutDefault);
+UnicodeString __fastcall ReceiveString(const int AMSec = IdTimeoutDefault, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+void __fastcall Send(const UnicodeString AHost, const TIdPort APort, const UnicodeString AData, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
+void __fastcall SendBuffer(const UnicodeString AHost, const TIdPort APort, const TIdIPVersion AIPVersion, const TIdBytes ABuffer);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

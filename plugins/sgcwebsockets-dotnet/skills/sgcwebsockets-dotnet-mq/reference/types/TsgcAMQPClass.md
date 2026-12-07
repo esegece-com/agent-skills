@@ -14,4 +14,5 @@ Enumeration.
 | `amqpClassQueue` |
 | `amqpClassBasic` |
 | `amqpClassTx` |
+| `amqpClassConfirm` |
 

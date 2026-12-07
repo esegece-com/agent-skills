@@ -11,49 +11,80 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
+| `string AccessToken { get; }` | `string` |
 | `TsgcHTTPOAuth_AuthorizationServer AuthorizationServerOptions { get; set; }` | [TsgcHTTPOAuth_AuthorizationServer](../types/TsgcHTTPOAuth_AuthorizationServer.md) |
+| `int CurrentExpiresIn { get; }` | `int` |
+| `string CurrentRefreshToken { get; }` | `string` |
+| `string CurrentToken { get; }` | `string` |
+| `string CurrentTokenData { get; }` | `string` |
+| `string CurrentTokenType { get; }` | `string` |
+| `string DPoPNonce { get; }` | `string` |
 | `TsgcHTTPOAuth2_DPoP_Options DPoPOptions { get; set; }` | [TsgcHTTPOAuth2_DPoP_Options](../types/TsgcHTTPOAuth2_DPoP_Options.md) |
 | `TsgcHTTPClient_Options HTTPClientOptions { get; set; }` | [TsgcHTTPClient_Options](../types/TsgcHTTPClient_Options.md) |
-| `string ID { get; set; }` | `string` |
+| `string IdentityAssertion { get; }` | `string` |
+| `TsgcHTTPOAuth2_IdentityAssertion_Options IdentityAssertionOptions { get; set; }` | [TsgcHTTPOAuth2_IdentityAssertion_Options](../types/TsgcHTTPOAuth2_IdentityAssertion_Options.md) |
+| `string LastError { get; }` | `string` |
 | `TsgcHTTPOAuth_LocalServerOptions LocalServerOptions { get; set; }` | [TsgcHTTPOAuth_LocalServerOptions](../types/TsgcHTTPOAuth_LocalServerOptions.md) |
+| `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
 | `TsgcHTTPOAuth2_Options OAuth2Options { get; set; }` | [TsgcHTTPOAuth2_Options](../types/TsgcHTTPOAuth2_Options.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `string TokenType { get; }` | `string` |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnAfterAccessToken` | [TsgcOnAuth2AfterAccessTokenEvent](../types/TsgcOnAuth2AfterAccessTokenEvent.md) |
-| `OnAfterAuthorizeCode` | [TsgcOnAuth2AfterAuthorizeCodeEvent](../types/TsgcOnAuth2AfterAuthorizeCodeEvent.md) |
-| `OnAfterIntrospectToken` | [TsgcOnAuth2AfterIntrospectTokenEvent](../types/TsgcOnAuth2AfterIntrospectTokenEvent.md) |
-| `OnAfterRefreshToken` | [TsgcOnAuth2AfterRefreshTokenEvent](../types/TsgcOnAuth2AfterRefreshTokenEvent.md) |
-| `OnAfterRevokeToken` | [TsgcOnAuth2AfterRevokeTokenEvent](../types/TsgcOnAuth2AfterRevokeTokenEvent.md) |
-| `OnBeforeAccessToken` | [TsgcOnAuth2BeforeAccessTokenEvent](../types/TsgcOnAuth2BeforeAccessTokenEvent.md) |
-| `OnBeforeAuthorizeCode` | [TsgcOnAuth2BeforeAuthorizeCodeEvent](../types/TsgcOnAuth2BeforeAuthorizeCodeEvent.md) |
-| `OnBeforeIntrospectToken` | [TsgcOnAuth2BeforeIntrospectTokenEvent](../types/TsgcOnAuth2BeforeIntrospectTokenEvent.md) |
-| `OnBeforeRefreshToken` | [TsgcOnAuth2BeforeRefreshTokenEvent](../types/TsgcOnAuth2BeforeRefreshTokenEvent.md) |
-| `OnBeforeRevokeToken` | [TsgcOnAuth2BeforeRevokeTokenEvent](../types/TsgcOnAuth2BeforeRevokeTokenEvent.md) |
+| `OnAfterAccessToken` | [TsgcOnAuth2AfterAccessToken](../types/TsgcOnAuth2AfterAccessToken.md) |
+| `OnAfterAuthorizeCode` | [TsgcOnAuth2AfterAuthorizeCode](../types/TsgcOnAuth2AfterAuthorizeCode.md) |
+| `OnAfterIntrospectToken` | [TsgcOnAuth2AfterIntrospectToken](../types/TsgcOnAuth2AfterIntrospectToken.md) |
+| `OnAfterRefreshToken` | [TsgcOnAuth2AfterRefreshToken](../types/TsgcOnAuth2AfterRefreshToken.md) |
+| `OnAfterRevokeToken` | [TsgcOnAuth2AfterRevokeToken](../types/TsgcOnAuth2AfterRevokeToken.md) |
+| `OnAfterTokenExchange` | [TsgcOnAuth2AfterTokenExchange](../types/TsgcOnAuth2AfterTokenExchange.md) |
+| `OnAuthToken` | [TsgcOnAuthToken](../types/TsgcOnAuthToken.md) |
+| `OnAuthTokenError` | [TsgcOnAuthTokenError](../types/TsgcOnAuthTokenError.md) |
+| `OnBeforeAccessToken` | [TsgcOnAuth2BeforeAccessToken](../types/TsgcOnAuth2BeforeAccessToken.md) |
+| `OnBeforeAuthorizeCode` | [TsgcOnAuth2BeforeAuthorizeCode](../types/TsgcOnAuth2BeforeAuthorizeCode.md) |
+| `OnBeforeIntrospectToken` | [TsgcOnAuth2BeforeIntrospectToken](../types/TsgcOnAuth2BeforeIntrospectToken.md) |
+| `OnBeforeRefreshToken` | [TsgcOnAuth2BeforeRefreshToken](../types/TsgcOnAuth2BeforeRefreshToken.md) |
+| `OnBeforeRevokeToken` | [TsgcOnAuth2BeforeRevokeToken](../types/TsgcOnAuth2BeforeRevokeToken.md) |
+| `OnBeforeTokenExchange` | [TsgcOnAuth2BeforeTokenExchange](../types/TsgcOnAuth2BeforeTokenExchange.md) |
+| `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
+| `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDPoPSign` | [TsgcOnDPoPSignEvent](../types/TsgcOnDPoPSignEvent.md) |
-| `OnDeviceCode` | [TsgcOnAuth2DeviceCodeEvent](../types/TsgcOnAuth2DeviceCodeEvent.md) |
-| `OnDeviceCodeExpired` | [TsgcOnAuth2DeviceCodeExpiredEvent](../types/TsgcOnAuth2DeviceCodeExpiredEvent.md) |
-| `OnErrorAccessToken` | [TsgcOnAuth2ErrorAccessTokenEvent](../types/TsgcOnAuth2ErrorAccessTokenEvent.md) |
-| `OnErrorAuthorizeCode` | [TsgcOnAuth2ErrorAuthorizeCodeEvent](../types/TsgcOnAuth2ErrorAuthorizeCodeEvent.md) |
-| `OnErrorIntrospectToken` | [TsgcOnAuth2ErrorIntrospectTokenEvent](../types/TsgcOnAuth2ErrorIntrospectTokenEvent.md) |
-| `OnErrorRefreshToken` | [TsgcOnAuth2ErrorRefreshTokenEvent](../types/TsgcOnAuth2ErrorRefreshTokenEvent.md) |
-| `OnErrorRevokeToken` | [TsgcOnAuth2ErrorRevokeTokenEvent](../types/TsgcOnAuth2ErrorRevokeTokenEvent.md) |
-| `OnException` | [TsgcOnAuth2ExceptionEvent](../types/TsgcOnAuth2ExceptionEvent.md) |
-| `OnHTTPResponse` | [TsgcOnAuth2HTTPResponseEvent](../types/TsgcOnAuth2HTTPResponseEvent.md) |
+| `OnDeviceCode` | [TsgcOnAuth2DeviceCode](../types/TsgcOnAuth2DeviceCode.md) |
+| `OnDeviceCodeExpired` | [TsgcOnAuth2DeviceCodeExpired](../types/TsgcOnAuth2DeviceCodeExpired.md) |
+| `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnErrorAccessToken` | [TsgcOnAuth2ErrorAccessToken](../types/TsgcOnAuth2ErrorAccessToken.md) |
+| `OnErrorAuthorizeCode` | [TsgcOnAuth2ErrorAuthorizeCode](../types/TsgcOnAuth2ErrorAuthorizeCode.md) |
+| `OnErrorIntrospectToken` | [TsgcOnAuth2ErrorIntrospectToken](../types/TsgcOnAuth2ErrorIntrospectToken.md) |
+| `OnErrorRefreshToken` | [TsgcOnAuth2ErrorRefreshToken](../types/TsgcOnAuth2ErrorRefreshToken.md) |
+| `OnErrorRevokeToken` | [TsgcOnAuth2ErrorRevokeToken](../types/TsgcOnAuth2ErrorRevokeToken.md) |
+| `OnErrorTokenExchange` | [TsgcOnAuth2ErrorTokenExchange](../types/TsgcOnAuth2ErrorTokenExchange.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
+| `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
+| `OnHTTPResponse` | [TsgcOnAuth2HTTPResponse](../types/TsgcOnAuth2HTTPResponse.md) |
+| `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
+| `void Dispose()` | `void` |
+| `void ExchangeAuthorizationCode(string aCode)` | `void` |
 | `void GenerateDPoPKeyPair()` | `void` |
+| `string GetAuthorizationURL()` | `string` |
 | `string GetDPoPJWKThumbprint()` | `string` |
 | `string GetDPoPProof(string aMethod, string aURL, string aAccessToken)` | `string` |
 | `void Introspect(string aToken, string aTokenTypeHint)` | `void` |
-| `void Refresh(string aRefresh_Token)` | `void` |
+| `string PublicKeyToJWK(string aPEM)` | `string` |
+| `void QueueClear()` | `void` |
+| `void Refresh(string aRefreshToken)` | `void` |
 | `void Revoke(string aToken, string aTokenTypeHint)` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 | `void Start()` | `void` |
 | `void Stop()` | `void` |
 

@@ -8,6 +8,7 @@ Add `sgcSign_Authenticode` to your `uses` clause. Property and event types that 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
+| `CodePage: Integer` | `Integer` | `__property int CodePage;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods
@@ -21,6 +22,6 @@ function Verify(const aFilePath: string): TsgcAuthenticodeVerifyResult;
 C++Builder
 
 ```cpp
-TsgcAuthenticodeVerifyResult * __fastcall Verify(const UnicodeString aFilePath);
+TsgcAuthenticodeVerifyResult __fastcall Verify(const UnicodeString aFilePath);
 ```
 

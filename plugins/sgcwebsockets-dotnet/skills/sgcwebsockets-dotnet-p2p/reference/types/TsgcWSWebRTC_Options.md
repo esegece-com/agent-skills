@@ -8,5 +8,11 @@ assembly: esegece.sgcWebSockets
 | Property | Type |
 | --- | --- |
 | `bool CloseSessionOnHangup { get; set; }` | `bool` |
-| `string IceServers { get; set; }` | `string` |
+| `List<string> IceServers { get; set; }` | `List<string>` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object aSource)` | `void` |
 

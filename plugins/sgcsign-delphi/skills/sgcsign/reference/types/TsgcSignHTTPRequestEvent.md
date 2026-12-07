@@ -1,7 +1,7 @@
 # TsgcSignHTTPRequestEvent
 
 kind: event handler type
-unit: sgcSign_WinHTTP
+unit: sgcSign_HTTP
 
 A handler assigned to this event must match this signature:
 

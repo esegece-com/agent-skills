@@ -110,8 +110,12 @@ begin
 end;
 
 procedure TfrmWebSocketClient.btnThreeCommasGetDCABotStatsClick(Sender: TObject);
+var
+  vBotId: Integer;
 begin
-  DoLog(THREE_COMMAS.REST_API.GetDCABotStats);
+  vBotId := StrToIntDef(InputBox('3Commas', 'DCA Bot Id', ''), 0);
+  if vBotId > 0 then
+    DoLog(THREE_COMMAS.REST_API.GetDCABotStats(vBotId));
 end;
 
 procedure TfrmWebSocketClient.DoServer3Commas;

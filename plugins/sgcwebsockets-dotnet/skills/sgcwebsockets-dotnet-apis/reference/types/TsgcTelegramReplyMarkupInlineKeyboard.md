@@ -8,5 +8,5 @@ assembly: esegece.sgcWebSockets
 | Method | Returns |
 | --- | --- |
 | `void AddButtonTypeCallback(string aText, string aData)` | `void` |
-| `void AddButtonTypeUrl(string aText, string aData)` | `void` |
+| `void AddButtonTypeURL(string aText, string aUrl)` | `void` |
 

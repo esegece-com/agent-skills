@@ -12,12 +12,12 @@ event types that link below are documented under `reference/types/`.
 | Property | Type |
 | --- | --- |
 | `string Host { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `TIdIPVersion IPVersion { get; set; }` | [TIdIPVersion](../types/TIdIPVersion.md) |
+| `TwsIPVersion IPVersion { get; set; }` | [TwsIPVersion](../types/TwsIPVersion.md) |
+| `string LastError { get; }` | `string` |
 | `TsgcSTUNLogFile LogFile { get; set; }` | [TsgcSTUNLogFile](../types/TsgcSTUNLogFile.md) |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
 | `int Port { get; set; }` | `int` |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `TsgcSTUNPRetransmissionClient_Options RetransmissionOptions { get; set; }` | [TsgcSTUNPRetransmissionClient_Options](../types/TsgcSTUNPRetransmissionClient_Options.md) |
 | `TsgcSTUNClient_Options STUNOptions { get; set; }` | [TsgcSTUNClient_Options](../types/TsgcSTUNClient_Options.md) |
 | `TsgcSTUNTransport Transport { get; set; }` | [TsgcSTUNTransport](../types/TsgcSTUNTransport.md) |
@@ -27,14 +27,33 @@ event types that link below are documented under `reference/types/`.
 
 | Event | Handler |
 | --- | --- |
+| `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
+| `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
+| `OnDTLSRead` | [TsgcSTUNDTLSReadEvent](../types/TsgcSTUNDTLSReadEvent.md) |
+| `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
+| `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
+| `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
 | `OnSTUNBeforeSend` | [TsgcSTUNBeforeSendEvent](../types/TsgcSTUNBeforeSendEvent.md) |
 | `OnSTUNException` | [TsgcSTUNExceptionEvent](../types/TsgcSTUNExceptionEvent.md) |
 | `OnSTUNResponseError` | [TsgcSTUNResponseErrorEvent](../types/TsgcSTUNResponseErrorEvent.md) |
 | `OnSTUNResponseSuccess` | [TsgcSTUNResponseSuccessEvent](../types/TsgcSTUNResponseSuccessEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `void SendRequest()` | `void` |
+| `void Clear()` | `void` |
+| `void Close()` | `void` |
+| `void Dispose()` | `void` |
+| `bool GetLocalSocketBinding(out string aIPAddress, out int aPort)` | `bool` |
+| `void QueueClear()` | `void` |
+| `bool SendBindingRequest(string aHost, int aPort)` | `bool` |
+| `bool SendRequest()` | `bool` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void WriteData(byte[] aBytes)` | `void` |
+| `void WriteData(string aIPAddress, int aPort, byte[] aBytes)` | `void` |
 

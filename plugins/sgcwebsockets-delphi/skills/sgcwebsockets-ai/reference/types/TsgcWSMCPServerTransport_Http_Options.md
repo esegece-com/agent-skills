@@ -3,4 +3,15 @@
 kind: class
 unit: sgcWebSocket_Server_API_MCP
 
-No public or published members.
+## Properties
+
+| Delphi | Type |
+| --- | --- |
+| `Enabled: Boolean` | `Boolean` |
+
+## Methods
+
+```pascal
+procedure Assign(aSource: TPersistent);
+```
+

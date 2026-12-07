@@ -15,6 +15,7 @@ Add `IdBlockCipherIntercept` to your `uses` clause. Property and event types tha
 | `DataValue: PtrInt` | `PtrInt` | `__property PtrInt DataValue;` |
 | `Data: TObject` | `TObject` | `__property TObject * Data;` |
 | `Intercept: TIdConnectionIntercept` | [TIdConnectionIntercept](../types/TIdConnectionIntercept.md) | `__property TIdConnectionIntercept * Intercept;` |
+| `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
 
@@ -35,15 +36,17 @@ procedure Send(var VBuffer: TIdBytes);
 procedure CopySettingsFrom (ASrcBlockCipherIntercept: TIdBlockCipherIntercept);
 procedure Connect(AConnection: TComponent);
 procedure Disconnect;
+procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 
 C++Builder
 
 ```cpp
-void __fastcall Receive(TIdBytes * &VBuffer);
-void __fastcall Send(TIdBytes * &VBuffer);
+void __fastcall Receive(TIdBytes &VBuffer);
+void __fastcall Send(TIdBytes &VBuffer);
 void __fastcall CopySettingsFrom(TIdBlockCipherIntercept * ASrcBlockCipherIntercept);
 void __fastcall Connect(TComponent * AConnection);
 void __fastcall Disconnect();
+void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

@@ -9,8 +9,8 @@ unit: IdUserAccounts
 | --- | --- |
 | `CaseSensitiveUsernames: Boolean` | `Boolean` |
 | `CaseSensitivePasswords: Boolean` | `Boolean` |
-| `UserNames[const[const AUserName: String]: TIdUserAccount (read-only)` | [TIdUserAccount](./TIdUserAccount.md) |
-| `Items[const[const AIndex: Integer]: TIdUserAccount` | [TIdUserAccount](./TIdUserAccount.md) |
+| `UserNames[const AUserName: String]: TIdUserAccount (read-only)` | [TIdUserAccount](./TIdUserAccount.md) |
+| `Items[const AIndex: Integer]: TIdUserAccount` | [TIdUserAccount](./TIdUserAccount.md) |
 
 ## Methods
 

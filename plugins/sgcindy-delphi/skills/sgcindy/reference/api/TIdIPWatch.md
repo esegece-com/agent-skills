@@ -49,9 +49,9 @@ bool __fastcall ForceCheck();
 void __fastcall LoadHistory();
 UnicodeString __fastcall LocalIP();
 void __fastcall SaveHistory();
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

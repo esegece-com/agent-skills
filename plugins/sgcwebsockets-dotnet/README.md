@@ -2,7 +2,7 @@
 
 Use when writing C# or .NET code that uses the eSeGeCe sgcWebSockets library (WebSocket, HTTP/2, MQTT, AMQP, STOMP, Kafka, exchange feeds, SignalR, Socket.IO, WebRTC, OAuth2 and JWT). Provides the public API of every component the shipping assembly exposes, the single using directive, the target frameworks, and which Delphi components the .NET assembly does not carry.
 
-Version 2026.9.0. Part of the eSeGeCe Agent Skills marketplace.
+Version 2026.11.0. Part of the eSeGeCe Agent Skills marketplace.
 
 ## Install
 

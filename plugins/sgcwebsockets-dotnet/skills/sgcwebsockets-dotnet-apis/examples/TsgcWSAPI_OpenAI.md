@@ -1,39 +1,33 @@
 # TsgcWSAPI_OpenAI - Example
 
-From the shipped demo `15.AI\01.QuickStart\06.RealTime\AI_RealTime\FRMRealTime.cs`, trimmed to the parts that touch
+From the shipped demo `15.AI\01.QuickStart\06.RealTime\OpenAI_RealTime\FRMOpenAI_RealTime.cs`, trimmed to the parts that touch
 `TsgcWSAPI_OpenAI`. Open the demo for the whole program.
 
 ```csharp
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.IO;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 using esegece.sgcWebSockets;
 
-        TsgcWSAPI_OpenAI WSOpenAI;
-        public FRMRealTime()
+        readonly TsgcWSAPI_OpenAI WSOpenAI;
+        public FRMOpenAI_RealTime()
         {
             InitializeComponent();
 
+            WSClient = new TsgcWebSocketClient();
+            // The transport connect/disconnect/exception events live on the client
+            // (the API wrapper does not republish them), exactly like the Delphi
+            // WSOpenAIConnect/Disconnect/Exception handlers.
+            WSClient.OnConnect += OnConnectEvent;
+            WSClient.OnDisconnect += OnDisconnectEvent;
+            WSClient.OnException += OnExceptionEvent;
+
             WSOpenAI = new TsgcWSAPI_OpenAI();
-            WSClient = new TsgcWSConnection();
+            // The OpenAI-specific events live on the API component.
+            WSOpenAI.OnOpenAIError += OnOpenAIErrorEvent;
+            WSOpenAI.OnOpenAIAudioTranscriptionDelta += OnOpenAIAudioTranscriptionDeltaEvent;
+            WSOpenAI.OnOpenAIAudioTranscriptionCompleted += OnOpenAIAudioTranscriptionCompletedEvent;
 
-            WSOpenAI.OnConnect += WSOpenAI_OnConnect;
-            WSOpenAI.OnDisconnect += WSOpenAI_OnDisconnect;
-            WSOpenAI.OnException += WSOpenAI_OnException;
-            WSOpenAI.OnOpenAIError += WSOpenAI_OnOpenAIError;
-            WSOpenAI.OnOpenAIAudioTranscriptionDelta += WSOpenAI_OnOpenAIAudioTranscriptionDelta;
-            WSOpenAI.OnOpenAIAudioTranscriptionCompleted += WSOpenAI_OnOpenAIAudioTranscriptionCompleted;
-
-            // hide azure tab initially
-            for (int i = 1; i < pageProvider.TabCount; i++)
-                pageProvider.TabPages[i].Parent = null;
-
-            DoLoadSettings();
+            cboProvider.SelectedIndex = 0;
+            DoProviderChange();
         }
 ```

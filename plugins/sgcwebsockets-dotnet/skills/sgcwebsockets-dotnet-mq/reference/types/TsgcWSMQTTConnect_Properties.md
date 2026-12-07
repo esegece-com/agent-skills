@@ -15,5 +15,11 @@ assembly: esegece.sgcWebSockets
 | `bool RequestResponseInformation { get; set; }` | `bool` |
 | `int SessionExpiryInterval { get; set; }` | `int` |
 | `int TopicAliasMaximum { get; set; }` | `int` |
-| `string UserProperties { get; set; }` | `string` |
+| `List<string> UserProperties { get; set; }` | `List<string>` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
 

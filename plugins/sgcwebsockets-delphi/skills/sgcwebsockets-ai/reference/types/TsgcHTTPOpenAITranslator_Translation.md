@@ -7,6 +7,8 @@ unit: sgcAI_OpenAI_Audio_Translator
 
 | Delphi | Type |
 | --- | --- |
+| `ChatModel: string` | `string` |
+| `Language: string` | `string` |
 | `Model: string` | `string` |
 
 ## Methods

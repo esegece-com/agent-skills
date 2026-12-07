@@ -19,6 +19,10 @@ Enumeration.
 | `amqpConnOpenOk` |
 | `amqpConnClose` |
 | `amqpConnCloseOk` |
+| `amqpConnBlocked` |
+| `amqpConnUnblocked` |
+| `amqpConnUpdateSecret` |
+| `amqpConnUpdateSecretOk` |
 | `amqpChannNone` |
 | `amqpChannOpen` |
 | `amqpChannOpenOk` |
@@ -31,6 +35,10 @@ Enumeration.
 | `amqpExchDeclareOk` |
 | `amqpExchDelete` |
 | `amqpExchDeleteOk` |
+| `amqpExchBind` |
+| `amqpExchBindOk` |
+| `amqpExchUnbind` |
+| `amqpExchUnbindOk` |
 | `amqpQueueNone` |
 | `amqpQueueDeclare` |
 | `amqpQueueDeclareOk` |
@@ -60,6 +68,7 @@ Enumeration.
 | `amqpBasicRecoverAsync` |
 | `amqpBasicRecover` |
 | `amqpBasicRecoverOk` |
+| `amqpBasicNack` |
 | `amqpTxNone` |
 | `amqpTxSelect` |
 | `amqpTxSelectOk` |
@@ -67,4 +76,7 @@ Enumeration.
 | `amqpTxCommitOk` |
 | `amqpTxRollback` |
 | `amqpTxRollbackOk` |
+| `amqpConfirmNone` |
+| `amqpConfirmSelect` |
+| `amqpConfirmSelectOk` |
 

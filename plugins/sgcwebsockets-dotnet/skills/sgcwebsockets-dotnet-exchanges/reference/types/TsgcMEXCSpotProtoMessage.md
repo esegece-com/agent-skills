@@ -7,7 +7,14 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
+| `TsgcMEXCBookTickerStream BookTicker { get; set; }` | `TsgcMEXCBookTickerStream` |
+| `TsgcMEXCBookTickerStreamBatch BookTickerBatch { get; set; }` | `TsgcMEXCBookTickerStreamBatch` |
+| `string Channel { get; }` | `string` |
+| `TsgcMEXCDiffDepthStream DiffDepth { get; set; }` | `TsgcMEXCDiffDepthStream` |
 | `TsgcMEXCKlineStream KLine { get; set; }` | `TsgcMEXCKlineStream` |
-| `TsgcMEXCSpotProtoMessageType MessageType { get; set; }` | `TsgcMEXCSpotProtoMessageType` |
+| `TsgcMEXCLimitDepthStream LimitDepth { get; set; }` | `TsgcMEXCLimitDepthStream` |
+| `TsgcMEXCSpotProtoMsgType MessageType { get; }` | `TsgcMEXCSpotProtoMsgType` |
+| `TsgcMEXCMiniTicker MiniTicker { get; set; }` | `TsgcMEXCMiniTicker` |
+| `TsgcMEXCMiniTickersStream MiniTickers { get; set; }` | `TsgcMEXCMiniTickersStream` |
 | `TsgcMEXCTradeStream Trade { get; set; }` | `TsgcMEXCTradeStream` |
 

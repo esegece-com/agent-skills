@@ -18,12 +18,12 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` | Maximum time in milliseconds the client waits for the TCP connection to be established. |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` | Maximum time in milliseconds the client waits for incoming data before raising a read timeout. |
 | `WriteTimeout: Integer` | `Integer` | `__property int WriteTimeout;` | Maximum duration in milliseconds for sending data to the other peer. |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` | Selects the IP protocol version (IPv4 or IPv6) used for the TCP connection. |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` | Selects the IP protocol version (IPv4 or IPv6) used for the TCP connection. |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` | Enables or disables Nagle's algorithm (`TCP_NODELAY`) on the client socket. |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` | Local IP address the client socket is bound to before connecting. |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` | Local TCP port the client socket is bound to before connecting. |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` | Lower bound of the local port range when binding the outbound connection to a range of ports. |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` | Upper bound of the local port range when binding the outbound connection to a range of ports. |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` | Local TCP port the client socket is bound to before connecting. |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` | Lower bound of the local port range when binding the outbound connection to a range of ports. |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` | Upper bound of the local port range when binding the outbound connection to a range of ports. |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` | Configures the `SO_LINGER` socket option used when the client closes the connection. |
 | `HeartBeat: TsgcWSHeartBeat_Options` | [TsgcWSHeartBeat_Options](../types/TsgcWSHeartBeat_Options.md) | `__property TsgcWSHeartBeat_Options * HeartBeat;` | Triggers a periodic application-level heartbeat to keep the connection alive and detect stalls. |
 | `WatchDog: TsgcWSWatchDogClient_Options` | [TsgcWSWatchDogClient_Options](../types/TsgcWSWatchDogClient_Options.md) | `__property TsgcWSWatchDogClient_Options * WatchDog;` | Automatically reconnects to the server after an unexpected disconnection. |
@@ -57,7 +57,7 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fires whenever an unhandled exception is raised while processing the TCP connection. |
 | `OnSSLGetHandler: TsgcWSOnSSLGetHandler` | [TsgcWSOnSSLGetHandler](../types/TsgcWSOnSSLGetHandler.md) | `__property TsgcWSOnSSLGetHandler OnSSLGetHandler;` | Fires before the SSL handler is created so a custom handler instance can be supplied. |
 | `OnSSLAfterCreateHandler: TsgcWSOnSSLAfterCreateHandler` | [TsgcWSOnSSLAfterCreateHandler](../types/TsgcWSOnSSLAfterCreateHandler.md) | `__property TsgcWSOnSSLAfterCreateHandler OnSSLAfterCreateHandler;` | Fires after the SSL handler has been created so its properties can be customized. |
-| `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | `__property TsgcOnSSLVerifyPeer * OnSSLVerifyPeer;` | Fires when VerifyCertificate is enabled so the application can accept or reject the server certificate. |
+| `OnSSLVerifyPeer: TsgcOnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | `__property TsgcOnSSLVerifyPeer OnSSLVerifyPeer;` | Fires when VerifyCertificate is enabled so the application can accept or reject the server certificate. |
 | `OnSChannelVerifyPeer: TsgcSChannelOnVerifyPeerEvent` | [TsgcSChannelOnVerifyPeerEvent](../types/TsgcSChannelOnVerifyPeerEvent.md) | `__property TsgcSChannelOnVerifyPeerEvent OnSChannelVerifyPeer;` | Fires when SChannel is the TLS IOHandler so the application can verify the server certificate. |
 | `OnBeforeHeartBeat: TsgcWSOnBeforeHeartBeatEvent` | [TsgcWSOnBeforeHeartBeatEvent](../types/TsgcWSOnBeforeHeartBeatEvent.md) | `__property TsgcWSOnBeforeHeartBeatEvent OnBeforeHeartBeat;` | Fires before each HeartBeat tick so the application can send a custom keep-alive payload. |
 | `OnBeforeWatchDog: TsgcWSOnBeforeWatchDogEvent` | [TsgcWSOnBeforeWatchDogEvent](../types/TsgcWSOnBeforeWatchDogEvent.md) | `__property TsgcWSOnBeforeWatchDogEvent OnBeforeWatchDog;` | Fires before each WatchDog reconnection attempt so the application can adjust the target server or suppress the retry. |
@@ -66,6 +66,7 @@ Add `sgcTCP_Client_WS` to your `uses` clause. Property and event types that link
 | `OnHandshake: TsgcWSHandshakeEvent` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) | `__property TsgcWSHandshakeEvent OnHandshake;` |  |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -88,6 +89,7 @@ procedure UnRegisterAPI(aObject: TsgcWSAPI);
 procedure EnterCS;
 procedure LeaveCS;
 function AssignedCS: Boolean;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -100,8 +102,8 @@ void __fastcall Stop();
 bool __fastcall Connect(const int aTimeout = 10000);
 bool __fastcall Disconnect(const int aTimeout = 10000);
 bool __fastcall Connected();
-IsgcTask __fastcall ConnectTask(const int aTimeout = 10000);
-void __fastcall WriteData(const UnicodeString aText, const int aSize = 0, const TwsStreaming * aStreaming = stmNone);
+_di_IsgcTask __fastcall ConnectTask(const int aTimeout = 10000);
+void __fastcall WriteData(const UnicodeString aText, const int aSize = 0, const TwsStreaming aStreaming = stmNone);
 UnicodeString __fastcall WriteAndWaitData(const UnicodeString aText, const int aTimeout = 10000);
 void __fastcall RegisterProtocol(TsgcWSProtocol * aObject);
 void __fastcall UnRegisterProtocol(TsgcWSProtocol * aObject);
@@ -110,6 +112,7 @@ void __fastcall UnRegisterAPI(TsgcWSAPI * aObject);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 bool __fastcall AssignedCS();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

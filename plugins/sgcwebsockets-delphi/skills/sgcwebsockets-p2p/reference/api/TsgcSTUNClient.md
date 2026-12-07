@@ -11,10 +11,10 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | --- | --- | --- | --- |
 | `Host: string` | `string` | `__property UnicodeString Host;` | IP address or DNS name of the STUN server to which the client sends Binding Requests. |
 | `Port: Integer` | `Integer` | `__property int Port;` | Listening port of the STUN server; defaults to 3478 as defined by RFC 5389. |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` | Address family used to resolve the STUN server; defaults to IPv4. |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` | Address family used to resolve the STUN server; defaults to IPv4. |
 | `RetransmissionOptions: TsgcSTUNPRetransmissionClient_Options` | [TsgcSTUNPRetransmissionClient_Options](../types/TsgcSTUNPRetransmissionClient_Options.md) | `__property TsgcSTUNPRetransmissionClient_Options * RetransmissionOptions;` | UDP retransmission settings (RTO and MaxRetries) used to resend Binding Requests when no response arrives. |
 | `STUNOptions: TsgcSTUNClient_Options` | [TsgcSTUNClient_Options](../types/TsgcSTUNClient_Options.md) | `__property TsgcSTUNClient_Options * STUNOptions;` | STUN-specific options: FINGERPRINT, SOFTWARE attribute and Authentication credentials. |
-| `Transport: TsgcStunTransport` | [TsgcStunTransport](../types/TsgcSTUNTransport.md) | `__property TsgcStunTransport * Transport;` | Transport used to connect to the STUN server: UDP, TCP or TLS. Default is UDP. |
+| `Transport: TsgcStunTransport` | [TsgcStunTransport](../types/TsgcSTUNTransport.md) | `__property TsgcStunTransport Transport;` | Transport used to connect to the STUN server: UDP, TCP or TLS. Default is UDP. |
 | `LogFile: TsgcSTUNLogFile` | [TsgcSTUNLogFile](../types/TsgcSTUNLogFile.md) | `__property TsgcSTUNLogFile * LogFile;` | Saves every STUN message sent or received to a file for debugging. |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` | Selects how threaded events are synchronized with the main VCL/FMX thread. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only build version of the sgcWebSockets component library. |

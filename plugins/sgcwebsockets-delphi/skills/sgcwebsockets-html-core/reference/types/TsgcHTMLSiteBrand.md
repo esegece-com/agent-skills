@@ -11,3 +11,9 @@ unit: sgcHTML_Component_Site
 | `LogoURL: string` | `string` |
 | `Href: string` | `string` |
 
+## Methods
+
+```pascal
+procedure Assign(aSource: TPersistent);
+```
+

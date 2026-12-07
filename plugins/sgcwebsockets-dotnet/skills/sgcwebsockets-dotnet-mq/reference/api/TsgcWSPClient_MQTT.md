@@ -12,30 +12,33 @@ event types that link below are documented under `reference/types/`.
 | Property | Type |
 | --- | --- |
 | `TsgcWSMQTTAuthentication_Options Authentication { get; set; }` | [TsgcWSMQTTAuthentication_Options](../types/TsgcWSMQTTAuthentication_Options.md) |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSProtocol_Broker_Client Broker { get; set; }` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `TsgcWSMQTTConnect_Properties ConnectProperties { get; set; }` | [TsgcWSMQTTConnect_Properties](../types/TsgcWSMQTTConnect_Properties.md) |
 | `string Guid { get; set; }` | `string` |
 | `TsgcWSMQTTHeartBeat_Options HeartBeat { get; set; }` | [TsgcWSMQTTHeartBeat_Options](../types/TsgcWSMQTTHeartBeat_Options.md) |
-| `string ID { get; set; }` | `string` |
+| `string LastError { get; }` | `string` |
 | `TsgcWSMQTTLWT_Options LastWillTestament { get; set; }` | [TsgcWSMQTTLWT_Options](../types/TsgcWSMQTTLWT_Options.md) |
 | `TwsMQTTVersion MQTTVersion { get; set; }` | [TwsMQTTVersion](../types/TwsMQTTVersion.md) |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `string Protocol { get; }` | `string` |
 | `TsgcWSMQTTQoS_Options QoS { get; set; }` | [TsgcWSMQTTQoS_Options](../types/TsgcWSMQTTQoS_Options.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcWSMQTTMessage RcvMsg { get; }` | [TsgcWSMQTTMessage](../types/TsgcWSMQTTMessage.md) |
+| `TsgcWSMQTTMessage SndMsg { get; }` | [TsgcWSMQTTMessage](../types/TsgcWSMQTTMessage.md) |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMQTTAuth` | [TsgcWSMQTTAuthEvent](../types/TsgcWSMQTTAuthEvent.md) |
 | `OnMQTTBeforeConnect` | [TsgcWSMQTTBeforeConnectEvent](../types/TsgcWSMQTTBeforeConnectEvent.md) |
 | `OnMQTTConnect` | [TsgcWSMQTTConnectEvent](../types/TsgcWSMQTTConnectEvent.md) |
@@ -50,18 +53,31 @@ event types that link below are documented under `reference/types/`.
 | `OnMQTTSubscribe` | [TsgcWSMQTTSubscribeEvent](../types/TsgcWSMQTTSubscribeEvent.md) |
 | `OnMQTTUnSubscribe` | [TsgcWSMQTTUnSubscribeEvent](../types/TsgcWSMQTTUnSubscribeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `void Auth(bool ReAuthenticate)` | `void` |
+| `void Auth(bool aReAuthenticate, TsgcWSMQTTAuth_Properties aAuthProperties)` | `void` |
 | `void Connect()` | `void` |
-| `void Disconnect(int ReasonCode)` | `void` |
+| `void Disconnect()` | `void` |
+| `void Disconnect(int aReasonCode, TsgcWSMQTTDisconnect_Properties aDisconnectProperties)` | `void` |
+| `void Dispose()` | `void` |
+| `void EnterCS()` | `void` |
+| `void LeaveCS()` | `void` |
 | `void Ping()` | `void` |
-| `void Publish(string Topic, string Text)` | `void` |
-| `bool PublishAndWait(string Topic, string Text, TmqttQoS QoS, int aTimeOut)` | `bool` |
-| `void Subscribe(string Topic)` | `void` |
-| `void UnSubscribe(string Topic)` | `void` |
+| `int Publish(string aTopic, string aText, TmqttQoS aQoS, bool aRetain, TsgcWSMQTTPublish_Properties aPublishProperties)` | `int` |
+| `int Publish(string aTopic, Stream aStream, TmqttQoS aQoS, bool aRetain, TsgcWSMQTTPublish_Properties aPublishProperties)` | `int` |
+| `bool PublishAndWait(string aTopic, string aText, TmqttQoS aQoS, bool aRetain, TsgcWSMQTTPublish_Properties aPublishProperties, int aTimeout)` | `bool` |
+| `bool PublishAndWait(string aTopic, Stream aStream, TmqttQoS aQoS, bool aRetain, TsgcWSMQTTPublish_Properties aPublishProperties, int aTimeout)` | `bool` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `int Subscribe(string aTopic, TmqttQoS aQoS, TsgcWSMQTTSubscribe_Properties aSubscribeProperties)` | `int` |
+| `int Subscribe(TsgcWSTopics aTopics)` | `int` |
+| `int UnSubscribe(string aTopic, TsgcWSMQTTUnsubscribe_Properties aUnsubscribeProperties)` | `int` |
+| `int UnSubscribe(TsgcWSTopics aTopics)` | `int` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

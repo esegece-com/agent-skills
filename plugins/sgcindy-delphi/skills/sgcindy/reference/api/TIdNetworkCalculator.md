@@ -9,7 +9,7 @@ Add `IdNetworkCalculator` to your `uses` clause. Property and event types that l
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `ListIP: TStrings (read-only)` | `TStrings` | `__property TStrings * ListIP /* read-only */;` |
-| `NetworkClass: TNetworkClass (read-only)` | [TNetworkClass](../types/TNetworkClass.md) | `__property TNetworkClass * NetworkClass /* read-only */;` |
+| `NetworkClass: TNetworkClass (read-only)` | [TNetworkClass](../types/TNetworkClass.md) | `__property TNetworkClass NetworkClass /* read-only */;` |
 | `NetworkClassAsString: String (read-only)` | `String` | `__property UnicodeString NetworkClassAsString /* read-only */;` |
 | `IsAddressRoutable: Boolean (read-only)` | `Boolean` | `__property bool IsAddressRoutable /* read-only */;` |
 | `NetworkAddress: TIpProperty` | [TIpProperty](../types/TIpProperty.md) | `__property TIpProperty * NetworkAddress;` |

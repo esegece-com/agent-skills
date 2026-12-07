@@ -11,44 +11,61 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSProtocol_Broker_Client Broker { get; set; }` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `TsgcWSFileStreams FileReceivedStreams { get; set; }` | [TsgcWSFileStreams](../types/TsgcWSFileStreams.md) |
+| `TsgcWSFileStreams FileSentStreams { get; set; }` | [TsgcWSFileStreams](../types/TsgcWSFileStreams.md) |
 | `TsgcWSFilesClient_Options Files { get; set; }` | [TsgcWSFilesClient_Options](../types/TsgcWSFilesClient_Options.md) |
 | `string Guid { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `List<string> Subscriptions { get; set; }` | `List<string>` |
 | `string Version { get; }` | `string` |
+| `TsgcWSMessageFile WSMessageFile { get; set; }` | [TsgcWSMessageFile](../types/TsgcWSMessageFile.md) |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
-| `OnFileBeforeSent` | [TsgcWSPFiles_OnFileBefore](../types/TsgcWSPFiles_OnFileBefore.md) |
-| `OnFileReceived` | [TsgcWSPFiles_OnFile](../types/TsgcWSPFiles_OnFile.md) |
-| `OnFileReceivedAuthorization` | [TsgcWSPFiles_OnFileAuthorization](../types/TsgcWSPFiles_OnFileAuthorization.md) |
-| `OnFileReceivedError` | [TsgcWSPFiles_OnFileError](../types/TsgcWSPFiles_OnFileError.md) |
-| `OnFileReceivedFragment` | [TsgcWSPFiles_OnFileFragment](../types/TsgcWSPFiles_OnFileFragment.md) |
-| `OnFileSent` | [TsgcWSPFiles_OnFile](../types/TsgcWSPFiles_OnFile.md) |
-| `OnFileSentAcknowledgment` | [TsgcWSPFiles_OnFile](../types/TsgcWSPFiles_OnFile.md) |
-| `OnFileSentError` | [TsgcWSPFiles_OnFileError](../types/TsgcWSPFiles_OnFileError.md) |
-| `OnFileSentFragmentRequest` | [TsgcWSPFiles_OnFileFragmentRequest](../types/TsgcWSPFiles_OnFileFragmentRequest.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
+| `OnFileBeforeSent` | [TsgcWSFileBeforeEvent](../types/TsgcWSFileBeforeEvent.md) |
+| `OnFileReceived` | [TsgcWSFileEvent](../types/TsgcWSFileEvent.md) |
+| `OnFileReceivedAuthorization` | [TsgcWSFileAuthorizationEvent](../types/TsgcWSFileAuthorizationEvent.md) |
+| `OnFileReceivedError` | [TsgcWSFileErrorEvent](../types/TsgcWSFileErrorEvent.md) |
+| `OnFileReceivedFragment` | [TsgcWSFileFragmentEvent](../types/TsgcWSFileFragmentEvent.md) |
+| `OnFileSent` | [TsgcWSFileEvent](../types/TsgcWSFileEvent.md) |
+| `OnFileSentAcknowledgment` | [TsgcWSFileEvent](../types/TsgcWSFileEvent.md) |
+| `OnFileSentError` | [TsgcWSFileErrorEvent](../types/TsgcWSFileErrorEvent.md) |
+| `OnFileSentFragmentRequest` | [TsgcWSFileFragmentRequestEvent](../types/TsgcWSFileFragmentRequestEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnRawMessage` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
+| `OnSubscription` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) |
+| `OnUnSubscription` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
+| `void Dispose()` | `void` |
+| `void EnterCS()` | `void` |
+| `void LeaveCS()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SendFile(string aFileName, int aSize, TwsQoS aQoS, string aData, string aFileId)` | `void` |
 | `void SendFile(string aFileName)` | `void` |
+| `void SendFile(string aFileName, string aData, string aFileId)` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 | `void Subscribe(string aChannel, string aGuid)` | `void` |
 | `void UnSubscribe(string aChannel, string aGuid)` | `void` |
 | `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

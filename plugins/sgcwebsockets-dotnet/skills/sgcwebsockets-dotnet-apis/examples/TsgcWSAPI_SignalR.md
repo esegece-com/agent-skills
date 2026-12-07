@@ -11,6 +11,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Windows.Forms;
 using esegece.sgcWebSockets;
 
@@ -27,7 +28,7 @@ using esegece.sgcWebSockets;
             SignalR.OnDisconnect += SignalRSignalRDisconnect;
             SignalR.OnError += SignalRSignalRError;
             SignalR.OnMessage += SignalRSignalRMessage;
-            SignalR.OnResult += SignalRSignalRResult;
+            SignalR.OnSignalRResult += SignalRSignalRResult;
 
             btnConnect.Click += btnConnectClick;
             btnDisconnect.Click += btnDisconnectClick;

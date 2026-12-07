@@ -11,6 +11,6 @@ unit: sgcHTML_Component_TreeGrid
 | `Caption: string` | `string` |
 | `FieldName: string` | `string` |
 | `Width: string` | `string` |
-| `Align: TsgcHTMLTreeGridAlign` | `TsgcHTMLTreeGridAlign` |
+| `Align: TsgcHTMLTreeGridAlign` | [TsgcHTMLTreeGridAlign](./TsgcHTMLTreeGridAlign.md) |
 | `Visible: Boolean` | `Boolean` |
 

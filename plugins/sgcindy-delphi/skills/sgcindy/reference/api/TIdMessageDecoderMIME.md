@@ -13,7 +13,7 @@ Add `IdMessageCoderMIME` to your `uses` clause. Property and event types that li
 | `Filename: string (read-only)` | `string` | `__property UnicodeString Filename /* read-only */;` |
 | `FreeSourceStream: Boolean` | `Boolean` | `__property bool FreeSourceStream;` |
 | `Headers: TStrings (read-only)` | `TStrings` | `__property TStrings * Headers /* read-only */;` |
-| `PartType: TIdMessageCoderPartType (read-only)` | [TIdMessageCoderPartType](../types/TIdMessageCoderPartType.md) | `__property TIdMessageCoderPartType * PartType /* read-only */;` |
+| `PartType: TIdMessageCoderPartType (read-only)` | [TIdMessageCoderPartType](../types/TIdMessageCoderPartType.md) | `__property TIdMessageCoderPartType PartType /* read-only */;` |
 | `SourceStream: TStream` | `TStream` | `__property TStream * SourceStream;` |
 | `WorkTarget: TIdComponent` | [TIdComponent](../types/TIdComponent.md) | `__property TIdComponent * WorkTarget;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
@@ -50,11 +50,11 @@ void __fastcall CheckAndSetType(const UnicodeString AContentType, const UnicodeS
 void __fastcall ReadHeader();
 UnicodeString __fastcall GetAttachmentFilename(const UnicodeString AContentType, const UnicodeString AContentDisposition);
 UnicodeString __fastcall RemoveInvalidCharsFromFilename(const UnicodeString AFilename);
-UnicodeString __fastcall ReadLn(const UnicodeString ATerminator = LF, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-UnicodeString __fastcall ReadLnRFC(bool &VMsgEnd, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+UnicodeString __fastcall ReadLn(const UnicodeString ATerminator = LF, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall ReadLnRFC(bool &VMsgEnd, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

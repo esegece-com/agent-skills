@@ -26,14 +26,14 @@ Add `sgcWebSocket_Server_APIKeyManager` to your `uses` clause. Property and even
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnKeyIssued: TsgcAPIKeyOnKeyIssued` | [TsgcAPIKeyOnKeyIssued](../types/TsgcAPIKeyOnKeyIssued.md) | `__property TsgcAPIKeyOnKeyIssued * OnKeyIssued;` | Fired when a new key has been issued; carries the owner, plaintext key and scopes. |
-| `OnKeyValidated: TsgcAPIKeyOnKeyValidated` | [TsgcAPIKeyOnKeyValidated](../types/TsgcAPIKeyOnKeyValidated.md) | `__property TsgcAPIKeyOnKeyValidated * OnKeyValidated;` | Fired every time ValidateKey completes; carries the key, an aValid flag and the reason. |
-| `OnKeyRevoked: TsgcAPIKeyOnKeyRevoked` | [TsgcAPIKeyOnKeyRevoked](../types/TsgcAPIKeyOnKeyRevoked.md) | `__property TsgcAPIKeyOnKeyRevoked * OnKeyRevoked;` | Fired when a key has been revoked; carries the key and revocation reason. |
-| `OnKeyRotated: TsgcAPIKeyOnKeyRotated` | [TsgcAPIKeyOnKeyRotated](../types/TsgcAPIKeyOnKeyRotated.md) | `__property TsgcAPIKeyOnKeyRotated * OnKeyRotated;` | Fired when a key has been rotated; carries both the old and the new key. |
-| `OnKeyExpired: TsgcAPIKeyOnKeyExpired` | [TsgcAPIKeyOnKeyExpired](../types/TsgcAPIKeyOnKeyExpired.md) | `__property TsgcAPIKeyOnKeyExpired * OnKeyExpired;` | Fired by the background sweep when a key has expired (or NotifyBeforeExpirySec earlier). |
-| `OnValidation: TsgcAPIKeyOnValidation` | [TsgcAPIKeyOnValidation](../types/TsgcAPIKeyOnValidation.md) | `__property TsgcAPIKeyOnValidation * OnValidation;` | Final decision hook fired during ValidateKey; set Allow := False to reject a valid key. |
+| `OnKeyIssued: TsgcAPIKeyOnKeyIssued` | [TsgcAPIKeyOnKeyIssued](../types/TsgcAPIKeyOnKeyIssued.md) | `__property TsgcAPIKeyOnKeyIssued OnKeyIssued;` | Fired when a new key has been issued; carries the owner, plaintext key and scopes. |
+| `OnKeyValidated: TsgcAPIKeyOnKeyValidated` | [TsgcAPIKeyOnKeyValidated](../types/TsgcAPIKeyOnKeyValidated.md) | `__property TsgcAPIKeyOnKeyValidated OnKeyValidated;` | Fired every time ValidateKey completes; carries the key, an aValid flag and the reason. |
+| `OnKeyRevoked: TsgcAPIKeyOnKeyRevoked` | [TsgcAPIKeyOnKeyRevoked](../types/TsgcAPIKeyOnKeyRevoked.md) | `__property TsgcAPIKeyOnKeyRevoked OnKeyRevoked;` | Fired when a key has been revoked; carries the key and revocation reason. |
+| `OnKeyRotated: TsgcAPIKeyOnKeyRotated` | [TsgcAPIKeyOnKeyRotated](../types/TsgcAPIKeyOnKeyRotated.md) | `__property TsgcAPIKeyOnKeyRotated OnKeyRotated;` | Fired when a key has been rotated; carries both the old and the new key. |
+| `OnKeyExpired: TsgcAPIKeyOnKeyExpired` | [TsgcAPIKeyOnKeyExpired](../types/TsgcAPIKeyOnKeyExpired.md) | `__property TsgcAPIKeyOnKeyExpired OnKeyExpired;` | Fired by the background sweep when a key has expired (or NotifyBeforeExpirySec earlier). |
+| `OnValidation: TsgcAPIKeyOnValidation` | [TsgcAPIKeyOnValidation](../types/TsgcAPIKeyOnValidation.md) | `__property TsgcAPIKeyOnValidation OnValidation;` | Final decision hook fired during ValidateKey; set Allow := False to reject a valid key. |
 | `OnAuditEvent: TsgcAPIKeyOnAuditEvent` | [TsgcAPIKeyOnAuditEvent](../types/TsgcAPIKeyOnAuditEvent.md) | `__property TsgcAPIKeyOnAuditEvent OnAuditEvent;` | Fired for every audit entry; carries the full TsgcAPIKeyAuditEntry for SIEM forwarding. |
-| `OnException: TsgcAPIKeyOnException` | [TsgcAPIKeyOnException](../types/TsgcAPIKeyOnException.md) | `__property TsgcAPIKeyOnException * OnException;` |  |
+| `OnException: TsgcAPIKeyOnException` | [TsgcAPIKeyOnException](../types/TsgcAPIKeyOnException.md) | `__property TsgcAPIKeyOnException OnException;` |  |
 
 ## Methods
 
@@ -74,21 +74,21 @@ function ExtractKeyFromQuery(const aQueryString: string): string;
 C++Builder
 
 ```cpp
-UnicodeString __fastcall IssueKey(const UnicodeString aOwner, const TsgcAPIKeyScopes * aScopes, int aExpiresInSec = 0);
+UnicodeString __fastcall IssueKey(const UnicodeString aOwner, const TsgcAPIKeyScopes aScopes, int aExpiresInSec = 0);
 bool __fastcall ValidateKey(const UnicodeString aKey, const UnicodeString aRequiredScope = '', const UnicodeString aIP = '');
 bool __fastcall RevokeKey(const UnicodeString aKey, const UnicodeString aReason = '');
 bool __fastcall RotateKey(const UnicodeString aOldKey, UnicodeString &aNewKey);
 bool __fastcall RenewKey(const UnicodeString aKey, int aNewExpiresInSec);
-TsgcAPIKeyInfo * __fastcall GetKeyInfo(const UnicodeString aKey);
-TsgcAPIKeyArray * __fastcall GetKeysByOwner(const UnicodeString aOwner);
-TsgcAPIKeyScopes * __fastcall ListScopes(const UnicodeString aKey);
+TsgcAPIKeyInfo __fastcall GetKeyInfo(const UnicodeString aKey);
+TsgcAPIKeyArray __fastcall GetKeysByOwner(const UnicodeString aOwner);
+TsgcAPIKeyScopes __fastcall ListScopes(const UnicodeString aKey);
 bool __fastcall IsExpired(const UnicodeString aKey);
 bool __fastcall IsRevoked(const UnicodeString aKey);
 bool __fastcall KeyExists(const UnicodeString aKey);
 void __fastcall GrantScope(const UnicodeString aKey, const UnicodeString aScope);
 void __fastcall RevokeScope(const UnicodeString aKey, const UnicodeString aScope);
 bool __fastcall HasScope(const UnicodeString aKey, const UnicodeString aScope);
-TsgcAPIKeyAuditEntries * __fastcall GetAuditLog(const UnicodeString aKey = '', int aMaxEntries = 100);
+TsgcAPIKeyAuditEntries __fastcall GetAuditLog(const UnicodeString aKey = '', int aMaxEntries = 100);
 void __fastcall ClearAuditLog(const UnicodeString aKey = '');
 void __fastcall SaveToFile(const UnicodeString aFileName = '');
 void __fastcall LoadFromFile(const UnicodeString aFileName = '');

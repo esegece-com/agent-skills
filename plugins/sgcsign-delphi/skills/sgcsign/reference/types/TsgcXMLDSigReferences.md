@@ -7,7 +7,7 @@ unit: sgcSign_XMLDSig
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TsgcXMLDSigReferenceItem` | `TsgcXMLDSigReferenceItem` |
+| `Items[Index: Integer]: TsgcXMLDSigReferenceItem` | `TsgcXMLDSigReferenceItem` |
 
 ## Methods
 

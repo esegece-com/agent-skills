@@ -17,5 +17,8 @@ function AddFormField(const AFieldName, AFieldValue: string; const ACharset: str
 function AddObject(const AFieldName, AContentType, ACharset: string; AFileData: TObject; const AFileName: string = ''): TIdFormDataField;
 function AddFile(const AFieldName, AFileName: String; const AContentType: string = ''): TIdFormDataField;
 procedure Clear;
+function Read(var VBuffer: array of Byte; AOffset, ACount: Longint): Longint;
+function Write(const ABuffer: array of Byte; AOffset, ACount: Longint): Longint;
+function Seek(const AOffset: Int64; AOrigin: TSeekOrigin): Int64;
 ```
 

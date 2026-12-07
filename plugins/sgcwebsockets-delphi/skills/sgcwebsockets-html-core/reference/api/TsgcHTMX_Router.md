@@ -18,11 +18,15 @@ Delphi
 
 ```pascal
 function HandleRequest(const aPath, aMethod, aGuid: string; const aParams: TStringList): string;
+function FindRoute(const aRequest: TsgcHTMXDispatchRequest; const aUnfiltered: Boolean): TsgcHTMX_Route;
+function HandleRoute(const aRoute: TsgcHTMX_Route; const aRequest: TsgcHTMXDispatchRequest; const aGuid: string; const aSession: TsgcHTMLSession): string;
 ```
 
 C++Builder
 
 ```cpp
-UnicodeString __fastcall HandleRequest(const UnicodeString aPath, const UnicodeString aMethod, const UnicodeString aGuid, const TStringList * aParams);
+UnicodeString __fastcall HandleRequest(const UnicodeString aPath, const UnicodeString aMethod, const UnicodeString aGuid, TStringList * const aParams);
+TsgcHTMX_Route * __fastcall FindRoute(TsgcHTMXDispatchRequest * const aRequest, const bool aUnfiltered);
+UnicodeString __fastcall HandleRoute(TsgcHTMX_Route * const aRoute, TsgcHTMXDispatchRequest * const aRequest, const UnicodeString aGuid, TsgcHTMLSession * const aSession);
 ```
 

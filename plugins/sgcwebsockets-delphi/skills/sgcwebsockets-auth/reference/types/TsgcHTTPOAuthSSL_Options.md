@@ -9,7 +9,11 @@ unit: sgcHTTP_OAuth_Client
 | --- | --- |
 | `OpenSSL_Options: TsgcOpenSSLServer_Options` | `TsgcOpenSSLServer_Options` |
 | `Port: Integer` | `Integer` |
+| `AllowPlainText: Boolean` | `Boolean` |
+| `PlainTextPolicy: TsgcSSLPlainTextPolicy` | `TsgcSSLPlainTextPolicy` |
+| `PlainTextTimeout: Integer` | `Integer` |
 | `IOHandler: TwsTLSIOHandler` | `TwsTLSIOHandler` |
+| `NativeTLS_Options: TsgcSocketNativeTLS_Options` | `TsgcSocketNativeTLS_Options` |
 | `SChannel_Options: TsgcSocketSChannel_Options` | `TsgcSocketSChannel_Options` |
 | `VerifyCertificate_Options: TsgcSSL_Verify_Certificate_Options` | `TsgcSSL_Verify_Certificate_Options` |
 | `Preset: TsgcTLSPreset` | `TsgcTLSPreset` |

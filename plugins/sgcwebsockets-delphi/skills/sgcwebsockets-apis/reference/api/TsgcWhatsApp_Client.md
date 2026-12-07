@@ -1,7 +1,7 @@
 # TsgcWhatsApp_Client
 
 unit: sgcLibs
-Edition: Standard
+Edition: Professional
 
 Add `sgcLibs` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -28,11 +28,11 @@ Add `sgcLibs` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnBeforeSubscribe: TsgcOnWhatsAppServerBeforeSubscribe` | [TsgcOnWhatsAppServerBeforeSubscribe](../types/TsgcOnWhatsAppServerBeforeSubscribe.md) | `__property TsgcOnWhatsAppServerBeforeSubscribe * OnBeforeSubscribe;` |
-| `OnBeforeSendMessage: TsgcOnWhatsAppClientBeforeSendMessage` | [TsgcOnWhatsAppClientBeforeSendMessage](../types/TsgcOnWhatsAppClientBeforeSendMessage.md) | `__property TsgcOnWhatsAppClientBeforeSendMessage * OnBeforeSendMessage;` |
-| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage * OnRawMessage;` |
-| `OnMessageReceived: TsgcOnWhatsAppClientMessageReceived` | [TsgcOnWhatsAppClientMessageReceived](../types/TsgcOnWhatsAppClientMessageReceived.md) | `__property TsgcOnWhatsAppClientMessageReceived * OnMessageReceived;` |
-| `OnMessageSent: TsgcOnWhatsAppClientMessageSent` | [TsgcOnWhatsAppClientMessageSent](../types/TsgcOnWhatsAppClientMessageSent.md) | `__property TsgcOnWhatsAppClientMessageSent * OnMessageSent;` |
+| `OnBeforeSubscribe: TsgcOnWhatsAppServerBeforeSubscribe` | [TsgcOnWhatsAppServerBeforeSubscribe](../types/TsgcOnWhatsAppServerBeforeSubscribe.md) | `__property TsgcOnWhatsAppServerBeforeSubscribe OnBeforeSubscribe;` |
+| `OnBeforeSendMessage: TsgcOnWhatsAppClientBeforeSendMessage` | [TsgcOnWhatsAppClientBeforeSendMessage](../types/TsgcOnWhatsAppClientBeforeSendMessage.md) | `__property TsgcOnWhatsAppClientBeforeSendMessage OnBeforeSendMessage;` |
+| `OnRawMessage: TsgcOnWhatsAppServerMessage` | [TsgcOnWhatsAppServerMessage](../types/TsgcOnWhatsAppServerMessage.md) | `__property TsgcOnWhatsAppServerMessage OnRawMessage;` |
+| `OnMessageReceived: TsgcOnWhatsAppClientMessageReceived` | [TsgcOnWhatsAppClientMessageReceived](../types/TsgcOnWhatsAppClientMessageReceived.md) | `__property TsgcOnWhatsAppClientMessageReceived OnMessageReceived;` |
+| `OnMessageSent: TsgcOnWhatsAppClientMessageSent` | [TsgcOnWhatsAppClientMessageSent](../types/TsgcOnWhatsAppClientMessageSent.md) | `__property TsgcOnWhatsAppClientMessageSent OnMessageSent;` |
 
 ## Methods
 
@@ -72,12 +72,12 @@ void __fastcall StartServer();
 void __fastcall StopServer();
 UnicodeString __fastcall UploadMedia(const UnicodeString aFileName, const UnicodeString aFileType, UnicodeString aPhoneNumberId = '');
 UnicodeString __fastcall SendTest(const UnicodeString aTo, UnicodeString aPhoneNumberId = '');
-UnicodeString __fastcall SendMessageText(const UnicodeString aTo, const UnicodeString aMessage, UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageImage(const UnicodeString aTo, const UnicodeString aLink, const UnicodeString aCaption = '', UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageDocument(const UnicodeString aTo, const UnicodeString aLink, const UnicodeString aCaption = '', const UnicodeString aFileName = '', UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageAudio(const UnicodeString aTo, const UnicodeString aLink, UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageVideo(const UnicodeString aTo, const UnicodeString aLink, UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageSticker(const UnicodeString aTo, const UnicodeString aLink, UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
+UnicodeString __fastcall SendMessageText(const UnicodeString aTo, const UnicodeString aMessage, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageImage(const UnicodeString aTo, const UnicodeString aLink, const UnicodeString aCaption = '', UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageDocument(const UnicodeString aTo, const UnicodeString aLink, const UnicodeString aCaption = '', const UnicodeString aFileName = '', UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageAudio(const UnicodeString aTo, const UnicodeString aLink, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageVideo(const UnicodeString aTo, const UnicodeString aLink, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageSticker(const UnicodeString aTo, const UnicodeString aLink, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
 UnicodeString __fastcall SendMessageReaction(const UnicodeString aTo, const UnicodeString aMessageId, const UnicodeString aEmoji, UnicodeString aPhoneNumberId = '');
 UnicodeString __fastcall DeleteMedia(const UnicodeString aObjectId);
 void __fastcall DownloadMedia(const UnicodeString aObjectId, TStream * &aStream);
@@ -86,11 +86,11 @@ UnicodeString __fastcall SendFileDocument(const UnicodeString aTo, const Unicode
 UnicodeString __fastcall SendFileAudio(const UnicodeString aTo, const UnicodeString aFileName, const UnicodeString aFileType, UnicodeString aPhoneNumberId = '');
 UnicodeString __fastcall SendFileVideo(const UnicodeString aTo, const UnicodeString aFileName, const UnicodeString aFileType, UnicodeString aPhoneNumberId = '');
 UnicodeString __fastcall SendFileSticker(const UnicodeString aTo, const UnicodeString aFileName, const UnicodeString aFileType, UnicodeString aPhoneNumberId = '');
-UnicodeString __fastcall SendMessageLocation(const UnicodeString aTo, const UnicodeString aLongitude, const UnicodeString aLatitude, const UnicodeString aName = '', const UnicodeString aAddress = '', UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageContact(const UnicodeString aTo, const UnicodeString aName, const UnicodeString aPhone, const UnicodeString aEmail = '', UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageInteractiveList(const UnicodeString aTo, const UnicodeString aHeader, const UnicodeString aBody, const UnicodeString aFooter, const UnicodeString aButtonText, Array of Const aRows, UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageInteractiveButtons(const UnicodeString aTo, const UnicodeString aHeader, const UnicodeString aBody, const UnicodeString aFooter, const UnicodeString aButtonText, Array of Const aButtons, UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
-UnicodeString __fastcall SendMessageTemplate(const UnicodeString aTo, const UnicodeString aTemplate, const UnicodeString aLanguageCode, UnicodeString aPhoneNumberId = '', const TsgcWhatsApp_Message_Options * aOptions = nil);
+UnicodeString __fastcall SendMessageLocation(const UnicodeString aTo, const UnicodeString aLongitude, const UnicodeString aLatitude, const UnicodeString aName = '', const UnicodeString aAddress = '', UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageContact(const UnicodeString aTo, const UnicodeString aName, const UnicodeString aPhone, const UnicodeString aEmail = '', UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageInteractiveList(const UnicodeString aTo, const UnicodeString aHeader, const UnicodeString aBody, const UnicodeString aFooter, const UnicodeString aButtonText, System::TVarRec *aRows, const NativeInt aRows_High, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageInteractiveButtons(const UnicodeString aTo, const UnicodeString aHeader, const UnicodeString aBody, const UnicodeString aFooter, const UnicodeString aButtonText, System::TVarRec *aButtons, const NativeInt aButtons_High, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageTemplate(const UnicodeString aTo, const UnicodeString aTemplate, const UnicodeString aLanguageCode, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
 bool __fastcall MarkMessageRead(const UnicodeString aMessageId, UnicodeString aPhoneNumberId = '');
 ```
 

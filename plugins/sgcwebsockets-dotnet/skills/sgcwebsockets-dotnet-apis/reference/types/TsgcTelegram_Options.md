@@ -15,3 +15,9 @@ assembly: esegece.sgcWebSockets
 | `TsgcTelegramParameters_Options Parameters { get; set; }` | [TsgcTelegramParameters_Options](TsgcTelegramParameters_Options.md) |
 | `string PhoneNumber { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
+

@@ -230,6 +230,15 @@ begin
   memoLog.Lines.Add('Error: ' + Connection.IP + ' - ' + Error);
 end;
 
+procedure TfrmServerChat.WSServerException(Connection: TsgcWSConnection;
+  E: Exception);
+begin
+  if Assigned(Connection) then
+    memoLog.Lines.Add('Exception: ' + Connection.IP + ' - ' + E.Message)
+  else
+    memoLog.Lines.Add('Exception: ' + E.Message);
+end;
+
 procedure TfrmServerChat.WSServerMessage(Connection: TsgcWSConnection;
   const Text: string);
 begin

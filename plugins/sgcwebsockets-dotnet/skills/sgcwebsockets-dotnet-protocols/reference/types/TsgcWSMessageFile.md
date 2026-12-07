@@ -9,6 +9,7 @@ assembly: esegece.sgcWebSockets
 | --- | --- |
 | `int BufferSize { get; set; }` | `int` |
 | `string Channel { get; set; }` | `string` |
+| `string ConnectionId { get; set; }` | `string` |
 | `string Data { get; set; }` | `string` |
 | `string FileId { get; set; }` | `string` |
 | `string FileName { get; set; }` | `string` |
@@ -19,4 +20,13 @@ assembly: esegece.sgcWebSockets
 | `string QoS { get; set; }` | `string` |
 | `string Streaming { get; set; }` | `string` |
 | `string Text { get; set; }` | `string` |
+| `int ThreadId { get; set; }` | `int` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Clear()` | `void` |
+| `void Read(string aText)` | `void` |
+| `string Write()` | `string` |
 

@@ -7,7 +7,7 @@ unit: sgcHTML_Component_TreeMap
 
 | Delphi | Type |
 | --- | --- |
-| `Items[aIndex[aIndex: Integer]: TsgcHTMLTreeMapItem (read-only)` | [TsgcHTMLTreeMapItem](./TsgcHTMLTreeMapItem.md) |
+| `Items[aIndex: Integer]: TsgcHTMLTreeMapItem (read-only)` | [TsgcHTMLTreeMapItem](./TsgcHTMLTreeMapItem.md) |
 
 ## Methods
 

@@ -11,66 +11,74 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `TsgcWSKucoin_Options Kucoin { get; set; }` | [TsgcWSKucoin_Options](../types/TsgcWSKucoin_Options.md) |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `TsgcHTTP_API_Kucoin_Futures_Rest REST_API { get; set; }` | [TsgcHTTP_API_Kucoin_Futures_Rest](../types/TsgcHTTP_API_Kucoin_Futures_Rest.md) |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnKucoinHTTPException` | [TsgcWSKucoinHTTPExceptionEvent](../types/TsgcWSKucoinHTTPExceptionEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int SubscribeAccountBalance()` | `int` |
-| `int SubscribeContractMarketData(string Symbol)` | `int` |
-| `int SubscribeCrossMarginLeverage()` | `int` |
-| `int SubscribeExecutionData(string Symbol)` | `int` |
-| `int SubscribeFundingFeeSettlement(string Symbol)` | `int` |
-| `int SubscribeKlines(string Symbol, TsgcWSKucoinKlines Klines)` | `int` |
-| `int SubscribeLevel2MarketData(string Symbol)` | `int` |
-| `int SubscribeLevel2_50BestAskBid(string Symbol)` | `int` |
-| `int SubscribeLevel2_5BestAskBid(string Symbol)` | `int` |
-| `int SubscribeMarginMode()` | `int` |
-| `int SubscribePositionChange(string Symbol)` | `int` |
-| `int SubscribeStopOrder()` | `int` |
-| `int SubscribeSymbolTicker(string Symbol)` | `int` |
-| `int SubscribeSymbolTickerV2(string Symbol)` | `int` |
-| `int SubscribeSystemAnnouncements(string Symbol)` | `int` |
-| `int SubscribeTradeOrders()` | `int` |
-| `int SubscribeTransactionStatistics(string Symbol)` | `int` |
-| `int UnSubscribeAccountBalance()` | `int` |
-| `int UnSubscribeContractMarketData(string Symbol)` | `int` |
-| `int UnSubscribeCrossMarginLeverage()` | `int` |
-| `int UnSubscribeExecutionData(string Symbol)` | `int` |
-| `int UnSubscribeFundingFeeSettlement(string Symbol)` | `int` |
-| `int UnSubscribeKlines(string Symbol, TsgcWSKucoinKlines Klines)` | `int` |
-| `int UnSubscribeLevel2MarketData(string Symbol)` | `int` |
-| `int UnSubscribeLevel2_50BestAskBid(string Symbol)` | `int` |
-| `int UnSubscribeLevel2_5BestAskBid(string Symbol)` | `int` |
-| `int UnSubscribeMarginMode()` | `int` |
-| `int UnSubscribePositionChange(string Symbol)` | `int` |
-| `int UnSubscribeStopOrder()` | `int` |
-| `int UnSubscribeSymbolTicker(string Symbol)` | `int` |
-| `int UnSubscribeSymbolTickerV2(string Symbol)` | `int` |
-| `int UnSubscribeSystemAnnouncements(string Symbol)` | `int` |
-| `int UnSubscribeTradeOrders()` | `int` |
-| `int UnSubscribeTransactionStatistics(string Symbol)` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void Ping()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `int SubscribeAccountBalance(bool aAck)` | `int` |
+| `int SubscribeContractMarketData(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeCrossMarginLeverage(bool aAck)` | `int` |
+| `int SubscribeExecutionData(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeFundingFeeSettlement(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeKlines(string aSymbol, TsgcWSKucoinKlines aKlines, bool aAck)` | `int` |
+| `int SubscribeLevel2MarketData(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeLevel2_50BestAskBid(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeLevel2_5BestAskBid(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeMarginMode(bool aAck)` | `int` |
+| `int SubscribePositionChange(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeStopOrder(bool aAck)` | `int` |
+| `int SubscribeSymbolTicker(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeSymbolTickerV2(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeSystemAnnouncements(string aSymbol, bool aAck)` | `int` |
+| `int SubscribeTradeOrders(bool aAck)` | `int` |
+| `int SubscribeTransactionStatistics(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeAccountBalance(bool aAck)` | `int` |
+| `int UnSubscribeContractMarketData(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeCrossMarginLeverage(bool aAck)` | `int` |
+| `int UnSubscribeExecutionData(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeFundingFeeSettlement(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeKlines(string aSymbol, TsgcWSKucoinKlines aKlines, bool aAck)` | `int` |
+| `int UnSubscribeLevel2MarketData(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeLevel2_50BestAskBid(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeLevel2_5BestAskBid(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeMarginMode(bool aAck)` | `int` |
+| `int UnSubscribePositionChange(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeStopOrder(bool aAck)` | `int` |
+| `int UnSubscribeSymbolTicker(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeSymbolTickerV2(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeSystemAnnouncements(string aSymbol, bool aAck)` | `int` |
+| `int UnSubscribeTradeOrders(bool aAck)` | `int` |
+| `int UnSubscribeTransactionStatistics(string aSymbol, bool aAck)` | `int` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

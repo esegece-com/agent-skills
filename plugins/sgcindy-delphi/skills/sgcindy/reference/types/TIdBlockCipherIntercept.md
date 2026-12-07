@@ -14,6 +14,7 @@ unit: IdBlockCipherIntercept
 | `DataValue: PtrInt` | `PtrInt` |
 | `Data: TObject` | `TObject` |
 | `Intercept: TIdConnectionIntercept` | [TIdConnectionIntercept](./TIdConnectionIntercept.md) |
+| `Version: string (read-only)` | `string` |
 
 ## Events
 
@@ -32,5 +33,6 @@ procedure Send(var VBuffer: TIdBytes);
 procedure CopySettingsFrom (ASrcBlockCipherIntercept: TIdBlockCipherIntercept);
 procedure Connect(AConnection: TComponent);
 procedure Disconnect;
+procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 

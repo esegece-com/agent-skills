@@ -7,9 +7,16 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `string From { get; set; }` | `string` |
-| `string Id { get; set; }` | `string` |
+| `TsgcWhatsApp_Receive_Message_Contacts Contacts { get; }` | `TsgcWhatsApp_Receive_Message_Contacts` |
+| `TsgcWhatsApp_Receive_Message_Messages Messages { get; }` | `TsgcWhatsApp_Receive_Message_Messages` |
+| `string MessagingProduct { get; set; }` | `string` |
+| `TsgcWhatsApp_Receive_Message_Metadata MetaData { get; }` | `TsgcWhatsApp_Receive_Message_Metadata` |
 | `string RawMessage { get; set; }` | `string` |
-| `string Text { get; set; }` | `string` |
-| `string To { get; set; }` | `string` |
+| `TsgcWhatsApp_Receive_Message_Statuses Statuses { get; }` | `TsgcWhatsApp_Receive_Message_Statuses` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Read(JsonElement aValue)` | `void` |
 

@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `int Interval { get; set; }` | `int` |
 | `int Timeout { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
+

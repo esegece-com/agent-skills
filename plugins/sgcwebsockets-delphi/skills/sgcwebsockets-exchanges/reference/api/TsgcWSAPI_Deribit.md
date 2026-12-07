@@ -37,6 +37,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -65,6 +66,7 @@ function SubscribeAccountChanges(const aCurrency: string): Integer;
 function UnSubscribeAccountChanges(const aCurrency: string): Integer;
 function SubscribeUserTrades(const aInstrument: string): Integer;
 function UnSubscribeUserTrades(const aInstrument: string): Integer;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -93,6 +95,7 @@ int __fastcall SubscribeAccountChanges(const UnicodeString aCurrency);
 int __fastcall UnSubscribeAccountChanges(const UnicodeString aCurrency);
 int __fastcall SubscribeUserTrades(const UnicodeString aInstrument);
 int __fastcall UnSubscribeUserTrades(const UnicodeString aInstrument);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

@@ -16,6 +16,37 @@ Changes per sgcIndy release, newest first. Source: history.txt.
 Versions
 --------
 
+## 2026.11.0: 2026 November
+
+ [+] : TIdSMTP: new DSNNotify, DSNReturn and DSNEnvelopeID properties to request Delivery Status Notifications (RFC 3461). The NOTIFY, RET and ENVID parameters are only sent when the server supports the DSN extension.
+
+ [*] : Fixed TIdInterceptSimLog raising I/O error 105 (File not open) when writing a log record in GUI applications and services. The record header (":EOL" or ":Bytes:<n>") is now written to the log file instead of the console.
+ [*] : Packages: fixed the Delphi 10.2 Tokyo Linux64 packages, which required the fmx package that does not exist for Linux64, and the Delphi and C++Builder 10.3 Rio iOS device packages, which failed with "Read error" on an RTL object file.
+
+
+
+
+## 2026.10.0: 2026 October
+
+ [*] : Fixed a TLS connection that fails during the handshake being reported as "Socket Error #0" instead of an OpenSSL error. When the server accepts the TCP connection but does not speak TLS, or its certificate is rejected, the exception again contains the text "Error connecting with SSL" followed by the reason reported by OpenSSL, as it did up to version 2025.6.
+
+
+
+
+
+## 2026.9.0: 2026 September
+
+ [*] : Fixed Bug Setup Community: the precompiled Delphi 13 binaries were produced from the Delphi 12 projects, so they were named IndyCore290, IndySystem290 and IndyProtocols290 instead of the 370 names the Delphi 13 installer expects, and the Windows ARM64EC platform was not built at all because the Delphi 12 projects do not define it. Delphi 13 now builds its own 370 projects for every supported platform.
+ [*] : Fixed the protocol name agreed through ALPN being written with four bytes into the single byte OpenSSL keeps for its length, so every handshake that negotiated a protocol overwrote the memory next to it. A name longer than 255 characters cannot be represented in that single byte and is now refused instead of being written with a wrong length.
+ [*] : Fixed a TLS server using the IOCP or EPOLL engine using all the CPU of one thread when the other side asked to renegotiate the connection. The server retried the write again and again instead of sending what OpenSSL had already prepared, so that connection could never continue and the thread stayed busy until the server was stopped.
+ [*] : Fixed a TLS application on Linux being closed by the operating system when the other side reset the connection while data was being written. OpenSSL writes to the socket in a way that cannot ask the system to suppress the broken pipe signal, and nothing else suppressed it, so the whole application ended instead of the write simply failing. An application that already handles that signal itself keeps its own handling.
+ [*] : Fixed the same broken pipe problem under FPC and Lazarus, where writing to a connection whose other side had already closed ended the application. On macOS the protection was only applied to connections opened by a client, so connections accepted by a server were still exposed.
+
+
+
+
+
+
 ## 2026.8.0: 2026 August
 
  [+] : New TIdSocketHandle.SetReceiveTimeout method, the counterpart of SetSendTimeout, so a connection that goes silent fails cleanly instead of freezing the thread that was reading.

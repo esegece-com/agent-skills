@@ -1,7 +1,7 @@
 # TsgcGRPCMetadata
 
 kind: class
-unit: sgcGRPC_Classes
+unit: sgcGRPC_Client
 
 ## Properties
 

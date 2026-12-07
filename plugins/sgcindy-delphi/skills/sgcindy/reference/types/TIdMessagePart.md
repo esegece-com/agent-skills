@@ -8,9 +8,9 @@ unit: IdMessageParts
 | Delphi | Type |
 | --- | --- |
 | `IsEncoded: Boolean (read-only)` | `Boolean` |
-| `MessageParts: TIdMessageParts (read-only)` | `TIdMessageParts` |
+| `MessageParts: TIdMessageParts (read-only)` | [TIdMessageParts](./TIdMessageParts.md) |
 | `OwnerMessage: TPersistent (read-only)` | `TPersistent` |
-| `Headers: TIdHeaderList (read-only)` | `TIdHeaderList` |
+| `Headers: TIdHeaderList (read-only)` | [TIdHeaderList](./TIdHeaderList.md) |
 | `CharSet: string` | `string` |
 | `ContentDescription: string` | `string` |
 | `ContentDisposition: string` | `string` |
@@ -18,7 +18,7 @@ unit: IdMessageParts
 | `ContentLocation: string` | `string` |
 | `ContentTransfer: string` | `string` |
 | `ContentType: string` | `string` |
-| `ExtraHeaders: TIdHeaderList` | `TIdHeaderList` |
+| `ExtraHeaders: TIdHeaderList` | [TIdHeaderList](./TIdHeaderList.md) |
 | `FileName: String` | `String` |
 | `Name: String` | `String` |
 | `ParentPart: integer` | `integer` |
@@ -27,7 +27,7 @@ unit: IdMessageParts
 
 | Delphi | Type |
 | --- | --- |
-| `OnGetMessagePartStream: TOnGetMessagePartStream` | `TOnGetMessagePartStream` |
+| `OnGetMessagePartStream: TOnGetMessagePartStream` | [TOnGetMessagePartStream](./TOnGetMessagePartStream.md) |
 
 ## Methods
 
@@ -35,5 +35,6 @@ unit: IdMessageParts
 procedure Assign(Source: TPersistent);
 function GetCharSet(AHeader: string): String;
 function ResolveContentType(AContentType: string): string;
+class function PartType: TIdMessagePartType;
 ```
 

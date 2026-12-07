@@ -14,6 +14,7 @@ unit: sgcAMQP1_Session
 | `WindowSize: Cardinal` | `Cardinal` |
 | `CreditSize: Cardinal` | `Cardinal` |
 | `RemoteMaxFrameSize: Cardinal` | `Cardinal` |
+| `MaxMessageSize: Int64` | `Int64` |
 | `Channel: Word` | `Word` |
 | `HandleMax: Cardinal` | `Cardinal` |
 | `NextIncomingId: TsgcSerialNumberArithmetic` | [TsgcSerialNumberArithmetic](./TsgcSerialNumberArithmetic.md) |

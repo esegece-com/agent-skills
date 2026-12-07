@@ -7,7 +7,13 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `int Action { get; set; }` | `int` |
+| `TsgcFirewallAction Action { get; set; }` | [TsgcFirewallAction](TsgcFirewallAction.md) |
 | `bool Enabled { get; set; }` | `bool` |
 | `int MaxSizeBytes { get; set; }` | `int` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallPayloadLimit aSource)` | `void` |
 

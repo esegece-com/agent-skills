@@ -1,6 +1,6 @@
 # TsgcWSPServer_sgc - Example
 
-From the shipped demo `02.WebSocket_Protocols\01.SGC_Generic_PubSub_Protocol\ServerPubSub\FRMServerPubSub.cs`, trimmed to the parts that touch
+From the shipped demo `04.WebSocket_Other_Samples\07.DevExtreme_Grid\DevExtreme\FRMDevExtreme.cs`, trimmed to the parts that touch
 `TsgcWSPServer_sgc`. Open the demo for the whole program.
 
 ```csharp
@@ -12,34 +12,33 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using System.Diagnostics;
 using esegece.sgcWebSockets;
 
-        private TsgcWSPServer_sgc WSPPROTOCOL;
-        public FRMServerPubSub()
+        TsgcWSPServer_sgc WSPServer;
+        public FRMDevExtreme()
         {
             InitializeComponent();
 
-            WSServer = new TsgcWebSocketHTTPServer();
-            WSPPROTOCOL = new TsgcWSPServer_sgc();
-            WSPPROTOCOL.Server = WSServer;
+            rnd = new Random();
 
-            WSPPROTOCOL.OnConnect += WSPPROTOCOLConnect;
-            WSPPROTOCOL.OnDisconnect += WSPPROTOCOLDisconnect;
-            WSPPROTOCOL.OnMessage += WSPPROTOCOLMessage;
-            WSPPROTOCOL.OnError += WSPPROTOCOLError;
-            // TODO: Not available in current API - OnAcknowledgment not on server
-            // WSPPROTOCOL.OnAcknowledgment += WSPPROTOCOLAcknowledgment;
-            WSPPROTOCOL.OnNotification += WSPPROTOCOLNotification;
-            WSPPROTOCOL.OnRPC += WSPPROTOCOLRPC;
-            WSPPROTOCOL.OnSubscription += WSPPROTOCOLSubscription;
-            WSPPROTOCOL.OnUnSubscription += WSPPROTOCOLUnSubscription;
+            WSServer = new TsgcWebSocketServer();
+            WSServer.Port = 5413;
 
-            btnStart.Click += btnStartClick;
-            btnStop.Click += btnStopClick;
+            WSPServer = new TsgcWSPServer_sgc();
+            WSPServer.Server = WSServer;
+            WSPServer.OnConnect += WSPServer_Connect;
+            WSPServer.OnDisconnect += WSPServer_Disconnect;
+            WSPServer.OnMessage += WSPServer_Message;
+            WSPServer.OnError += WSPServer_Error;
 
-            cboQoSLevel.Items.AddRange(new object[] { "QoSLevel0", "QoSLevel1", "QoSLevel2" });
-            cboQoSLevel.SelectedIndex = 0;
+            Timer1 = new Timer();
+            Timer1.Interval = 250;
+            Timer1.Enabled = false;
+            Timer1.Tick += Timer1_Tick;
 
-            btnStart.PerformClick();
+            CreateQuotesTable();
+
+            btnStart_Click(null, null);
         }
 ```

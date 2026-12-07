@@ -7,7 +7,7 @@ unit: IdVCard
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TIdVCardMailingLabelItem` | [TIdVCardMailingLabelItem](./TIdVCardMailingLabelItem.md) |
+| `Items[Index: Integer]: TIdVCardMailingLabelItem` | [TIdVCardMailingLabelItem](./TIdVCardMailingLabelItem.md) |
 
 ## Methods
 

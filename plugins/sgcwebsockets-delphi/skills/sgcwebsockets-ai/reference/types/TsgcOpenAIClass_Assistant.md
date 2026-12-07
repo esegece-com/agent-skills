@@ -7,18 +7,18 @@ unit: sgcHTTP_API_OpenAI
 
 | Delphi | Type |
 | --- | --- |
-| `Id` |  |
+| `Id: string` | `string` |
 | `_Object: string` | `string` |
-| `CreatedAt` |  |
-| `Name` |  |
+| `CreatedAt: Integer` | `Integer` |
+| `Name: string` | `string` |
 | `Description: string` | `string` |
 | `Model: string` | `string` |
-| `Instructions` |  |
-| `Tools` |  |
+| `Instructions: string` | `string` |
+| `Tools: TsgcOpenAIArray_Assistant_Tools` | `TsgcOpenAIArray_Assistant_Tools` |
 | `ToolResources: TsgcOpenAIClass_Assistant_Resources` | [TsgcOpenAIClass_Assistant_Resources](./TsgcOpenAIClass_Assistant_Resources.md) |
-| `MetaData` |  |
-| `Temperature` |  |
-| `TopP` |  |
+| `MetaData: TStringList` | `TStringList` |
+| `Temperature: Double` | `Double` |
+| `TopP: Double` | `Double` |
 | `ResponseFormat: string` | `string` |
 | `AsString: string (read-only)` | `string` |
 | `Raw: string (read-only)` | `string` |

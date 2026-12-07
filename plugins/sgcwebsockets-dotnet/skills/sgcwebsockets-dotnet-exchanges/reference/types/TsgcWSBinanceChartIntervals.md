@@ -7,6 +7,7 @@ Enumeration.
 
 | Value |
 | --- |
+| `bci1s` |
 | `bci1m` |
 | `bci3m` |
 | `bci5m` |

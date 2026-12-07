@@ -17,7 +17,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `WSMessage: TsgcWSMessage` | [TsgcWSMessage](../types/TsgcWSMessage.md) | `__property TsgcWSMessage * WSMessage;` |  |
 | `Subscriptions: TStringList` | `TStringList` | `__property TStringList * Subscriptions;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -33,14 +33,15 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` | Fires when the server or transport reports an error string. |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` | Fires when the client has been subscribed to a channel. |
 | `OnUnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnUnSubscription;` | Fires when the client has been unsubscribed from a channel. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fires before the component parses a message; set Handled to True to suppress default processing. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fires before the component parses a message; set Handled to True to suppress default processing. |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fires when an unhandled exception occurs on the connection. |
 | `OnRPCResult: TsgcWSRPCResultEvent` | [TsgcWSRPCResultEvent](../types/TsgcWSRPCResultEvent.md) | `__property TsgcWSRPCResultEvent OnRPCResult;` | Fires when the server returns a successful RPC response. |
 | `OnRPCError: TsgcWSRPCErrorEvent` | [TsgcWSRPCErrorEvent](../types/TsgcWSRPCErrorEvent.md) | `__property TsgcWSRPCErrorEvent OnRPCError;` | Fires when the server returns an error response to an RPC request. |
 | `OnEvent: TsgcWSCustomEvent` | [TsgcWSCustomEvent](../types/TsgcWSCustomEvent.md) | `__property TsgcWSCustomEvent OnEvent;` | Fires when a message is received on a subscribed channel. |
-| `OnAcknowledgment: TsgcWSAcknowledgment` | [TsgcWSAcknowledgment](../types/TsgcWSAcknowledgment.md) | `__property TsgcWSAcknowledgment * OnAcknowledgment;` | Fires when the server acknowledges receipt of a QoS 1 or 2 message. |
+| `OnAcknowledgment: TsgcWSAcknowledgment` | [TsgcWSAcknowledgment](../types/TsgcWSAcknowledgment.md) | `__property TsgcWSAcknowledgment OnAcknowledgment;` | Fires when the server acknowledges receipt of a QoS 1 or 2 message. |
 | `OnSession: TsgcWSSessionEvent` | [TsgcWSSessionEvent](../types/TsgcWSSessionEvent.md) | `__property TsgcWSSessionEvent OnSession;` | Fires after a successful connection or GetSession request with the assigned session Guid. |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -64,6 +65,7 @@ function GetRPCParamsById(const aId: String): string;
 function GetLastOffset(const aChannel: String): Int64;
 procedure SetLastOffset(const aChannel: String; aOffset: Int64);
 procedure ResetOffsets;
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -77,9 +79,9 @@ void __fastcall Subscribe(const UnicodeString aChannel, const UnicodeString aGui
 void __fastcall UnSubscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
 void __fastcall UnSubscribeAll(const UnicodeString aGuid = '');
 void __fastcall Broadcast(const UnicodeString aText, const UnicodeString aChannel = '', const UnicodeString aGuid = '');
-void __fastcall RPC(const UnicodeString aId, const UnicodeString aMethod, const UnicodeString aParams = '', const UnicodeString aGuid = '', const TwsQueue * aQueue = queueLevel0);
-void __fastcall Notify(const UnicodeString aMethod, const UnicodeString aParams = '', const UnicodeString aGuid = '', const TwsQueue * aQueue = queueLevel0);
-void __fastcall Publish(const UnicodeString aText, const UnicodeString aChannel, const UnicodeString aGuid = '', const TwsQueue * aQueue = queueLevel0);
+void __fastcall RPC(const UnicodeString aId, const UnicodeString aMethod, const UnicodeString aParams = '', const UnicodeString aGuid = '', const TwsQueue aQueue = queueLevel0);
+void __fastcall Notify(const UnicodeString aMethod, const UnicodeString aParams = '', const UnicodeString aGuid = '', const TwsQueue aQueue = queueLevel0);
+void __fastcall Publish(const UnicodeString aText, const UnicodeString aChannel, const UnicodeString aGuid = '', const TwsQueue aQueue = queueLevel0);
 void __fastcall GetSession();
 void __fastcall StartTransaction(const UnicodeString aChannel = '');
 void __fastcall Commit(const UnicodeString aChannel = '');
@@ -89,6 +91,7 @@ UnicodeString __fastcall GetRPCParamsById(const UnicodeString aId);
 long long __fastcall GetLastOffset(const UnicodeString aChannel);
 void __fastcall SetLastOffset(const UnicodeString aChannel, long long aOffset);
 void __fastcall ResetOffsets();
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

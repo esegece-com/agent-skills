@@ -6,14 +6,14 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcHTTPJWTBeforeValidateSignatureEvent(TsgcHTTP_JWT_Server Sender, TsgcWSConnection Connection, string Header, string Payload, string Secret);
+delegate void TsgcHTTPJWTBeforeValidateSignatureEvent(object Sender, TsgcWSConnection aConnection, string aHeader, string aPayload, ref string Secret);
 ```
 
 | Parameter | Type |
 | --- | --- |
-| `Sender` | `TsgcHTTP_JWT_Server` |
-| `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
-| `Header` | `string` |
-| `Payload` | `string` |
+| `Sender` | `object` |
+| `aConnection` | [TsgcWSConnection](TsgcWSConnection.md) |
+| `aHeader` | `string` |
+| `aPayload` | `string` |
 | `Secret` | `string` |
 

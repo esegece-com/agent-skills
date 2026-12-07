@@ -9,17 +9,17 @@ Add `IdTelnet` to your `uses` clause. Property and event types that link below a
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
 | `TelnetThread: TIdTelnetReadThread (read-only)` | [TIdTelnetReadThread](../types/TIdTelnetReadThread.md) | `__property TIdTelnetReadThread * TelnetThread /* read-only */;` |
-| `Host: String` | `String` | `__property UnicodeString Host;` |
-| `Port` |  | `__property Port;` |
+| `Host: string` | `string` | `__property UnicodeString Host;` |
+| `Port: TIdPort` | `TIdPort` | `__property TIdPort Port;` |
 | `Terminal: string` | `string` | `__property UnicodeString Terminal;` |
 | `ThreadedEvent: Boolean` | `Boolean` | `__property bool ThreadedEvent;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
 | `Greeting: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * Greeting;` |
@@ -82,20 +82,20 @@ void __fastcall Disconnect(bool ANotifyPeer);
 void __fastcall SendCh(wchar_t Ch);
 void __fastcall SendString(const UnicodeString S);
 UnicodeString __fastcall ConnectAndGetAll();
-void __fastcall CreateIOHandler(TIdIOHandlerClass * ABaseType = nil);
+void __fastcall CreateIOHandler(TIdIOHandlerClass ABaseType = nil);
 void __fastcall CheckForGracefulDisconnect(bool ARaiseExceptionIfDisconnected = True);
-Int16 __fastcall CheckResponse(const Int16 AResponse, const array of Int16 AAllowedResponses);
+Int16 __fastcall CheckResponse(const Int16 AResponse, const Int16 *AAllowedResponses, const NativeInt AAllowedResponses_High);
 bool __fastcall Connected();
 void __fastcall DisconnectNotifyPeer();
-void __fastcall GetInternalResponse(IIdTextEncoding AEncoding = nil);
-Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, IIdTextEncoding AEncoding = nil);
+void __fastcall GetInternalResponse(_di_IIdTextEncoding AEncoding = nil);
+Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall RaiseExceptionForLastCmdResult();
-Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, IIdTextEncoding AEncoding = nil);
+Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall WriteHeader(TStrings * AHeader);
 void __fastcall WriteRFCStrings(TStrings * AStrings);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

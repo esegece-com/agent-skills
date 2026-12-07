@@ -20,6 +20,7 @@ constructor CreateWithReplyTexts( ACollection: TCollection = nil; AReplyTexts: T
 procedure Assign(ASource: TPersistent);
 procedure Clear;
 procedure RaiseReplyError;
+class function IsEndMarker(const ALine: string): Boolean;
 function ReplyExists: Boolean;
 procedure SetReply(const ACode: Integer; const AText: string);
 procedure UpdateText;

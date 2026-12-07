@@ -11,6 +11,7 @@ unit: sgcWebSocket_Classes
 | `Enabled: Boolean` | `Boolean` |
 | `IntervalMs: Integer` | `Integer` |
 | `MaxMessages: Integer` | `Integer` |
+| `PaceBatch: Boolean` | `Boolean` |
 | `PaceResubscribe: Boolean` | `Boolean` |
 
 ## Methods

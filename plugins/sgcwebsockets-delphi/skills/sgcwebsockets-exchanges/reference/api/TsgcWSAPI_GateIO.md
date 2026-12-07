@@ -11,7 +11,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | --- | --- | --- |
 | `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
 | `GateIO: TsgcWSGateIO_Options` | [TsgcWSGateIO_Options](../types/TsgcWSGateIO_Options.md) | `__property TsgcWSGateIO_Options * GateIO;` |
-| `GateIOChannel: TsgcWSGateIOChannel` | [TsgcWSGateIOChannel](../types/TsgcWSGateIOChannel.md) | `__property TsgcWSGateIOChannel * GateIOChannel;` |
+| `GateIOChannel: TsgcWSGateIOChannel` | [TsgcWSGateIOChannel](../types/TsgcWSGateIOChannel.md) | `__property TsgcWSGateIOChannel GateIOChannel;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_GateIO` | [TsgcHTTP_API_GateIO](../types/TsgcHTTP_API_GateIO.md) | `__property TsgcHTTP_API_GateIO * REST_API;` |
@@ -38,6 +38,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -57,6 +58,7 @@ function SubscribeOrders(const aSymbol: string): string;
 function UnSubscribeOrders(const aSymbol: string): string;
 function SubscribeBalances: string;
 function UnSubscribeBalances: string;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -76,6 +78,7 @@ UnicodeString __fastcall SubscribeOrders(const UnicodeString aSymbol);
 UnicodeString __fastcall UnSubscribeOrders(const UnicodeString aSymbol);
 UnicodeString __fastcall SubscribeBalances();
 UnicodeString __fastcall UnSubscribeBalances();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

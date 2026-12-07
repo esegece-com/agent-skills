@@ -10,4 +10,11 @@ assembly: esegece.sgcWebSockets
 | `string ApiKey { get; set; }` | `string` |
 | `string ApiSecret { get; set; }` | `string` |
 | `TsgcWSGateIOLog_Options HTTPLogOptions { get; set; }` | [TsgcWSGateIOLog_Options](TsgcWSGateIOLog_Options.md) |
+| `bool Resubscribe { get; set; }` | `bool` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSGateIO_Options aSource)` | `void` |
 

@@ -14,6 +14,7 @@ unit: sgcTCP_Classes
 | `Active: Boolean (read-only)` | `Boolean` |
 | `Guid: String (read-only)` | `String` |
 | `IP: String (read-only)` | `String` |
+| `PeerIP: String (read-only)` | `String` |
 | `LocalIP: String (read-only)` | `String` |
 | `LocalPort: Integer (read-only)` | `Integer` |
 | `Port: Integer (read-only)` | `Integer` |
@@ -33,6 +34,8 @@ unit: sgcTCP_Classes
 ```pascal
 procedure AddTCPEndOfFrame(aByte: Byte);
 procedure ClearTCPEndOfFrame;
+procedure BeforeDestruction;
+procedure SetResolvedIP(const aIP: String);
 procedure Free;
 ```
 

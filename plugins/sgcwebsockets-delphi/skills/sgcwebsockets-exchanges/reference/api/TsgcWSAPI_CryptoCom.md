@@ -11,7 +11,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | --- | --- | --- |
 | `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
 | `CryptoCom: TsgcWSCryptoCom_Options` | [TsgcWSCryptoCom_Options](../types/TsgcWSCryptoCom_Options.md) | `__property TsgcWSCryptoCom_Options * CryptoCom;` |
-| `Channel: TsgcWSCryptoComChannel` | [TsgcWSCryptoComChannel](../types/TsgcWSCryptoComChannel.md) | `__property TsgcWSCryptoComChannel * Channel;` |
+| `Channel: TsgcWSCryptoComChannel` | [TsgcWSCryptoComChannel](../types/TsgcWSCryptoComChannel.md) | `__property TsgcWSCryptoComChannel Channel;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_CryptoCom` | [TsgcHTTP_API_CryptoCom](../types/TsgcHTTP_API_CryptoCom.md) | `__property TsgcHTTP_API_CryptoCom * REST_API;` |
@@ -38,6 +38,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -60,6 +61,7 @@ function SubscribeUserTrades(const aInstrumentName: string = ''): Integer;
 function UnSubscribeUserTrades(const aInstrumentName: string = ''): Integer;
 function SubscribeBalance: Integer;
 function UnSubscribeBalance: Integer;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -82,6 +84,7 @@ int __fastcall SubscribeUserTrades(const UnicodeString aInstrumentName = '');
 int __fastcall UnSubscribeUserTrades(const UnicodeString aInstrumentName = '');
 int __fastcall SubscribeBalance();
 int __fastcall UnSubscribeBalance();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

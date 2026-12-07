@@ -17,21 +17,21 @@ Add `IdIRC` to your `uses` clause. Property and event types that link below are 
 | `Username: String` | `String` | `__property UnicodeString Username;` |
 | `RealName: String` | `String` | `__property UnicodeString RealName;` |
 | `Password: String` | `String` | `__property UnicodeString Password;` |
-| `Port` |  | `__property Port;` |
-| `Replies: TIdIRCReplies` | `TIdIRCReplies` | `__property TIdIRCReplies * Replies;` |
-| `UserMode: TIdIRCUserModes` | `TIdIRCUserModes` | `__property TIdIRCUserModes * UserMode;` |
+| `Port: TIdPort` | `TIdPort` | `__property TIdPort Port;` |
+| `Replies: TIdIRCReplies` | [TIdIRCReplies](../types/TIdIRCReplies.md) | `__property TIdIRCReplies * Replies;` |
+| `UserMode: TIdIRCUserModes` | `TIdIRCUserModes` | `__property TIdIRCUserModes UserMode;` |
 | `CommandHandlers: TIdCommandHandlers` | [TIdCommandHandlers](../types/TIdCommandHandlers.md) | `__property TIdCommandHandlers * CommandHandlers;` |
 | `ExceptionReply: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * ExceptionReply;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
-| `Host: String` | `String` | `__property UnicodeString Host;` |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
+| `Host: string` | `string` | `__property UnicodeString Host;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
 | `Greeting: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * Greeting;` |
 | `LastCmdResult: TIdReply (read-only)` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * LastCmdResult /* read-only */;` |
@@ -232,7 +232,7 @@ void __fastcall Invite(const UnicodeString ANickname, const UnicodeString AChann
 void __fastcall GetMessageOfTheDay(const UnicodeString ATarget = '');
 void __fastcall GetNetworkStatus(const UnicodeString AHostMask = '', const UnicodeString ATarget = '');
 void __fastcall GetServerVersion(const UnicodeString ATarget = '');
-void __fastcall GetServerStatus(TIdIRCStat * AQuery, const UnicodeString ATarget = '');
+void __fastcall GetServerStatus(TIdIRCStat AQuery, const UnicodeString ATarget = '');
 void __fastcall ListKnownServerNames(const UnicodeString ARemoteHost = '', const UnicodeString AHostMask = '');
 void __fastcall QueryServerTime(const UnicodeString ATarget = '');
 void __fastcall RequestServerConnect(const UnicodeString ATargetHost, int APort, const UnicodeString ARemoteHost = '');
@@ -255,27 +255,27 @@ void __fastcall Summon(const UnicodeString ANickname, const UnicodeString ATarge
 void __fastcall ListServerUsers(const UnicodeString ATarget = '');
 void __fastcall SayWALLOPS(const UnicodeString AMessage);
 void __fastcall GetUserInfo(const UnicodeString ANickname);
-void __fastcall GetUsersInfo(const array of String ANicknames);
+void __fastcall GetUsersInfo(const UnicodeString *ANicknames, const NativeInt ANicknames_High);
 void __fastcall IsOnIRC(const UnicodeString ANickname);
 void __fastcall BecomeOp(const UnicodeString ANickname, const UnicodeString APassword);
 void __fastcall SQuit(const UnicodeString AHost, const UnicodeString AComment);
 void __fastcall SetChannelLimit(const UnicodeString AChannel, int ALimit);
 void __fastcall SetChannelKey(const UnicodeString AChannel, const UnicodeString AKey);
 UnicodeString __fastcall ConnectAndGetAll();
-void __fastcall CreateIOHandler(TIdIOHandlerClass * ABaseType = nil);
+void __fastcall CreateIOHandler(TIdIOHandlerClass ABaseType = nil);
 void __fastcall CheckForGracefulDisconnect(bool ARaiseExceptionIfDisconnected = True);
-Int16 __fastcall CheckResponse(const Int16 AResponse, const array of Int16 AAllowedResponses);
+Int16 __fastcall CheckResponse(const Int16 AResponse, const Int16 *AAllowedResponses, const NativeInt AAllowedResponses_High);
 bool __fastcall Connected();
 void __fastcall DisconnectNotifyPeer();
-void __fastcall GetInternalResponse(IIdTextEncoding AEncoding = nil);
-Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, IIdTextEncoding AEncoding = nil);
+void __fastcall GetInternalResponse(_di_IIdTextEncoding AEncoding = nil);
+Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall RaiseExceptionForLastCmdResult();
-Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, IIdTextEncoding AEncoding = nil);
+Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall WriteHeader(TStrings * AHeader);
 void __fastcall WriteRFCStrings(TStrings * AStrings);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

@@ -27,6 +27,7 @@ begin
   if not Assigned(FClient_Request) then
   begin
     FClient_Request := TsgcHTTP2Client.Create(self);
+    FClient_Request.TLSOptions.IOHandler := iohNativeTLS;
     FClient_Request.OnHTTP2Connect := OnHTTP2ConnectEvent;
     FClient_Request.OnHTTP2Disconnect := OnHTTP2DisconnectEvent;
     FClient_Request.OnHTTP2Exception := OnHTTP2ExceptionEvent;
@@ -95,6 +96,7 @@ begin
   if Assigned(FClient_Latency) then
     FClient_Latency.Active := False;
   FClient_Latency := TsgcHTTP2Client.Create(self);
+  FClient_Latency.TLSOptions.IOHandler := iohNativeTLS;
   FClient_Latency.OnHTTP2Response := OnLatencyHTTP2ResponseEvent;
   FClient_Latency.OnHTTP2PendingRequests := OnLatencyHTTP2PendingRequests;
   FClient_Latency.Request.Accept := 'image/*,*/*;q=0.8';
@@ -122,6 +124,7 @@ begin
   imgHTTP2.Picture.Graphic := nil;
   FreeAndNil(FClient_Performance);
   FClient_Performance := TsgcHTTP2Client.Create(self);
+  FClient_Performance.TLSOptions.IOHandler := iohNativeTLS;
   FClient_Performance.OnHTTP2Response := OnPerformanceHTTP2ResponseEvent;
   FClient_Performance.OnHTTP2PendingRequests := OnPerformanceHTTP2PendingRequestsEvent;
   FClient_Performance.Request.Accept := 'image/*,*/*;q=0.8';
@@ -134,6 +137,7 @@ begin
   if not Assigned(FClient_HTTPBIN) then
   begin
     FClient_HTTPBIN := TsgcHTTP2Client.Create(self);
+    FClient_HTTPBIN.TLSOptions.IOHandler := iohNativeTLS;
     FClient_HTTPBIN.OnHTTP2Response := OnHTTP2HTTPBinResponseEvent;
     FClient_HTTPBIN.OnHTTP2Authorization := OnHTTP2HTTPBINAuthorizationEvent;
   end;
@@ -148,6 +152,7 @@ begin
   for i := 30000 to 30056 do
   begin
     oClient := TsgcHTTP2Client.Create(self);
+    oClient.TLSOptions.IOHandler := iohNativeTLS;
     Try
       oClient.NotifyEvents := neNoSync;
       oClient.GetAsync('https://127.0.0.1:' + IntToStr(i) + '/');

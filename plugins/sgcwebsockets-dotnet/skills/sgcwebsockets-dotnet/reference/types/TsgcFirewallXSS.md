@@ -7,6 +7,12 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `int Action { get; set; }` | `int` |
+| `TsgcFirewallAction Action { get; set; }` | [TsgcFirewallAction](TsgcFirewallAction.md) |
 | `bool Enabled { get; set; }` | `bool` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallXSS aSource)` | `void` |
 

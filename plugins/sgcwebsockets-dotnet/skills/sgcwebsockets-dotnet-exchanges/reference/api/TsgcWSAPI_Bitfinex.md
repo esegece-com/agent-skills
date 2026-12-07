@@ -11,54 +11,59 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `bool Resubscribe { get; set; }` | `bool` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
-| `OnBitfinexAuthenticated` | [TsgcWSBitfinexAuthenticatedEvent](../types/TsgcWSBitfinexAuthenticatedEvent.md) |
+| `OnBitfinexAuth` | [TsgcWSBitfinexAuthEvent](../types/TsgcWSBitfinexAuthEvent.md) |
 | `OnBitfinexConnect` | [TsgcWSBitfinexConnectEvent](../types/TsgcWSBitfinexConnectEvent.md) |
-| `OnBitfinexDisconnect` | [TsgcWSBitfinexDisconnectEvent](../types/TsgcWSBitfinexDisconnectEvent.md) |
 | `OnBitfinexError` | [TsgcWSBitfinexErrorEvent](../types/TsgcWSBitfinexErrorEvent.md) |
-| `OnBitfinexHTTPException` | [TsgcWSBitfinexHTTPExceptionEvent](../types/TsgcWSBitfinexHTTPExceptionEvent.md) |
-| `OnBitfinexInfoMsg` | [TsgcWSBitfinexInfoMsgEvent](../types/TsgcWSBitfinexInfoMsgEvent.md) |
-| `OnBitfinexMessage` | [TsgcWSBitfinexMessageEvent](../types/TsgcWSBitfinexMessageEvent.md) |
+| `OnBitfinexInfoMsg` | [TsgcWSBifinexInfoMessageEvent](../types/TsgcWSBifinexInfoMessageEvent.md) |
 | `OnBitfinexSubscribed` | [TsgcWSBitfinexSubscribedEvent](../types/TsgcWSBitfinexSubscribedEvent.md) |
 | `OnBitfinexUnSubscribed` | [TsgcWSBitfinexUnSubscribedEvent](../types/TsgcWSBitfinexUnSubscribedEvent.md) |
 | `OnBitfinexUnauth` | [TsgcWSBitfinexUnauthEvent](../types/TsgcWSBitfinexUnauthEvent.md) |
-| `OnBitfinexUpdate` | [TsgcWSBitfinexUpdateEvent](../types/TsgcWSBitfinexUpdateEvent.md) |
+| `OnBitfinexUpdate` | [TsgcWSBitfinexUpdate](../types/TsgcWSBitfinexUpdate.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int Authenticate(string APIKey, string AuthPayload, string AuthNonce, string AuthSig)` | `int` |
-| `int Configuration(int Flags)` | `int` |
-| `int Ping()` | `int` |
-| `int SubscribeCandles(string Key)` | `int` |
-| `int SubscribeOrderBook(string Pair, TsgcWSBitfinexPrecision Precision, TsgcWSBitfinexFrequency Frequency, int Length)` | `int` |
-| `int SubscribeRawOrderBook(string Pair)` | `int` |
-| `int SubscribeTicker(string Symbol)` | `int` |
-| `int SubscribeTrades(string Symbol)` | `int` |
-| `int UnAuthenticate()` | `int` |
-| `int UnSubscribeCandles(int ChanId)` | `int` |
-| `int UnSubscribeOrderBook(int ChanId)` | `int` |
-| `int UnSubscribeRawOrderBook(int ChanId)` | `int` |
-| `int UnSubscribeTicker(int ChanId)` | `int` |
-| `int UnSubscribeTrades(int ChanId)` | `int` |
+| `void Authenticate(string aAPIKey, string aAuthPayload, string aAuthNonce, string aAuthSig, string aAPISecret)` | `void` |
+| `void Configuration(int aFlags)` | `void` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void Ping()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void SubscribeCandles(string aKey)` | `void` |
+| `void SubscribeOrderBook(string aPair, TsgcWSBitfinexPrecision aPrecision, TsgcWSBitfinexFrequency aFrequency, int aLength)` | `void` |
+| `void SubscribeRawOrderBook(string aPair)` | `void` |
+| `void SubscribeTicker(string aSymbol)` | `void` |
+| `void SubscribeTrades(string aSymbol)` | `void` |
+| `void UnAuthenticate()` | `void` |
+| `void UnSubscribeCandles(int aChanId)` | `void` |
+| `void UnSubscribeOrderBook(int aChanId)` | `void` |
+| `void UnSubscribeRawOrderBook(int aChanId)` | `void` |
+| `void UnSubscribeTicker(int aChanId)` | `void` |
+| `void UnSubscribeTrades(int aChanId)` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

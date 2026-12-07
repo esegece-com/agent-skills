@@ -24,6 +24,7 @@ unit: sgcWebSocket_Server_Firewall
 | `WebSocketProtection: TsgcFirewallWebSocketProtection` | [TsgcFirewallWebSocketProtection](./TsgcFirewallWebSocketProtection.md) |
 | `CustomRules: TsgcFirewallRules` | [TsgcFirewallRules](./TsgcFirewallRules.md) |
 | `BotDetection: TsgcFirewallBotDetection` | [TsgcFirewallBotDetection](./TsgcFirewallBotDetection.md) |
+| `ForwardedHeaders: TsgcFirewallForwardedHeaders` | [TsgcFirewallForwardedHeaders](./TsgcFirewallForwardedHeaders.md) |
 | `Stats: TsgcFirewallStats (read-only)` | [TsgcFirewallStats](./TsgcFirewallStats.md) |
 | `Version: String (read-only)` | `String` |
 
@@ -42,6 +43,7 @@ unit: sgcWebSocket_Server_Firewall
 
 ```pascal
 function IsConnectionAllowed(const aIP: string): Boolean;
+function IsForwardedIPAllowed(const aIP: string): Boolean;
 function IsMessageAllowed(const aIP: string; const aMessage: string): Boolean;
 procedure RegisterConnection(const aIP: string);
 procedure UnregisterConnection(const aIP: string);
@@ -64,5 +66,6 @@ function GetThreatScore(const aIP: string): Integer;
 procedure ResetThreatScore(const aIP: string);
 function GetTopThreats(aCount: Integer): TStringList;
 function GetBotClassification(const aIP: string): TsgcBotClassification;
+function ResolveClientIP(const aPeerIP: string; aHeaders: TStrings) : string;
 ```
 

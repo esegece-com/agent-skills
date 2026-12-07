@@ -7,7 +7,7 @@ unit: sgcWebSocket_Server_API_WebPush
 
 | Delphi | Type |
 | --- | --- |
-| `Item[Index[Index: Integer]: TsgcQueueItemBase (read-only)` | [TsgcQueueItemBase](./TsgcQueueItemBase.md) |
+| `Item[Index: Integer]: TsgcQueueItemBase (read-only)` | [TsgcQueueItemBase](./TsgcQueueItemBase.md) |
 | `Count: Integer (read-only)` | `Integer` |
 | `OwnObjects: Boolean` | `Boolean` |
 | `Duplicates: TDuplicates` | `TDuplicates` |

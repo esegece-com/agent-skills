@@ -88,6 +88,7 @@ function GetFuture(const aURL: string): IsgcFuture<string>;
 function PostFuture(const aURL: string; aData: TStream): IsgcFuture<string>;
 procedure AddCommand(const aCommand: TsgcTCPCommands);
 procedure AddBytes(const ABytes: TIdBytes);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 

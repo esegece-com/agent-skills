@@ -8,9 +8,9 @@ Add `IdRexecServer` to your `uses` clause. Property and event types that link be
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort * DefaultPort;` |
+| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort DefaultPort;` |
 | `Contexts: TIdContextThreadList (read-only)` | `TIdContextThreadList` | `__property TIdContextThreadList * Contexts /* read-only */;` |
-| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass * ContextClass;` |
+| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass ContextClass;` |
 | `ImplicitIOHandler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitIOHandler /* read-only */;` |
 | `ImplicitScheduler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitScheduler /* read-only */;` |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
@@ -19,7 +19,7 @@ Add `IdRexecServer` to your `uses` clause. Property and event types that link be
 | `IOHandler: TIdServerIOHandler` | [TIdServerIOHandler](../types/TIdServerIOHandler.md) | `__property TIdServerIOHandler * IOHandler;` |
 | `ListenQueue: integer` | `integer` | `__property int ListenQueue;` |
 | `MaxConnections: Integer` | `Integer` | `__property int MaxConnections;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: boolean` | `boolean` | `__property bool UseNagle;` |
 | `TerminateWaitTime: Integer` | `Integer` | `__property int TerminateWaitTime;` |
 | `Scheduler: TIdScheduler` | [TIdScheduler](../types/TIdScheduler.md) | `__property TIdScheduler * Scheduler;` |
@@ -63,9 +63,9 @@ void __fastcall SendError(TIdContext * AThread, TIdTCPClient * AStdErr, UnicodeS
 void __fastcall SendResults(TIdContext * AThread, TIdTCPClient * AStdErr, UnicodeString AMsg);
 void __fastcall StartListening();
 void __fastcall StopListening();
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

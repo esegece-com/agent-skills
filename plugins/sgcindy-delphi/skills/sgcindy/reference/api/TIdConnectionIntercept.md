@@ -14,6 +14,7 @@ Add `IdIntercept` to your `uses` clause. Property and event types that link belo
 | `DataValue: PtrInt` | `PtrInt` | `__property PtrInt DataValue;` |
 | `Data: TObject` | `TObject` | `__property TObject * Data;` |
 | `Intercept: TIdConnectionIntercept` | [TIdConnectionIntercept](../types/TIdConnectionIntercept.md) | `__property TIdConnectionIntercept * Intercept;` |
+| `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
 
@@ -33,6 +34,7 @@ procedure Connect(AConnection: TComponent);
 procedure Disconnect;
 procedure Receive(var VBuffer: TIdBytes);
 procedure Send(var VBuffer: TIdBytes);
+procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 
 C++Builder
@@ -40,7 +42,8 @@ C++Builder
 ```cpp
 void __fastcall Connect(TComponent * AConnection);
 void __fastcall Disconnect();
-void __fastcall Receive(TIdBytes * &VBuffer);
-void __fastcall Send(TIdBytes * &VBuffer);
+void __fastcall Receive(TIdBytes &VBuffer);
+void __fastcall Send(TIdBytes &VBuffer);
+void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

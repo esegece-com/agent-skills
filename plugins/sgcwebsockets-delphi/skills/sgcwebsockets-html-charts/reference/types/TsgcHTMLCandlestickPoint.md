@@ -14,3 +14,9 @@ unit: sgcHTML_Component_CandlestickChart
 | `Close: Double` | `Double` |
 | `Volume: Double` | `Double` |
 
+## Methods
+
+```pascal
+procedure Assign(Source: TPersistent);
+```
+

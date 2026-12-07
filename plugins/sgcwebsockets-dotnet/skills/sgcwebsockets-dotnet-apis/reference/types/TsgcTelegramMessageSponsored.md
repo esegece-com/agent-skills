@@ -7,7 +7,13 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `string MessageId { get; }` | `string` |
-| `string SponsorChartId { get; }` | `string` |
-| `string Text { get; }` | `string` |
+| `string MessageId { get; set; }` | `string` |
+| `string SponsorChatId { get; set; }` | `string` |
+| `string Text { get; set; }` | `string` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void ReadJson(string aJson)` | `void` |
 

@@ -21,9 +21,9 @@ Add `sgcWebSocket_Server_APIs` to your `uses` clause. Property and event types t
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnWebPushSubscription: TsgcWSWebPushSubscription` | [TsgcWSWebPushSubscription](../types/TsgcWSWebPushSubscription.md) | `__property TsgcWSWebPushSubscription * OnWebPushSubscription;` | Fires when a browser POSTs to the Subscription endpoint after calling PushManager.subscribe(); receive the endpoint, p256dh key and auth secret to persist server-side. |
-| `OnWebPushUnsubscription: TsgcWSWebPushUnsubscription` | [TsgcWSWebPushUnsubscription](../types/TsgcWSWebPushUnsubscription.md) | `__property TsgcWSWebPushUnsubscription * OnWebPushUnsubscription;` | Fires when a browser POSTs to the Unsubscription endpoint (PushManager.unsubscribe() or service-worker change); use it to remove the subscription from your persistent store. |
-| `OnWebPushSendNotificationException: TsgcWSWebPushSendNotificationException` | [TsgcWSWebPushSendNotificationException](../types/TsgcWSWebPushSendNotificationException.md) | `__property TsgcWSWebPushSendNotificationException * OnWebPushSendNotificationException;` | Fires when an exception is raised while POSTing a notification to the push service (typical causes: 400 Bad Request, 404/410 Gone for expired endpoints, TLS or network failures). |
+| `OnWebPushSubscription: TsgcWSWebPushSubscription` | [TsgcWSWebPushSubscription](../types/TsgcWSWebPushSubscription.md) | `__property TsgcWSWebPushSubscription OnWebPushSubscription;` | Fires when a browser POSTs to the Subscription endpoint after calling PushManager.subscribe(); receive the endpoint, p256dh key and auth secret to persist server-side. |
+| `OnWebPushUnsubscription: TsgcWSWebPushUnsubscription` | [TsgcWSWebPushUnsubscription](../types/TsgcWSWebPushUnsubscription.md) | `__property TsgcWSWebPushUnsubscription OnWebPushUnsubscription;` | Fires when a browser POSTs to the Unsubscription endpoint (PushManager.unsubscribe() or service-worker change); use it to remove the subscription from your persistent store. |
+| `OnWebPushSendNotificationException: TsgcWSWebPushSendNotificationException` | [TsgcWSWebPushSendNotificationException](../types/TsgcWSWebPushSendNotificationException.md) | `__property TsgcWSWebPushSendNotificationException OnWebPushSendNotificationException;` | Fires when an exception is raised while POSTing a notification to the push service (typical causes: 400 Bad Request, 404/410 Gone for expired endpoints, TLS or network failures). |
 | `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` |  |
 | `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |  |
 | `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |  |
@@ -32,6 +32,7 @@ Add `sgcWebSocket_Server_APIs` to your `uses` clause. Property and event types t
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -41,15 +42,17 @@ Delphi
 procedure SendNotification(const aSubscription : TsgcHTTP_API_WebPush_PushSubscription; const aMessage: TsgcWebPushMessage);
 procedure BroadcastNotification(const aMessage : TsgcWebPushMessage);
 procedure KeepAlive(const aConnection: TsgcWSConnection; const aMessage: string);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
 C++Builder
 
 ```cpp
-void __fastcall SendNotification(const TsgcHTTP_API_WebPush_PushSubscription * aSubscription, const TsgcWebPushMessage * aMessage);
-void __fastcall BroadcastNotification(const TsgcWebPushMessage * aMessage);
-void __fastcall KeepAlive(const TsgcWSConnection * aConnection, const UnicodeString aMessage);
+void __fastcall SendNotification(TsgcHTTP_API_WebPush_PushSubscription * const aSubscription, TsgcWebPushMessage * const aMessage);
+void __fastcall BroadcastNotification(TsgcWebPushMessage * const aMessage);
+void __fastcall KeepAlive(TsgcWSConnection * const aConnection, const UnicodeString aMessage);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

@@ -12,7 +12,7 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | Starts or stops the UDP listener; read to query whether the server is currently bound and accepting datagrams. |
 | `Host: String` | `String` | `__property UnicodeString Host;` | Local IP address the server listens on when Bindings is empty; leave blank to accept on every interface. |
 | `Port: Integer` | `Integer` | `__property int Port;` | Local UDP port the server listens on when Bindings is empty. |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` | Selects the IP stack (IPv4 or IPv6) used by the UDP listener when a binding is created from Host and Port. |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` | Selects the IP stack (IPv4 or IPv6) used by the UDP listener when a binding is created from Host and Port. |
 | `Bindings: TIdSocketHandles` | [TIdSocketHandles](../types/TIdSocketHandles.md) | `__property TIdSocketHandles * Bindings;` | Collection of local IP/port endpoints that the server listens on for incoming UDP datagrams. |
 | `LogFile: TsgcUDPLogFile` | [TsgcUDPLogFile](../types/TsgcUDPLogFile.md) | `__property TsgcUDPLogFile * LogFile;` | Writes every datagram received and sent by the server to a plain-text log file for diagnostics. |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` | Controls how received-datagram, exception and lifecycle events are dispatched to the main thread. |
@@ -31,8 +31,8 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | --- | --- | --- | --- |
 | `OnStartup: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnStartup;` | Fires once the UDP listener is bound and ready to accept datagrams. |
 | `OnShutdown: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnShutdown;` | Fires once the UDP listener has stopped and no further datagrams will be accepted. |
-| `OnUDPRead` |  | `__property OnUDPRead;` | Fires once per incoming UDP datagram, exposing the raw payload and the sender's IP/port. |
-| `OnUDPException` |  | `__property OnUDPException;` | Fires when the UDP listener thread catches an unhandled exception while receiving or sending datagrams. |
+| `OnUDPRead: TsgcUDPReadEvent` | [TsgcUDPReadEvent](../types/TsgcUDPReadEvent.md) | `__property TsgcUDPReadEvent OnUDPRead;` | Fires once per incoming UDP datagram, exposing the raw payload and the sender's IP/port. |
+| `OnUDPException: TsgcUDPExceptionEvent` | [TsgcUDPExceptionEvent](../types/TsgcUDPExceptionEvent.md) | `__property TsgcUDPExceptionEvent OnUDPException;` | Fires when the UDP listener thread catches an unhandled exception while receiving or sending datagrams. |
 | `OnBeforeWatchDog: TsgcUDPOnBeforeWatchDogEvent` | [TsgcUDPOnBeforeWatchDogEvent](../types/TsgcUDPOnBeforeWatchDogEvent.md) | `__property TsgcUDPOnBeforeWatchDogEvent OnBeforeWatchDog;` | Fires before each WatchDog cycle so the application can inspect state and optionally suppress the automatic restart. |
 | `OnDTLSVerifyPeer: TsgcUDPDTLSVerifyPeerEvent` | [TsgcUDPDTLSVerifyPeerEvent](../types/TsgcUDPDTLSVerifyPeerEvent.md) | `__property TsgcUDPDTLSVerifyPeerEvent OnDTLSVerifyPeer;` | Fires during the DTLS handshake so the server can inspect and accept or reject the client certificate. |
 
@@ -49,6 +49,7 @@ procedure Start;
 procedure Stop;
 procedure ReStart;
 procedure WriteData(const aIP: string; aPort: Word; const aValue: string);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 ```
@@ -64,6 +65,7 @@ void __fastcall Start();
 void __fastcall Stop();
 void __fastcall ReStart();
 void __fastcall WriteData(const UnicodeString aIP, unsigned short aPort, const UnicodeString aValue);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 ```

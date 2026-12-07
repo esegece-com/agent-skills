@@ -11,3 +11,10 @@ unit: sgcAMQP_Classes
 | `PrefetchCount: Word` | `Word` |
 | `Global: Boolean` | `Boolean` |
 
+## Methods
+
+```pascal
+procedure Read(const aBytes: TBytes);
+function Write: TBytes;
+```
+

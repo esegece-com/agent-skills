@@ -14,6 +14,7 @@ unit: IdUserAccounts
 ```pascal
 function ChallengeUser(var VIsSafe : Boolean; const AUserName : String) : String;
 function AuthenticateUser(const AUsername, APassword: String): Boolean;
+class function IsRegisteredUser(AUserAccess: TIdUserAccess): Boolean;
 procedure LogoffUser(AUserHandle: TIdUserHandle);
 procedure UserDisconnected(const AUser : String);
 function SendsChallange : Boolean;

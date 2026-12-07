@@ -18,11 +18,7 @@ Available in Standard and higher.
 | Component | unit |
 | --- | --- |
 | [TsgcHTTP_OAuth2_Client](../reference/api/TsgcHTTP_OAuth2_Client.md) | sgcHTTP |
-| [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md) | sgcHTTP |
-| [TsgcHTTP_OAuth2_Server_Provider](../reference/api/TsgcHTTP_OAuth2_Server_Provider.md) | sgcHTTP |
 | [TsgcHTTP_JWT_Client](../reference/api/TsgcHTTP_JWT_Client.md) | sgcHTTP |
-| [TsgcHTTP_JWT_Server](../reference/api/TsgcHTTP_JWT_Server.md) | sgcHTTP |
-| [TsgcWSAPIServer_WebAuthn](../reference/api/TsgcWSAPIServer_WebAuthn.md) | sgcWebSocket_Server_APIs |
 
 ## Professional
 
@@ -34,7 +30,17 @@ _No components at this edition in the current build._
 
 Available in Enterprise and higher.
 
-_No components at this edition in the current build._
+| Component | unit |
+| --- | --- |
+| [TsgcHTTP_OAuth2_Server](../reference/api/TsgcHTTP_OAuth2_Server.md) | sgcHTTP |
+| [TsgcHTTP_OAuth2_Server_Provider](../reference/api/TsgcHTTP_OAuth2_Server_Provider.md) | sgcHTTP |
+| [TsgcHTTP_JWT_Server](../reference/api/TsgcHTTP_JWT_Server.md) | sgcHTTP |
+| [TsgcWSAPIServer_WebAuthn](../reference/api/TsgcWSAPIServer_WebAuthn.md) | sgcWebSocket_Server_APIs |
+| [TsgcTOTPAuthenticator](../reference/api/TsgcTOTPAuthenticator.md) | sgcAuth_TOTP |
+| [TsgcLDAPClient](../reference/api/TsgcLDAPClient.md) | sgcAuth_LDAP_Client |
+| [TsgcSAMLServiceProvider](../reference/api/TsgcSAMLServiceProvider.md) | sgcAuth_SAML_SP |
+| [TsgcHTTP_OIDC_Client](../reference/api/TsgcHTTP_OIDC_Client.md) | sgcAuth_OIDC_Client |
+| [TsgcMailOAuth2](../reference/api/TsgcMailOAuth2.md) | sgcAuth_Mail_OAuth2 |
 
 ## All-Access
 

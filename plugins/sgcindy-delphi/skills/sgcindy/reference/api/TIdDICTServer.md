@@ -8,7 +8,7 @@ Add `IdDICTServer` to your `uses` clause. Property and event types that link bel
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort * DefaultPort;` |
+| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort DefaultPort;` |
 | `CommandHandlers: TIdCommandHandlers` | [TIdCommandHandlers](../types/TIdCommandHandlers.md) | `__property TIdCommandHandlers * CommandHandlers;` |
 | `ExceptionReply: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * ExceptionReply;` |
 | `Greeting: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * Greeting;` |
@@ -17,7 +17,7 @@ Add `IdDICTServer` to your `uses` clause. Property and event types that link bel
 | `ReplyTexts: TIdReplies` | [TIdReplies](../types/TIdReplies.md) | `__property TIdReplies * ReplyTexts;` |
 | `ReplyUnknownCommand: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * ReplyUnknownCommand;` |
 | `Contexts: TIdContextThreadList (read-only)` | `TIdContextThreadList` | `__property TIdContextThreadList * Contexts /* read-only */;` |
-| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass * ContextClass;` |
+| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass ContextClass;` |
 | `ImplicitIOHandler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitIOHandler /* read-only */;` |
 | `ImplicitScheduler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitScheduler /* read-only */;` |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
@@ -26,7 +26,7 @@ Add `IdDICTServer` to your `uses` clause. Property and event types that link bel
 | `IOHandler: TIdServerIOHandler` | [TIdServerIOHandler](../types/TIdServerIOHandler.md) | `__property TIdServerIOHandler * IOHandler;` |
 | `ListenQueue: integer` | `integer` | `__property int ListenQueue;` |
 | `MaxConnections: Integer` | `Integer` | `__property int MaxConnections;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: boolean` | `boolean` | `__property bool UseNagle;` |
 | `TerminateWaitTime: Integer` | `Integer` | `__property int TerminateWaitTime;` |
 | `Scheduler: TIdScheduler` | [TIdScheduler](../types/TIdScheduler.md) | `__property TIdScheduler * Scheduler;` |
@@ -79,9 +79,9 @@ C++Builder
 ```cpp
 void __fastcall StartListening();
 void __fastcall StopListening();
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

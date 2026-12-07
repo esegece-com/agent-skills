@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `int MaxConnectionsPerIP { get; set; }` | `int` |
 | `int TimeWindowSec { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallRateLimit aSource)` | `void` |
+

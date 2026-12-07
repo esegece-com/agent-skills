@@ -10,9 +10,9 @@ unit: IdTCPClient
 | `BoundIP: string` | `string` |
 | `BoundPort: TIdPort` | `TIdPort` |
 | `ConnectTimeout: Integer` | `Integer` |
-| `Host: String` | `String` |
+| `Host: string` | `string` |
 | `IPVersion: TIdIPVersion` | [TIdIPVersion](./TIdIPVersion.md) |
-| `Port` |  |
+| `Port: TIdPort` | `TIdPort` |
 | `ReadTimeout: Integer` | `Integer` |
 | `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](./TIdReuseSocket.md) |
 | `UseNagle: Boolean` | `Boolean` |

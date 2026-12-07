@@ -17,6 +17,8 @@ unit: sgcHTTP_API_WebPush
 | `UseExpect100Continue: Boolean` | `Boolean` |
 | `UseChunkedTransferEncoding: Boolean` | `Boolean` |
 | `MaxResponseSize: Int64` | `Int64` |
+| `TTL: Integer` | `Integer` |
+| `Urgency: string` | `string` |
 
 ## Methods
 

@@ -10,6 +10,7 @@ unit: sgcAI_OpenAI_Embeddings
 | `EmbeddingsOptions: TsgcOpenAI_Embeddings_Options` | [TsgcOpenAI_Embeddings_Options](./TsgcOpenAI_Embeddings_Options.md) |
 | `Database: TsgcAI_Database_Vector` | [TsgcAI_Database_Vector](./TsgcAI_Database_Vector.md) |
 | `OpenAIOptions: TsgcHTTPOpenAI_Options` | [TsgcHTTPOpenAI_Options](./TsgcHTTPOpenAI_Options.md) |
+| `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](./TsgcHTTPTLS_Options.md) |
 | `Version: String (read-only)` | `String` |
 
 ## Events

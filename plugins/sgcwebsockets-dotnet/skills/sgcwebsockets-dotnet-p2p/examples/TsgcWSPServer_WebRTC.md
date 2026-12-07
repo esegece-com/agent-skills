@@ -1,6 +1,6 @@
 # TsgcWSPServer_WebRTC - Example
 
-From the shipped demo `30.WebRTC_Protocol\03.WebRTC\WebRTC\FRMWebRTC.cs`, trimmed to the parts that touch
+From the shipped demo `30.WebRTC_Protocol\01.WebRTC\WebRTC\FRMWebRTC.cs`, trimmed to the parts that touch
 `TsgcWSPServer_WebRTC`. Open the demo for the whole program.
 
 ```csharp
@@ -30,7 +30,7 @@ using esegece.sgcWebSockets;
             server.OnShutdown += OnShutdownEvent;
 
             webrtc = new TsgcWSPServer_WebRTC();
-            webrtc.OnMessage += OnWebRTCMessageEvent;
+            webrtc.OnRawMessage += OnWebRTCMessageEvent; // NOTE: managed library exposes OnRawMessage (ref bool Handled) instead of OnMessage
             webrtc.Server = server;
 
             btnStart_Click(null, null);

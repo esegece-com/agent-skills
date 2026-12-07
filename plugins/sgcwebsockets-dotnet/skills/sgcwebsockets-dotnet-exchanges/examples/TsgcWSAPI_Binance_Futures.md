@@ -27,6 +27,7 @@ using esegece.sgcWebSockets;
             WSClient.Options.Parameters = "/ws";
 
             BinanceFut = new TsgcWSAPI_Binance_Futures();
+            BinanceFut.FuturesContracts = TsgcWSBinanceFuturesContracts.bfcCOIN;
             BinanceFut.Client = WSClient;
 
             WSClient.OnConnect += wsclientConnect;

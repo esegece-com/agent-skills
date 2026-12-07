@@ -1,8 +1,8 @@
 {
   "product": "sgcWebSockets",
-  "version": "2026.9.0",
-  "generated": "2026-08-23",
+  "version": "2026.11.0",
+  "generated": "2026-12-07",
   "components": 15,
-  "type_pages": 147,
+  "type_pages": 159,
   "example_pages": 12
 }

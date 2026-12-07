@@ -11,6 +11,7 @@ Add `sgcHTML_Component` to your `uses` clause. Property and event types that lin
 | --- | --- | --- |
 | `Title: string` | `string` | `__property UnicodeString Title;` |
 | `HtmlLang: string` | `string` | `__property UnicodeString HtmlLang;` |
+| `HtmlDir: string` | `string` | `__property UnicodeString HtmlDir;` |
 | `DarkMode: Boolean` | `Boolean` | `__property bool DarkMode;` |
 | `IncludeBootstrap: Boolean` | `Boolean` | `__property bool IncludeBootstrap;` |
 | `CustomCSS: string` | `string` | `__property UnicodeString CustomCSS;` |
@@ -22,8 +23,8 @@ Add `sgcHTML_Component` to your `uses` clause. Property and event types that lin
 | `ShowNavBar: Boolean` | `Boolean` | `__property bool ShowNavBar;` |
 | `NavBarBrand: string` | `string` | `__property UnicodeString NavBarBrand;` |
 | `NavBarDark: Boolean` | `Boolean` | `__property bool NavBarDark;` |
-| `Theme: TsgcHTMLPageTheme` | [TsgcHTMLPageTheme](../types/TsgcHTMLPageTheme.md) | `__property TsgcHTMLPageTheme * Theme;` |
-| `PageTemplate: TsgcHTMLPageTemplate` | [TsgcHTMLPageTemplate](../types/TsgcHTMLPageTemplate.md) | `__property TsgcHTMLPageTemplate * PageTemplate;` |
+| `Theme: TsgcHTMLPageTheme` | [TsgcHTMLPageTheme](../types/TsgcHTMLPageTheme.md) | `__property TsgcHTMLPageTheme Theme;` |
+| `PageTemplate: TsgcHTMLPageTemplate` | [TsgcHTMLPageTemplate](../types/TsgcHTMLPageTemplate.md) | `__property TsgcHTMLPageTemplate PageTemplate;` |
 | `PWAEnabled: Boolean` | `Boolean` | `__property bool PWAEnabled;` |
 | `PWAAppName: string` | `string` | `__property UnicodeString PWAAppName;` |
 | `PWAShortName: string` | `string` | `__property UnicodeString PWAShortName;` |

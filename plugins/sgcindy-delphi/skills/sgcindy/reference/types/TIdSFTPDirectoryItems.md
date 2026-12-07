@@ -8,7 +8,7 @@ unit: IdSFTPClient
 | Delphi | Type |
 | --- | --- |
 | `Count: Integer (read-only)` | `Integer` |
-| `Items[aIndex[aIndex: Integer]: TIdSFTPDirectoryItem (read-only)` | [TIdSFTPDirectoryItem](./TIdSFTPDirectoryItem.md) |
+| `Items[aIndex: Integer]: TIdSFTPDirectoryItem (read-only)` | [TIdSFTPDirectoryItem](./TIdSFTPDirectoryItem.md) |
 
 ## Methods
 

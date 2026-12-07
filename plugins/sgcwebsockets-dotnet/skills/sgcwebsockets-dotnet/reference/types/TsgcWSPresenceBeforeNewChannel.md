@@ -1,0 +1,18 @@
+# TsgcWSPresenceBeforeNewChannel
+
+namespace: esegece.sgcWebSockets
+assembly: esegece.sgcWebSockets
+
+Delegate. Assign a method with this signature to the matching event.
+
+```csharp
+delegate void TsgcWSPresenceBeforeNewChannel(TsgcWSConnection Connection, TsgcWSPresenceChannel aChannel, TsgcWSPresenceMember aMember, ref bool Accept);
+```
+
+| Parameter | Type |
+| --- | --- |
+| `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
+| `aChannel` | `TsgcWSPresenceChannel` |
+| `aMember` | `TsgcWSPresenceMember` |
+| `Accept` | `bool` |
+

@@ -9,4 +9,5 @@ Enumeration.
 | --- |
 | `iohDefault` |
 | `iohIOCP` |
+| `iohEPOLL` |
 

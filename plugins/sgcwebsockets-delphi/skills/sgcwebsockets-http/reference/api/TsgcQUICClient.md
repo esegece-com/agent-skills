@@ -18,11 +18,11 @@ Add `sgcQUIC` to your `uses` clause. Property and event types that link below ar
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only version of the sgcWebSockets library the component was built with. |
 | `Proxy: TsgcUDPProxy_Options` | [TsgcUDPProxy_Options](../types/TsgcUDPProxy_Options.md) | `__property TsgcUDPProxy_Options * Proxy;` | Routes the underlying UDP socket through a SOCKS proxy server. |
 | `LogFile: TsgcUDPLogFile` | [TsgcUDPLogFile](../types/TsgcUDPLogFile.md) | `__property TsgcUDPLogFile * LogFile;` | Writes the raw UDP datagrams exchanged with the QUIC server to a text file for debugging. |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` | Selects whether the UDP socket underneath the QUIC connection uses IPv4 or IPv6. |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` | Address family of the inherited Indy UDP socket. The QUIC connection picks its own family from Host, so this property does not change it. |
 | `DTLS: Boolean` | `Boolean` | `__property bool DTLS;` |  |
 | `DTLSOptions: TsgcUDPDTLSClient_Options` | [TsgcUDPDTLSClient_Options](../types/TsgcUDPDTLSClient_Options.md) | `__property TsgcUDPDTLSClient_Options * DTLSOptions;` |  |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |  |
-| `UDPMode: TsgcUDPMode` | [TsgcUDPMode](../types/TsgcUDPMode.md) | `__property TsgcUDPMode * UDPMode;` |  |
+| `UDPMode: TsgcUDPMode` | [TsgcUDPMode](../types/TsgcUDPMode.md) | `__property TsgcUDPMode UDPMode;` |  |
 
 ## Events
 
@@ -51,6 +51,7 @@ procedure WriteStreamData(const aStream: TsgcQUICClientStream; const aData: TByt
 procedure AddCommand(const aCommand: TsgcUDPCommands);
 procedure AddBytes(const ABytes: TIdBytes);
 procedure ClearDTLS;
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 ```
@@ -67,10 +68,11 @@ void __fastcall ClearSSLQUIC();
 void __fastcall WriteData(const UnicodeString aValue);
 void __fastcall EnableMultiStream();
 TsgcQUICClientStream * __fastcall OpenStream(bool aUnidirectional = False);
-void __fastcall WriteStreamData(const TsgcQUICClientStream * aStream, const System::DynamicArray<System::Byte> aData);
-void __fastcall AddCommand(const TsgcUDPCommands * aCommand);
-void __fastcall AddBytes(const TIdBytes * ABytes);
+void __fastcall WriteStreamData(TsgcQUICClientStream * const aStream, const System::DynamicArray<System::Byte> aData);
+void __fastcall AddCommand(const TsgcUDPCommands aCommand);
+void __fastcall AddBytes(const TIdBytes ABytes);
 void __fastcall ClearDTLS();
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 ```

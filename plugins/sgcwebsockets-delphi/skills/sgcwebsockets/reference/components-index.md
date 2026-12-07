@@ -9,21 +9,29 @@ The `skill` column names the skill that documents that component (its API page, 
 
 | Component | unit | edition | skill |
 | --- | --- | --- | --- |
-| `TsgcAIChat` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAIOpenAIChatBot` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAIOpenAITranslator` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAIOpenAIAssistant` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAudioRecorderMCI` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAudioPlayerMCI` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAudioRecorderWave` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcTextToSpeechSystem` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcTextToSpeechGoogle` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcTextToSpeechAmazon` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAIOpenAIEmbeddings` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAIDatabaseVectorFile` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcAIDatabaseVectorPinecone` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcWSAPIServer_MCP` | sgcAI | Standard | `sgcwebsockets-ai` |
-| `TsgcWSAPIClient_MCP` | sgcAI | Standard | `sgcwebsockets-ai` |
+| `TsgcAIChat` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIAgent` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIUsageMeter` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIGuardrails` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIDocumentExtractor` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIOCRTesseract` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIOCRWindows` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIOpenAIChatBot` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIOpenAITranslator` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIOpenAIAssistant` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAudioRecorderMCI` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAudioPlayerMCI` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAudioRecorderWave` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcTextToSpeechSystem` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcTextToSpeechGoogle` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcTextToSpeechAmazon` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIOpenAIEmbeddings` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIDatabaseVectorFile` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIDatabaseVectorPinecone` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcWSAPIServer_MCP` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcWSAPIClient_MCP` | sgcAI | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIVoiceAgent` | sgcAI_VoiceAgent | Enterprise | `sgcwebsockets-ai` |
+| `TsgcAIVoiceTranslator` | sgcAI_VoiceTranslator | Enterprise | `sgcwebsockets-ai` |
 
 ## sgcAPIs_Reg
 
@@ -43,11 +51,16 @@ The `skill` column names the skill that documents that component (its API page, 
 | Component | unit | edition | skill |
 | --- | --- | --- | --- |
 | `TsgcHTTP_OAuth2_Client` | sgcHTTP | Standard | `sgcwebsockets-auth` |
-| `TsgcHTTP_OAuth2_Server` | sgcHTTP | Standard | `sgcwebsockets-auth` |
-| `TsgcHTTP_OAuth2_Server_Provider` | sgcHTTP | Standard | `sgcwebsockets-auth` |
+| `TsgcHTTP_OAuth2_Server` | sgcHTTP | Enterprise | `sgcwebsockets-auth` |
+| `TsgcHTTP_OAuth2_Server_Provider` | sgcHTTP | Enterprise | `sgcwebsockets-auth` |
 | `TsgcHTTP_JWT_Client` | sgcHTTP | Standard | `sgcwebsockets-auth` |
-| `TsgcHTTP_JWT_Server` | sgcHTTP | Standard | `sgcwebsockets-auth` |
-| `TsgcWSAPIServer_WebAuthn` | sgcWebSocket_Server_APIs | Standard | `sgcwebsockets-auth` |
+| `TsgcHTTP_JWT_Server` | sgcHTTP | Enterprise | `sgcwebsockets-auth` |
+| `TsgcWSAPIServer_WebAuthn` | sgcWebSocket_Server_APIs | Enterprise | `sgcwebsockets-auth` |
+| `TsgcTOTPAuthenticator` | sgcAuth_TOTP | Enterprise | `sgcwebsockets-auth` |
+| `TsgcLDAPClient` | sgcAuth_LDAP_Client | Enterprise | `sgcwebsockets-auth` |
+| `TsgcSAMLServiceProvider` | sgcAuth_SAML_SP | Enterprise | `sgcwebsockets-auth` |
+| `TsgcHTTP_OIDC_Client` | sgcAuth_OIDC_Client | Enterprise | `sgcwebsockets-auth` |
+| `TsgcMailOAuth2` | sgcAuth_Mail_OAuth2 | Enterprise | `sgcwebsockets-auth` |
 
 ## sgcControls_Reg
 
@@ -60,6 +73,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | Component | unit | edition | skill |
 | --- | --- | --- | --- |
 | `TsgcHTTPServer` | sgcHTTP_Server | Standard | `sgcwebsockets-core` |
+| `TsgcHTTPGateway` | sgcHTTP_Gateway | Enterprise | `sgcwebsockets-core` |
 
 ## sgcExchanges_Reg
 
@@ -153,6 +167,8 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcHTMLComponent_RichEditor` | sgcHTML_Component_RichEditor | All-Access | `sgcwebsockets-html-forms` |
 | `TsgcHTMLComponent_AIChat` | sgcHTML_Component_AIChat | All-Access | `sgcwebsockets-html-auth` |
 | `TsgcHTMLComponent_Chat` | sgcHTML_Component_Chat | All-Access | `sgcwebsockets-html-auth` |
+| `TsgcHTMLAIAssistant` | sgcHTML_AI | All-Access | `` |
+| `TsgcHTMLComponent_InlineAIPrompt` | sgcHTML_Component_InlineAIPrompt | All-Access | `` |
 | `TsgcHTMLComponent_Scheduler` | sgcHTML_Component_Scheduler | All-Access | `sgcwebsockets-html-data` |
 | `TsgcHTMLComponent_Gantt` | sgcHTML_Component_Gantt | All-Access | `sgcwebsockets-html-data` |
 | `TsgcHTMLComponent_Diagram` | sgcHTML_Component_Diagram | All-Access | `sgcwebsockets-html-data` |
@@ -175,6 +191,18 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcHTMLComponent_QRCode` | sgcHTML_Component_QRCode | All-Access | `sgcwebsockets-html-charts` |
 | `TsgcHTMLComponent_Barcode` | sgcHTML_Component_Barcode | All-Access | `sgcwebsockets-html-charts` |
 | `TsgcHTMLComponent_CameraScanner` | sgcHTML_Component_CameraScanner | All-Access | `` |
+| `TsgcHTMLComponent_Geolocation` | sgcHTML_Component_Geolocation | All-Access | `` |
+| `TsgcHTMLComponent_QueryBuilder` | sgcHTML_Component_QueryBuilder | All-Access | `` |
+| `TsgcHTMLComponent_FileManager` | sgcHTML_Component_FileManager | All-Access | `` |
+| `TsgcHTMLComponent_Tooltip` | sgcHTML_Component_Tooltip | All-Access | `` |
+| `TsgcHTMLComponent_Tour` | sgcHTML_Component_Tour | All-Access | `` |
+| `TsgcHTMLComponent_CodeEditor` | sgcHTML_Component_CodeEditor | All-Access | `` |
+| `TsgcHTMLReport` | sgcHTML_Report | All-Access | `` |
+| `TsgcHTMLComponent_ReportViewer` | sgcHTML_Component_ReportViewer | All-Access | `` |
+| `TsgcHTMLComponent_ReportDesigner` | sgcHTML_Component_ReportDesigner | All-Access | `` |
+| `TsgcHTMLComponent_ImageCropper` | sgcHTML_Component_ImageCropper | All-Access | `` |
+| `TsgcHTMLComponent_FormBuilder` | sgcHTML_Component_FormBuilder | All-Access | `` |
+| `TsgcHTMLComponent_Spreadsheet` | sgcHTML_Component_Spreadsheet | All-Access | `` |
 | `TsgcHTMLComponent_NumPad` | sgcHTML_Component_NumPad | All-Access | `` |
 | `TsgcHTMLComponent_CommandPalette` | sgcHTML_Component_CommandPalette | All-Access | `` |
 | `TsgcHTMLComponent_EmptyState` | sgcHTML_Component_EmptyState | All-Access | `` |
@@ -194,6 +222,30 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcHTMLComponent_UserManagement` | sgcHTML_Component_UserManagement | All-Access | `sgcwebsockets-html-auth` |
 | `TsgcHTMLComponent_ImpersonateBanner` | sgcHTML_Component_UserManagement | All-Access | `sgcwebsockets-html-auth` |
 | `TsgcHTMLComponent_RolesPermissions` | sgcHTML_Component_RolesPermissions | All-Access | `sgcwebsockets-html-auth` |
+| `TsgcHTMLAuth` | sgcHTML_Auth | All-Access | `` |
+| `TsgcHTMLSessionStore_Memory` | sgcHTML_Session | All-Access | `` |
+| `TsgcHTMLSessionStore_File` | sgcHTML_Session | All-Access | `` |
+| `TsgcHTMLComponent_NotificationInbox` | sgcHTML_Component_NotificationInbox | All-Access | `` |
+| `TsgcHTMLComponent_NotificationPreferences` | sgcHTML_Component_NotificationPreferences | All-Access | `` |
+| `TsgcHTMLComponent_LinearGauge` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_LED` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_LEDBar` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_SegmentDisplay` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_Annunciator` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_Odometer` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_VUMeter` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_AnalogClock` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_Compass` | sgcHTML_Component_Instruments_Displays | All-Access | `` |
+| `TsgcHTMLComponent_Knob` | sgcHTML_Component_Instruments_Inputs | All-Access | `` |
+| `TsgcHTMLComponent_ToggleSwitch` | sgcHTML_Component_Instruments_Inputs | All-Access | `` |
+| `TsgcHTMLComponent_PushButton` | sgcHTML_Component_Instruments_Inputs | All-Access | `` |
+| `TsgcHTMLComponent_NumericStepper` | sgcHTML_Component_Instruments_Inputs | All-Access | `` |
+| `TsgcHTMLComponent_StripChart` | sgcHTML_Component_Instruments_RealTime | All-Access | `` |
+| `TsgcHTMLComponent_Oscilloscope` | sgcHTML_Component_Instruments_RealTime | All-Access | `` |
+| `TsgcHTMLComponent_SCADAPanel` | sgcHTML_Component_Instruments_SCADA | All-Access | `` |
+| `TsgcHTMLWebPush` | sgcHTML_WebPush | All-Access | `` |
+| `TsgcHTMLComponent_CRUD` | sgcHTML_Component_CRUD | All-Access | `` |
+| `TsgcHTMLComponent_MCPApp` | sgcHTML_MCPApp | All-Access | `` |
 | `TsgcHTMX_Engine_Server` | sgcHTMX_Engine_Server | All-Access | `sgcwebsockets-html-core` |
 | `TsgcHTMX_Fragment` | sgcHTMX_Fragment | All-Access | `sgcwebsockets-html-core` |
 | `TsgcHTMX_Router` | sgcHTMX_Router | All-Access | `sgcwebsockets-html-core` |
@@ -209,17 +261,18 @@ The `skill` column names the skill that documents that component (its API page, 
 
 | Component | unit | edition | skill |
 | --- | --- | --- | --- |
-| `TsgcHTTP2Client` | sgcHTTP | Standard | `sgcwebsockets-http` |
-| `TsgcGRPCClient` | sgcHTTP | Standard | `sgcwebsockets-http` |
+| `TsgcSSEClient` | sgcHTTP_SSE_Client | Standard | `sgcwebsockets-http` |
+| `TsgcHTTP2Client` | sgcHTTP | Enterprise | `sgcwebsockets-http` |
+| `TsgcGRPCClient` | sgcHTTP | Enterprise | `sgcwebsockets-http` |
 
 ## sgcHTTP_REST_Reg
 
 | Component | unit | edition | skill |
 | --- | --- | --- | --- |
-| `TsgcHTTPRESTServer` | sgcHTTP_REST_Server | Standard | `sgcwebsockets-http` |
-| `TsgcHTTPServer_Users` | sgcHTTP_REST_Server_Users | Standard | `sgcwebsockets-http` |
-| `TsgcHTTPServer_Tenancy` | sgcHTTP_REST_Server_Tenancy | Standard | `sgcwebsockets-http` |
-| `TsgcHTTPServerStats` | sgcHTTP_REST_Server_Stats | Standard | `sgcwebsockets-http` |
+| `TsgcHTTPRESTServer` | sgcHTTP_REST_Server | Professional | `sgcwebsockets-http` |
+| `TsgcHTTPServer_Users` | sgcHTTP_REST_Server_Users | Professional | `sgcwebsockets-http` |
+| `TsgcHTTPServer_Tenancy` | sgcHTTP_REST_Server_Tenancy | Professional | `sgcwebsockets-http` |
+| `TsgcHTTPServerStats` | sgcHTTP_REST_Server_Stats | Professional | `sgcwebsockets-http` |
 
 ## sgcIoT_Reg
 
@@ -253,7 +306,7 @@ The `skill` column names the skill that documents that component (its API page, 
 
 | Component | unit | edition | skill |
 | --- | --- | --- | --- |
-| `TsgcWSAPIServer_OpenAPI` | sgcWebSocket_Server_API_OpenAPI | Standard | `sgcwebsockets-http` |
+| `TsgcWSAPIServer_OpenAPI` | sgcWebSocket_Server_API_OpenAPI | Enterprise | `sgcwebsockets-http` |
 
 ## sgcP2P_Reg
 
@@ -282,7 +335,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | Component | unit | edition | skill |
 | --- | --- | --- | --- |
 | `TsgcTDLib_Telegram` | sgcLibs | Standard | `sgcwebsockets-apis` |
-| `TsgcWhatsApp_Client` | sgcLibs | Standard | `sgcwebsockets-apis` |
+| `TsgcWhatsApp_Client` | sgcLibs | Professional | `sgcwebsockets-apis` |
 
 ## sgcWebSocket_APIs_Reg
 
@@ -292,7 +345,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcWSAPI_SignalR` | sgcWebSocket_APIs | Standard | `sgcwebsockets-apis` |
 | `TsgcWSAPI_SignalRCore` | sgcWebSocket_APIs | Standard | `sgcwebsockets-apis` |
 | `TsgcWSAPI_SocketIO` | sgcWebSocket_APIs | Standard | `sgcwebsockets-apis` |
-| `TsgcWSAPI_OpenAI` | sgcWebSocket_APIs | Standard | `sgcwebsockets-apis` |
+| `TsgcWSAPI_OpenAI` | sgcWebSocket_APIs | Enterprise | `sgcwebsockets-apis` |
 
 ## sgcWebSocket_Protocols_Reg
 

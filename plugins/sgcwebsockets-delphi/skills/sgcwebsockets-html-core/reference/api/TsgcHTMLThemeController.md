@@ -9,7 +9,7 @@ Add `sgcHTML_Component` to your `uses` clause. Property and event types that lin
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Theme: TsgcHTMLPageTheme` | [TsgcHTMLPageTheme](../types/TsgcHTMLPageTheme.md) | `__property TsgcHTMLPageTheme * Theme;` |
+| `Theme: TsgcHTMLPageTheme` | [TsgcHTMLPageTheme](../types/TsgcHTMLPageTheme.md) | `__property TsgcHTMLPageTheme Theme;` |
 | `CustomCSS: string` | `string` | `__property UnicodeString CustomCSS;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
@@ -19,11 +19,13 @@ Delphi
 
 ```pascal
 function GetCSS: string;
+class function GetSharedCSS: string;
 ```
 
 C++Builder
 
 ```cpp
 UnicodeString __fastcall GetCSS();
+static UnicodeString __fastcall GetSharedCSS();
 ```
 

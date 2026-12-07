@@ -9,7 +9,7 @@ assembly: esegece.sgcWebSockets
 | --- | --- |
 | `bool AutoRegisterBindings { get; set; }` | `bool` |
 | `int AutoRestart { get; set; }` | `int` |
-| `string Bindings { get; set; }` | `string` |
+| `List<string> Bindings { get; set; }` | `List<string>` |
 | `bool Enabled { get; set; }` | `bool` |
 | `string Guid { get; set; }` | `string` |
 | `string Host { get; set; }` | `string` |

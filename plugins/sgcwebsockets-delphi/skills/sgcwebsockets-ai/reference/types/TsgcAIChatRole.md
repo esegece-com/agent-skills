@@ -6,6 +6,6 @@ unit: sgcAI_Chat
 ## Values
 
 ```pascal
-(aicrSystem, aicrUser, aicrAssistant)
+(aicrSystem, aicrUser, aicrAssistant, aicrTool)
 ```
 

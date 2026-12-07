@@ -7,7 +7,7 @@ unit: IdVCard
 
 | Delphi | Type |
 | --- | --- |
-| `EMailType: TIdVCardEMailType` | `TIdVCardEMailType` |
+| `EMailType: TIdVCardEMailType` | [TIdVCardEMailType](./TIdVCardEMailType.md) |
 | `Preferred: Boolean` | `Boolean` |
 | `Address: String` | `String` |
 

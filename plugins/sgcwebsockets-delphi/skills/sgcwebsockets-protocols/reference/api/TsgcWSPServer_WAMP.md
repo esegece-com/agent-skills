@@ -16,7 +16,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Subscriptions: TsgcQueueListChannels` | [TsgcQueueListChannels](../types/TsgcQueueListChannels.md) | `__property TsgcQueueListChannels * Subscriptions;` |  |
 | `UseMatchesMask: Boolean` | `Boolean` | `__property bool UseMatchesMask;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -30,7 +30,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` | Fires when a client sends a binary WebSocket frame that is not part of the standard WAMP v1 text protocol. |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` | Fires for each fragment of a multi-frame WebSocket message received from a client before the payload is reassembled. |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` | Fires when the server detects a transport or protocol-level error on a WAMP client connection. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fires before WAMP decoding, letting the server inspect every incoming text frame and optionally suppress further processing. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fires before WAMP decoding, letting the server inspect every incoming text frame and optionally suppress further processing. |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fires when a Delphi exception is raised inside the server's worker threads or user event handlers. |
 | `OnBeforeSubscription: TsgcWSBeforeSubscriptionEvent` | [TsgcWSBeforeSubscriptionEvent](../types/TsgcWSBeforeSubscriptionEvent.md) | `__property TsgcWSBeforeSubscriptionEvent OnBeforeSubscription;` | Fires when a client sends a SUBSCRIBE frame, giving the server the chance to accept or reject the subscription. |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` | Fires after a client subscription has been accepted and the broker has registered the client against the topic. |
@@ -39,6 +39,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBeforeCancelCall: TsgcWSBeforeCancelCallEvent` | [TsgcWSBeforeCancelCallEvent](../types/TsgcWSBeforeCancelCallEvent.md) | `__property TsgcWSBeforeCancelCallEvent OnBeforeCancelCall;` | Fires when a client asks to cancel an in-flight RPC, giving the server the chance to honour or refuse the request. |
 | `OnPrefix: TsgcWSPrefixEvent` | [TsgcWSPrefixEvent](../types/TsgcWSPrefixEvent.md) | `__property TsgcWSPrefixEvent OnPrefix;` | Fires when a client sends a PREFIX frame, registering a shortcut (CURIE) that expands to a full URI. |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -51,6 +52,7 @@ procedure CallError(const aCallId, aErrorURI, aErrorDesc: String; const aErrorDe
 procedure Event(const aTopicURI: String; const aEvent: String = '');
 procedure EnterCS;
 procedure LeaveCS;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -63,6 +65,7 @@ void __fastcall CallError(const UnicodeString aCallId, const UnicodeString aErro
 void __fastcall Event(const UnicodeString aTopicURI, const UnicodeString aEvent = '');
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

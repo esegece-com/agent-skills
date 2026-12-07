@@ -8,7 +8,7 @@ unit: IdFTPList
 | Delphi | Type |
 | --- | --- |
 | `DirectoryName: string` | `string` |
-| `Items[AIndex[AIndex: Integer]: TIdFTPListItem` | `TIdFTPListItem` |
+| `Items[AIndex: Integer]: TIdFTPListItem` | [TIdFTPListItem](./TIdFTPListItem.md) |
 
 ## Methods
 

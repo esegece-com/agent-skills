@@ -8,13 +8,14 @@ Add `IdCompressionIntercept` to your `uses` clause. Property and event types tha
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `CompressionLevel: TIdCompressionLevel` | `TIdCompressionLevel` | `__property TIdCompressionLevel * CompressionLevel;` |
+| `CompressionLevel: TIdCompressionLevel` | `TIdCompressionLevel` | `__property TIdCompressionLevel CompressionLevel;` |
 | `Connection: TComponent (read-only)` | `TComponent` | `__property TComponent * Connection /* read-only */;` |
 | `IsClient: Boolean (read-only)` | `Boolean` | `__property bool IsClient /* read-only */;` |
 | `DataObject: TObject` | `TObject` | `__property TObject * DataObject;` |
 | `DataValue: PtrInt` | `PtrInt` | `__property PtrInt DataValue;` |
 | `Data: TObject` | `TObject` | `__property TObject * Data;` |
 | `Intercept: TIdConnectionIntercept` | [TIdConnectionIntercept](../types/TIdConnectionIntercept.md) | `__property TIdConnectionIntercept * Intercept;` |
+| `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
 
@@ -34,14 +35,16 @@ procedure Disconnect;
 procedure Receive(var VBuffer: TIdBytes);
 procedure Send(var VBuffer: TIdBytes);
 procedure Connect(AConnection: TComponent);
+procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 
 C++Builder
 
 ```cpp
 void __fastcall Disconnect();
-void __fastcall Receive(TIdBytes * &VBuffer);
-void __fastcall Send(TIdBytes * &VBuffer);
+void __fastcall Receive(TIdBytes &VBuffer);
+void __fastcall Send(TIdBytes &VBuffer);
 void __fastcall Connect(TComponent * AConnection);
+void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

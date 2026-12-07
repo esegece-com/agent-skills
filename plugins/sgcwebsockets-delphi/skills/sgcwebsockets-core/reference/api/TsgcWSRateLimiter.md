@@ -28,9 +28,9 @@ Add `sgcWebSocket_Server_RateLimiter` to your `uses` clause. Property and event 
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnThrottled: TsgcRateLimitOnThrottled` | [TsgcRateLimitOnThrottled](../types/TsgcRateLimitOnThrottled.md) | `__property TsgcRateLimitOnThrottled * OnThrottled;` | Fired when a request is rejected by the strategy or burst protection. |
-| `OnQuotaExceeded: TsgcRateLimitOnQuotaExceeded` | [TsgcRateLimitOnQuotaExceeded](../types/TsgcRateLimitOnQuotaExceeded.md) | `__property TsgcRateLimitOnQuotaExceeded * OnQuotaExceeded;` | Fired when a long-term quota is reached for a key. |
-| `OnStateChange: TsgcRateLimitOnStateChange` | [TsgcRateLimitOnStateChange](../types/TsgcRateLimitOnStateChange.md) | `__property TsgcRateLimitOnStateChange * OnStateChange;` | Fired when the Token Bucket size changes for a key. |
+| `OnThrottled: TsgcRateLimitOnThrottled` | [TsgcRateLimitOnThrottled](../types/TsgcRateLimitOnThrottled.md) | `__property TsgcRateLimitOnThrottled OnThrottled;` | Fired when a request is rejected by the strategy or burst protection. |
+| `OnQuotaExceeded: TsgcRateLimitOnQuotaExceeded` | [TsgcRateLimitOnQuotaExceeded](../types/TsgcRateLimitOnQuotaExceeded.md) | `__property TsgcRateLimitOnQuotaExceeded OnQuotaExceeded;` | Fired when a long-term quota is reached for a key. |
+| `OnStateChange: TsgcRateLimitOnStateChange` | [TsgcRateLimitOnStateChange](../types/TsgcRateLimitOnStateChange.md) | `__property TsgcRateLimitOnStateChange OnStateChange;` | Fired when the Token Bucket size changes for a key. |
 
 ## Methods
 
@@ -57,7 +57,7 @@ C++Builder
 
 ```cpp
 bool __fastcall IsAllowed(const UnicodeString aKey, int aCost = 1);
-TsgcRateLimitResult * __fastcall Consume(const UnicodeString aKey, int aCost = 1);
+TsgcRateLimitResult __fastcall Consume(const UnicodeString aKey, int aCost = 1);
 void __fastcall Reset(const UnicodeString aKey);
 void __fastcall ResetAll();
 int __fastcall GetRemaining(const UnicodeString aKey);

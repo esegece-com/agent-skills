@@ -16,7 +16,7 @@ Add `IdServerInterceptLogEvent` to your `uses` clause. Property and event types 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnLogString: TIdOnLogString` | [TIdOnLogString](../types/TIdOnLogString.md) | `__property TIdOnLogString * OnLogString;` |
+| `OnLogString: TIdOnLogString` | [TIdOnLogString](../types/TIdOnLogString.md) | `__property TIdOnLogString OnLogString;` |
 
 ## Methods
 

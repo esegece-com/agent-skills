@@ -10,6 +10,7 @@ unit: sgcHTMLDesign_Surface
 | `Nodes: TsgcHTMLDesignNodes` | [TsgcHTMLDesignNodes](./TsgcHTMLDesignNodes.md) |
 | `Title: string` | `string` |
 | `HtmlLang: string` | `string` |
+| `HtmlDir: string` | `string` |
 | `IncludeBootstrap: Boolean` | `Boolean` |
 | `CustomCSS: string` | `string` |
 | `Theme: TsgcHTMLPageTheme` | [TsgcHTMLPageTheme](./TsgcHTMLPageTheme.md) |
@@ -25,7 +26,14 @@ unit: sgcHTMLDesign_Surface
 | `ExternalAssets: Boolean` | `Boolean` |
 | `CSSFileName: string` | `string` |
 | `JSFileName: string` | `string` |
+| `AllowRawHTML: Boolean` | `Boolean` |
 | `Version: String (read-only)` | `String` |
+
+## Events
+
+| Delphi | Type |
+| --- | --- |
+| `OnCreateComponent: TsgcHTMLDesignCreateComponentEvent` | [TsgcHTMLDesignCreateComponentEvent](./TsgcHTMLDesignCreateComponentEvent.md) |
 
 ## Methods
 
@@ -38,6 +46,9 @@ function GetCSS: string;
 function GetJS: string;
 function GetBodyOnly: string;
 function GetStandaloneHTML: string;
+function GetActionTargetHTML(aAction: TsgcHTMLDesignAction): string;
+function SaveTreeJSON: string;
+function LoadTreeJSON(const aJSON: string; aErrors: TStrings): Boolean;
 procedure Invalidate;
 procedure Clear;
 procedure ClearSampleData;
@@ -45,6 +56,6 @@ function AddSection(const aCaption: string; const aParentID: string = '') : Tsgc
 function AddRow(const aParentID: string = ''): TsgcHTMLDesignNode;
 function AddColumn(aWidth: TsgcHTMLColWidth; const aParentID: string = '') : TsgcHTMLDesignNode;
 function AddHTML(const aHTML: string; const aParentID: string = '') : TsgcHTMLDesignNode;
-function AddComponent(AComponent: TsgcHTMLComponent; const aParentID: string = ''; const aSlot: string = '') : TsgcHTMLDesignNode;
+function AddComponent(aComponent: TsgcHTMLComponent; const aParentID: string = ''; const aSlot: string = '') : TsgcHTMLDesignNode;
 ```
 

@@ -42,6 +42,7 @@ Available in Enterprise and higher.
 
 | Component | unit |
 | --- | --- |
+| [TsgcHTTPGateway](../reference/api/TsgcHTTPGateway.md) | sgcHTTP_Gateway |
 | [TsgcWSCluster](../reference/api/TsgcWSCluster.md) | sgcWebSocket_Cluster |
 | [TsgcWebSocketServer_HTTPAPI](../reference/api/TsgcWebSocketServer_HTTPAPI.md) | sgcWebSocket |
 

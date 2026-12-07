@@ -20,7 +20,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `ConnectHeaders: TStringList` | `TStringList` | `__property TStringList * ConnectHeaders;` |  |
 | `NegotiatedVersion: String (read-only)` | `String` | `__property UnicodeString NegotiatedVersion /* read-only */;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -42,6 +42,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -61,6 +62,7 @@ procedure Ping;
 procedure ACKEx(const aId, aSubscription: string; const aTransaction: String = '');
 procedure NACKEx(const aId, aSubscription: string; const aTransaction: String = '');
 procedure WriteData(const aText: String);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -69,9 +71,9 @@ procedure QueueClear;
 C++Builder
 
 ```cpp
-void __fastcall Send(const UnicodeString aDestination, const UnicodeString aText, const UnicodeString aContentType = '', const UnicodeString aTransaction = '', const TStrings * aCustomHeaders = nil);
-void __fastcall Subscribe(const UnicodeString aId, const UnicodeString aDestination, const TsgcSTOMPACK * aACK = ackAuto, const TStrings * aCustomHeaders = nil);
-void __fastcall UnSubscribe(const UnicodeString aId, const TStrings * aCustomHeaders = nil);
+void __fastcall Send(const UnicodeString aDestination, const UnicodeString aText, const UnicodeString aContentType = '', const UnicodeString aTransaction = '', TStrings * const aCustomHeaders = nil);
+void __fastcall Subscribe(const UnicodeString aId, const UnicodeString aDestination, const TsgcSTOMPACK aACK = ackAuto, TStrings * const aCustomHeaders = nil);
+void __fastcall UnSubscribe(const UnicodeString aId, TStrings * const aCustomHeaders = nil);
 void __fastcall ACK(const UnicodeString aId, const UnicodeString aTransaction = '');
 void __fastcall NACK(const UnicodeString aId, const UnicodeString aTransaction = '');
 void __fastcall BeginTransaction(const UnicodeString aTransaction);
@@ -82,6 +84,7 @@ void __fastcall Ping();
 void __fastcall ACKEx(const UnicodeString aId, const UnicodeString aSubscription, const UnicodeString aTransaction = '');
 void __fastcall NACKEx(const UnicodeString aId, const UnicodeString aSubscription, const UnicodeString aTransaction = '');
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

@@ -14,9 +14,9 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier that binds this subprotocol instance to its WebSocket or broker connection. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string with the sgcWebSockets build version of the AMQP 1.0 subprotocol component. |
-| `ConnectionState: TsgcAMQP1ConnectionState (read-only)` | [TsgcAMQP1ConnectionState](../types/TsgcAMQP1ConnectionState.md) | `__property TsgcAMQP1ConnectionState * ConnectionState /* read-only */;` |  |
+| `ConnectionState: TsgcAMQP1ConnectionState (read-only)` | [TsgcAMQP1ConnectionState](../types/TsgcAMQP1ConnectionState.md) | `__property TsgcAMQP1ConnectionState ConnectionState /* read-only */;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -46,6 +46,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -79,6 +80,7 @@ procedure DoAMQPLinkCloseEvent(const aSession: TsgcAMQP1Session; const aLink: Ts
 procedure DoAMQPLinkOpenEvent(const aSession: TsgcAMQP1Session; const aLink: TsgcAMQP1Link; const aAttach: TsgcAMQP1FrameAttach);
 procedure DoAMQPDisconnectEvent(aCode: Integer);
 procedure WriteData(const aText: String);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -87,33 +89,34 @@ procedure QueueClear;
 C++Builder
 
 ```cpp
-TsgcAMQP1Session * __fastcall CreateSession(const UnicodeString aName = '', const TsgcAMQP1MethodOptions_SessionOpen * aOptions = nil);
-bool __fastcall CloseSession(const UnicodeString aName, const TsgcAMQP1MethodOptions_SessionClose * aOptions = nil);
-bool __fastcall PutCBSToken(const TsgcAMQP1SenderLink * aLink, const UnicodeString aName, const UnicodeString aTokenType, const UnicodeString aToken, const int aExpiration = 3600, int aTimeout = 10000);
+TsgcAMQP1Session * __fastcall CreateSession(const UnicodeString aName = '', TsgcAMQP1MethodOptions_SessionOpen * const aOptions = nil);
+bool __fastcall CloseSession(const UnicodeString aName, TsgcAMQP1MethodOptions_SessionClose * const aOptions = nil);
+bool __fastcall PutCBSToken(TsgcAMQP1SenderLink * const aLink, const UnicodeString aName, const UnicodeString aTokenType, const UnicodeString aToken, const int aExpiration = 3600, int aTimeout = 10000);
 TsgcAMQP1SenderLink * __fastcall CreateCBSLink(const UnicodeString aName, const UnicodeString aSession = '');
 bool __fastcall CreateAzureCbsSasToken(const UnicodeString aName, const UnicodeString aNameSpace, const UnicodeString aEntityName, const UnicodeString aKeyName, const UnicodeString aKeyValue, const int aExpiration = 3600, int aTimeout = 10000, bool aRaiseIfError = False);
 bool __fastcall CreateAzureCbsJWT(const UnicodeString aName, const UnicodeString aNameSpace, const UnicodeString aEntityName, const UnicodeString aTenant, const UnicodeString aApplicationId, const UnicodeString aSecret, int aListeningPort = 8080, const int aExpiration = 3600, int aTimeout = 10000, bool aRaiseIfError = False);
-TsgcAMQP1SenderLink * __fastcall CreateSenderLink(const UnicodeString aSession, const UnicodeString aName = '', const UnicodeString aTarget = '', const TsgcAMQP1MethodOptions_CreateSenderLink * aOptions = nil);
-TsgcAMQP1ReceiverLink * __fastcall CreateReceiverLink(const UnicodeString aSession, const UnicodeString aName = '', const UnicodeString aSource = '', const TsgcAMQP1MethodOptions_CreateReceiverLink * aOptions = nil);
-bool __fastcall CloseLink(const UnicodeString aSession, const UnicodeString aName, const TsgcAMQP1MethodOptions_CloseLink * aOptions = nil);
+TsgcAMQP1SenderLink * __fastcall CreateSenderLink(const UnicodeString aSession, const UnicodeString aName = '', const UnicodeString aTarget = '', TsgcAMQP1MethodOptions_CreateSenderLink * const aOptions = nil);
+TsgcAMQP1ReceiverLink * __fastcall CreateReceiverLink(const UnicodeString aSession, const UnicodeString aName = '', const UnicodeString aSource = '', TsgcAMQP1MethodOptions_CreateReceiverLink * const aOptions = nil);
+bool __fastcall CloseLink(const UnicodeString aSession, const UnicodeString aName, TsgcAMQP1MethodOptions_CloseLink * const aOptions = nil);
 bool __fastcall GetMessage(const UnicodeString aSession, const UnicodeString aLink, int aTimeout = 10000);
 void __fastcall Ping();
-void __fastcall Close(const TsgcAMQP1MethodOptions_Close * aOptions = nil);
-void __fastcall DoAMQPBeforeReadFrameEvent(const TsgcAMQP1Frame * aFrame, bool &Handled);
-void __fastcall DoAMQPBeforeWriteFrameEvent(const TsgcAMQP1Frame * aFrame, bool &Handled);
-void __fastcall DoAMQPConnectEvent(const TsgcAMQP1FrameOpen * aOpen);
-void __fastcall DoAMQPCloseEvent(const TsgcAMQP1FrameError * aError);
-void __fastcall DoAMQPSASLAuthenticationEvent(TsgcAMQP1SaslCode * aCode, const UnicodeString aDescription, bool &Handled);
+void __fastcall Close(TsgcAMQP1MethodOptions_Close * const aOptions = nil);
+void __fastcall DoAMQPBeforeReadFrameEvent(TsgcAMQP1Frame * const aFrame, bool &Handled);
+void __fastcall DoAMQPBeforeWriteFrameEvent(TsgcAMQP1Frame * const aFrame, bool &Handled);
+void __fastcall DoAMQPConnectEvent(TsgcAMQP1FrameOpen * const aOpen);
+void __fastcall DoAMQPCloseEvent(TsgcAMQP1FrameError * const aError);
+void __fastcall DoAMQPSASLAuthenticationEvent(TsgcAMQP1SaslCode aCode, const UnicodeString aDescription, bool &Handled);
 void __fastcall DoAMQPExceptionEvent(Exception E);
-void __fastcall DoAMQPSessionOpenEvent(const TsgcAMQP1Session * aSession, const TsgcAMQP1FrameBegin * aBegin);
-void __fastcall DoAMQPSessionCloseEvent(const TsgcAMQP1Session * aSession, const TsgcAMQP1FrameEnd * aEnd);
-void __fastcall DoAMQPMessageEvent(const TsgcAMQP1Session * aSession, const TsgcAMQP1ReceiverLink * aLink, const TsgcAMQP1Message * aMessage, TsgcAMQP1MessageDeliveryState * &DeliveryState);
-void __fastcall DoAMQPMessageSentEvent(const TsgcAMQP1Session * aSession, const TsgcAMQP1SenderLink * aLink, const UnicodeString aMessageId);
-void __fastcall DoAMQPMessageSentAckEvent(const TsgcAMQP1Session * aSession, const TsgcAMQP1SenderLink * aLink, const UnicodeString aMessageId, const TsgcAMQP1FrameDeliveryStates * aDeliveryState, const TsgcAMQP1FrameDisposition * aDisposition);
-void __fastcall DoAMQPLinkCloseEvent(const TsgcAMQP1Session * aSession, const TsgcAMQP1Link * aLink, const TsgcAMQP1FrameDetach * aDetach);
-void __fastcall DoAMQPLinkOpenEvent(const TsgcAMQP1Session * aSession, const TsgcAMQP1Link * aLink, const TsgcAMQP1FrameAttach * aAttach);
+void __fastcall DoAMQPSessionOpenEvent(TsgcAMQP1Session * const aSession, TsgcAMQP1FrameBegin * const aBegin);
+void __fastcall DoAMQPSessionCloseEvent(TsgcAMQP1Session * const aSession, TsgcAMQP1FrameEnd * const aEnd);
+void __fastcall DoAMQPMessageEvent(TsgcAMQP1Session * const aSession, TsgcAMQP1ReceiverLink * const aLink, TsgcAMQP1Message * const aMessage, TsgcAMQP1MessageDeliveryState * &DeliveryState);
+void __fastcall DoAMQPMessageSentEvent(TsgcAMQP1Session * const aSession, TsgcAMQP1SenderLink * const aLink, const UnicodeString aMessageId);
+void __fastcall DoAMQPMessageSentAckEvent(TsgcAMQP1Session * const aSession, TsgcAMQP1SenderLink * const aLink, const UnicodeString aMessageId, const TsgcAMQP1FrameDeliveryStates aDeliveryState, TsgcAMQP1FrameDisposition * const aDisposition);
+void __fastcall DoAMQPLinkCloseEvent(TsgcAMQP1Session * const aSession, TsgcAMQP1Link * const aLink, TsgcAMQP1FrameDetach * const aDetach);
+void __fastcall DoAMQPLinkOpenEvent(TsgcAMQP1Session * const aSession, TsgcAMQP1Link * const aLink, TsgcAMQP1FrameAttach * const aAttach);
 void __fastcall DoAMQPDisconnectEvent(int aCode);
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

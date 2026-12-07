@@ -7,7 +7,7 @@ unit: sgcHTMLDesign_Classes
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TsgcHTMLDesignNode` | [TsgcHTMLDesignNode](./TsgcHTMLDesignNode.md) |
+| `Items[Index: Integer]: TsgcHTMLDesignNode` | [TsgcHTMLDesignNode](./TsgcHTMLDesignNode.md) |
 
 ## Methods
 

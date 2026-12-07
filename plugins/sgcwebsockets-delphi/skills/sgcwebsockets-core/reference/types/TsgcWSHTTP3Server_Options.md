@@ -9,6 +9,7 @@ unit: sgcWebSocket_Server_Base
 | --- | --- |
 | `AltSvc: TsgcWSHTTP3AlternateService` | [TsgcWSHTTP3AlternateService](./TsgcWSHTTP3AlternateService.md) |
 | `Enabled: Boolean` | `Boolean` |
+| `Host: string` | `string` |
 | `Port: Integer` | `Integer` |
 
 ## Methods

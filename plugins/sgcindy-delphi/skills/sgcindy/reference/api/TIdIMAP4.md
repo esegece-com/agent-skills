@@ -8,31 +8,31 @@ Add `IdIMAP4` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `ConnectionState: TIdIMAP4ConnectionState (read-only)` | [TIdIMAP4ConnectionState](../types/TIdIMAP4ConnectionState.md) | `__property TIdIMAP4ConnectionState * ConnectionState /* read-only */;` |
+| `ConnectionState: TIdIMAP4ConnectionState (read-only)` | [TIdIMAP4ConnectionState](../types/TIdIMAP4ConnectionState.md) | `__property TIdIMAP4ConnectionState ConnectionState /* read-only */;` |
 | `MailBox: TIdMailBox` | [TIdMailBox](../types/TIdMailBox.md) | `__property TIdMailBox * MailBox;` |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
-| `Password: String` | `String` | `__property UnicodeString Password;` |
-| `RetrieveOnSelect: TIdRetrieveOnSelect` | [TIdRetrieveOnSelect](../types/TIdRetrieveOnSelect.md) | `__property TIdRetrieveOnSelect * RetrieveOnSelect;` |
-| `Port` |  | `__property Port;` |
-| `Username: String` | `String` | `__property UnicodeString Username;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |
+| `Password: string` | `string` | `__property UnicodeString Password;` |
+| `RetrieveOnSelect: TIdRetrieveOnSelect` | [TIdRetrieveOnSelect](../types/TIdRetrieveOnSelect.md) | `__property TIdRetrieveOnSelect RetrieveOnSelect;` |
+| `Port: TIdPort` | `TIdPort` | `__property TIdPort Port;` |
+| `Username: string` | `string` | `__property UnicodeString Username;` |
 | `MailBoxSeparator: Char` | `Char` | `__property wchar_t MailBoxSeparator;` |
 | `GreetingBanner: string (read-only)` | `string` | `__property UnicodeString GreetingBanner /* read-only */;` |
-| `Host: String` | `String` | `__property UnicodeString Host;` |
-| `UseTLS: TIdUseTLS` | [TIdUseTLS](../types/TIdUseTLS.md) | `__property TIdUseTLS * UseTLS;` |
+| `Host: string` | `string` | `__property UnicodeString Host;` |
+| `UseTLS: TIdUseTLS` | [TIdUseTLS](../types/TIdUseTLS.md) | `__property TIdUseTLS UseTLS;` |
 | `SASLMechanisms: TIdSASLEntries` | [TIdSASLEntries](../types/TIdSASLEntries.md) | `__property TIdSASLEntries * SASLMechanisms;` |
-| `AuthType: TIdIMAP4AuthenticationType` | [TIdIMAP4AuthenticationType](../types/TIdIMAP4AuthenticationType.md) | `__property TIdIMAP4AuthenticationType * AuthType;` |
+| `AuthType: TIdIMAP4AuthenticationType` | [TIdIMAP4AuthenticationType](../types/TIdIMAP4AuthenticationType.md) | `__property TIdIMAP4AuthenticationType AuthType;` |
 | `MilliSecsToWaitToClearBuffer: integer` | `integer` | `__property int MilliSecsToWaitToClearBuffer;` |
 | `MsgLineLength: integer` | `integer` | `__property int MsgLineLength;` |
 | `MsgLineFold: string` | `string` | `__property UnicodeString MsgLineFold;` |
 | `SupportsTLS: boolean (read-only)` | `boolean` | `__property bool SupportsTLS /* read-only */;` |
 | `Capabilities: TStrings (read-only)` | `TStrings` | `__property TStrings * Capabilities /* read-only */;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
 | `Greeting: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * Greeting;` |
@@ -52,9 +52,9 @@ Add `IdIMAP4` to your `uses` clause. Property and event types that link below ar
 | `OnWorkForPart: TWorkEvent` | [TWorkEvent](../types/TWorkEvent.md) | `__property TWorkEvent OnWorkForPart;` |
 | `OnWorkBeginForPart: TWorkBeginEvent` | [TWorkBeginEvent](../types/TWorkBeginEvent.md) | `__property TWorkBeginEvent OnWorkBeginForPart;` |
 | `OnWorkEndForPart: TWorkEndEvent` | [TWorkEndEvent](../types/TWorkEndEvent.md) | `__property TWorkEndEvent OnWorkEndForPart;` |
-| `OnTLSHandShakeFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure * OnTLSHandShakeFailed;` |
-| `OnTLSNotAvailable: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure * OnTLSNotAvailable;` |
-| `OnTLSNegCmdFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure * OnTLSNegCmdFailed;` |
+| `OnTLSHandShakeFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure OnTLSHandShakeFailed;` |
+| `OnTLSNotAvailable: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure OnTLSNotAvailable;` |
+| `OnTLSNegCmdFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure OnTLSNegCmdFailed;` |
 | `OnBeforeBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeBind;` |
 | `OnAfterBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterBind;` |
 | `OnSocketAllocated: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSocketAllocated;` |
@@ -190,11 +190,11 @@ C++Builder
 
 ```cpp
 bool __fastcall Capability();
-TIdIMAP4FolderTreatment * __fastcall FindHowServerCreatesFolders();
+TIdIMAP4FolderTreatment __fastcall FindHowServerCreatesFolders();
 void __fastcall DoAlert(const UnicodeString AMsg);
-bool __fastcall AppendMsg(const UnicodeString AMBName, TIdMessage * AMsg, const TIdMessageFlagsSet * AFlags = [], const System::TDateTime AInternalDateTimeGMT = 0.0);
-bool __fastcall AppendMsgNoEncodeFromFile(const UnicodeString AMBName, UnicodeString ASourceFile, const TIdMessageFlagsSet * AFlags = [], const System::TDateTime AInternalDateTimeGMT = 0.0);
-bool __fastcall AppendMsgNoEncodeFromStream(const UnicodeString AMBName, TStream * AStream, const TIdMessageFlagsSet * AFlags = [], const System::TDateTime AInternalDateTimeGMT = 0.0);
+bool __fastcall AppendMsg(const UnicodeString AMBName, TIdMessage * AMsg, const TIdMessageFlagsSet AFlags = [], const System::TDateTime AInternalDateTimeGMT = 0.0);
+bool __fastcall AppendMsgNoEncodeFromFile(const UnicodeString AMBName, UnicodeString ASourceFile, const TIdMessageFlagsSet AFlags = [], const System::TDateTime AInternalDateTimeGMT = 0.0);
+bool __fastcall AppendMsgNoEncodeFromStream(const UnicodeString AMBName, TStream * AStream, const TIdMessageFlagsSet AFlags = [], const System::TDateTime AInternalDateTimeGMT = 0.0);
 bool __fastcall CheckMailBox();
 bool __fastcall CheckMsgSeen(const UInt32 AMsgNum);
 void __fastcall Login();
@@ -202,7 +202,7 @@ bool __fastcall Connect(const bool AAutoLogin = true);
 bool __fastcall CloseMailBox();
 bool __fastcall CreateMailBox(const UnicodeString AMBName);
 bool __fastcall DeleteMailBox(const UnicodeString AMBName);
-bool __fastcall DeleteMsgs(const array of UInt32 AMsgNumList);
+bool __fastcall DeleteMsgs(const UInt32 *AMsgNumList, const NativeInt AMsgNumList_High);
 void __fastcall Disconnect(bool ANotifyPeer);
 void __fastcall DisconnectNotifyPeer();
 bool __fastcall ExamineMailBox(const UnicodeString AMBName, TIdMailBox * AMB);
@@ -212,14 +212,14 @@ bool __fastcall ListInferiorMailBoxes(TStrings * AMailBoxList, TStrings * AInfer
 bool __fastcall ListMailBoxes(TStrings * AMailBoxList);
 bool __fastcall ListSubscribedMailBoxes(TStrings * AMailBoxList);
 bool __fastcall RenameMailBox(const UnicodeString AOldMBName, const UnicodeString ANewMBName);
-bool __fastcall SearchMailBox(const array of TIdIMAP4SearchRec ASearchInfo, const UnicodeString ACharSet = '');
+bool __fastcall SearchMailBox(const TIdIMAP4SearchRec *ASearchInfo, const NativeInt ASearchInfo_High, const UnicodeString ACharSet = '');
 bool __fastcall SelectMailBox(const UnicodeString AMBName);
 bool __fastcall StatusMailBox(const UnicodeString AMBName, TIdMailBox * AMB);
-bool __fastcall StoreFlags(const array of UInt32 AMsgNumList, const TIdIMAP4StoreDataItem * AStoreMethod, const TIdMessageFlagsSet * AFlags);
-bool __fastcall StoreValue(const array of UInt32 AMsgNumList, const TIdIMAP4StoreDataItem * AStoreMethod, const UnicodeString AField, const UnicodeString AValue);
+bool __fastcall StoreFlags(const UInt32 *AMsgNumList, const NativeInt AMsgNumList_High, const TIdIMAP4StoreDataItem AStoreMethod, const TIdMessageFlagsSet AFlags);
+bool __fastcall StoreValue(const UInt32 *AMsgNumList, const NativeInt AMsgNumList_High, const TIdIMAP4StoreDataItem AStoreMethod, const UnicodeString AField, const UnicodeString AValue);
 bool __fastcall SubscribeMailBox(const UnicodeString AMBName);
 bool __fastcall CopyMsg(const UInt32 AMsgNum, const UnicodeString AMBName);
-bool __fastcall CopyMsgs(const array of UInt32 AMsgNumList, const UnicodeString AMBName);
+bool __fastcall CopyMsgs(const UInt32 *AMsgNumList, const NativeInt AMsgNumList_High, const UnicodeString AMBName);
 bool __fastcall Retrieve(const UInt32 AMsgNum, TIdMessage * AMsg);
 bool __fastcall RetrieveNoDecodeToFile(const UInt32 AMsgNum, UnicodeString ADestFile);
 bool __fastcall RetrieveNoDecodeToFilePeek(const UInt32 AMsgNum, UnicodeString ADestFile);
@@ -232,7 +232,7 @@ bool __fastcall RetrieveAllMsgs(TIdMessageCollection * AMsgList);
 bool __fastcall RetrieveFirstMsgs(TIdMessageCollection * AMsgList, int ACount);
 bool __fastcall RetrieveEnvelope(const UInt32 AMsgNum, TIdMessage * AMsg);
 bool __fastcall RetrieveEnvelopeRaw(const UInt32 AMsgNum, TStrings * ADestList);
-bool __fastcall RetrieveFlags(const UInt32 AMsgNum, TIdMessageFlagsSet * &AFlags);
+bool __fastcall RetrieveFlags(const UInt32 AMsgNum, TIdMessageFlagsSet &AFlags);
 bool __fastcall RetrieveValue(const UInt32 AMsgNum, const UnicodeString AField, UnicodeString &AValue);
 bool __fastcall InternalRetrieveStructure(const UInt32 AMsgNum, TIdMessage * AMsg, TIdImapMessageParts * AParts);
 bool __fastcall RetrieveStructure(const UInt32 AMsgNum, TIdMessage * AMsg);
@@ -251,10 +251,10 @@ long long __fastcall RetrieveMsgSize(const UInt32 AMsgNum);
 bool __fastcall RetrievePeek(const UInt32 AMsgNum, TIdMessage * AMsg);
 bool __fastcall GetUID(const UInt32 AMsgNum, UnicodeString &AUID);
 bool __fastcall UIDCopyMsg(const UnicodeString AMsgUID, const UnicodeString AMBName);
-bool __fastcall UIDCopyMsgs(const TStrings * AMsgUIDList, const UnicodeString AMBName);
+bool __fastcall UIDCopyMsgs(TStrings * const AMsgUIDList, const UnicodeString AMBName);
 bool __fastcall UIDCheckMsgSeen(const UnicodeString AMsgUID);
 bool __fastcall UIDDeleteMsg(const UnicodeString AMsgUID);
-bool __fastcall UIDDeleteMsgs(const array of String AMsgUIDList);
+bool __fastcall UIDDeleteMsgs(const UnicodeString *AMsgUIDList, const NativeInt AMsgUIDList_High);
 bool __fastcall UIDRetrieveAllEnvelopes(TIdMessageCollection * AMsgList);
 bool __fastcall UIDRetrieve(const UnicodeString AMsgUID, TIdMessage * AMsg);
 bool __fastcall UIDRetrieveNoDecodeToFile(const UnicodeString AMsgUID, UnicodeString ADestFile);
@@ -263,7 +263,7 @@ bool __fastcall UIDRetrieveNoDecodeToStream(const UnicodeString AMsgUID, TStream
 bool __fastcall UIDRetrieveNoDecodeToStreamPeek(const UnicodeString AMsgUID, TStream * AStream);
 bool __fastcall UIDRetrieveEnvelope(const UnicodeString AMsgUID, TIdMessage * AMsg);
 bool __fastcall UIDRetrieveEnvelopeRaw(const UnicodeString AMsgUID, TStrings * ADestList);
-bool __fastcall UIDRetrieveFlags(const UnicodeString AMsgUID, TIdMessageFlagsSet * &AFlags);
+bool __fastcall UIDRetrieveFlags(const UnicodeString AMsgUID, TIdMessageFlagsSet &AFlags);
 bool __fastcall UIDRetrieveValue(const UnicodeString AMsgUID, const UnicodeString AField, UnicodeString &AValue);
 bool __fastcall UIDInternalRetrieveStructure(const UnicodeString AMsgUID, TIdMessage * AMsg, TIdImapMessageParts * AParts);
 bool __fastcall UIDRetrieveStructure(const UnicodeString AMsgUID, TIdMessage * AMsg);
@@ -280,28 +280,28 @@ bool __fastcall UIDRetrievePartHeader(const UnicodeString AMsgUID, const Unicode
 long long __fastcall UIDRetrieveMailBoxSize();
 long long __fastcall UIDRetrieveMsgSize(const UnicodeString AMsgUID);
 bool __fastcall UIDRetrievePeek(const UnicodeString AMsgUID, TIdMessage * AMsg);
-bool __fastcall UIDSearchMailBox(const array of TIdIMAP4SearchRec ASearchInfo, const UnicodeString ACharSet = '');
-bool __fastcall UIDStoreFlags(const UnicodeString AMsgUID, const TIdIMAP4StoreDataItem * AStoreMethod, const TIdMessageFlagsSet * AFlags);
-bool __fastcall UIDStoreValue(const UnicodeString AMsgUID, const TIdIMAP4StoreDataItem * AStoreMethod, const UnicodeString AField, const UnicodeString AValue);
+bool __fastcall UIDSearchMailBox(const TIdIMAP4SearchRec *ASearchInfo, const NativeInt ASearchInfo_High, const UnicodeString ACharSet = '');
+bool __fastcall UIDStoreFlags(const UnicodeString AMsgUID, const TIdIMAP4StoreDataItem AStoreMethod, const TIdMessageFlagsSet AFlags);
+bool __fastcall UIDStoreValue(const UnicodeString AMsgUID, const TIdIMAP4StoreDataItem AStoreMethod, const UnicodeString AField, const UnicodeString AValue);
 bool __fastcall UnsubscribeMailBox(const UnicodeString AMBName);
-UnicodeString __fastcall GetInternalResponse(const UnicodeString ATag, array of String AExpectedResponses, bool ASingleLineMode, bool ASingleLineMayBeSplit = True);
+UnicodeString __fastcall GetInternalResponse(const UnicodeString ATag, UnicodeString *AExpectedResponses, const NativeInt AExpectedResponses_High, bool ASingleLineMode, bool ASingleLineMayBeSplit = True);
 UnicodeString __fastcall GetResponse();
-UnicodeString __fastcall SendCmd(const UnicodeString AOut, array of String AExpectedResponses, bool ASingleLineMode = False, bool ASingleLineMayBeSplit = True);
+UnicodeString __fastcall SendCmd(const UnicodeString AOut, UnicodeString *AExpectedResponses, const NativeInt AExpectedResponses_High, bool ASingleLineMode = False, bool ASingleLineMayBeSplit = True);
 UnicodeString __fastcall ReadLnWait();
 void __fastcall WriteLn(const UnicodeString AOut = '');
 void __fastcall ProcessMessage(TIdMessage * AMsg, bool AHeaderOnly = False);
 void __fastcall SendMsg(TIdMessage * AMsg, bool AHeadersOnly = False);
 UnicodeString __fastcall ConnectAndGetAll();
-void __fastcall CreateIOHandler(TIdIOHandlerClass * ABaseType = nil);
+void __fastcall CreateIOHandler(TIdIOHandlerClass ABaseType = nil);
 void __fastcall CheckForGracefulDisconnect(bool ARaiseExceptionIfDisconnected = True);
-Int16 __fastcall CheckResponse(const Int16 AResponse, const array of Int16 AAllowedResponses);
+Int16 __fastcall CheckResponse(const Int16 AResponse, const Int16 *AAllowedResponses, const NativeInt AAllowedResponses_High);
 bool __fastcall Connected();
 void __fastcall RaiseExceptionForLastCmdResult();
 void __fastcall WriteHeader(TStrings * AHeader);
 void __fastcall WriteRFCStrings(TStrings * AStrings);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

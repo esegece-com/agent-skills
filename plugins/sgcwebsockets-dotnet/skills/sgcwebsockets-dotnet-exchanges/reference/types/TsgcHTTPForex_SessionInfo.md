@@ -16,5 +16,6 @@ assembly: esegece.sgcWebSockets
 
 | Method | Returns |
 | --- | --- |
+| `void Assign(TsgcHTTPForex_SessionInfo aSource)` | `void` |
 | `void Clear()` | `void` |
 

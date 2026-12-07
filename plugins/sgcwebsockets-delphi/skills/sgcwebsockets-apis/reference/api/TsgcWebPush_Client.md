@@ -24,7 +24,7 @@ procedure SendNotification(const aPushSubscription : TsgcHTTP_API_WebPush_PushSu
 C++Builder
 
 ```cpp
-void __fastcall SendNotification(const TsgcHTTP_API_WebPush_PushSubscription * aPushSubscription, const UnicodeString aText);
+void __fastcall SendNotification(TsgcHTTP_API_WebPush_PushSubscription * const aPushSubscription, const UnicodeString aText);
 ```
 
 | Methods | Description |

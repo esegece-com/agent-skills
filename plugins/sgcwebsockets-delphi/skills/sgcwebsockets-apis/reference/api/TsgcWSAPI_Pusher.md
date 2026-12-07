@@ -39,6 +39,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -55,6 +56,7 @@ function GetChannels(const aFilterByPrefix: string = ''; const aInfo: string = '
 function GetChannel(const aChannel: string; const aInfo: string = ''): string;
 function GetUsers(const aChannel: string): string;
 function TerminateUserConnections(const aUserId: string): string;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -62,15 +64,16 @@ C++Builder
 
 ```cpp
 void __fastcall Ping(const UnicodeString aData = '{}');
-void __fastcall Subscribe(const UnicodeString aChannel, TsgcWSPusherChannels * aChannelType = pscPublicChannel, UnicodeString aData = '');
-void __fastcall UnSubscribe(const UnicodeString aChannel, TsgcWSPusherChannels * aChannelType = pscPublicChannel);
-void __fastcall Publish(const UnicodeString aEvent, const UnicodeString aChannel, TsgcWSPusherChannels * aChannelType = pscPublicChannel, const UnicodeString aData = '{}');
+void __fastcall Subscribe(const UnicodeString aChannel, TsgcWSPusherChannels aChannelType = pscPublicChannel, UnicodeString aData = '');
+void __fastcall UnSubscribe(const UnicodeString aChannel, TsgcWSPusherChannels aChannelType = pscPublicChannel);
+void __fastcall Publish(const UnicodeString aEvent, const UnicodeString aChannel, TsgcWSPusherChannels aChannelType = pscPublicChannel, const UnicodeString aData = '{}');
 UnicodeString __fastcall TriggerEvent(const UnicodeString aEventName, const UnicodeString aChannel, const UnicodeString aData, const UnicodeString aSocketID = '', const UnicodeString aInfo = '');
 UnicodeString __fastcall TriggerBatchEvents(const UnicodeString aBatch);
 UnicodeString __fastcall GetChannels(const UnicodeString aFilterByPrefix = '', const UnicodeString aInfo = '');
 UnicodeString __fastcall GetChannel(const UnicodeString aChannel, const UnicodeString aInfo = '');
 UnicodeString __fastcall GetUsers(const UnicodeString aChannel);
 UnicodeString __fastcall TerminateUserConnections(const UnicodeString aUserId);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

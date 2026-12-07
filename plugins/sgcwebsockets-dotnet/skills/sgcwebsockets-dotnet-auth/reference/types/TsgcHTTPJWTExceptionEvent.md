@@ -6,12 +6,12 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcHTTPJWTExceptionEvent(TsgcHTTP_JWT_Server Sender, TsgcWSConnection Connection, string Exception);
+delegate void TsgcHTTPJWTExceptionEvent(object Sender, TsgcWSConnection aConnection, Exception E);
 ```
 
 | Parameter | Type |
 | --- | --- |
-| `Sender` | `TsgcHTTP_JWT_Server` |
-| `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
-| `Exception` | `string` |
+| `Sender` | `object` |
+| `aConnection` | [TsgcWSConnection](TsgcWSConnection.md) |
+| `E` | `Exception` |
 

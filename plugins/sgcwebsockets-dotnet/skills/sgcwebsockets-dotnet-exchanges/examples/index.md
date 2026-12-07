@@ -3,8 +3,10 @@
 Every demo below ships with the product. The path is relative to the
 `demos` folder of your sgcWebSockets .NET installation.
 
+- `TsgcHTTP_Cryptohopper` -> `50.Other\03.Cryptohopper\Cryptohopper\FRMCryptohopper.cs`
 - `TsgcWSAPI_Binance` -> `04.WebSocket_Other_Samples\08.Binance_Console\BinanceConsole\FRMBinanceConsole.cs`
 - `TsgcWSAPI_Binance_Futures` -> `02.WebSocket_Protocols\09.Binance_Trade_Futures\BinanceFutures\FRMBinanceFutures.cs`
+- `TsgcWSAPI_Bitfinex` -> `05.Crypto\21.Bitfinex\Bitfinex\FRMBitfinex.cs`
 - `TsgcWSAPI_Bitget` -> `05.Crypto\16.Bitget\Bitget\FRMBitget.cs`
 - `TsgcWSAPI_Bitmex` -> `05.Crypto\06.Bitmex\Bitmex\FRMBitmex.cs`
 - `TsgcWSAPI_Bitstamp` -> `05.Crypto\02.Bitstamp\Bitstamp\FRMBitstamp.cs`

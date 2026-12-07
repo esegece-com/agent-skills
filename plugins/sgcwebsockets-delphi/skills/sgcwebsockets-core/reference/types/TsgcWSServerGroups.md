@@ -7,8 +7,8 @@ unit: sgcWebSocket_Server_Groups
 
 | Delphi | Type |
 | --- | --- |
-| `Group[const[const aName: String]: TsgcWSServerGroupItem (read-only)` | [TsgcWSServerGroupItem](./TsgcWSServerGroupItem.md) |
-| `Item[Index[Index: Integer]: TsgcQueueItemBase (read-only)` | [TsgcQueueItemBase](./TsgcQueueItemBase.md) |
+| `Group[const aName: String]: TsgcWSServerGroupItem (read-only)` | [TsgcWSServerGroupItem](./TsgcWSServerGroupItem.md) |
+| `Item[Index: Integer]: TsgcQueueItemBase (read-only)` | [TsgcQueueItemBase](./TsgcQueueItemBase.md) |
 | `Count: Integer (read-only)` | `Integer` |
 | `OwnObjects: Boolean` | `Boolean` |
 | `Duplicates: TDuplicates` | `TDuplicates` |

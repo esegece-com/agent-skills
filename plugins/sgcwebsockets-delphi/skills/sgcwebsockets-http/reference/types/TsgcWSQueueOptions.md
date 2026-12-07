@@ -8,6 +8,7 @@ unit: sgcWebSocket_Classes
 | Delphi | Type |
 | --- | --- |
 | `Binary: TsgcWSQueue` | `TsgcWSQueue` |
+| `DrainedMode: TwsQueueDrainedMode` | `TwsQueueDrainedMode` |
 | `MaxQueueSize: Integer` | `Integer` |
 | `OverflowPolicy: TsgcWSQueueOverflowPolicy` | `TsgcWSQueueOverflowPolicy` |
 | `Ping: TsgcWSQueue` | `TsgcWSQueue` |

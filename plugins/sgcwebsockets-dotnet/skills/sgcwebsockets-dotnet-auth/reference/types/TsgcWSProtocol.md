@@ -8,23 +8,33 @@ assembly: esegece.sgcWebSockets
 | Property | Type |
 | --- | --- |
 | `string Guid { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | `TwsProtocolMessage` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](TwsNotifyEvent.md) |
-| `string Version { get; }` | `string` |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](TsgcWSMessageEvent.md) |
-| `OnRawMessage` | `TsgcWSP_OnRawMessage` |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](TsgcWSSendBufferFullEvent.md) |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Dispose()` | `void` |
+| `void EnterCS()` | `void` |
+| `void LeaveCS()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 

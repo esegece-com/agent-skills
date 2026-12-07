@@ -11,49 +11,70 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSProtocol_Broker_Client Broker { get; set; }` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `string Guid { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `TsgcWSKafkaClient_Options KafkaOptions { get; set; }` | [TsgcWSKafkaClient_Options](../types/TsgcWSKafkaClient_Options.md) |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `TsgcKafka_Options KafkaOptions { get; set; }` | [TsgcKafka_Options](../types/TsgcKafka_Options.md) |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
-| `OnKafkaConnect` | [TsgcWSKafkaConnectEvent](../types/TsgcWSKafkaConnectEvent.md) |
-| `OnKafkaDisconnect` | [TsgcWSKafkaDisconnectEvent](../types/TsgcWSKafkaDisconnectEvent.md) |
-| `OnKafkaError` | [TsgcWSKafkaErrorEvent](../types/TsgcWSKafkaErrorEvent.md) |
-| `OnKafkaMessage` | [TsgcWSKafkaMessageEvent](../types/TsgcWSKafkaMessageEvent.md) |
-| `OnKafkaProduce` | [TsgcWSKafkaProduceEvent](../types/TsgcWSKafkaProduceEvent.md) |
+| `OnKafkaConnect` | [TsgcKafkaConnectEvent](../types/TsgcKafkaConnectEvent.md) |
+| `OnKafkaDisconnect` | [TsgcKafkaDisconnectEvent](../types/TsgcWSProtocol_Kafka_Client_Base.TsgcKafkaDisconnectEvent.md) |
+| `OnKafkaError` | [TsgcKafkaErrorEvent](../types/TsgcKafkaErrorEvent.md) |
+| `OnKafkaMessage` | [TsgcKafkaMessageEvent](../types/TsgcKafkaMessageEvent.md) |
+| `OnKafkaProduce` | [TsgcKafkaProduceEvent](../types/TsgcKafkaProduceEvent.md) |
+| `OnKafkaRebalance` | [TsgcKafkaRebalanceEvent](../types/TsgcKafkaRebalanceEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
+| `void CommitOffset(string aTopic, int aPartition, long aOffset)` | `void` |
 | `void CommitSync()` | `void` |
-| `void Connect()` | `void` |
-| `void CreateTopic(string Name, int Partitions, int Replication)` | `void` |
-| `void DeleteTopic(string Name)` | `void` |
-| `void Disconnect()` | `void` |
-| `long GetCommittedOffset(string Topic, int Partition)` | `long` |
-| `long GetEarliestOffset(string Topic, int Partition)` | `long` |
-| `long GetLatestOffset(string Topic, int Partition)` | `long` |
-| `void Poll(int TimeoutMs)` | `void` |
-| `void Produce(string Topic, string Value)` | `void` |
-| `void ProduceBytes(string Topic, byte[] Bytes)` | `void` |
-| `void Subscribe(string[] Topics)` | `void` |
-| `void UnSubscribe()` | `void` |
+| `void CreateTopic(string aTopicName, int aNumPartitions, int aReplicationFactor)` | `void` |
+| `void DeleteTopic(string aTopicName)` | `void` |
+| `TsgcKafkaDescribeGroupsResponse DescribeGroups(string[] aGroupIds)` | [TsgcKafkaDescribeGroupsResponse](../types/TsgcKafkaDescribeGroupsResponse.md) |
+| `void Dispose()` | `void` |
+| `void DoKafkaConnectEvent()` | `void` |
+| `void DoKafkaDisconnectEvent(int aCode)` | `void` |
+| `void DoKafkaErrorEvent(int aErrorCode, string aErrorMessage)` | `void` |
+| `void DoKafkaMessageEvent(TsgcKafkaMessage aMessage)` | `void` |
+| `void DoKafkaProduceEvent(string aTopic, int aPartition, long aOffset, short aErrorCode)` | `void` |
+| `void DoKafkaRebalanceEvent(string aGroupId, string aMemberId, int aGenerationId)` | `void` |
+| `void EnterCS()` | `void` |
+| `TsgcKafkaMessages FetchMessages(string aTopic, int aPartition, long aOffset, int aMaxBytes)` | [TsgcKafkaMessages](../types/TsgcKafkaMessages.md) |
+| `TsgcKafkaApiVersionsResponse GetApiVersions()` | [TsgcKafkaApiVersionsResponse](../types/TsgcKafkaApiVersionsResponse.md) |
+| `long GetCommittedOffset(string aTopic, int aPartition)` | `long` |
+| `long GetEarliestOffset(string aTopic, int aPartition)` | `long` |
+| `long GetLatestOffset(string aTopic, int aPartition)` | `long` |
+| `TsgcKafkaMetadataResponse GetMetadata(string[] aTopics)` | [TsgcKafkaMetadataResponse](../types/TsgcKafkaMetadataResponse.md) |
+| `void LeaveCS()` | `void` |
+| `TsgcKafkaListGroupsResponse ListGroups()` | [TsgcKafkaListGroupsResponse](../types/TsgcKafkaListGroupsResponse.md) |
+| `TsgcKafkaMessages Poll(int aTimeoutMs)` | [TsgcKafkaMessages](../types/TsgcKafkaMessages.md) |
+| `void Produce(string aTopic, string aValue, string aKey, int aPartition)` | `void` |
+| `void ProduceBytes(string aTopic, byte[] aValue, byte[] aKey, int aPartition)` | `void` |
+| `TsgcKafkaProduceResponse ProduceMessages(string aTopic, int aPartition, TsgcKafkaMessages aMessages)` | [TsgcKafkaProduceResponse](../types/TsgcKafkaProduceResponse.md) |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void Subscribe(string[] aTopics)` | `void` |
+| `void Unsubscribe()` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

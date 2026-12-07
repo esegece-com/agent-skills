@@ -1,6 +1,6 @@
 # TsgcHTTP_JWT_Client - Example
 
-From the shipped demo `20.HTTP_Protocol\05.JWT\ClientJWT\FRMClientJWT.cs`, trimmed to the parts that touch
+From the shipped demo `20.HTTP_Protocol\07.Apple_Push_Notifications\ApplePushNotifications\FRMApplePushNotifications.cs`, trimmed to the parts that touch
 `TsgcHTTP_JWT_Client`. Open the demo for the whole program.
 
 ```csharp
@@ -9,33 +9,27 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using System.IO;
 using esegece.sgcWebSockets;
 
-        TsgcHTTP_JWT_Client client_JWT;
-        public FRMClientJWT()
+        TsgcHTTP_JWT_Client sgcHTTP_JWT_Client1;
+        public FRMApplePushNotifications()
         {
             InitializeComponent();
 
-            client = new TsgcWebSocketClient();
-            client.NotifyEvents = TwsNotifyEvent.neAsynchronous;
-            client_JWT = new TsgcHTTP_JWT_Client();
-            client.Authentication.Enabled = true;
-            client.Authentication.Token.Enabled = true;
-            client.Authentication.Session.Enabled = false;
-            client.Authentication.Token.JWT = client_JWT;
+            sgcHTTP2Client1 = new TsgcHTTP2Client();
+            sgcHTTP2Client1.NotifyEvents = TwsNotifyEvent.neAsynchronous;
+            sgcHTTP2Client1.TLS = true;
+            sgcHTTP2Client1.TLSOptions.VerifyCertificate = false;
+            sgcHTTP2Client1.TLSOptions.Version = TwsTLSVersions.tls1_2;
+            // NOTE: ALPNProtocols is a List<string> in the managed library, not a TStringList.
+            sgcHTTP2Client1.TLSOptions.ALPNProtocols.Clear();
+            sgcHTTP2Client1.TLSOptions.ALPNProtocols.Add("h2");
+            sgcHTTP2Client1.OnHTTP2Exception += sgcHTTP2Client1HTTP2Exception;
 
-            client.OnConnect += OnConnectEvent;
-            client.OnDisconnect += OnDisconnectEvent;
-            client.OnException += OnExceptionEvent;
-            client.OnError += OnErrorEvent;
-            client.OnMessage += OnMessageEvent;
-
-            cboAlgorithm.SelectedIndex = 3;
-
-            timeExpiration.Value = timeExpiration.Value.AddMinutes(10);
+            sgcHTTP_JWT_Client1 = new TsgcHTTP_JWT_Client();
         }
 ```

@@ -11,11 +11,11 @@ Add `IdWebDAV` to your `uses` clause. Property and event types that link below a
 | `MaxAuthRetries: Integer` | `Integer` | `__property int MaxAuthRetries;` |
 | `AllowCookies: Boolean` | `Boolean` | `__property bool AllowCookies;` |
 | `HandleRedirects: Boolean` | `Boolean` | `__property bool HandleRedirects;` |
-| `ProtocolVersion: TIdHTTPProtocolVersion` | [TIdHTTPProtocolVersion](../types/TIdHTTPProtocolVersion.md) | `__property TIdHTTPProtocolVersion * ProtocolVersion;` |
+| `ProtocolVersion: TIdHTTPProtocolVersion` | [TIdHTTPProtocolVersion](../types/TIdHTTPProtocolVersion.md) | `__property TIdHTTPProtocolVersion ProtocolVersion;` |
 | `RedirectMaximum: Integer` | `Integer` | `__property int RedirectMaximum;` |
 | `ProxyParams: TIdProxyConnectionInfo` | [TIdProxyConnectionInfo](../types/TIdProxyConnectionInfo.md) | `__property TIdProxyConnectionInfo * ProxyParams;` |
 | `Request: TIdHTTPRequest` | [TIdHTTPRequest](../types/TIdHTTPRequest.md) | `__property TIdHTTPRequest * Request;` |
-| `HTTPOptions: TIdHTTPOptions` | `TIdHTTPOptions` | `__property TIdHTTPOptions * HTTPOptions;` |
+| `HTTPOptions: TIdHTTPOptions` | `TIdHTTPOptions` | `__property TIdHTTPOptions HTTPOptions;` |
 | `CookieManager: TIdCookieManager` | [TIdCookieManager](../types/TIdCookieManager.md) | `__property TIdCookieManager * CookieManager;` |
 | `Compressor: TIdZLibCompressorBase` | [TIdZLibCompressorBase](../types/TIdZLibCompressorBase.md) | `__property TIdZLibCompressorBase * Compressor;` |
 | `ResponseCode: Integer (read-only)` | `Integer` | `__property int ResponseCode /* read-only */;` |
@@ -29,12 +29,12 @@ Add `IdWebDAV` to your `uses` clause. Property and event types that link below a
 | `MaxHeaderLines: integer` | `integer` | `__property int MaxHeaderLines;` |
 | `AuthenticationManager: TIdAuthenticationManager` | [TIdAuthenticationManager](../types/TIdAuthenticationManager.md) | `__property TIdAuthenticationManager * AuthenticationManager;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
 | `Greeting: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * Greeting;` |
@@ -50,13 +50,13 @@ Add `IdWebDAV` to your `uses` clause. Property and event types that link below a
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnHeadersAvailable: TIdHTTPOnHeadersAvailable` | [TIdHTTPOnHeadersAvailable](../types/TIdHTTPOnHeadersAvailable.md) | `__property TIdHTTPOnHeadersAvailable * OnHeadersAvailable;` |
+| `OnHeadersAvailable: TIdHTTPOnHeadersAvailable` | [TIdHTTPOnHeadersAvailable](../types/TIdHTTPOnHeadersAvailable.md) | `__property TIdHTTPOnHeadersAvailable OnHeadersAvailable;` |
 | `OnRedirect: TIdHTTPOnRedirectEvent` | [TIdHTTPOnRedirectEvent](../types/TIdHTTPOnRedirectEvent.md) | `__property TIdHTTPOnRedirectEvent OnRedirect;` |
-| `OnSelectAuthorization: TIdOnSelectAuthorization` | [TIdOnSelectAuthorization](../types/TIdOnSelectAuthorization.md) | `__property TIdOnSelectAuthorization * OnSelectAuthorization;` |
-| `OnSelectProxyAuthorization: TIdOnSelectAuthorization` | [TIdOnSelectAuthorization](../types/TIdOnSelectAuthorization.md) | `__property TIdOnSelectAuthorization * OnSelectProxyAuthorization;` |
-| `OnAuthorization: TIdOnAuthorization` | [TIdOnAuthorization](../types/TIdOnAuthorization.md) | `__property TIdOnAuthorization * OnAuthorization;` |
-| `OnProxyAuthorization: TIdOnAuthorization` | [TIdOnAuthorization](../types/TIdOnAuthorization.md) | `__property TIdOnAuthorization * OnProxyAuthorization;` |
-| `OnChunkReceived: TIdOnChunkReceived` | [TIdOnChunkReceived](../types/TIdOnChunkReceived.md) | `__property TIdOnChunkReceived * OnChunkReceived;` |
+| `OnSelectAuthorization: TIdOnSelectAuthorization` | [TIdOnSelectAuthorization](../types/TIdOnSelectAuthorization.md) | `__property TIdOnSelectAuthorization OnSelectAuthorization;` |
+| `OnSelectProxyAuthorization: TIdOnSelectAuthorization` | [TIdOnSelectAuthorization](../types/TIdOnSelectAuthorization.md) | `__property TIdOnSelectAuthorization OnSelectProxyAuthorization;` |
+| `OnAuthorization: TIdOnAuthorization` | [TIdOnAuthorization](../types/TIdOnAuthorization.md) | `__property TIdOnAuthorization OnAuthorization;` |
+| `OnProxyAuthorization: TIdOnAuthorization` | [TIdOnAuthorization](../types/TIdOnAuthorization.md) | `__property TIdOnAuthorization OnProxyAuthorization;` |
+| `OnChunkReceived: TIdOnChunkReceived` | [TIdOnChunkReceived](../types/TIdOnChunkReceived.md) | `__property TIdOnChunkReceived OnChunkReceived;` |
 | `OnBeforeBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeBind;` |
 | `OnAfterBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterBind;` |
 | `OnSocketAllocated: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSocketAllocated;` |
@@ -121,18 +121,18 @@ C++Builder
 
 ```cpp
 void __fastcall DAVCheckIn(const UnicodeString AURL, const UnicodeString AComment);
-void __fastcall DAVCheckOut(const UnicodeString AURL, const TStream * AXMLQuery, const UnicodeString AComment);
-void __fastcall DAVCopy(const UnicodeString AURL, const UnicodeString DURL, const TStream * AResponseContent, const bool AOverWrite = True, const UnicodeString ADepth = cDepthInfinity);
+void __fastcall DAVCheckOut(const UnicodeString AURL, TStream * const AXMLQuery, const UnicodeString AComment);
+void __fastcall DAVCopy(const UnicodeString AURL, const UnicodeString DURL, TStream * const AResponseContent, const bool AOverWrite = True, const UnicodeString ADepth = cDepthInfinity);
 void __fastcall DAVDelete(const UnicodeString AURL, const UnicodeString ALockToken);
-void __fastcall DAVLabel(const UnicodeString AURL, const TStream * AXMLQuery);
-void __fastcall DAVLock(const UnicodeString AURL, const TStream * AXMLQuery, const TStream * AResponseContent, const UnicodeString ALockToken, const UnicodeString ATags, const UnicodeString ATimeOut = cTimeoutInfinite, const bool AMustExist = False, const UnicodeString ADepth = '0');
-void __fastcall DAVMove(const UnicodeString AURL, const UnicodeString DURL, const TStream * AResponseContent, const bool AOverWrite = True, const UnicodeString ADepth = cDepthInfinity);
-void __fastcall DAVOrderPatch(const UnicodeString AURL, const TStream * AXMLQuery);
-void __fastcall DAVPropFind(const UnicodeString AURL, const TStream * AXMLQuery, const TStream * AResponseContent, const UnicodeString ADepth = '0', const int ARangeFrom = -1, const int ARangeTo = -1);
-void __fastcall DAVPropPatch(const UnicodeString AURL, const TStream * AXMLQuery, const TStream * AResponseContent, const UnicodeString ADepth = '0');
-void __fastcall DAVPut(const UnicodeString AURL, const TStream * ASource, const UnicodeString ALockToken);
-void __fastcall DAVReport(const UnicodeString AURL, const TStream * AXMLQuery, const TStream * AResponseContent);
-void __fastcall DAVSearch(const UnicodeString AURL, const int ARangeFrom, const int ARangeTo, const TStream * AXMLQuery, const TStream * AResponseContent, const UnicodeString ADepth = '0');
+void __fastcall DAVLabel(const UnicodeString AURL, TStream * const AXMLQuery);
+void __fastcall DAVLock(const UnicodeString AURL, TStream * const AXMLQuery, TStream * const AResponseContent, const UnicodeString ALockToken, const UnicodeString ATags, const UnicodeString ATimeOut = cTimeoutInfinite, const bool AMustExist = False, const UnicodeString ADepth = '0');
+void __fastcall DAVMove(const UnicodeString AURL, const UnicodeString DURL, TStream * const AResponseContent, const bool AOverWrite = True, const UnicodeString ADepth = cDepthInfinity);
+void __fastcall DAVOrderPatch(const UnicodeString AURL, TStream * const AXMLQuery);
+void __fastcall DAVPropFind(const UnicodeString AURL, TStream * const AXMLQuery, TStream * const AResponseContent, const UnicodeString ADepth = '0', const int ARangeFrom = -1, const int ARangeTo = -1);
+void __fastcall DAVPropPatch(const UnicodeString AURL, TStream * const AXMLQuery, TStream * const AResponseContent, const UnicodeString ADepth = '0');
+void __fastcall DAVPut(const UnicodeString AURL, TStream * const ASource, const UnicodeString ALockToken);
+void __fastcall DAVReport(const UnicodeString AURL, TStream * const AXMLQuery, TStream * const AResponseContent);
+void __fastcall DAVSearch(const UnicodeString AURL, const int ARangeFrom, const int ARangeTo, TStream * const AXMLQuery, TStream * const AResponseContent, const UnicodeString ADepth = '0');
 void __fastcall DAVUnCheckOut(const UnicodeString AURL);
 void __fastcall DAVUnLock(const UnicodeString AURL, const UnicodeString ALockToken);
 void __fastcall DAVVersionControl(const UnicodeString AURL);
@@ -142,26 +142,26 @@ void __fastcall Options(UnicodeString AURL, TStream * AResponseContent);
 void __fastcall Get(UnicodeString AURL, TStream * AResponseContent);
 void __fastcall Trace(UnicodeString AURL, TStream * AResponseContent);
 void __fastcall Head(UnicodeString AURL);
-UnicodeString __fastcall Post(UnicodeString AURL, const UnicodeString ASourceFile, IIdTextEncoding ADestEncoding = nil);
-UnicodeString __fastcall Put(UnicodeString AURL, TStream * ASource, IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall Post(UnicodeString AURL, const UnicodeString ASourceFile, _di_IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall Put(UnicodeString AURL, TStream * ASource, _di_IIdTextEncoding ADestEncoding = nil);
 void __fastcall Patch(UnicodeString AURL, TStream * ASource, TStream * AResponseContent);
 void __fastcall Connect();
 UnicodeString __fastcall ConnectAndGetAll();
-void __fastcall CreateIOHandler(TIdIOHandlerClass * ABaseType = nil);
+void __fastcall CreateIOHandler(TIdIOHandlerClass ABaseType = nil);
 void __fastcall CheckForGracefulDisconnect(bool ARaiseExceptionIfDisconnected = True);
-Int16 __fastcall CheckResponse(const Int16 AResponse, const array of Int16 AAllowedResponses);
+Int16 __fastcall CheckResponse(const Int16 AResponse, const Int16 *AAllowedResponses, const NativeInt AAllowedResponses_High);
 bool __fastcall Connected();
 void __fastcall Disconnect();
 void __fastcall DisconnectNotifyPeer();
-void __fastcall GetInternalResponse(IIdTextEncoding AEncoding = nil);
-Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, IIdTextEncoding AEncoding = nil);
+void __fastcall GetInternalResponse(_di_IIdTextEncoding AEncoding = nil);
+Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall RaiseExceptionForLastCmdResult();
-Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, IIdTextEncoding AEncoding = nil);
+Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall WriteHeader(TStrings * AHeader);
 void __fastcall WriteRFCStrings(TStrings * AStrings);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

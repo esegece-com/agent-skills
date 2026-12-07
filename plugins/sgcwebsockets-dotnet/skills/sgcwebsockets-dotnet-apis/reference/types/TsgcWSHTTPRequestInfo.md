@@ -11,23 +11,17 @@ assembly: esegece.sgcWebSockets
 | `bool AuthExists { get; }` | `bool` |
 | `string AuthPassword { get; }` | `string` |
 | `string AuthUsername { get; }` | `string` |
-| `string BodyAsBase64 { get; }` | `string` |
-| `string BodyAsText { get; }` | `string` |
-| `string CharSet { get; }` | `string` |
 | `string Command { get; }` | `string` |
-| `string Connection { get; }` | `string` |
-| `string ContentEncoding { get; }` | `string` |
+| `byte[] ContentBytes { get; }` | `byte[]` |
+| `string ContentText { get; }` | `string` |
 | `string ContentType { get; }` | `string` |
-| `string CustomHeaders { get; }` | `string` |
-| `string Document { get; }` | `string` |
-| `string FormParams { get; }` | `string` |
-| `string From { get; }` | `string` |
+| `string Document { get; set; }` | `string` |
 | `string Host { get; }` | `string` |
-| `string Params { get; }` | `string` |
+| `List<string> Params { get; }` | `List<string>` |
 | `int Port { get; }` | `int` |
-| `string QueryParams { get; }` | `string` |
-| `string Referer { get; }` | `string` |
-| `string URI { get; }` | `string` |
+| `string QueryParams { get; set; }` | `string` |
+| `List<string> RawHeaders { get; }` | `List<string>` |
+| `string RemoteIP { get; }` | `string` |
+| `TsgcWSHTTPSession Session { get; }` | `TsgcWSHTTPSession` |
 | `string UserAgent { get; }` | `string` |
-| `string Version { get; }` | `string` |
 

@@ -13,10 +13,14 @@ unit: sgcHTML_Component_Chart
 | `BorderColor: string` | `string` |
 | `Fill: Boolean` | `Boolean` |
 | `BorderWidth: Integer` | `Integer` |
+| `ChartType: TsgcHTMLChartDatasetType` | [TsgcHTMLChartDatasetType](./TsgcHTMLChartDatasetType.md) |
+| `YAxisID: string` | `string` |
+| `PointColors: string` | `string` |
 
 ## Methods
 
 ```pascal
+procedure Assign(Source: TPersistent);
 procedure AddDataPoint(aValue: Double);
 procedure SetData(const aValues: array of Double);
 ```

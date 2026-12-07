@@ -19,7 +19,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Subscriptions: TsgcQueueListChannels` | [TsgcQueueListChannels](../types/TsgcQueueListChannels.md) | `__property TsgcQueueListChannels * Subscriptions;` |  |
 | `UseMatchesMask: Boolean` | `Boolean` | `__property bool UseMatchesMask;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -33,7 +33,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` | Fired when a raw binary frame is received from a client. |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` | Fired when a fragmented WebSocket frame is received from a client. |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` | Fired when a protocol-level error is reported for a connection. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fired before the subprotocol parses a text message, allowing custom handling. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fired before the subprotocol parses a text message, allowing custom handling. |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fired when an unhandled exception is raised while processing a connection. |
 | `OnBeforeSubscription: TsgcWSBeforeSubscriptionEvent` | [TsgcWSBeforeSubscriptionEvent](../types/TsgcWSBeforeSubscriptionEvent.md) | `__property TsgcWSBeforeSubscriptionEvent OnBeforeSubscription;` | Fired before a client is subscribed to a channel, allowing the server to accept or reject the subscription. |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` | Fired after a client has been successfully subscribed to a channel. |
@@ -48,6 +48,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnFileSent: TsgcWSFileEvent` | [TsgcWSFileEvent](../types/TsgcWSFileEvent.md) | `__property TsgcWSFileEvent OnFileSent;` | Fired when a file has been successfully delivered to the client. |
 | `OnFileSentError: TsgcWSFileErrorEvent` | [TsgcWSFileErrorEvent](../types/TsgcWSFileErrorEvent.md) | `__property TsgcWSFileErrorEvent OnFileSentError;` | Fired when an error occurs while sending a file to a client. |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -59,6 +60,7 @@ procedure SendFile(aGuid, aFileName: string; aSize: Integer; aQoS: TwsQoS; aData
 procedure BroadcastFile(aFileName: string; aSize: Integer; aData: string; aChannel: string = ''; Exclude: String = ''; Include: String = ''; aFileId: String = '');
 procedure EnterCS;
 procedure LeaveCS;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -66,10 +68,11 @@ C++Builder
 
 ```cpp
 bool __fastcall WriteData(UnicodeString aGuid, UnicodeString aMessage);
-void __fastcall SendFile(UnicodeString aGuid, UnicodeString aFileName, int aSize, TwsQoS * aQoS, UnicodeString aData, UnicodeString aFileId = '');
+void __fastcall SendFile(UnicodeString aGuid, UnicodeString aFileName, int aSize, TwsQoS aQoS, UnicodeString aData, UnicodeString aFileId = '');
 void __fastcall BroadcastFile(UnicodeString aFileName, int aSize, UnicodeString aData, UnicodeString aChannel = '', UnicodeString Exclude = '', UnicodeString Include = '', UnicodeString aFileId = '');
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

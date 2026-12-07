@@ -20,6 +20,7 @@ Add `IdLogStream` to your `uses` clause. Property and event types that link belo
 | `DataValue: PtrInt` | `PtrInt` | `__property PtrInt DataValue;` |
 | `Data: TObject` | `TObject` | `__property TObject * Data;` |
 | `Intercept: TIdConnectionIntercept` | [TIdConnectionIntercept](../types/TIdConnectionIntercept.md) | `__property TIdConnectionIntercept * Intercept;` |
+| `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events
 
@@ -41,6 +42,7 @@ procedure Close;
 procedure Connect(AConnection: TComponent);
 procedure Receive(var ABuffer: TIdBytes);
 procedure Send(var ABuffer: TIdBytes);
+procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 
 C++Builder
@@ -50,7 +52,8 @@ void __fastcall Disconnect();
 void __fastcall Open();
 void __fastcall Close();
 void __fastcall Connect(TComponent * AConnection);
-void __fastcall Receive(TIdBytes * &ABuffer);
-void __fastcall Send(TIdBytes * &ABuffer);
+void __fastcall Receive(TIdBytes &ABuffer);
+void __fastcall Send(TIdBytes &ABuffer);
+void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

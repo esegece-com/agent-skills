@@ -7,7 +7,7 @@ unit: sgcHTML_Component_Heatmap
 
 | Delphi | Type |
 | --- | --- |
-| `Items[aIndex[aIndex: Integer]: TsgcHTMLHeatmapCell (read-only)` | [TsgcHTMLHeatmapCell](./TsgcHTMLHeatmapCell.md) |
+| `Items[aIndex: Integer]: TsgcHTMLHeatmapCell (read-only)` | [TsgcHTMLHeatmapCell](./TsgcHTMLHeatmapCell.md) |
 
 ## Methods
 

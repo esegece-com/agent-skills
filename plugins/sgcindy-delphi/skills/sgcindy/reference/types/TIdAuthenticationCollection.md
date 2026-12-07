@@ -7,7 +7,7 @@ unit: IdAuthenticationManager
 
 | Delphi | Type |
 | --- | --- |
-| `Items[AIndex[AIndex: Integer]: TIdAuthenticationItem` | `TIdAuthenticationItem` |
+| `Items[AIndex: Integer]: TIdAuthenticationItem` | `TIdAuthenticationItem` |
 
 ## Methods
 

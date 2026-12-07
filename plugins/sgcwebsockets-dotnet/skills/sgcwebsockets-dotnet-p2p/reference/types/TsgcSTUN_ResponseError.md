@@ -7,6 +7,6 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `int Code { get; }` | `int` |
-| `string Reason { get; }` | `string` |
+| `int Code { get; set; }` | `int` |
+| `string Reason { get; set; }` | `string` |
 

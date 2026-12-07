@@ -11,28 +11,29 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcHTTP_API_ThreeCommas_Rest REST_API { get; set; }` | [TsgcHTTP_API_ThreeCommas_Rest](../types/TsgcHTTP_API_ThreeCommas_Rest.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcHTTP_API_3Commas_Rest REST_API { get; set; }` | [TsgcHTTP_API_3Commas_Rest](../types/TsgcHTTP_API_3Commas_Rest.md) |
 | `bool RawMessages { get; set; }` | `bool` |
 | `TsgcWSThreeCommas_Options ThreeCommas { get; set; }` | [TsgcWSThreeCommas_Options](../types/TsgcWSThreeCommas_Options.md) |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 | `OnThreeCommasConfirmSubscription` | [TsgcWSThreeCommasSubscribedEvent](../types/TsgcWSThreeCommasSubscribedEvent.md) |
 | `OnThreeCommasConnect` | [TsgcWSThreeCommasConnectEvent](../types/TsgcWSThreeCommasConnectEvent.md) |
 | `OnThreeCommasHTTPException` | [TsgcWSThreeCommasHTTPExceptionEvent](../types/TsgcWSThreeCommasHTTPExceptionEvent.md) |
@@ -44,6 +45,12 @@ event types that link below are documented under `reference/types/`.
 
 | Method | Returns |
 | --- | --- |
-| `int SubscribeDeals()` | `int` |
-| `int SubscribeSmartTrades()` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void SubscribeDeals()` | `void` |
+| `void SubscribeSmartTrades()` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

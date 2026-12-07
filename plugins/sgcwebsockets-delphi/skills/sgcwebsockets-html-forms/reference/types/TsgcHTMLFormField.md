@@ -7,6 +7,7 @@ unit: sgcHTML_Component_Form
 
 | Delphi | Type |
 | --- | --- |
+| `AIFilled: Boolean` | `Boolean` |
 | `FieldType: TsgcHTMLFieldType` | [TsgcHTMLFieldType](./TsgcHTMLFieldType.md) |
 | `Name: string` | `string` |
 | `FieldID: string` | `string` |
@@ -26,10 +27,16 @@ unit: sgcHTML_Component_Form
 | `FloatingLabel: Boolean` | `Boolean` |
 | `ColSpan: Integer` | `Integer` |
 | `TextAreaRows: Integer` | `Integer` |
+| `Rules: TsgcHTMLFormFieldRules` | [TsgcHTMLFormFieldRules](./TsgcHTMLFormFieldRules.md) |
+| `Mask: string` | `string` |
+| `MaskChar: Char` | `Char` |
+| `ConditionField: string` | `string` |
+| `ConditionCompare: TsgcHTMLFieldCompare` | [TsgcHTMLFieldCompare](./TsgcHTMLFieldCompare.md) |
+| `ConditionValue: string` | `string` |
 
 ## Methods
 
 ```pascal
-function GetHTML(aLayout: TsgcHTMLFormLayout; aLabelCol, aFieldCol: Integer): string;
+function GetHTML(aLayout: TsgcHTMLFormLayout; aLabelCol, aFieldCol: Integer; aValidate: Boolean = False; const aLiveAttrs: string = ''): string;
 ```
 

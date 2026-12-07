@@ -9,4 +9,6 @@ Enumeration.
 | --- |
 | `iohOpenSSL` |
 | `iohSChannel` |
+| `iohAndroidTLS` |
+| `iohAppleTLS` |
 

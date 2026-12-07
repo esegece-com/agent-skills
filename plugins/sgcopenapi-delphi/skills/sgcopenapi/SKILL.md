@@ -4,7 +4,7 @@ description: Use when writing Delphi or C++Builder code that uses the eSeGeCe sg
 compatibility: Requires Delphi 7 to Delphi 13, or C++Builder 2007 to 13. A valid eSeGeCe license is required.
 metadata:
   author: eSeGeCe
-  version: "2026.8.0"
+  version: "2026.11.0"
   product: sgcOpenAPI
 ---
 

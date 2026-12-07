@@ -7,7 +7,7 @@ unit: sgcP2P_ICE_Client
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TsgcICEServer_Item` | [TsgcICEServer_Item](./TsgcICEServer_Item.md) |
+| `Items[Index: Integer]: TsgcICEServer_Item` | [TsgcICEServer_Item](./TsgcICEServer_Item.md) |
 
 ## Methods
 

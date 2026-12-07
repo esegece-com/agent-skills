@@ -21,7 +21,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | Component | unit | edition |
 | --- | --- | --- |
 | [TsgcTDLib_Telegram](api/TsgcTDLib_Telegram.md) | sgcLibs | Standard |
-| [TsgcWhatsApp_Client](api/TsgcWhatsApp_Client.md) | sgcLibs | Standard |
+| [TsgcWhatsApp_Client](api/TsgcWhatsApp_Client.md) | sgcLibs | Professional |
 
 ## sgcWebSocket_APIs_Reg
 
@@ -31,5 +31,5 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcWSAPI_SignalR](api/TsgcWSAPI_SignalR.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_SignalRCore](api/TsgcWSAPI_SignalRCore.md) | sgcWebSocket_APIs | Standard |
 | [TsgcWSAPI_SocketIO](api/TsgcWSAPI_SocketIO.md) | sgcWebSocket_APIs | Standard |
-| [TsgcWSAPI_OpenAI](api/TsgcWSAPI_OpenAI.md) | sgcWebSocket_APIs | Standard |
+| [TsgcWSAPI_OpenAI](api/TsgcWSAPI_OpenAI.md) | sgcWebSocket_APIs | Enterprise |
 

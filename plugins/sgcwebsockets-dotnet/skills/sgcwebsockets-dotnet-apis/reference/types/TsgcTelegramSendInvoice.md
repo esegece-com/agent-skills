@@ -15,3 +15,9 @@ assembly: esegece.sgcWebSockets
 | `string StartParameter { get; set; }` | `string` |
 | `string Title { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `string Write()` | `string` |
+

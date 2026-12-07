@@ -11,7 +11,7 @@ Add `sgcWebSocket_Cluster` to your `uses` clause. Property and event types that 
 | --- | --- | --- | --- |
 | `Active: Boolean (read-only)` | `Boolean` | `__property bool Active /* read-only */;` | Read-only flag that is True while the backplane is started. |
 | `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` | Master switch that turns the whole cluster on or off. |
-| `EngineType: TsgcWSClusterEngineType` | [TsgcWSClusterEngineType](../types/TsgcWSClusterEngineType.md) | `__property TsgcWSClusterEngineType * EngineType;` | Backplane engine: mesh (zero infrastructure) or Redis (Delphi only). |
+| `EngineType: TsgcWSClusterEngineType` | [TsgcWSClusterEngineType](../types/TsgcWSClusterEngineType.md) | `__property TsgcWSClusterEngineType EngineType;` | Backplane engine: mesh (zero infrastructure) or Redis (Delphi only). |
 | `NodeId: string` | `string` | `__property UnicodeString NodeId;` | Unique node identifier, auto-generated as a GUID on Start when empty. |
 | `ClusterPort: Integer` | `Integer` | `__property int ClusterPort;` | Mesh listener port for this node. |
 | `Peers: TStringList` | `TStringList` | `__property TStringList * Peers;` | Peer nodes as "host:port" lines. |
@@ -27,7 +27,7 @@ Add `sgcWebSocket_Cluster` to your `uses` clause. Property and event types that 
 | --- | --- | --- | --- |
 | `OnConnect: TsgcWSClusterNotifyEvent` | [TsgcWSClusterNotifyEvent](../types/TsgcWSClusterNotifyEvent.md) | `__property TsgcWSClusterNotifyEvent OnConnect;` | Fired when the cluster backplane has started. |
 | `OnDisconnect: TsgcWSClusterNotifyEvent` | [TsgcWSClusterNotifyEvent](../types/TsgcWSClusterNotifyEvent.md) | `__property TsgcWSClusterNotifyEvent OnDisconnect;` | Fired when the cluster backplane has stopped. |
-| `OnClusterMessage: TsgcWSClusterOnClusterMessage` | [TsgcWSClusterOnClusterMessage](../types/TsgcWSClusterOnClusterMessage.md) | `__property TsgcWSClusterOnClusterMessage * OnClusterMessage;` | Fired when a message arrives from another node. |
+| `OnClusterMessage: TsgcWSClusterOnClusterMessage` | [TsgcWSClusterOnClusterMessage](../types/TsgcWSClusterOnClusterMessage.md) | `__property TsgcWSClusterOnClusterMessage OnClusterMessage;` | Fired when a message arrives from another node. |
 | `OnPeerConnected: TsgcWSClusterPeerEvent` | [TsgcWSClusterPeerEvent](../types/TsgcWSClusterPeerEvent.md) | `__property TsgcWSClusterPeerEvent OnPeerConnected;` | Fired when a peer link comes up. |
 | `OnPeerDisconnected: TsgcWSClusterPeerEvent` | [TsgcWSClusterPeerEvent](../types/TsgcWSClusterPeerEvent.md) | `__property TsgcWSClusterPeerEvent OnPeerDisconnected;` | Fired when a peer link goes down. |
 
@@ -52,11 +52,11 @@ C++Builder
 ```cpp
 void __fastcall Start();
 void __fastcall Stop();
-void __fastcall RegisterRoutable(const IsgcWSClusterRoutable aHandler);
-void __fastcall UnregisterRoutable(const IsgcWSClusterRoutable aHandler);
-void __fastcall Forward(const TsgcWSClusterMessage * aMsg);
-void __fastcall Attach(const IsgcWSClusterRoutable aRoutable);
-void __fastcall Detach(const IsgcWSClusterRoutable aRoutable);
+void __fastcall RegisterRoutable(const _di_IsgcWSClusterRoutable aHandler);
+void __fastcall UnregisterRoutable(const _di_IsgcWSClusterRoutable aHandler);
+void __fastcall Forward(TsgcWSClusterMessage * const aMsg);
+void __fastcall Attach(const _di_IsgcWSClusterRoutable aRoutable);
+void __fastcall Detach(const _di_IsgcWSClusterRoutable aRoutable);
 int __fastcall ConnectedPeerCount();
 bool __fastcall Ready();
 ```

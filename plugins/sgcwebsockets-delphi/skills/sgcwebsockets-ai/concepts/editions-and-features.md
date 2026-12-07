@@ -15,9 +15,27 @@ This matters when resolving the `Id*` / `sgcId*` units in your `uses` clause and
 
 Available in Standard and higher.
 
+_No components at this edition in the current build._
+
+## Professional
+
+Available in Professional and higher.
+
+_No components at this edition in the current build._
+
+## Enterprise
+
+Available in Enterprise and higher.
+
 | Component | unit |
 | --- | --- |
 | [TsgcAIChat](../reference/api/TsgcAIChat.md) | sgcAI |
+| [TsgcAIAgent](../reference/api/TsgcAIAgent.md) | sgcAI |
+| [TsgcAIUsageMeter](../reference/api/TsgcAIUsageMeter.md) | sgcAI |
+| [TsgcAIGuardrails](../reference/api/TsgcAIGuardrails.md) | sgcAI |
+| [TsgcAIDocumentExtractor](../reference/api/TsgcAIDocumentExtractor.md) | sgcAI |
+| [TsgcAIOCRTesseract](../reference/api/TsgcAIOCRTesseract.md) | sgcAI |
+| [TsgcAIOCRWindows](../reference/api/TsgcAIOCRWindows.md) | sgcAI |
 | [TsgcAIOpenAIChatBot](../reference/api/TsgcAIOpenAIChatBot.md) | sgcAI |
 | [TsgcAIOpenAITranslator](../reference/api/TsgcAIOpenAITranslator.md) | sgcAI |
 | [TsgcAIOpenAIAssistant](../reference/api/TsgcAIOpenAIAssistant.md) | sgcAI |
@@ -32,18 +50,8 @@ Available in Standard and higher.
 | [TsgcAIDatabaseVectorPinecone](../reference/api/TsgcAIDatabaseVectorPinecone.md) | sgcAI |
 | [TsgcWSAPIServer_MCP](../reference/api/TsgcWSAPIServer_MCP.md) | sgcAI |
 | [TsgcWSAPIClient_MCP](../reference/api/TsgcWSAPIClient_MCP.md) | sgcAI |
-
-## Professional
-
-Available in Professional and higher.
-
-_No components at this edition in the current build._
-
-## Enterprise
-
-Available in Enterprise and higher.
-
-_No components at this edition in the current build._
+| [TsgcAIVoiceAgent](../reference/api/TsgcAIVoiceAgent.md) | sgcAI_VoiceAgent |
+| [TsgcAIVoiceTranslator](../reference/api/TsgcAIVoiceTranslator.md) | sgcAI_VoiceTranslator |
 
 ## All-Access
 

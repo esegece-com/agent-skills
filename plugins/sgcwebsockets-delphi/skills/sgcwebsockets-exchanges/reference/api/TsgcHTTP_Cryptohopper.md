@@ -84,9 +84,9 @@ UnicodeString __fastcall GetHopper(const UnicodeString aId);
 UnicodeString __fastcall DeleteHopper(const UnicodeString aId);
 UnicodeString __fastcall UpdateHopper(const UnicodeString aId, const UnicodeString aBody);
 UnicodeString __fastcall GetOpenOrders(const UnicodeString aId);
-UnicodeString __fastcall CreateNewOrder(const UnicodeString aId, const TsgcHTTPCTHOrder * aOrder);
-UnicodeString __fastcall PlaceMarketOrder(const UnicodeString aId, TsgcHTTPCTHOrderSide * aOrderSide, const UnicodeString aCoin, long double aAmount);
-UnicodeString __fastcall PlaceLimitOrder(const UnicodeString aId, TsgcHTTPCTHOrderSide * aOrderSide, const UnicodeString aCoin, long double aAmount, long double aPrice);
+UnicodeString __fastcall CreateNewOrder(const UnicodeString aId, TsgcHTTPCTHOrder * const aOrder);
+UnicodeString __fastcall PlaceMarketOrder(const UnicodeString aId, TsgcHTTPCTHOrderSide aOrderSide, const UnicodeString aCoin, long double aAmount);
+UnicodeString __fastcall PlaceLimitOrder(const UnicodeString aId, TsgcHTTPCTHOrderSide aOrderSide, const UnicodeString aCoin, long double aAmount, long double aPrice);
 UnicodeString __fastcall DeleteOrder(const UnicodeString aId, const UnicodeString aOrderId);
 UnicodeString __fastcall DeleteAllOrders(const UnicodeString aId);
 UnicodeString __fastcall GetOpenOrder(const UnicodeString aId, const UnicodeString aOrderId);
@@ -100,15 +100,15 @@ UnicodeString __fastcall GetMarketTicker(const UnicodeString aExchange, const Un
 UnicodeString __fastcall GetOrderBook(const UnicodeString aExchange, const UnicodeString aPair, const UnicodeString aDepth);
 UnicodeString __fastcall CreateWebhook(const UnicodeString aURL, UnicodeString aMessageTypes = '');
 UnicodeString __fastcall DeleteWebhook(const UnicodeString aURL);
-UnicodeString __fastcall SendSignal(const TsgcHTTPCTHSignal * aSignal);
-UnicodeString __fastcall SendTestSignal(const TsgcHTTPCTHSignal * aSignal);
+UnicodeString __fastcall SendSignal(TsgcHTTPCTHSignal * const aSignal);
+UnicodeString __fastcall SendTestSignal(TsgcHTTPCTHSignal * const aSignal);
 UnicodeString __fastcall GetSignalStats(const UnicodeString aSignalId, const UnicodeString aExchange = '');
 void __fastcall Abort();
-UnicodeString __fastcall Get(const UnicodeString aURL, const TStrings * aHeaders = nil, bool aSSE = False);
-UnicodeString __fastcall Post(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil, const TIdMultiPartFormDataStream * aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, const TStrings * aResponseHeaders = nil);
-UnicodeString __fastcall Delete(const UnicodeString aURL, const TStrings * aHeader = nil, const UnicodeString aBody = '');
-UnicodeString __fastcall Patch(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil);
-UnicodeString __fastcall Put(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil);
-UnicodeString __fastcall Query(const UnicodeString aURL, const UnicodeString aBody, const TStrings * aHeaders = nil, const TIdMultiPartFormDataStream * aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, const TStrings * aResponseHeaders = nil);
+UnicodeString __fastcall Get(const UnicodeString aURL, TStrings * const aHeaders = nil, bool aSSE = False);
+UnicodeString __fastcall Post(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil, TIdMultiPartFormDataStream * const aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, TStrings * const aResponseHeaders = nil);
+UnicodeString __fastcall Delete(const UnicodeString aURL, TStrings * const aHeader = nil, const UnicodeString aBody = '');
+UnicodeString __fastcall Patch(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil);
+UnicodeString __fastcall Put(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil);
+UnicodeString __fastcall Query(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil, TIdMultiPartFormDataStream * const aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, TStrings * const aResponseHeaders = nil);
 ```
 

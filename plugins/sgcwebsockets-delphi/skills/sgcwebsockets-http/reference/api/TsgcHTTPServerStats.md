@@ -1,7 +1,7 @@
 # TsgcHTTPServerStats
 
 unit: sgcHTTP_REST_Server_Stats
-Edition: Standard
+Edition: Professional
 
 Add `sgcHTTP_REST_Server_Stats` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 

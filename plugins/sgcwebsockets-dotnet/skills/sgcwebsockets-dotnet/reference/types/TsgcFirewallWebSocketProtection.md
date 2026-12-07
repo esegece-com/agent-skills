@@ -12,3 +12,9 @@ assembly: esegece.sgcWebSockets
 | `bool Enabled { get; set; }` | `bool` |
 | `int MaxFrameSize { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallWebSocketProtection aSource)` | `void` |
+

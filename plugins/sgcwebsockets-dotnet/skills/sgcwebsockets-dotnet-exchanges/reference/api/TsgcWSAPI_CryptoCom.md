@@ -11,53 +11,61 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSCryptoComChannel Channel { get; set; }` | [TsgcWSCryptoComChannel](../types/TsgcWSCryptoComChannel.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `TsgcWSCryptoCom_Options CryptoCom { get; set; }` | [TsgcWSCryptoCom_Options](../types/TsgcWSCryptoCom_Options.md) |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcHTTP_API_CryptoCom_Rest REST_API { get; set; }` | [TsgcHTTP_API_CryptoCom_Rest](../types/TsgcHTTP_API_CryptoCom_Rest.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcHTTP_API_CryptoCom REST_API { get; set; }` | [TsgcHTTP_API_CryptoCom](../types/TsgcHTTP_API_CryptoCom.md) |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnCryptoComAuthentication` | [TsgcWSCryptoComAuthenticationEvent](../types/TsgcWSCryptoComAuthenticationEvent.md) |
 | `OnCryptoComData` | [TsgcWSCryptoComDataEvent](../types/TsgcWSCryptoComDataEvent.md) |
 | `OnCryptoComError` | [TsgcWSCryptoComErrorEvent](../types/TsgcWSCryptoComErrorEvent.md) |
+| `OnCryptoComHTTPException` | [TsgcWSCryptoComHTTPExceptionEvent](../types/TsgcWSCryptoComHTTPExceptionEvent.md) |
 | `OnCryptoComSubscribe` | [TsgcWSCryptoComSubscribeEvent](../types/TsgcWSCryptoComSubscribeEvent.md) |
 | `OnCryptoComUnSubscribe` | [TsgcWSCryptoComUnSubscribeEvent](../types/TsgcWSCryptoComUnSubscribeEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHTTPException` | [TsgcWSCryptoComHTTPExceptionEvent](../types/TsgcWSCryptoComHTTPExceptionEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int Initialize()` | `int` |
-| `int Ping()` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void Initialize()` | `void` |
+| `void Ping()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 | `int SubscribeBalance()` | `int` |
-| `int SubscribeBook(string InstrumentName, string Depth)` | `int` |
-| `int SubscribeCandlestick(string InstrumentName, string Interval)` | `int` |
-| `int SubscribeOrders(string InstrumentName)` | `int` |
-| `int SubscribeTicker(string InstrumentName)` | `int` |
-| `int SubscribeTrade(string InstrumentName)` | `int` |
-| `int SubscribeUserTrades(string InstrumentName)` | `int` |
+| `int SubscribeBook(string aInstrumentName, string aDepth)` | `int` |
+| `int SubscribeCandlestick(string aInstrumentName, string aInterval)` | `int` |
+| `int SubscribeOrders(string aInstrumentName)` | `int` |
+| `int SubscribeTicker(string aInstrumentName)` | `int` |
+| `int SubscribeTrade(string aInstrumentName)` | `int` |
+| `int SubscribeUserTrades(string aInstrumentName)` | `int` |
 | `int UnSubscribeBalance()` | `int` |
-| `int UnSubscribeBook(string InstrumentName, string Depth)` | `int` |
-| `int UnSubscribeCandlestick(string InstrumentName, string Interval)` | `int` |
-| `int UnSubscribeOrders(string InstrumentName)` | `int` |
-| `int UnSubscribeTicker(string InstrumentName)` | `int` |
-| `int UnSubscribeTrade(string InstrumentName)` | `int` |
-| `int UnSubscribeUserTrades(string InstrumentName)` | `int` |
+| `int UnSubscribeBook(string aInstrumentName, string aDepth)` | `int` |
+| `int UnSubscribeCandlestick(string aInstrumentName, string aInterval)` | `int` |
+| `int UnSubscribeOrders(string aInstrumentName)` | `int` |
+| `int UnSubscribeTicker(string aInstrumentName)` | `int` |
+| `int UnSubscribeTrade(string aInstrumentName)` | `int` |
+| `int UnSubscribeUserTrades(string aInstrumentName)` | `int` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

@@ -10,6 +10,6 @@ assembly: esegece.sgcWebSockets
 | `bool Enabled { get; set; }` | `bool` |
 | `string Host { get; set; }` | `string` |
 | `int Port { get; set; }` | `int` |
-| `string Servers { get; set; }` | `string` |
+| `List<string> Servers { get; set; }` | `List<string>` |
 | `bool TLS { get; set; }` | `bool` |
 

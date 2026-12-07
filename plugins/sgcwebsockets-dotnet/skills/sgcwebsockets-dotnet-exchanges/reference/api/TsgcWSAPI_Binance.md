@@ -11,57 +11,74 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `bool Active { get; set; }` | `bool` |
 | `TsgcWSBinance_Options Binance { get; set; }` | [TsgcWSBinance_Options](../types/TsgcWSBinance_Options.md) |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `string LastError { get; }` | `string` |
+| `string ListenKey { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `TsgcHTTP_API_Binance_Rest REST_API { get; set; }` | [TsgcHTTP_API_Binance_Rest](../types/TsgcHTTP_API_Binance_Rest.md) |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
+| `int UserStreamSubscriptionId { get; }` | `int` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinanceHTTPException` | [TsgcWSBinanceHTTPExceptionEvent](../types/TsgcWSBinanceHTTPExceptionEvent.md) |
+| `OnBinanceUserStreamSubscribed` | [TsgcWSBinanceUserStreamSubscribedEvent](../types/TsgcWSBinanceUserStreamSubscribedEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int SubscribeAggregateTrades(string Symbol)` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `int ListSubscriptions()` | `int` |
+| `void QueueClear()` | `void` |
+| `void RefreshListenKey()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `int SubscribeAggregateTrades(string aSymbol)` | `int` |
 | `int SubscribeAllBookTickers()` | `int` |
 | `int SubscribeAllMarketTickers()` | `int` |
 | `int SubscribeAllMiniTickers()` | `int` |
-| `int SubscribeBookTicker(string Symbol)` | `int` |
-| `int SubscribeDiffDepth(string Symbol)` | `int` |
-| `int SubscribeKLine(string Symbol, TsgcWSBinanceChartIntervals Interval)` | `int` |
-| `int SubscribeKline(string Symbol, string Interval)` | `int` |
-| `int SubscribeMiniTicker(string Symbol)` | `int` |
-| `int SubscribePartialBookDepth(string Symbol, TsgcWSBinanceDepthLevels Depth, string UpdateSpeed)` | `int` |
-| `int SubscribeTicker(string Symbol)` | `int` |
-| `int SubscribeTrades(string Symbol)` | `int` |
-| `int UnSubscribeAggregateTrades(string Symbol)` | `int` |
+| `int SubscribeAllRollingWindowTickers(TsgcWSBinanceRollingWindowSize aWindowSize)` | `int` |
+| `int SubscribeAvgPrice(string aSymbol)` | `int` |
+| `int SubscribeBookTicker(string aSymbol)` | `int` |
+| `int SubscribeDiffDepth(string aSymbol)` | `int` |
+| `int SubscribeKLine(string aSymbol, TsgcWSBinanceChartIntervals aInterval)` | `int` |
+| `int SubscribeMiniTicker(string aSymbol)` | `int` |
+| `int SubscribePartialBookDepth(string aSymbol, TsgcWSBinanceDepthLevels aDepth, string aUpdateSpeed)` | `int` |
+| `int SubscribeRollingWindowTicker(string aSymbol, TsgcWSBinanceRollingWindowSize aWindowSize)` | `int` |
+| `int SubscribeStreams(IEnumerable<string> aStreams)` | `int` |
+| `int SubscribeTicker(string aSymbol)` | `int` |
+| `int SubscribeTrades(string aSymbol)` | `int` |
+| `int UnSubscribeAggregateTrades(string aSymbol)` | `int` |
 | `int UnSubscribeAllBookTickers()` | `int` |
 | `int UnSubscribeAllMarketTickers()` | `int` |
-| `int UnSubscribeAllMiniTickers(string Symbol)` | `int` |
-| `int UnSubscribeDiffDepth(string Symbol)` | `int` |
-| `int UnSubscribeKLine(string Symbol, TsgcWSBinanceChartIntervals Interval)` | `int` |
-| `int UnSubscribeKline(string Symbol, string Interval)` | `int` |
-| `int UnSubscribeMiniTicker(string Symbol)` | `int` |
-| `int UnSubscribePartialBookDepth(string Symbol, TsgcWSBinanceDepthLevels Depth)` | `int` |
-| `int UnSubscribeTicker(string Symbol)` | `int` |
-| `int UnSubscribeTrades(string Symbol)` | `int` |
-| `int UnSubscribeeBookTicker(string Symbol)` | `int` |
+| `int UnSubscribeAllMiniTickers()` | `int` |
+| `int UnSubscribeAllRollingWindowTickers(TsgcWSBinanceRollingWindowSize aWindowSize)` | `int` |
+| `int UnSubscribeAvgPrice(string aSymbol)` | `int` |
+| `int UnSubscribeBookTicker(string aSymbol)` | `int` |
+| `int UnSubscribeDiffDepth(string aSymbol)` | `int` |
+| `int UnSubscribeKLine(string aSymbol, TsgcWSBinanceChartIntervals aInterval)` | `int` |
+| `int UnSubscribeMiniTicker(string aSymbol)` | `int` |
+| `int UnSubscribePartialBookDepth(string aSymbol, TsgcWSBinanceDepthLevels aDepth, string aUpdateSpeed)` | `int` |
+| `int UnSubscribeRollingWindowTicker(string aSymbol, TsgcWSBinanceRollingWindowSize aWindowSize)` | `int` |
+| `int UnSubscribeTicker(string aSymbol)` | `int` |
+| `int UnSubscribeTrades(string aSymbol)` | `int` |
+| `int UnsubscribeStreams(IEnumerable<string> aStreams)` | `int` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

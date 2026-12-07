@@ -6,7 +6,7 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSUnknownAuthenticationEvent(TsgcWSConnection Connection, string AuthType, string AuthData, string User, string Password, bool Authenticated);
+delegate void TsgcWSUnknownAuthenticationEvent(TsgcWSConnection Connection, string AuthType, string AuthData, ref string aUser, ref string aPassword, ref bool Authenticated);
 ```
 
 | Parameter | Type |
@@ -14,7 +14,7 @@ delegate void TsgcWSUnknownAuthenticationEvent(TsgcWSConnection Connection, stri
 | `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
 | `AuthType` | `string` |
 | `AuthData` | `string` |
-| `User` | `string` |
-| `Password` | `string` |
+| `aUser` | `string` |
+| `aPassword` | `string` |
 | `Authenticated` | `bool` |
 

@@ -8,7 +8,7 @@ Add `IdMessage` to your `uses` clause. Property and event types that link below 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Flags: TIdMessageFlagsSet` | `TIdMessageFlagsSet` | `__property TIdMessageFlagsSet * Flags;` |
+| `Flags: TIdMessageFlagsSet` | `TIdMessageFlagsSet` | `__property TIdMessageFlagsSet Flags;` |
 | `IsEncoded: Boolean` | `Boolean` | `__property bool IsEncoded;` |
 | `MsgId: string` | `string` | `__property UnicodeString MsgId;` |
 | `Headers: TIdHeaderList` | [TIdHeaderList](../types/TIdHeaderList.md) | `__property TIdHeaderList * Headers;` |
@@ -25,7 +25,7 @@ Add `IdMessage` to your `uses` clause. Property and event types that link below 
 | `ContentTransferEncoding: string` | `string` | `__property UnicodeString ContentTransferEncoding;` |
 | `ContentDisposition: string` | `string` | `__property UnicodeString ContentDisposition;` |
 | `Date: TDateTime` | `TDateTime` | `__property System::TDateTime Date;` |
-| `Encoding: TIdMessageEncoding` | [TIdMessageEncoding](../types/TIdMessageEncoding.md) | `__property TIdMessageEncoding * Encoding;` |
+| `Encoding: TIdMessageEncoding` | [TIdMessageEncoding](../types/TIdMessageEncoding.md) | `__property TIdMessageEncoding Encoding;` |
 | `ExtraHeaders: TIdHeaderList` | [TIdHeaderList](../types/TIdHeaderList.md) | `__property TIdHeaderList * ExtraHeaders;` |
 | `FromList: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEMailAddressList.md) | `__property TIdEmailAddressList * FromList;` |
 | `From: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEMailAddressItem.md) | `__property TIdEmailAddressItem * From;` |
@@ -33,7 +33,7 @@ Add `IdMessage` to your `uses` clause. Property and event types that link below 
 | `NoEncode: Boolean` | `Boolean` | `__property bool NoEncode;` |
 | `NoDecode: Boolean` | `Boolean` | `__property bool NoDecode;` |
 | `Organization: string` | `string` | `__property UnicodeString Organization;` |
-| `Priority: TIdMessagePriority` | [TIdMessagePriority](../types/TIdMessagePriority.md) | `__property TIdMessagePriority * Priority;` |
+| `Priority: TIdMessagePriority` | [TIdMessagePriority](../types/TIdMessagePriority.md) | `__property TIdMessagePriority Priority;` |
 | `ReceiptRecipient: TIdEmailAddressItem` | [TIdEmailAddressItem](../types/TIdEMailAddressItem.md) | `__property TIdEmailAddressItem * ReceiptRecipient;` |
 | `Recipients: TIdEmailAddressList` | [TIdEmailAddressList](../types/TIdEMailAddressList.md) | `__property TIdEmailAddressList * Recipients;` |
 | `References: string` | `string` | `__property UnicodeString References;` |
@@ -93,7 +93,7 @@ void __fastcall LoadFromStream(TStream * AStream, const bool AHeadersOnly = Fals
 void __fastcall ProcessHeaders();
 void __fastcall SaveToFile(const UnicodeString AFileName, const bool AHeadersOnly = False);
 void __fastcall SaveToStream(TStream * AStream, const bool AHeadersOnly = False);
-void __fastcall DoCreateAttachment(const TStrings * AHeaders, TIdAttachment * &VAttachment);
+void __fastcall DoCreateAttachment(TStrings * const AHeaders, TIdAttachment * &VAttachment);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

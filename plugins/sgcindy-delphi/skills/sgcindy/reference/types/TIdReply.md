@@ -17,6 +17,7 @@ unit: IdReply
 ```pascal
 procedure Clear;
 constructor CreateWithReplyTexts(ACollection: TCollection; AReplyTexts: TIdReplies);
+class function IsEndMarker(const ALine: string): Boolean;
 procedure RaiseReplyError;
 function ReplyExists: Boolean;
 procedure SetReply(const ACode: Integer; const AText: string);

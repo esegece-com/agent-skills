@@ -8,9 +8,9 @@ Add `sgcSign_XMLDSig` to your `uses` clause. Property and event types that link 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property IsgcKeyProvider KeyProvider;` |
-| `HashAlgorithm: TsgcHashAlgorithm` | [TsgcHashAlgorithm](../types/TsgcHashAlgorithm.md) | `__property TsgcHashAlgorithm * HashAlgorithm;` |
-| `C14NMethod: TsgcC14NMethod` | [TsgcC14NMethod](../types/TsgcC14NMethod.md) | `__property TsgcC14NMethod * C14NMethod;` |
+| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property _di_IsgcKeyProvider KeyProvider;` |
+| `HashAlgorithm: TsgcHashAlgorithm` | [TsgcHashAlgorithm](../types/TsgcHashAlgorithm.md) | `__property TsgcHashAlgorithm HashAlgorithm;` |
+| `C14NMethod: TsgcC14NMethod` | [TsgcC14NMethod](../types/TsgcC14NMethod.md) | `__property TsgcC14NMethod C14NMethod;` |
 | `Options: TsgcXMLDSigOptions` | [TsgcXMLDSigOptions](../types/TsgcXMLDSigOptions.md) | `__property TsgcXMLDSigOptions * Options;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 

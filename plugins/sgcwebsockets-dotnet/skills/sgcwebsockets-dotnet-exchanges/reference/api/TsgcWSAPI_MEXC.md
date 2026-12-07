@@ -11,62 +11,68 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `string LastError { get; }` | `string` |
+| `DateTime LastPong { get; }` | `DateTime` |
+| `string ListenKey { get; }` | `string` |
 | `TsgcWSMEXC_API_Options MEXCAPI { get; set; }` | [TsgcWSMEXC_API_Options](../types/TsgcWSMEXC_API_Options.md) |
 | `TsgcWSMEXC_UserDataStreams_Options MEXCUserDataStreams { get; set; }` | [TsgcWSMEXC_UserDataStreams_Options](../types/TsgcWSMEXC_UserDataStreams_Options.md) |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcHTTP_API_MEXC_Rest REST_API { get; set; }` | [TsgcHTTP_API_MEXC_Rest](../types/TsgcHTTP_API_MEXC_Rest.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcHTTP_API_MEXC_Spot REST_API { get; set; }` | [TsgcHTTP_API_MEXC_Spot](../types/TsgcHTTP_API_MEXC_Spot.md) |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHTTPException` | [TsgcWSMEXCHTTPExceptionEvent](../types/TsgcWSMEXCHTTPExceptionEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMEXCException` | [TsgcWSMEXCExceptionEvent](../types/TsgcWSMEXCExceptionEvent.md) |
 | `OnMEXCMarketStream` | [TsgcWSMEXCMarketStreamEvent](../types/TsgcWSMEXCMarketStreamEvent.md) |
 | `OnMEXCResponse` | [TsgcWSMEXCResponseEvent](../types/TsgcWSMEXCResponseEvent.md) |
 | `OnMEXCUserDataStream` | [TsgcWSMEXCUserDataStreamEvent](../types/TsgcWSMEXCUserDataStreamEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int Ping()` | `int` |
-| `int SubscribeAccountDeals()` | `int` |
-| `int SubscribeAccountOrders()` | `int` |
-| `int SubscribeAccountUpdate()` | `int` |
-| `int SubscribeBookDepth(string Symbol, int Interval)` | `int` |
-| `int SubscribeBookTicker(string Symbol, int Interval)` | `int` |
-| `int SubscribeBookTickerBatch(string Symbol)` | `int` |
-| `int SubscribeDiffDepth(string Symbol, int Interval)` | `int` |
-| `int SubscribeKLine(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int SubscribeKline(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int SubscribeMiniTicker(string Symbol, string UTC)` | `int` |
-| `int SubscribeMiniTickers(string UTC)` | `int` |
-| `int SubscribeTrade(string Symbol, int Interval)` | `int` |
-| `int UnSubscribeAccountDeals()` | `int` |
-| `int UnSubscribeAccountOrders()` | `int` |
-| `int UnSubscribeAccountUpdate()` | `int` |
-| `int UnSubscribeBookDepth(string Symbol, int Interval)` | `int` |
-| `int UnSubscribeBookTicker(string Symbol, int Interval)` | `int` |
-| `int UnSubscribeBookTickerBatch(string Symbol)` | `int` |
-| `int UnSubscribeDiffDepth(string Symbol, int Interval)` | `int` |
-| `int UnSubscribeKLine(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int UnSubscribeKline(string Symbol, TsgcWSMEXCKlineInterval Interval)` | `int` |
-| `int UnSubscribeMiniTicker(string Symbol, string UTC)` | `int` |
-| `int UnSubscribeMiniTickers(string UTC)` | `int` |
-| `int UnSubscribeTrade(string Symbol, int Interval)` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void Ping()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void SubscribeAccountDeals()` | `void` |
+| `void SubscribeAccountOrders()` | `void` |
+| `void SubscribeAccountUpdate()` | `void` |
+| `void SubscribeBookDepth(string aSymbol, int aInterval)` | `void` |
+| `void SubscribeBookTicker(string aSymbol, int aInterval)` | `void` |
+| `void SubscribeBookTickerBatch(string aSymbol)` | `void` |
+| `void SubscribeDiffDepth(string aSymbol, int aInterval)` | `void` |
+| `void SubscribeKline(string aSymbol, TsgcWSMEXCKlineInterval aInterval)` | `void` |
+| `void SubscribeMiniTicker(string aSymbol, string aUTC)` | `void` |
+| `void SubscribeMiniTickers(string aUTC)` | `void` |
+| `void SubscribeTrade(string aSymbol, int aInterval)` | `void` |
+| `void UnSubscribeAccountDeals()` | `void` |
+| `void UnSubscribeAccountOrders()` | `void` |
+| `void UnSubscribeAccountUpdate()` | `void` |
+| `void UnSubscribeBookDepth(string aSymbol, int aInterval)` | `void` |
+| `void UnSubscribeBookTicker(string aSymbol, int aInterval)` | `void` |
+| `void UnSubscribeBookTickerBatch(string aSymbol)` | `void` |
+| `void UnSubscribeDiffDepth(string aSymbol, int aInterval)` | `void` |
+| `void UnSubscribeKline(string aSymbol, TsgcWSMEXCKlineInterval aInterval)` | `void` |
+| `void UnSubscribeMiniTicker(string aSymbol, string aUTC)` | `void` |
+| `void UnSubscribeMiniTickers(string aUTC)` | `void` |
+| `void UnSubscribeTrade(string aSymbol, int aInterval)` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

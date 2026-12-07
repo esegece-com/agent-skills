@@ -9,5 +9,6 @@ assembly: esegece.sgcWebSockets
 | --- | --- |
 | `bool Expiration { get; set; }` | `bool` |
 | `bool Issued { get; set; }` | `bool` |
+| `int Leeway { get; set; }` | `int` |
 | `bool NotBefore { get; set; }` | `bool` |
 

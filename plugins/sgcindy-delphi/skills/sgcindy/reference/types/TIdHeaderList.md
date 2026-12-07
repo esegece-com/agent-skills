@@ -7,10 +7,10 @@ unit: IdHeaderList
 
 | Delphi | Type |
 | --- | --- |
-| `Names[Index[Index: Integer]: string (read-only)` | `string` |
-| `Values[const[const Name: string]: string` | `string` |
-| `Params[const[const Name, Param: string]: string` | `string` |
-| `AllParams[const[const Name: string]: string` | `string` |
+| `Names[Index: Integer]: string (read-only)` | `string` |
+| `Values[const Name: string]: string` | `string` |
+| `Params[const Name, Param: string]: string` | `string` |
+| `AllParams[const Name: string]: string` | `string` |
 | `NameValueSeparator: String` | `String` |
 | `UnfoldLines: Boolean` | `Boolean` |
 | `FoldLines: Boolean` | `Boolean` |

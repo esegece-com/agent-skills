@@ -8,10 +8,10 @@ Add `sgcSign_PAdES` to your `uses` clause. Property and event types that link be
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property IsgcKeyProvider KeyProvider;` |
+| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property _di_IsgcKeyProvider KeyProvider;` |
 | `Profile: TsgcSignProfileConfig` | [TsgcSignProfileConfig](../types/TsgcSignProfileConfig.md) | `__property TsgcSignProfileConfig * Profile;` |
-| `TSAClient: IsgcTSAClient` | [IsgcTSAClient](../types/IsgcTSAClient.md) | `__property IsgcTSAClient TSAClient;` |
-| `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property IsgcOCSPClient OCSPClient;` |
+| `TSAClient: IsgcTSAClient` | [IsgcTSAClient](../types/IsgcTSAClient.md) | `__property _di_IsgcTSAClient TSAClient;` |
+| `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property _di_IsgcOCSPClient OCSPClient;` |
 | `IssuerCertificate: TBytes` | `TBytes` | `__property System::DynamicArray<System::Byte> IssuerCertificate;` |
 | `AdditionalCertificates: TStrings` | `TStrings` | `__property TStrings * AdditionalCertificates;` |
 | `CRLFiles: TStrings` | `TStrings` | `__property TStrings * CRLFiles;` |

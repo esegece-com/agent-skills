@@ -9,7 +9,6 @@ unit: sgcQUIC_Server
 | --- | --- |
 | `SSLOptions: TsgcQUICServerSSLOptions` | [TsgcQUICServerSSLOptions](./TsgcQUICServerSSLOptions.md) |
 | `MaxConnections: Integer` | `Integer` |
-| `IdleTimeout: Integer` | `Integer` |
 
 ## Methods
 

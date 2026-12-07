@@ -11,60 +11,73 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `TsgcWSE2EEClient_Options E2EEOptions { get; set; }` | [TsgcWSE2EEClient_Options](../types/TsgcWSE2EEClient_Options.md) |
-| `TsgcWSE2EEClient_Options E2EE_Options { get; set; }` | [TsgcWSE2EEClient_Options](../types/TsgcWSE2EEClient_Options.md) |
+| `TsgcWSProtocol_Broker_Client Broker { get; set; }` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `TsgcE2EE_Client_Options E2EE_Options { get; set; }` | [TsgcE2EE_Client_Options](../types/TsgcE2EE_Client_Options.md) |
 | `string Guid { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `List<string> Subscriptions { get; set; }` | `List<string>` |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnE2EEError` | [TsgcWSE2EEErrorEvent](../types/TsgcWSE2EEErrorEvent.md) |
-| `OnE2EEGroupCreated` | [TsgcWSE2EEGroupCreatedEvent](../types/TsgcWSE2EEGroupCreatedEvent.md) |
-| `OnE2EEGroupDeleted` | [TsgcWSE2EEGroupDeletedEvent](../types/TsgcWSE2EEGroupDeletedEvent.md) |
-| `OnE2EEGroupJoin` | [TsgcWSE2EEGroupJoinEvent](../types/TsgcWSE2EEGroupJoinEvent.md) |
-| `OnE2EEGroupLeave` | [TsgcWSE2EEGroupLeaveEvent](../types/TsgcWSE2EEGroupLeaveEvent.md) |
-| `OnE2EEGroupMemberJoin` | [TsgcWSE2EEGroupMemberEvent](../types/TsgcWSE2EEGroupMemberEvent.md) |
-| `OnE2EEGroupMemberLeave` | [TsgcWSE2EEGroupMemberEvent](../types/TsgcWSE2EEGroupMemberEvent.md) |
-| `OnE2EEGroupMessageAck` | [TsgcWSE2EEGroupMessageAckEvent](../types/TsgcWSE2EEGroupMessageAckEvent.md) |
-| `OnE2EEGroupMessageBinary` | [TsgcWSE2EEGroupMessageBinaryEvent](../types/TsgcWSE2EEGroupMessageBinaryEvent.md) |
-| `OnE2EEGroupMessageText` | [TsgcWSE2EEGroupMessageTextEvent](../types/TsgcWSE2EEGroupMessageTextEvent.md) |
-| `OnE2EEKeyChange` | [TsgcWSE2EEKeyChangeEvent](../types/TsgcWSE2EEKeyChangeEvent.md) |
-| `OnE2EEMessageAck` | [TsgcWSE2EEMessageAckEvent](../types/TsgcWSE2EEMessageAckEvent.md) |
-| `OnE2EEMessageBinary` | [TsgcWSE2EEMessageBinaryEvent](../types/TsgcWSE2EEMessageBinaryEvent.md) |
-| `OnE2EEMessageText` | [TsgcWSE2EEMessageTextEvent](../types/TsgcWSE2EEMessageTextEvent.md) |
-| `OnE2EEUserCreated` | [TsgcWSE2EEUserCreatedEvent](../types/TsgcWSE2EEUserCreatedEvent.md) |
-| `OnE2EEUserDeleted` | [TsgcWSE2EEUserDeletedEvent](../types/TsgcWSE2EEUserDeletedEvent.md) |
-| `OnE2EEVerifyPeerIdentity` | [TsgcWSE2EEVerifyPeerIdentityEvent](../types/TsgcWSE2EEVerifyPeerIdentityEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnE2EEError` | [TsgcWSE2EEOnErrorEvent](../types/TsgcWSE2EEOnErrorEvent.md) |
+| `OnE2EEGroupCreated` | [TsgcWSE2EEOnGroupCreated](../types/TsgcWSE2EEOnGroupCreated.md) |
+| `OnE2EEGroupDeleted` | [TsgcWSE2EEOnGroupDeleted](../types/TsgcWSE2EEOnGroupDeleted.md) |
+| `OnE2EEGroupJoin` | [TsgcWSE2EEOnGroupJoin](../types/TsgcWSE2EEOnGroupJoin.md) |
+| `OnE2EEGroupLeave` | [TsgcWSE2EEOnGroupLeave](../types/TsgcWSE2EEOnGroupLeave.md) |
+| `OnE2EEGroupMemberJoin` | [TsgcWSE2EEOnGroupMemberJoin](../types/TsgcWSE2EEOnGroupMemberJoin.md) |
+| `OnE2EEGroupMemberLeave` | [TsgcWSE2EEOnGroupMemberLeave](../types/TsgcWSE2EEOnGroupMemberLeave.md) |
+| `OnE2EEGroupMessageAck` | [TsgcWSE2EEOnGroupMessageAckEvent](../types/TsgcWSE2EEOnGroupMessageAckEvent.md) |
+| `OnE2EEGroupMessageBinary` | [TsgcWSE2EEOnGroupMessageBinary](../types/TsgcWSE2EEOnGroupMessageBinary.md) |
+| `OnE2EEGroupMessageText` | [TsgcWSE2EEOnGroupMessageText](../types/TsgcWSE2EEOnGroupMessageText.md) |
+| `OnE2EEKeyChange` | [TsgcWSE2EEOnKeyChangeEvent](../types/TsgcWSE2EEOnKeyChangeEvent.md) |
+| `OnE2EEMessageAck` | [TsgcWSE2EEOnMessageAckEvent](../types/TsgcWSE2EEOnMessageAckEvent.md) |
+| `OnE2EEMessageBinary` | [TsgcWSE2EEOnMessageBinary](../types/TsgcWSE2EEOnMessageBinary.md) |
+| `OnE2EEMessageText` | [TsgcWSE2EEOnMessageText](../types/TsgcWSE2EEOnMessageText.md) |
+| `OnE2EEUserCreated` | [TsgcWSE2EEClientOnUserCreated](../types/TsgcWSE2EEClientOnUserCreated.md) |
+| `OnE2EEUserDeleted` | [TsgcWSE2EEClientOnUserDeleted](../types/TsgcWSE2EEClientOnUserDeleted.md) |
+| `OnE2EEVerifyPeerIdentity` | [TsgcWSE2EEOnVerifyPeerIdentityEvent](../types/TsgcWSE2EEOnVerifyPeerIdentityEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
+| `OnSubscription` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) |
+| `OnUnSubscription` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `void CreateGroup(string aGroup, int aTimeout)` | `void` |
-| `void DeleteGroup(string aGroup, int aTimeout)` | `void` |
-| `void GenerateIdentityKeyPair(string aPrivateKeyPEM, string aPublicKeyPEM)` | `void` |
-| `void JoinGroup(string aGroup, int aTimeout)` | `void` |
-| `void LeaveGroup(string aGroup, int aTimeout)` | `void` |
-| `void SendDirectMessage(string aTo, string aText)` | `void` |
-| `void SendDirectMessage_Bytes(string aTo, byte[] aBytes)` | `void` |
-| `void SendDirectMessage_Text(string aTo, string aText)` | `void` |
-| `void SendGroupMessage(string aGroup, string aText)` | `void` |
-| `void SendGroupMessage_Bytes(string aGroup, byte[] aBytes)` | `void` |
-| `void SendGroupMessage_Text(string aGroup, string aText)` | `void` |
+| `TsgcE2EE_Group CreateGroup(string aGroup, int aTimeout)` | [TsgcE2EE_Group](../types/TsgcE2EE_Group.md) |
+| `bool DeleteGroup(string aGroup, int aTimeout)` | `bool` |
+| `void Dispose()` | `void` |
+| `void EnterCS()` | `void` |
+| `void GenerateIdentityKeyPair(out string aPrivateKeyPEM, out string aPublicKeyPEM)` | `void` |
+| `bool JoinGroup(string aGroup, int aTimeout)` | `bool` |
+| `void LeaveCS()` | `void` |
+| `bool LeaveGroup(string aGroup, int aTimeout)` | `bool` |
+| `void QueueClear()` | `void` |
+| `string SendDirectMessage(string aTo, string aText)` | `string` |
+| `string SendDirectMessage(string aTo, Stream aStream)` | `string` |
+| `string SendDirectMessage(string aTo, byte[] aBytes)` | `string` |
+| `string SendGroupMessage(string aGroup, string aText)` | `string` |
+| `string SendGroupMessage(string aGroup, Stream aStream)` | `string` |
+| `string SendGroupMessage(string aGroup, byte[] aBytes)` | `string` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void Subscribe(string aChannel, string aGuid)` | `void` |
+| `void UnSubscribe(string aChannel, string aGuid)` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

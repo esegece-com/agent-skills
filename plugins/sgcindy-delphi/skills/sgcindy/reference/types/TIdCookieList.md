@@ -7,7 +7,7 @@ unit: IdCookie
 
 | Delphi | Type |
 | --- | --- |
-| `Cookies[Index[Index: Integer]: TIdCookie` | [TIdCookie](./TIdCookie.md) |
+| `Cookies[Index: Integer]: TIdCookie` | [TIdCookie](./TIdCookie.md) |
 
 ## Methods
 

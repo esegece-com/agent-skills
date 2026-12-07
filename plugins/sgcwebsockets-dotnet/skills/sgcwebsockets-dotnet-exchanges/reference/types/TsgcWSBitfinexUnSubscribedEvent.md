@@ -6,11 +6,12 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSBitfinexUnSubscribedEvent(object Sender, string Channel);
+delegate void TsgcWSBitfinexUnSubscribedEvent(object Sender, string Status, int ChanId);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `Channel` | `string` |
+| `Status` | `string` |
+| `ChanId` | `int` |
 

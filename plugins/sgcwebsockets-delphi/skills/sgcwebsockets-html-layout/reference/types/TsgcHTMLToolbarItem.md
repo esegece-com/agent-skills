@@ -14,4 +14,11 @@ unit: sgcHTML_Component_Toolbar
 | `Disabled: Boolean` | `Boolean` |
 | `Separator: Boolean` | `Boolean` |
 | `Tooltip: string` | `string` |
+| `Attributes: string` | `string` |
+
+## Methods
+
+```pascal
+procedure Assign(Source: TPersistent);
+```
 

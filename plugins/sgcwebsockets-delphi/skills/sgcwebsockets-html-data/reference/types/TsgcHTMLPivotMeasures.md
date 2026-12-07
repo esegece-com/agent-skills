@@ -7,7 +7,7 @@ unit: sgcHTML_Component_PivotTable
 
 | Delphi | Type |
 | --- | --- |
-| `Measure[aIndex[aIndex: Integer]: TsgcHTMLPivotMeasure (read-only)` | [TsgcHTMLPivotMeasure](./TsgcHTMLPivotMeasure.md) |
+| `Measure[aIndex: Integer]: TsgcHTMLPivotMeasure (read-only)` | [TsgcHTMLPivotMeasure](./TsgcHTMLPivotMeasure.md) |
 
 ## Methods
 

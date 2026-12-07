@@ -7,7 +7,7 @@ unit: IdFSP
 
 | Delphi | Type |
 | --- | --- |
-| `Items[AIndex[AIndex: Integer]: TIdFSPListItem` | [TIdFSPListItem](./TIdFSPListItem.md) |
+| `Items[AIndex: Integer]: TIdFSPListItem` | [TIdFSPListItem](./TIdFSPListItem.md) |
 
 ## Methods
 

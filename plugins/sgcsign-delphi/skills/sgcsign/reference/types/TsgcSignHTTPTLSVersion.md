@@ -1,7 +1,7 @@
 # TsgcSignHTTPTLSVersion
 
 kind: enum
-unit: sgcSign_WinHTTP
+unit: sgcSign_HTTP
 
 ## Values
 

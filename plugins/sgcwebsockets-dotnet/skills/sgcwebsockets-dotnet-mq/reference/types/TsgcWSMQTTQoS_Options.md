@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `TmqttQoS Level { get; set; }` | [TmqttQoS](TmqttQoS.md) |
 | `int Timeout { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
+

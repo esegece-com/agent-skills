@@ -11,59 +11,66 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
 | `TsgcWSDeribit_Options Deribit { get; set; }` | [TsgcWSDeribit_Options](../types/TsgcWSDeribit_Options.md) |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcHTTP_API_Deribit_Rest REST_API { get; set; }` | [TsgcHTTP_API_Deribit_Rest](../types/TsgcHTTP_API_Deribit_Rest.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcHTTP_API_Deribit REST_API { get; set; }` | [TsgcHTTP_API_Deribit](../types/TsgcHTTP_API_Deribit.md) |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDeribitAuthentication` | [TsgcWSDeribitAuthenticationEvent](../types/TsgcWSDeribitAuthenticationEvent.md) |
 | `OnDeribitData` | [TsgcWSDeribitDataEvent](../types/TsgcWSDeribitDataEvent.md) |
 | `OnDeribitError` | [TsgcWSDeribitErrorEvent](../types/TsgcWSDeribitErrorEvent.md) |
+| `OnDeribitHTTPException` | [TsgcWSDeribitHTTPExceptionEvent](../types/TsgcWSDeribitHTTPExceptionEvent.md) |
 | `OnDeribitSubscribe` | [TsgcWSDeribitSubscribeEvent](../types/TsgcWSDeribitSubscribeEvent.md) |
 | `OnDeribitUnSubscribe` | [TsgcWSDeribitUnSubscribeEvent](../types/TsgcWSDeribitUnSubscribeEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHTTPException` | [TsgcWSDeribitHTTPExceptionEvent](../types/TsgcWSDeribitHTTPExceptionEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `int Initialize()` | `int` |
-| `int Ping()` | `int` |
-| `int SubscribeAccountChanges(string Currency)` | `int` |
-| `int SubscribeBookChange(string Instrument, string Interval)` | `int` |
-| `int SubscribeCandle(string Instrument, string Resolution)` | `int` |
-| `int SubscribeOrderBook(string Instrument, string Group, int Depth, string Interval)` | `int` |
-| `int SubscribeOrders(string Instrument)` | `int` |
-| `int SubscribePerpetual(string Instrument, string Interval)` | `int` |
-| `int SubscribePositions(string Currency, string Kind)` | `int` |
-| `int SubscribeTicker(string Instrument)` | `int` |
-| `int SubscribeTrades(string Instrument)` | `int` |
-| `int SubscribeUserTrades(string Instrument)` | `int` |
-| `int UnSubscribeAccountChanges(string Currency)` | `int` |
-| `int UnSubscribeBookChange(string Instrument, string Interval)` | `int` |
-| `int UnSubscribeCandle(string Instrument, string Resolution)` | `int` |
-| `int UnSubscribeOrderBook(string Instrument, string Group, int Depth, string Interval)` | `int` |
-| `int UnSubscribeOrders(string Instrument)` | `int` |
-| `int UnSubscribePerpetual(string Instrument, string Interval)` | `int` |
-| `int UnSubscribePositions(string Currency, string Kind)` | `int` |
-| `int UnSubscribeTicker(string Instrument)` | `int` |
-| `int UnSubscribeTrades(string Instrument)` | `int` |
-| `int UnSubscribeUserTrades(string Instrument)` | `int` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void Initialize()` | `void` |
+| `void Ping()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `int SubscribeAccountChanges(string aCurrency)` | `int` |
+| `int SubscribeBookChange(string aInstrument, string aInterval)` | `int` |
+| `int SubscribeCandle(string aInstrument, string aResolution)` | `int` |
+| `int SubscribeOrderBook(string aInstrument, string aGroup, int aDepth, string aInterval)` | `int` |
+| `int SubscribeOrders(string aInstrument)` | `int` |
+| `int SubscribePerpetual(string aInstrument, string aInterval)` | `int` |
+| `int SubscribePositions(string aCurrency, string aKind)` | `int` |
+| `int SubscribeTicker(string aInstrument)` | `int` |
+| `int SubscribeTrades(string aInstrument)` | `int` |
+| `int SubscribeUserTrades(string aInstrument)` | `int` |
+| `int UnSubscribeAccountChanges(string aCurrency)` | `int` |
+| `int UnSubscribeBookChange(string aInstrument, string aInterval)` | `int` |
+| `int UnSubscribeCandle(string aInstrument, string aResolution)` | `int` |
+| `int UnSubscribeOrderBook(string aInstrument, string aGroup, int aDepth, string aInterval)` | `int` |
+| `int UnSubscribeOrders(string aInstrument)` | `int` |
+| `int UnSubscribePerpetual(string aInstrument, string aInterval)` | `int` |
+| `int UnSubscribePositions(string aCurrency, string aKind)` | `int` |
+| `int UnSubscribeTicker(string aInstrument)` | `int` |
+| `int UnSubscribeTrades(string aInstrument)` | `int` |
+| `int UnSubscribeUserTrades(string aInstrument)` | `int` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

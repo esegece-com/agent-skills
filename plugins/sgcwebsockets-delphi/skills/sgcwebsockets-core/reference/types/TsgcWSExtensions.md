@@ -12,8 +12,8 @@ unit: sgcWebSocket_Extensions
 | `Compression: Boolean (read-only)` | `Boolean` |
 | `Mode: TwsApplicationMode` | [TwsApplicationMode](./TwsApplicationMode.md) |
 | `MaxDecompressedSize: Int64` | `Int64` |
-| `DeflateFrame: TsgcWSExtension_DeflateFrame` | `TsgcWSExtension_DeflateFrame` |
-| `PerMessage_Deflate: TsgcWSExtension_PerMessage_Deflate` | `TsgcWSExtension_PerMessage_Deflate` |
+| `DeflateFrame: TsgcWSExtension_DeflateFrame` | [TsgcWSExtension_DeflateFrame](./TsgcWSExtension_DeflateFrame.md) |
+| `PerMessage_Deflate: TsgcWSExtension_PerMessage_Deflate` | [TsgcWSExtension_PerMessage_Deflate](./TsgcWSExtension_PerMessage_Deflate.md) |
 
 ## Methods
 

@@ -33,11 +33,14 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnBitfinexInfoMsg: TsgcWSBifinexInfoMessageEvent` | [TsgcWSBifinexInfoMessageEvent](../types/TsgcWSBifinexInfoMessageEvent.md) | `__property TsgcWSBifinexInfoMessageEvent OnBitfinexInfoMsg;` |
 | `OnBitfinexSubscribed: TsgcWSBitfinexSubscribedEvent` | [TsgcWSBitfinexSubscribedEvent](../types/TsgcWSBitfinexSubscribedEvent.md) | `__property TsgcWSBitfinexSubscribedEvent OnBitfinexSubscribed;` |
 | `OnBitfinexUnSubscribed: TsgcWSBitfinexUnSubscribedEvent` | [TsgcWSBitfinexUnSubscribedEvent](../types/TsgcWSBitfinexUnSubscribedEvent.md) | `__property TsgcWSBitfinexUnSubscribedEvent OnBitfinexUnSubscribed;` |
-| `OnBitfinexUpdate: TsgcWSBitfinexUpdate` | [TsgcWSBitfinexUpdate](../types/TsgcWSBitfinexUpdate.md) | `__property TsgcWSBitfinexUpdate * OnBitfinexUpdate;` |
+| `OnBitfinexUpdate: TsgcWSBitfinexUpdate` | [TsgcWSBitfinexUpdate](../types/TsgcWSBitfinexUpdate.md) | `__property TsgcWSBitfinexUpdate OnBitfinexUpdate;` |
 | `OnBitfinexError: TsgcWSBitfinexErrorEvent` | [TsgcWSBitfinexErrorEvent](../types/TsgcWSBitfinexErrorEvent.md) | `__property TsgcWSBitfinexErrorEvent OnBitfinexError;` |
+| `OnBitfinexPong: TsgcWSBitfinexPongEvent` | [TsgcWSBitfinexPongEvent](../types/TsgcWSBitfinexPongEvent.md) | `__property TsgcWSBitfinexPongEvent OnBitfinexPong;` |
+| `OnBitfinexConf: TsgcWSBitfinexConfEvent` | [TsgcWSBitfinexConfEvent](../types/TsgcWSBitfinexConfEvent.md) | `__property TsgcWSBitfinexConfEvent OnBitfinexConf;` |
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -58,6 +61,7 @@ procedure SubscribeRawOrderBook(const aPair: String);
 procedure UnSubscribeRawOrderBook(aChanId: Integer);
 procedure SubscribeCandles(const aKey: String);
 procedure UnSubscribeCandles(aChanId: Integer);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -72,12 +76,13 @@ void __fastcall SubscribeTicker(const UnicodeString aSymbol);
 void __fastcall UnSubscribeTicker(const int aChanId);
 void __fastcall SubscribeTrades(const UnicodeString aSymbol);
 void __fastcall UnSubscribeTrades(const int aChanId);
-void __fastcall SubscribeOrderBook(const UnicodeString aPair, TsgcWSBitfinexPrecision * aPrecision = P0, TsgcWSBitfinexFrequency * aFrequency = F0, int aLength = 25);
+void __fastcall SubscribeOrderBook(const UnicodeString aPair, TsgcWSBitfinexPrecision aPrecision = P0, TsgcWSBitfinexFrequency aFrequency = F0, int aLength = 25);
 void __fastcall UnSubscribeOrderBook(int aChanId);
 void __fastcall SubscribeRawOrderBook(const UnicodeString aPair);
 void __fastcall UnSubscribeRawOrderBook(int aChanId);
 void __fastcall SubscribeCandles(const UnicodeString aKey);
 void __fastcall UnSubscribeCandles(int aChanId);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

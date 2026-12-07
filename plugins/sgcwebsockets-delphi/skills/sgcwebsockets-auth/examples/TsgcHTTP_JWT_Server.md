@@ -23,8 +23,13 @@ procedure TFRMJWTServer.JWTServerJWTAfterValidateToken(Sender: TObject;
     aConnection: TsgcWSConnection; aToken, aHeader, aPayload, aError: string;
     var Valid: Boolean);
 begin
+  { The token length is worth logging with the post-quantum algorithms: an
+    ML-DSA-44 token runs past 3500 characters where an ES256 one is under 300,
+    and an Authorization header that long is the first thing a proxy in front
+    of the server will complain about. }
   if Valid then
-    DoLog('#Valid JWT: ' + aHeader + ' ' + aPayload)
+    DoLog('#Valid JWT (' + IntToStr(Length(aToken)) + ' chars): ' + aHeader +
+      ' ' + aPayload)
   else
     DoLog('#Invalid JWT: ' + aError);
 end;

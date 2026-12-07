@@ -1,7 +1,7 @@
 # TsgcAIOpenAIAssistant
 
 unit: sgcAI
-Edition: Standard
+Edition: Enterprise
 
 Add `sgcAI` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -13,6 +13,7 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 | `AudioRecorder: TsgcAudioRecorder` | [TsgcAudioRecorder](../types/TsgcAudioRecorder.md) | `__property TsgcAudioRecorder * AudioRecorder;` | Optional TsgcAudioRecorder component that captures microphone input so Start / Stop can feed voice prompts into the assistant. |
 | `OpenAIOptions: TsgcHTTPOpenAI_Options` | [TsgcHTTPOpenAI_Options](../types/TsgcHTTPOpenAI_Options.md) | `__property TsgcHTTPOpenAI_Options * OpenAIOptions;` | OpenAI transport settings, including ApiKey, Organization, Project and HTTP options used for every Assistants API v2 request. |
 | `AssistantOptions: TsgcAI_OpenAI_Assistant_Options` | [TsgcAI_OpenAI_Assistant_Options](../types/TsgcAI_OpenAI_Assistant_Options.md) | `__property TsgcAI_OpenAI_Assistant_Options * AssistantOptions;` | Assistant definition used by CreateAssistant: Name, Instructions, Model, Temperature, TopP and the Tools block (FileSearch, CodeInterpreter, Functions). |
+| `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](../types/TsgcHTTPTLS_Options.md) | `__property TsgcHTTPTLS_Options * TLSOptions;` |  |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only sgcWebSockets library version string, useful for diagnostics and bug reports. |
 | `SpeechToText: TsgcSpeechToText` | [TsgcSpeechToText](../types/TsgcSpeechToText.md) | `__property TsgcSpeechToText * SpeechToText;` |  |
 
@@ -20,14 +21,14 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnAudioStart: TsgcOpenAIAudioStart` | [TsgcOpenAIAudioStart](../types/TsgcOpenAIAudioStart.md) | `__property TsgcOpenAIAudioStart * OnAudioStart;` | Fires when voice capture starts after a call to Start, typically used to update the UI to indicate that the microphone is live. |
-| `OnAudioStop: TsgcOpenAIAudioStop` | [TsgcOpenAIAudioStop](../types/TsgcOpenAIAudioStop.md) | `__property TsgcOpenAIAudioStop * OnAudioStop;` | Fires when voice capture stops after a call to Stop, once the recorded audio is ready for transcription. |
-| `OnStreamMessage: TsgcOpenAIStreamMessage` | [TsgcOpenAIStreamMessage](../types/TsgcOpenAIStreamMessage.md) | `__property TsgcOpenAIStreamMessage * OnStreamMessage;` | Fires on thread.message stream events (created, in_progress, completed) and exposes the full TsgcOpenAIClass_Message plus the raw JSON. |
-| `OnStreamMessageDelta: TsgcOpenAIStreamMessageDelta` | [TsgcOpenAIStreamMessageDelta](../types/TsgcOpenAIStreamMessageDelta.md) | `__property TsgcOpenAIStreamMessageDelta * OnStreamMessageDelta;` | Fires for every thread.message.delta chunk, delivering the incremental text or tool-call fragment produced by the Assistant. |
-| `OnStreamRun: TsgcOpenAIStreamRun` | [TsgcOpenAIStreamRun](../types/TsgcOpenAIStreamRun.md) | `__property TsgcOpenAIStreamRun * OnStreamRun;` | Fires on every thread.run stream event (queued, in_progress, requires_action, completed...) so the application can react to Run lifecycle changes. |
-| `OnStreamError: TsgcOpenAIStreamError` | [TsgcOpenAIStreamError](../types/TsgcOpenAIStreamError.md) | `__property TsgcOpenAIStreamError * OnStreamError;` | Fires when the stream reports an error (server error, timeout, cancelled Run) so the caller can log or retry. |
-| `OnStreamDone: TsgcOpenAIStreamDone` | [TsgcOpenAIStreamDone](../types/TsgcOpenAIStreamDone.md) | `__property TsgcOpenAIStreamDone * OnStreamDone;` | Fires once when the Server-Sent Event stream ends cleanly, signalling that no more deltas will arrive for the current Run. |
-| `OnFunctionCall: TsgcOpenAIFunctionCall` | [TsgcOpenAIFunctionCall](../types/TsgcOpenAIFunctionCall.md) | `__property TsgcOpenAIFunctionCall * OnFunctionCall;` | Fires when a Run requires a tool output; read the requested function Name and Arguments from aRequest and return the result in aResponse.Output. |
+| `OnAudioStart: TsgcOpenAIAudioStart` | [TsgcOpenAIAudioStart](../types/TsgcOpenAIAudioStart.md) | `__property TsgcOpenAIAudioStart OnAudioStart;` | Fires when voice capture starts after a call to Start, typically used to update the UI to indicate that the microphone is live. |
+| `OnAudioStop: TsgcOpenAIAudioStop` | [TsgcOpenAIAudioStop](../types/TsgcOpenAIAudioStop.md) | `__property TsgcOpenAIAudioStop OnAudioStop;` | Fires when voice capture stops after a call to Stop, once the recorded audio is ready for transcription. |
+| `OnStreamMessage: TsgcOpenAIStreamMessage` | [TsgcOpenAIStreamMessage](../types/TsgcOpenAIStreamMessage.md) | `__property TsgcOpenAIStreamMessage OnStreamMessage;` | Fires on thread.message stream events (created, in_progress, completed) and exposes the full TsgcOpenAIClass_Message plus the raw JSON. |
+| `OnStreamMessageDelta: TsgcOpenAIStreamMessageDelta` | [TsgcOpenAIStreamMessageDelta](../types/TsgcOpenAIStreamMessageDelta.md) | `__property TsgcOpenAIStreamMessageDelta OnStreamMessageDelta;` | Fires for every thread.message.delta chunk, delivering the incremental text or tool-call fragment produced by the Assistant. |
+| `OnStreamRun: TsgcOpenAIStreamRun` | [TsgcOpenAIStreamRun](../types/TsgcOpenAIStreamRun.md) | `__property TsgcOpenAIStreamRun OnStreamRun;` | Fires on every thread.run stream event (queued, in_progress, requires_action, completed...) so the application can react to Run lifecycle changes. |
+| `OnStreamError: TsgcOpenAIStreamError` | [TsgcOpenAIStreamError](../types/TsgcOpenAIStreamError.md) | `__property TsgcOpenAIStreamError OnStreamError;` | Fires when the stream reports an error (server error, timeout, cancelled Run) so the caller can log or retry. |
+| `OnStreamDone: TsgcOpenAIStreamDone` | [TsgcOpenAIStreamDone](../types/TsgcOpenAIStreamDone.md) | `__property TsgcOpenAIStreamDone OnStreamDone;` | Fires once when the Server-Sent Event stream ends cleanly, signalling that no more deltas will arrive for the current Run. |
+| `OnFunctionCall: TsgcOpenAIFunctionCall` | [TsgcOpenAIFunctionCall](../types/TsgcOpenAIFunctionCall.md) | `__property TsgcOpenAIFunctionCall OnFunctionCall;` | Fires when a Run requires a tool output; read the requested function Name and Arguments from aRequest and return the result in aResponse.Output. |
 
 ## Methods
 

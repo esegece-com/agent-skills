@@ -14,6 +14,7 @@ unit: sgcHTTP3_Classes
 | `VerifyCertificate: Boolean` | `Boolean` |
 | `VerifyDepth: Integer` | `Integer` |
 | `OpenSSL_Options: TsgcOpenSSLClient_Options` | [TsgcOpenSSLClient_Options](./TsgcOpenSSLClient_Options.md) |
+| `IOHandler: TwsTLSIOHandler` | [TwsTLSIOHandler](./TwsTLSIOHandler.md) |
 
 ## Methods
 

@@ -7,13 +7,33 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `string ID { get; set; }` | `string` |
-| `string Version { get; }` | `string` |
+| `TsgcWSCircuitBreaker CircuitBreaker { get; set; }` | [TsgcWSCircuitBreaker](TsgcWSCircuitBreaker.md) |
+| `TsgcHTTPKucoin_Options KucoinOptions { get; set; }` | [TsgcHTTPKucoin_Options](TsgcHTTPKucoin_Options.md) |
+| `int MaxChunkSize { get; set; }` | `int` |
+| `long MaxResponseSize { get; set; }` | `long` |
+| `bool NoInsecureRedirect { get; set; }` | `bool` |
+| `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](TwsNotifyEvent.md) |
+| `TsgcHTTPRateLimit_Options RateLimit { get; set; }` | [TsgcHTTPRateLimit_Options](TsgcHTTPRateLimit_Options.md) |
+| `int ReadTimeout { get; set; }` | `int` |
+| `bool RejectPublicSuffixCookies { get; set; }` | `bool` |
+| `TsgcIdHTTPRetry_Options RetryOptions { get; set; }` | [TsgcIdHTTPRetry_Options](TsgcIdHTTPRetry_Options.md) |
+| `bool StripAuthOnCrossHostRedirect { get; set; }` | `bool` |
+| `TsgcHTTPTLS_Options TLSOptions { get; set; }` | [TsgcHTTPTLS_Options](TsgcHTTPTLS_Options.md) |
+| `bool UseChunkedTransferEncoding { get; set; }` | `bool` |
+| `bool UseExpect100Continue { get; set; }` | `bool` |
+
+## Events
+
+| Event | Handler |
+| --- | --- |
+| `OnHTTPAPIException` | [TsgcHTTPAPIExceptionEvent](TsgcHTTPAPIExceptionEvent.md) |
+| `OnHTTPAPISSE` | [TsgcHTTPAPISSEEvent](TsgcHTTPAPISSEEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
+| `void Abort()` | `void` |
 | `string ApplyWithdraw(string aCurrency, string aAddress, double aAmount, string aMemo, bool aIsInner, string aRemark, string aChain, string aFeeDeductType)` | `string` |
 | `string CancelAllHFOrders(string aSymbol)` | `string` |
 | `string CancelAllOrders(string aSymbol, TsgcHTTPKucoinTradeType aTradeType)` | `string` |
@@ -26,6 +46,9 @@ assembly: esegece.sgcWebSockets
 | `string CancelStopOrderByClientOid(string aClientOid, string aSymbol)` | `string` |
 | `string CancelWithdraw(string aWithdrawalId)` | `string` |
 | `string CreateDepositAddress(string aCurrency, string aChain)` | `string` |
+| `string Delete(string aURL, List<string> aHeader, string aBody)` | `string` |
+| `void Dispose()` | `void` |
+| `string Get(string aURL, List<string> aHeaders, bool aSSE)` | `string` |
 | `string Get24hrStats(string aSymbol)` | `string` |
 | `string GetAccount(string aAccountId)` | `string` |
 | `string GetAccountBalanceSubAccount(string aSubUserId)` | `string` |
@@ -66,8 +89,18 @@ assembly: esegece.sgcWebSockets
 | `string ListFills(string aOrderId, string aSymbol, TsgcHTTPKucoinOrderSide aSide, TsgcHTTPKucoinOrderType aOrderType, long aStartAt, long aEndAt, TsgcHTTPKucoinTradeType aTradeType)` | `string` |
 | `string ListOrders(string aStatus, string aSymbol, TsgcHTTPKucoinOrderSide aSide, TsgcHTTPKucoinOrderType aOrderType, TsgcHTTPKucoinTradeType aTradeType, long aStartAt, long aEndAt)` | `string` |
 | `string ListStopOrders(string aSymbol, TsgcHTTPKucoinOrderSide aSide, TsgcHTTPKucoinOrderType aOrderType, TsgcHTTPKucoinTradeType aTradeType, long aStartAt, long aEndAt, int aCurrentPage, string aOrderIds, int aPageSize)` | `string` |
+| `string Patch(string aURL, string aBody, List<string> aHeaders)` | `string` |
+| `string PlaceHFOrder(TsgcHTTPKucoinSpotOrder aOrder)` | `string` |
 | `string PlaceLimitOrder(TsgcHTTPKucoinOrderSide aSide, string aSymbol, double aSize, double aPrice, string aClientOid)` | `string` |
+| `string PlaceMarginOrder(TsgcHTTPKucoinSpotOrder aOrder)` | `string` |
 | `string PlaceMarketOrder(TsgcHTTPKucoinOrderSide aSide, string aSymbol, double aSize, string aClientOid, double aFunds)` | `string` |
+| `string PlaceOrder(TsgcHTTPKucoinSpotOrder aOrder)` | `string` |
 | `string PlaceStopLimitOrder(TsgcHTTPKucoinOrderSide aSide, string aSymbol, double aSize, double aPrice, double aStopPrice, TsgcHTTPKucoinStopType aStop, string aClientOid)` | `string` |
 | `string PlaceStopMarketOrder(TsgcHTTPKucoinOrderSide aSide, string aSymbol, double aSize, double aStopPrice, TsgcHTTPKucoinStopType aStop, double aFunds, string aClientOid)` | `string` |
+| `string PlaceStopOrder(TsgcHTTPKucoinSpotOrder aOrder)` | `string` |
+| `string Post(string aURL, string aBody, List<string> aHeaders, TsgcMultipartFormData aMultipartFormData, bool aForceHTTP1, bool aSSE, List<string> aResponseHeaders)` | `string` |
+| `void Post(string aURL, string aBody, Stream aResponseStream, List<string> aHeaders)` | `void` |
+| `string Put(string aURL, string aBody, List<string> aHeaders)` | `string` |
+| `string Query(string aURL, string aBody, List<string> aHeaders, TsgcMultipartFormData aMultipartFormData, bool aForceHTTP1, bool aSSE, List<string> aResponseHeaders)` | `string` |
+| `void Query(string aURL, string aBody, Stream aResponseStream, List<string> aHeaders)` | `void` |
 

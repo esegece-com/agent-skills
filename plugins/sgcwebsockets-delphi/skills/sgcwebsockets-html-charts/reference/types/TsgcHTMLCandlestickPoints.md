@@ -7,7 +7,7 @@ unit: sgcHTML_Component_CandlestickChart
 
 | Delphi | Type |
 | --- | --- |
-| `Items[aIndex[aIndex: Integer]: TsgcHTMLCandlestickPoint (read-only)` | [TsgcHTMLCandlestickPoint](./TsgcHTMLCandlestickPoint.md) |
+| `Items[aIndex: Integer]: TsgcHTMLCandlestickPoint (read-only)` | [TsgcHTMLCandlestickPoint](./TsgcHTMLCandlestickPoint.md) |
 
 ## Methods
 

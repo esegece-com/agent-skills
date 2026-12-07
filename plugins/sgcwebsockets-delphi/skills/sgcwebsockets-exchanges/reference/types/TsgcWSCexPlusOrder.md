@@ -21,8 +21,8 @@ unit: sgcWebSocket_API_CexPlus
 | `Price: string` | `string` |
 | `ExpireTime: Int64` | `Int64` |
 | `StopPrice: string` | `string` |
-| `Node[const[const aName: String]: IsgcObjectJSON` | [IsgcObjectJSON](./IsgcObjectJSON.md) |
-| `Item[i[i: Integer]: IsgcObjectJSON` | [IsgcObjectJSON](./IsgcObjectJSON.md) |
+| `Node[const aName: String]: IsgcObjectJSON` | [IsgcObjectJSON](./IsgcObjectJSON.md) |
+| `Item[i: Integer]: IsgcObjectJSON` | [IsgcObjectJSON](./IsgcObjectJSON.md) |
 | `Count: Integer (read-only)` | `Integer` |
 | `IsArray: Boolean` | `Boolean` |
 | `Text: String (read-only)` | `String` |

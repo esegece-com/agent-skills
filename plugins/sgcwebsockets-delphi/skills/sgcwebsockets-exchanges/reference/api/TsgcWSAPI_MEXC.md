@@ -38,6 +38,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -67,6 +68,7 @@ procedure UnSubscribeAccountDeals;
 procedure SubscribeAccountOrders;
 procedure UnSubscribeAccountOrders;
 procedure Ping;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -75,8 +77,8 @@ C++Builder
 ```cpp
 void __fastcall SubscribeTrade(const UnicodeString aSymbol, int aInterval = 100);
 void __fastcall UnSubscribeTrade(const UnicodeString aSymbol, int aInterval = 100);
-void __fastcall SubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval * aInterval = mexcKlineMin15);
-void __fastcall UnSubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval * aInterval = mexcKlineMin15);
+void __fastcall SubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval aInterval = mexcKlineMin15);
+void __fastcall UnSubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval aInterval = mexcKlineMin15);
 void __fastcall SubscribeDiffDepth(const UnicodeString aSymbol, int aInterval = 100);
 void __fastcall UnSubscribeDiffDepth(const UnicodeString aSymbol, int aInterval = 100);
 void __fastcall SubscribeBookDepth(const UnicodeString aSymbol, int aInterval = 5);
@@ -96,6 +98,7 @@ void __fastcall UnSubscribeAccountDeals();
 void __fastcall SubscribeAccountOrders();
 void __fastcall UnSubscribeAccountOrders();
 void __fastcall Ping();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

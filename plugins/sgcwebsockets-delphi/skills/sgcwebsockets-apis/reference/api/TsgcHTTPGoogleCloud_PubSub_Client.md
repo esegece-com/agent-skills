@@ -25,8 +25,8 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnAuthToken: TsgcOnAuthToken` | [TsgcOnAuthToken](../types/TsgcOnAuthToken.md) | `__property TsgcOnAuthToken * OnAuthToken;` |
-| `OnAuthTokenError: TsgcOnAuthTokenError` | [TsgcOnAuthTokenError](../types/TsgcOnAuthTokenError.md) | `__property TsgcOnAuthTokenError * OnAuthTokenError;` |
+| `OnAuthToken: TsgcOnAuthToken` | [TsgcOnAuthToken](../types/TsgcOnAuthToken.md) | `__property TsgcOnAuthToken OnAuthToken;` |
+| `OnAuthTokenError: TsgcOnAuthTokenError` | [TsgcOnAuthTokenError](../types/TsgcOnAuthTokenError.md) | `__property TsgcOnAuthTokenError OnAuthTokenError;` |
 
 ## Methods
 
@@ -69,16 +69,16 @@ C++Builder
 UnicodeString __fastcall GetIamPolicy(const UnicodeString aResource);
 UnicodeString __fastcall SetIamPolicy(const UnicodeString aResource);
 UnicodeString __fastcall TestIamPermissions(const UnicodeString aResource, TStrings * aPermissions);
-UnicodeString __fastcall CreateSnapshot(const UnicodeString aProject, const UnicodeString aSnapshot, const UnicodeString aSubscription, const TStrings * aLabels = nil);
+UnicodeString __fastcall CreateSnapshot(const UnicodeString aProject, const UnicodeString aSnapshot, const UnicodeString aSubscription, TStrings * const aLabels = nil);
 UnicodeString __fastcall DeleteSnapshot(const UnicodeString aProject, const UnicodeString aSnapshot);
 UnicodeString __fastcall ListSnapshots(const UnicodeString aProject, int aPageSize = 0, UnicodeString aPageToken = '');
 UnicodeString __fastcall Acknowledge(const UnicodeString aProject, const UnicodeString aSubscription, const UnicodeString aAckId);
-UnicodeString __fastcall CreateSubscription(const UnicodeString aProject, const UnicodeString aSubscription, const UnicodeString aTopic, const UnicodeString aPushEndPoint = '', int aAckDeadlineSeconds = 0, bool aRetainAckedMessages = False, UnicodeString aMessageRetentionDuration = '604800s', const TStrings * aLabels = nil, UnicodeString aExpirationPolicy = '2678400s', const UnicodeString aFilter = '', const UnicodeString aDeadLetterTopic = '', int aMaxDeliveryAttempts = 5, UnicodeString aMinBackoff = '', UnicodeString aMaxBackoff = '', bool aEnableMessageOrdering = False, bool aDetached = False, bool aEnableExactlyOnceDelivery = False, const UnicodeString aTopicMessageRetentionDuration = '', const UnicodeString aBigQueryTable = '', bool aUseTopicSchema = False);
+UnicodeString __fastcall CreateSubscription(const UnicodeString aProject, const UnicodeString aSubscription, const UnicodeString aTopic, const UnicodeString aPushEndPoint = '', int aAckDeadlineSeconds = 0, bool aRetainAckedMessages = False, UnicodeString aMessageRetentionDuration = '604800s', TStrings * const aLabels = nil, UnicodeString aExpirationPolicy = '2678400s', const UnicodeString aFilter = '', const UnicodeString aDeadLetterTopic = '', int aMaxDeliveryAttempts = 5, UnicodeString aMinBackoff = '', UnicodeString aMaxBackoff = '', bool aEnableMessageOrdering = False, bool aDetached = False, bool aEnableExactlyOnceDelivery = False, const UnicodeString aTopicMessageRetentionDuration = '', const UnicodeString aBigQueryTable = '', bool aUseTopicSchema = False);
 UnicodeString __fastcall DeleteSubscripton(const UnicodeString aProject, const UnicodeString aSubscription);
 UnicodeString __fastcall GetSubscription(const UnicodeString aProject, const UnicodeString aSubscription);
 UnicodeString __fastcall ListSubscriptions(const UnicodeString aProject, int aPageSize = 0, UnicodeString aPageToken = '');
 UnicodeString __fastcall ModifyAckDeadlineSubscription(const UnicodeString aProject, const UnicodeString aSubscription, TStrings * aAckIds, int aAckDeadlineSeconds = 0);
-UnicodeString __fastcall ModifyPushConfigSubscription(const UnicodeString aProject, const UnicodeString aSubscription, const UnicodeString aPushEndPoint = '', const TStrings * aAttributes = nil, const UnicodeString aServiceAccountEmail = '', UnicodeString aAudience = '');
+UnicodeString __fastcall ModifyPushConfigSubscription(const UnicodeString aProject, const UnicodeString aSubscription, const UnicodeString aPushEndPoint = '', TStrings * const aAttributes = nil, const UnicodeString aServiceAccountEmail = '', UnicodeString aAudience = '');
 UnicodeString __fastcall Pull(const UnicodeString aProject, const UnicodeString aSubscription, int aMaxMessages = MaxInt);
 UnicodeString __fastcall Seek(const UnicodeString aProject, const UnicodeString aSubscription, UnicodeString aTimeUTC, const UnicodeString aSnapshot);
 UnicodeString __fastcall PatchSubscription(const UnicodeString aProject, const UnicodeString aSubscription, const UnicodeString aBody, const UnicodeString aUpdateMask = '');
@@ -87,7 +87,7 @@ UnicodeString __fastcall CreateTopic(const UnicodeString aProject, const Unicode
 UnicodeString __fastcall DeleteTopic(const UnicodeString aProject, const UnicodeString aTopic);
 UnicodeString __fastcall GetTopic(const UnicodeString aProject, const UnicodeString aTopic);
 UnicodeString __fastcall ListTopics(const UnicodeString aProject, int aPageSize = 0, UnicodeString aPageToken = '');
-UnicodeString __fastcall Publish(const UnicodeString aProject, const UnicodeString aTopic, const UnicodeString aMessage, const TStrings * aAttributes = nil, const UnicodeString aOrderingKey = '');
+UnicodeString __fastcall Publish(const UnicodeString aProject, const UnicodeString aTopic, const UnicodeString aMessage, TStrings * const aAttributes = nil, const UnicodeString aOrderingKey = '');
 UnicodeString __fastcall PatchTopic(const UnicodeString aProject, const UnicodeString aTopic, const UnicodeString aBody, const UnicodeString aUpdateMask = '');
 UnicodeString __fastcall ListTopicSnapshots(const UnicodeString aProject, const UnicodeString aTopic, int aPageSize = 0, UnicodeString aPageToken = '');
 UnicodeString __fastcall ListTopicSubscriptions(const UnicodeString aProject, const UnicodeString aTopic, int aPageSize = 0, UnicodeString aPageToken = '');

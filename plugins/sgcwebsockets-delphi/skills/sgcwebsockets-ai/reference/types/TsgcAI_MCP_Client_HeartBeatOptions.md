@@ -10,3 +10,9 @@ unit: sgcAI_MCP_Client
 | `Enabled: Boolean` | `Boolean` |
 | `Interval: Integer` | `Integer` |
 
+## Methods
+
+```pascal
+procedure Assign(aSource: TPersistent);
+```
+

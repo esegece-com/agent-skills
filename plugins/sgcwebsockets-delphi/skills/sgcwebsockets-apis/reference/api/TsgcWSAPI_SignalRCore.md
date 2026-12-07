@@ -42,6 +42,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -60,6 +61,7 @@ procedure CompletionError(const aInvocationId, aError: String);
 procedure Ping;
 procedure Close(const aReason: String = '');
 procedure ReConnect(const aConnectionId: String);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -67,17 +69,18 @@ C++Builder
 
 ```cpp
 void __fastcall WriteData(const UnicodeString aText);
-void __fastcall Invoke(const UnicodeString aTarget, const Array of Const aArguments, const UnicodeString aInvocationId = '');
-bool __fastcall InvokeAndWait(const UnicodeString aTarget, Array of Const aArguments, UnicodeString aInvocationId, TSignalRCore_Completion * &Completion, const int aTimeout = 10000);
+void __fastcall Invoke(const UnicodeString aTarget, const System::TVarRec *aArguments, const NativeInt aArguments_High, const UnicodeString aInvocationId = '');
+bool __fastcall InvokeAndWait(const UnicodeString aTarget, System::TVarRec *aArguments, const NativeInt aArguments_High, UnicodeString aInvocationId, TSignalRCore_Completion &Completion, const int aTimeout = 10000);
 void __fastcall CancelInvocation(const UnicodeString aInvocationId);
-void __fastcall InvokeStream(const UnicodeString aTarget, const Array of Const aArguments, const UnicodeString aInvocationId);
-bool __fastcall InvokeStreamAndWait(const UnicodeString aTarget, const Array of Const aArguments, const UnicodeString aInvocationId, TSignalRCore_Completion * &Completion, const int aTimeout = 10000);
+void __fastcall InvokeStream(const UnicodeString aTarget, const System::TVarRec *aArguments, const NativeInt aArguments_High, const UnicodeString aInvocationId);
+bool __fastcall InvokeStreamAndWait(const UnicodeString aTarget, const System::TVarRec *aArguments, const NativeInt aArguments_High, const UnicodeString aInvocationId, TSignalRCore_Completion &Completion, const int aTimeout = 10000);
 void __fastcall StreamItem(const UnicodeString aInvocationId, const UnicodeString aItem);
 void __fastcall CompletionResult(const UnicodeString aInvocationId, const UnicodeString aResult);
 void __fastcall CompletionError(const UnicodeString aInvocationId, const UnicodeString aError);
 void __fastcall Ping();
 void __fastcall Close(const UnicodeString aReason = '');
 void __fastcall ReConnect(const UnicodeString aConnectionId);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

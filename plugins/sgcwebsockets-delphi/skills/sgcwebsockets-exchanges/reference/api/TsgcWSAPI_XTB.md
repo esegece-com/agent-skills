@@ -33,6 +33,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -81,6 +82,7 @@ procedure UnSubscribeTrades;
 procedure SubscribeTradeStatus;
 procedure UnSubscribeTradeStatus;
 procedure SubscribePing;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -91,15 +93,15 @@ void __fastcall Login();
 void __fastcall Logout();
 void __fastcall GetAllSymbols();
 void __fastcall GetCalendar();
-void __fastcall GetChartLastRequest(const UnicodeString aSymbol, TsgcWSXTBPeriod * aPeriod, System::TDateTime aStart);
-void __fastcall GetChartRangeRequest(const UnicodeString aSymbol, TsgcWSXTBPeriod * aPeriod, System::TDateTime aStart, System::TDateTime aEnd, int aTicks = 0);
+void __fastcall GetChartLastRequest(const UnicodeString aSymbol, TsgcWSXTBPeriod aPeriod, System::TDateTime aStart);
+void __fastcall GetChartRangeRequest(const UnicodeString aSymbol, TsgcWSXTBPeriod aPeriod, System::TDateTime aStart, System::TDateTime aEnd, int aTicks = 0);
 void __fastcall GetCommissionDef(const UnicodeString aSymbol, double aVolume);
 void __fastcall GetCurrentUserData();
 void __fastcall GetIbsHistory(System::TDateTime aStart, System::TDateTime aEnd);
 void __fastcall GetMarginLevel();
 void __fastcall GetMarginTrade(const UnicodeString aSymbol, double aVolume);
 void __fastcall GetNews(System::TDateTime aStart, System::TDateTime aEnd = 0);
-void __fastcall GetProfitCalculation(double aClosePrice, TsgcWSXTBCmd * aCmd, double aOpenPrice, const UnicodeString aSymbol, double aVolume);
+void __fastcall GetProfitCalculation(double aClosePrice, TsgcWSXTBCmd aCmd, double aOpenPrice, const UnicodeString aSymbol, double aVolume);
 void __fastcall GetServerTime();
 void __fastcall GetStepRules();
 void __fastcall GetSymbol(const UnicodeString aSymbol);
@@ -110,7 +112,7 @@ void __fastcall GetTradesHistory(System::TDateTime aStart, System::TDateTime aEn
 void __fastcall GetTradingHours(const UnicodeString aSymbol);
 void __fastcall GetVersion();
 void __fastcall Ping();
-void __fastcall TradeTransaction(TsgcWSXTBCmd * aCmd, const UnicodeString aCustomContent, System::TDateTime aExpiration, int aOffset, long long aOrder, double aPrice, double aStopLoss, const UnicodeString aSymbol, double aTakeProfit, TsgcWSXTBType * aType, double aVolume);
+void __fastcall TradeTransaction(TsgcWSXTBCmd aCmd, const UnicodeString aCustomContent, System::TDateTime aExpiration, int aOffset, long long aOrder, double aPrice, double aStopLoss, const UnicodeString aSymbol, double aTakeProfit, TsgcWSXTBType aType, double aVolume);
 void __fastcall TradeTransactionStatus(const long long aOrder);
 void __fastcall SubscribeBalance();
 void __fastcall UnSubscribeBalance();
@@ -129,6 +131,7 @@ void __fastcall UnSubscribeTrades();
 void __fastcall SubscribeTradeStatus();
 void __fastcall UnSubscribeTradeStatus();
 void __fastcall SubscribePing();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

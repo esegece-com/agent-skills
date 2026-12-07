@@ -17,6 +17,8 @@ Add `IdSASL_CRAM_SHA1` to your `uses` clause. Property and event types that link
 Delphi
 
 ```pascal
+class function BuildKeydAuth(const APassword, AChallenge: string): string;
+class function ServiceName: TIdSASLServiceName;
 function StartAuthenticate(const AChallenge, AHost, AProtocolName:string) : String;
 function ContinueAuthenticate(const ALastResponse, AHost, AProtocolName: String): string;
 function IsReadyToStart: Boolean;
@@ -29,6 +31,8 @@ procedure RemoveFreeNotification(AComponent: TComponent);
 C++Builder
 
 ```cpp
+static UnicodeString __fastcall BuildKeydAuth(const UnicodeString APassword, const UnicodeString AChallenge);
+static TIdSASLServiceName __fastcall ServiceName();
 UnicodeString __fastcall StartAuthenticate(const UnicodeString AChallenge, const UnicodeString AHost, const UnicodeString AProtocolName);
 UnicodeString __fastcall ContinueAuthenticate(const UnicodeString ALastResponse, const UnicodeString AHost, const UnicodeString AProtocolName);
 bool __fastcall IsReadyToStart();

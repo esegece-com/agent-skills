@@ -32,6 +32,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -52,6 +53,7 @@ procedure SubscribeMyOrders(const aCurrencyPair: string);
 procedure UnSubscribeMyOrders(const aCurrencyPair: string);
 procedure SubscribeMyTrades(const aCurrencyPair: string);
 procedure UnSubscribeMyTrades(const aCurrencyPair: string);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -72,6 +74,7 @@ void __fastcall SubscribeMyOrders(const UnicodeString aCurrencyPair);
 void __fastcall UnSubscribeMyOrders(const UnicodeString aCurrencyPair);
 void __fastcall SubscribeMyTrades(const UnicodeString aCurrencyPair);
 void __fastcall UnSubscribeMyTrades(const UnicodeString aCurrencyPair);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

@@ -12,7 +12,7 @@ Add `sgcHTML_Component_Panel` to your `uses` clause. Property and event types th
 | `Title: string` | `string` | `__property UnicodeString Title;` |
 | `Body: string` | `string` | `__property UnicodeString Body;` |
 | `Footer: string` | `string` | `__property UnicodeString Footer;` |
-| `Color: TsgcHTMLColor` | [TsgcHTMLColor](../types/TsgcHTMLColor.md) | `__property TsgcHTMLColor * Color;` |
+| `Color: TsgcHTMLColor` | [TsgcHTMLColor](../types/TsgcHTMLColor.md) | `__property TsgcHTMLColor Color;` |
 | `Outline: Boolean` | `Boolean` | `__property bool Outline;` |
 | `UseColorClass: Boolean` | `Boolean` | `__property bool UseColorClass;` |
 | `Collapsible: Boolean` | `Boolean` | `__property bool Collapsible;` |
@@ -21,11 +21,12 @@ Add `sgcHTML_Component_Panel` to your `uses` clause. Property and event types th
 | `Scrollable: Boolean` | `Boolean` | `__property bool Scrollable;` |
 | `MaxHeight: string` | `string` | `__property UnicodeString MaxHeight;` |
 | `HTML: string (read-only)` | `string` | `__property UnicodeString HTML /* read-only */;` |
+| `ColumnWidthSet: Boolean (read-only)` | `Boolean` | `__property bool ColumnWidthSet /* read-only */;` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](../types/TsgcHTMLPageBuilder.md) | `__property TsgcHTMLPageBuilder * PageBuilder;` |
 | `Section: string` | `string` | `__property UnicodeString Section;` |
 | `SectionTitle: string` | `string` | `__property UnicodeString SectionTitle;` |
 | `SectionOrder: Integer` | `Integer` | `__property int SectionOrder;` |
-| `ColumnWidth: TsgcHTMLColWidth` | [TsgcHTMLColWidth](../types/TsgcHTMLColWidth.md) | `__property TsgcHTMLColWidth * ColumnWidth;` |
+| `ColumnWidth: TsgcHTMLColWidth` | [TsgcHTMLColWidth](../types/TsgcHTMLColWidth.md) | `__property TsgcHTMLColWidth ColumnWidth;` |
 | `RowGroup: Integer` | `Integer` | `__property int RowGroup;` |
 | `ComponentVisible: Boolean` | `Boolean` | `__property bool ComponentVisible;` |
 | `DataSource: TDataSource` | `TDataSource` | `__property TDataSource * DataSource;` |
@@ -36,15 +37,18 @@ Add `sgcHTML_Component_Panel` to your `uses` clause. Property and event types th
 | `Style: string` | `string` | `__property UnicodeString Style;` |
 | `Attributes: string` | `string` | `__property UnicodeString Attributes;` |
 | `Slot: string` | `string` | `__property UnicodeString Slot;` |
+| `AriaLabel: string` | `string` | `__property UnicodeString AriaLabel;` |
+| `AriaRole: string` | `string` | `__property UnicodeString AriaRole;` |
+| `AriaDescribedBy: string` | `string` | `__property UnicodeString AriaDescribedBy;` |
 | `Left` |  | `__property Left;` |
 | `Top` |  | `__property Top;` |
 | `Width` |  | `__property Width;` |
 | `Height` |  | `__property Height;` |
 | `Align` |  | `__property Align;` |
-| `Anchors` |  | `__property Anchors;` |
-| `Constraints` |  | `__property Constraints;` |
-| `Hint` |  | `__property Hint;` |
-| `ShowHint` |  | `__property ShowHint;` |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
+| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |
+| `Hint: string` | `string` | `__property UnicodeString Hint;` |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |
 | `PopupMenu` |  | `__property PopupMenu;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
@@ -55,6 +59,28 @@ Add `sgcHTML_Component_Panel` to your `uses` clause. Property and event types th
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDataChanged;` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeRefresh;` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterRefresh;` |
-| `OnClick: string` | `string` | `__property UnicodeString OnClick;` |
-| `OnDblClick` |  | `__property OnDblClick;` |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |
+
+## Methods
+
+Delphi
+
+```pascal
+class function Build(const aTitle, aBody: string; aColor: TsgcHTMLColor = hcLight; const aFooter: string = ''): string;
+function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
+function ServesComponentFiles: Boolean;
+function MaxComponentEventBody: Int64;
+function DispatchComponentFile(const aParams: TStrings; var aStatus: Integer; var aContentType: string; const aHeaders: TStrings; var aStream: TStream): Boolean;
+```
+
+C++Builder
+
+```cpp
+static UnicodeString __fastcall Build(const UnicodeString aTitle, const UnicodeString aBody, TsgcHTMLColor aColor = hcLight, const UnicodeString aFooter = '');
+bool __fastcall DispatchComponentEvent(const UnicodeString aEvent, TStrings * const aParams, UnicodeString &aResponse);
+bool __fastcall ServesComponentFiles();
+long long __fastcall MaxComponentEventBody();
+bool __fastcall DispatchComponentFile(TStrings * const aParams, int &aStatus, UnicodeString &aContentType, TStrings * const aHeaders, TStream * &aStream);
+```
 

@@ -7,7 +7,7 @@ unit: sgcWebSocket_Classes_Queues
 
 | Delphi | Type |
 | --- | --- |
-| `Item[Index[Index: Integer]: TsgcQueueItemBase (read-only)` | `TsgcQueueItemBase` |
+| `Item[Index: Integer]: TsgcQueueItemBase (read-only)` | `TsgcQueueItemBase` |
 | `Count: Integer (read-only)` | `Integer` |
 | `OwnObjects: Boolean` | `Boolean` |
 | `Duplicates: TDuplicates` | `TDuplicates` |

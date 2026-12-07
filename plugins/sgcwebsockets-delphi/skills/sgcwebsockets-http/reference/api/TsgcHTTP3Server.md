@@ -13,6 +13,7 @@ Add `sgcQUIC` to your `uses` clause. Property and event types that link below ar
 | `QUICOptions: TsgcQUICServerOptions` | [TsgcQUICServerOptions](../types/TsgcQUICServerOptions.md) | `__property TsgcQUICServerOptions * QUICOptions;` | QUIC transport options, including the TLS 1.3 certificate, private key and connection limits. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |  |
 | `Settings: TsgcHTTP3Settings (read-only)` | [TsgcHTTP3Settings](../types/TsgcHTTP3Settings.md) | `__property TsgcHTTP3Settings * Settings /* read-only */;` | Shortcut to the HTTP/3 SETTINGS the server advertises, equivalent to H3Settings.Settings. |
+| `QUICMode: TsgcQUICMode (read-only)` | [TsgcQUICMode](../types/TsgcQUICMode.md) | `__property TsgcQUICMode QUICMode /* read-only */;` | Read-only. The QUIC engine the HTTP/3 server selected when it started. |
 | `Connections: TObjectList<TsgcQUICServerConnection> (read-only)` | `TObjectList` | `__property TObjectList<TsgcQUICServerConnection> * Connections /* read-only */;` |  |
 | `AlwaysMultiStream: Boolean` | `Boolean` | `__property bool AlwaysMultiStream;` |  |
 | `LogFile: TsgcUDPLogFile` | [TsgcUDPLogFile](../types/TsgcUDPLogFile.md) | `__property TsgcUDPLogFile * LogFile;` |  |
@@ -23,7 +24,7 @@ Add `sgcQUIC` to your `uses` clause. Property and event types that link below ar
 | `DTLS: Boolean` | `Boolean` | `__property bool DTLS;` |  |
 | `DTLSOptions: TsgcUDPDTLS_Options` | [TsgcUDPDTLS_Options](../types/TsgcUDPDTLS_Options.md) | `__property TsgcUDPDTLS_Options * DTLSOptions;` |  |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |  |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |  |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |  |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |  |
 | `WriteTimeout: Integer` | `Integer` | `__property int WriteTimeout;` |  |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |  |
@@ -72,6 +73,7 @@ function AddBinding(const aIPAddress: string; aPort: Integer; const aName: strin
 function RemoveBinding(const aIPAddress: string; aPort: Integer): Boolean;
 function GetBinding(const aIPAddress: string; aPort: Integer) : TIdSocketHandle;
 procedure ReStart;
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 ```
@@ -79,25 +81,26 @@ procedure LeaveCS;
 C++Builder
 
 ```cpp
-void __fastcall SendResponse(const TsgcQUICServerConnection * aQUICConn, long long aStreamId, const TsgcHTTP3Response * aResponse);
-bool __fastcall PushPromise(const TsgcQUICServerConnection * aConnection, const UnicodeString aPromisedPath, const TsgcHTTP3Response * aPushResponse);
-void __fastcall SendGoAway(const TsgcQUICServerConnection * aQUICConn, long long aLastStreamId);
+void __fastcall SendResponse(TsgcQUICServerConnection * const aQUICConn, long long aStreamId, TsgcHTTP3Response * const aResponse);
+bool __fastcall PushPromise(TsgcQUICServerConnection * const aConnection, const UnicodeString aPromisedPath, TsgcHTTP3Response * const aPushResponse);
+void __fastcall SendGoAway(TsgcQUICServerConnection * const aQUICConn, long long aLastStreamId);
 int __fastcall QPACKDynamicInserts();
 int __fastcall QPACKBlockedResumed();
-void __fastcall TunnelSend(const TsgcQUICServerConnection * aConnection, long long aStreamId, const System::DynamicArray<System::Byte> aData);
-void __fastcall SendDatagram(const TsgcQUICServerConnection * aQUICConn, const System::DynamicArray<System::Byte> aData);
+void __fastcall TunnelSend(TsgcQUICServerConnection * const aConnection, long long aStreamId, const System::DynamicArray<System::Byte> aData);
+void __fastcall SendDatagram(TsgcQUICServerConnection * const aQUICConn, const System::DynamicArray<System::Byte> aData);
 int __fastcall ConnectionCount();
 void __fastcall Start();
 void __fastcall Stop();
-void __fastcall WriteData(const TsgcQUICServerConnection * aConnection, const System::DynamicArray<System::Byte> aData);
-TsgcQUICServerStream * __fastcall OpenStream(const TsgcQUICServerConnection * aConnection, bool aUnidirectional);
-void __fastcall WriteStreamData(const TsgcQUICServerStream * aStream, const System::DynamicArray<System::Byte> aData);
-void __fastcall ConcludeStream(const TsgcQUICServerConnection * aConnection, const TsgcQUICServerStream * aStream);
+void __fastcall WriteData(TsgcQUICServerConnection * const aConnection, const System::DynamicArray<System::Byte> aData);
+TsgcQUICServerStream * __fastcall OpenStream(TsgcQUICServerConnection * const aConnection, bool aUnidirectional);
+void __fastcall WriteStreamData(TsgcQUICServerStream * const aStream, const System::DynamicArray<System::Byte> aData);
+void __fastcall ConcludeStream(TsgcQUICServerConnection * const aConnection, TsgcQUICServerStream * const aStream);
 void __fastcall ClearDTLS();
 TIdSocketHandle * __fastcall AddBinding(const UnicodeString aIPAddress, int aPort, const UnicodeString aName = '');
 bool __fastcall RemoveBinding(const UnicodeString aIPAddress, int aPort);
 TIdSocketHandle * __fastcall GetBinding(const UnicodeString aIPAddress, int aPort);
 void __fastcall ReStart();
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 ```

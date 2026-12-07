@@ -8,7 +8,7 @@ Add `IdIMAP4Server` to your `uses` clause. Property and event types that link be
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort * DefaultPort;` |
+| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort DefaultPort;` |
 | `SaferMode: Boolean` | `Boolean` | `__property bool SaferMode;` |
 | `UseDefaultMechanismsForUnassignedCommands: Boolean` | `Boolean` | `__property bool UseDefaultMechanismsForUnassignedCommands;` |
 | `RootPath: string` | `string` | `__property UnicodeString RootPath;` |
@@ -22,7 +22,7 @@ Add `IdIMAP4Server` to your `uses` clause. Property and event types that link be
 | `ReplyTexts: TIdReplies` | [TIdReplies](../types/TIdReplies.md) | `__property TIdReplies * ReplyTexts;` |
 | `ReplyUnknownCommand: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * ReplyUnknownCommand;` |
 | `Contexts: TIdContextThreadList (read-only)` | `TIdContextThreadList` | `__property TIdContextThreadList * Contexts /* read-only */;` |
-| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass * ContextClass;` |
+| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass ContextClass;` |
 | `ImplicitIOHandler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitIOHandler /* read-only */;` |
 | `ImplicitScheduler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitScheduler /* read-only */;` |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
@@ -31,7 +31,7 @@ Add `IdIMAP4Server` to your `uses` clause. Property and event types that link be
 | `IOHandler: TIdServerIOHandler` | [TIdServerIOHandler](../types/TIdServerIOHandler.md) | `__property TIdServerIOHandler * IOHandler;` |
 | `ListenQueue: integer` | `integer` | `__property int ListenQueue;` |
 | `MaxConnections: Integer` | `Integer` | `__property int MaxConnections;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: boolean` | `boolean` | `__property bool UseNagle;` |
 | `TerminateWaitTime: Integer` | `Integer` | `__property int TerminateWaitTime;` |
 | `Scheduler: TIdScheduler` | [TIdScheduler](../types/TIdScheduler.md) | `__property TIdScheduler * Scheduler;` |
@@ -42,24 +42,24 @@ Add `IdIMAP4Server` to your `uses` clause. Property and event types that link be
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnDefMechDoesImapMailBoxExist: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 * OnDefMechDoesImapMailBoxExist;` |
-| `OnDefMechCreateMailBox: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 * OnDefMechCreateMailBox;` |
-| `OnDefMechDeleteMailBox: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 * OnDefMechDeleteMailBox;` |
-| `OnDefMechIsMailBoxOpen: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 * OnDefMechIsMailBoxOpen;` |
-| `OnDefMechSetupMailbox: TIdIMAP4DefMech2` | [TIdIMAP4DefMech2](../types/TIdIMAP4DefMech2.md) | `__property TIdIMAP4DefMech2 * OnDefMechSetupMailbox;` |
-| `OnDefMechNameAndMailBoxToPath: TIdIMAP4DefMech3` | [TIdIMAP4DefMech3](../types/TIdIMAP4DefMech3.md) | `__property TIdIMAP4DefMech3 * OnDefMechNameAndMailBoxToPath;` |
-| `OnDefMechGetNextFreeUID: TIdIMAP4DefMech3` | [TIdIMAP4DefMech3](../types/TIdIMAP4DefMech3.md) | `__property TIdIMAP4DefMech3 * OnDefMechGetNextFreeUID;` |
-| `OnDefMechRenameMailBox: TIdIMAP4DefMech4` | [TIdIMAP4DefMech4](../types/TIdIMAP4DefMech4.md) | `__property TIdIMAP4DefMech4 * OnDefMechRenameMailBox;` |
-| `OnDefMechListMailBox: TIdIMAP4DefMech5` | [TIdIMAP4DefMech5](../types/TIdIMAP4DefMech5.md) | `__property TIdIMAP4DefMech5 * OnDefMechListMailBox;` |
-| `OnDefMechDeleteMessage: TIdIMAP4DefMech6` | [TIdIMAP4DefMech6](../types/TIdIMAP4DefMech6.md) | `__property TIdIMAP4DefMech6 * OnDefMechDeleteMessage;` |
-| `OnDefMechCopyMessage: TIdIMAP4DefMech7` | [TIdIMAP4DefMech7](../types/TIdIMAP4DefMech7.md) | `__property TIdIMAP4DefMech7 * OnDefMechCopyMessage;` |
-| `OnDefMechGetMessageSize: TIdIMAP4DefMech8` | [TIdIMAP4DefMech8](../types/TIdIMAP4DefMech8.md) | `__property TIdIMAP4DefMech8 * OnDefMechGetMessageSize;` |
-| `OnDefMechGetMessageHeader: TIdIMAP4DefMech9` | [TIdIMAP4DefMech9](../types/TIdIMAP4DefMech9.md) | `__property TIdIMAP4DefMech9 * OnDefMechGetMessageHeader;` |
-| `OnDefMechGetMessageRaw: TIdIMAP4DefMech10` | [TIdIMAP4DefMech10](../types/TIdIMAP4DefMech10.md) | `__property TIdIMAP4DefMech10 * OnDefMechGetMessageRaw;` |
-| `OnDefMechOpenMailBox: TIdIMAP4DefMech11` | [TIdIMAP4DefMech11](../types/TIdIMAP4DefMech11.md) | `__property TIdIMAP4DefMech11 * OnDefMechOpenMailBox;` |
-| `OnDefMechReinterpretParamAsMailBox: TIdIMAP4DefMech12` | [TIdIMAP4DefMech12](../types/TIdIMAP4DefMech12.md) | `__property TIdIMAP4DefMech12 * OnDefMechReinterpretParamAsMailBox;` |
-| `OnDefMechUpdateNextFreeUID: TIdIMAP4DefMech13` | [TIdIMAP4DefMech13](../types/TIdIMAP4DefMech13.md) | `__property TIdIMAP4DefMech13 * OnDefMechUpdateNextFreeUID;` |
-| `OnDefMechGetFileNameToWriteAppendMessage: TIdIMAP4DefMech14` | [TIdIMAP4DefMech14](../types/TIdIMAP4DefMech14.md) | `__property TIdIMAP4DefMech14 * OnDefMechGetFileNameToWriteAppendMessage;` |
+| `OnDefMechDoesImapMailBoxExist: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 OnDefMechDoesImapMailBoxExist;` |
+| `OnDefMechCreateMailBox: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 OnDefMechCreateMailBox;` |
+| `OnDefMechDeleteMailBox: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 OnDefMechDeleteMailBox;` |
+| `OnDefMechIsMailBoxOpen: TIdIMAP4DefMech1` | [TIdIMAP4DefMech1](../types/TIdIMAP4DefMech1.md) | `__property TIdIMAP4DefMech1 OnDefMechIsMailBoxOpen;` |
+| `OnDefMechSetupMailbox: TIdIMAP4DefMech2` | [TIdIMAP4DefMech2](../types/TIdIMAP4DefMech2.md) | `__property TIdIMAP4DefMech2 OnDefMechSetupMailbox;` |
+| `OnDefMechNameAndMailBoxToPath: TIdIMAP4DefMech3` | [TIdIMAP4DefMech3](../types/TIdIMAP4DefMech3.md) | `__property TIdIMAP4DefMech3 OnDefMechNameAndMailBoxToPath;` |
+| `OnDefMechGetNextFreeUID: TIdIMAP4DefMech3` | [TIdIMAP4DefMech3](../types/TIdIMAP4DefMech3.md) | `__property TIdIMAP4DefMech3 OnDefMechGetNextFreeUID;` |
+| `OnDefMechRenameMailBox: TIdIMAP4DefMech4` | [TIdIMAP4DefMech4](../types/TIdIMAP4DefMech4.md) | `__property TIdIMAP4DefMech4 OnDefMechRenameMailBox;` |
+| `OnDefMechListMailBox: TIdIMAP4DefMech5` | [TIdIMAP4DefMech5](../types/TIdIMAP4DefMech5.md) | `__property TIdIMAP4DefMech5 OnDefMechListMailBox;` |
+| `OnDefMechDeleteMessage: TIdIMAP4DefMech6` | [TIdIMAP4DefMech6](../types/TIdIMAP4DefMech6.md) | `__property TIdIMAP4DefMech6 OnDefMechDeleteMessage;` |
+| `OnDefMechCopyMessage: TIdIMAP4DefMech7` | [TIdIMAP4DefMech7](../types/TIdIMAP4DefMech7.md) | `__property TIdIMAP4DefMech7 OnDefMechCopyMessage;` |
+| `OnDefMechGetMessageSize: TIdIMAP4DefMech8` | [TIdIMAP4DefMech8](../types/TIdIMAP4DefMech8.md) | `__property TIdIMAP4DefMech8 OnDefMechGetMessageSize;` |
+| `OnDefMechGetMessageHeader: TIdIMAP4DefMech9` | [TIdIMAP4DefMech9](../types/TIdIMAP4DefMech9.md) | `__property TIdIMAP4DefMech9 OnDefMechGetMessageHeader;` |
+| `OnDefMechGetMessageRaw: TIdIMAP4DefMech10` | [TIdIMAP4DefMech10](../types/TIdIMAP4DefMech10.md) | `__property TIdIMAP4DefMech10 OnDefMechGetMessageRaw;` |
+| `OnDefMechOpenMailBox: TIdIMAP4DefMech11` | [TIdIMAP4DefMech11](../types/TIdIMAP4DefMech11.md) | `__property TIdIMAP4DefMech11 OnDefMechOpenMailBox;` |
+| `OnDefMechReinterpretParamAsMailBox: TIdIMAP4DefMech12` | [TIdIMAP4DefMech12](../types/TIdIMAP4DefMech12.md) | `__property TIdIMAP4DefMech12 OnDefMechReinterpretParamAsMailBox;` |
+| `OnDefMechUpdateNextFreeUID: TIdIMAP4DefMech13` | [TIdIMAP4DefMech13](../types/TIdIMAP4DefMech13.md) | `__property TIdIMAP4DefMech13 OnDefMechUpdateNextFreeUID;` |
+| `OnDefMechGetFileNameToWriteAppendMessage: TIdIMAP4DefMech14` | [TIdIMAP4DefMech14](../types/TIdIMAP4DefMech14.md) | `__property TIdIMAP4DefMech14 OnDefMechGetFileNameToWriteAppendMessage;` |
 | `OnBeforeCmd: TIdIMAP4CommandBeforeEvent` | [TIdIMAP4CommandBeforeEvent](../types/TIdIMAP4CommandBeforeEvent.md) | `__property TIdIMAP4CommandBeforeEvent OnBeforeCmd;` |
 | `OnBeforeSend: TIdIMAP4CommandBeforeSendEvent` | [TIdIMAP4CommandBeforeSendEvent](../types/TIdIMAP4CommandBeforeSendEvent.md) | `__property TIdIMAP4CommandBeforeSendEvent OnBeforeSend;` |
 | `OnCommandCAPABILITY: TIMAP4CommandEvent` | [TIMAP4CommandEvent](../types/TIMAP4CommandEvent.md) | `__property TIMAP4CommandEvent OnCommandCAPABILITY;` |
@@ -119,9 +119,9 @@ C++Builder
 ```cpp
 void __fastcall StartListening();
 void __fastcall StopListening();
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

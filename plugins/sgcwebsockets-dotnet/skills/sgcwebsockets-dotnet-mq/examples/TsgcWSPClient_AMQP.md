@@ -18,8 +18,13 @@ using esegece.sgcWebSockets;
         public FRMAMQP()
         {
             InitializeComponent();
+            chkGetMessageNoWait.Checked = false;
+            chkGetMessageNoWait.Enabled = false;
+            chkGetMessageNoWait.Text = "No Wait (not supported by basic.get)";
 
             WSClient = new TsgcWebSocketClient();
+            WSClient.NotifyEvents = TwsNotifyEvent.neAsynchronous;
+            WSClient.OnDisconnect += TransportDisconnected;
             WSClient.Host = "www.esegece.com";
             WSClient.Port = 5672;
             WSClient.Options.Parameters = "/ws";

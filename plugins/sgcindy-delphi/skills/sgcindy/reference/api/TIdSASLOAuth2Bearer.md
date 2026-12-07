@@ -23,6 +23,7 @@ Add `IdSASLOAuth` to your `uses` clause. Property and event types that link belo
 Delphi
 
 ```pascal
+class function ServiceName: TIdSASLServiceName;
 function TryStartAuthenticate(const AHost: string; const APort: TIdPort; const AProtocolName : string; var VInitialResponse: String): Boolean;
 function StartAuthenticate(const AChallenge, AHost: string; const APort: TIdPort; const AProtocolName : string) : String;
 function ContinueAuthenticate(const ALastResponse, AHost: string; const APort: TIdPort; const AProtocolName : String): String;
@@ -35,9 +36,10 @@ procedure RemoveFreeNotification(AComponent: TComponent);
 C++Builder
 
 ```cpp
-bool __fastcall TryStartAuthenticate(const UnicodeString AHost, const TIdPort * APort, const UnicodeString AProtocolName, UnicodeString &VInitialResponse);
-UnicodeString __fastcall StartAuthenticate(const UnicodeString AChallenge, const UnicodeString AHost, const TIdPort * APort, const UnicodeString AProtocolName);
-UnicodeString __fastcall ContinueAuthenticate(const UnicodeString ALastResponse, const UnicodeString AHost, const TIdPort * APort, const UnicodeString AProtocolName);
+static TIdSASLServiceName __fastcall ServiceName();
+bool __fastcall TryStartAuthenticate(const UnicodeString AHost, const TIdPort APort, const UnicodeString AProtocolName, UnicodeString &VInitialResponse);
+UnicodeString __fastcall StartAuthenticate(const UnicodeString AChallenge, const UnicodeString AHost, const TIdPort APort, const UnicodeString AProtocolName);
+UnicodeString __fastcall ContinueAuthenticate(const UnicodeString ALastResponse, const UnicodeString AHost, const TIdPort APort, const UnicodeString AProtocolName);
 bool __fastcall IsReadyToStart();
 void __fastcall FinishAuthenticate();
 bool __fastcall IsAuthProtocolAvailable(TStrings * AFeatStrings);

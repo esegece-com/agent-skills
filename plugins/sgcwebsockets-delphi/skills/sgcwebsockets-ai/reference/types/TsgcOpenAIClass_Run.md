@@ -7,27 +7,27 @@ unit: sgcHTTP_API_OpenAI
 
 | Delphi | Type |
 | --- | --- |
-| `Id` |  |
+| `Id: string` | `string` |
 | `_Object: string` | `string` |
-| `CreatedAt` |  |
-| `ThreadId` |  |
+| `CreatedAt: Integer` | `Integer` |
+| `ThreadId: string` | `string` |
 | `AssistantId: string` | `string` |
-| `Status` |  |
+| `Status: string` | `string` |
 | `RequiredAction: TsgcOpenAIClass_RequiredAction` | [TsgcOpenAIClass_RequiredAction](./TsgcOpenAIClass_RequiredAction.md) |
-| `LastError` |  |
-| `ExpiresAt` |  |
-| `StartedAt` |  |
+| `LastError: TsgcOpenAIClass_Last_Error` | [TsgcOpenAIClass_Last_Error](./TsgcOpenAIClass_Last_Error.md) |
+| `ExpiresAt: Integer` | `Integer` |
+| `StartedAt: Integer` | `Integer` |
 | `CancelledAt: Integer` | `Integer` |
 | `FailedAt: Integer` | `Integer` |
 | `CompletedAt: Integer` | `Integer` |
 | `IncompleteDetails: string` | `string` |
 | `Model: string` | `string` |
-| `Instructions` |  |
-| `Tools` |  |
-| `MetaData` |  |
-| `Usage` |  |
-| `Temperature` |  |
-| `TopP` |  |
+| `Instructions: string` | `string` |
+| `Tools: TsgcOpenAIArray_Assistant_Tools` | `TsgcOpenAIArray_Assistant_Tools` |
+| `MetaData: TStringList` | `TStringList` |
+| `Usage: TsgcOpenAIClass_Usage` | [TsgcOpenAIClass_Usage](./TsgcOpenAIClass_Usage.md) |
+| `Temperature: Double` | `Double` |
+| `TopP: Double` | `Double` |
 | `MaxPromptTokens: Integer` | `Integer` |
 | `MaxCompletionTokens: Integer` | `Integer` |
 | `TruncationStrategy: TsgcOpenAIClass_TruncationStrategy` | [TsgcOpenAIClass_TruncationStrategy](./TsgcOpenAIClass_TruncationStrategy.md) |

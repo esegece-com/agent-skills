@@ -8,7 +8,7 @@ Add `IdCompressionIntercept` to your `uses` clause. Property and event types tha
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `CompressionLevel: TIdCompressionLevel` | `TIdCompressionLevel` | `__property TIdCompressionLevel * CompressionLevel;` |
+| `CompressionLevel: TIdCompressionLevel` | `TIdCompressionLevel` | `__property TIdCompressionLevel CompressionLevel;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 
 ## Methods

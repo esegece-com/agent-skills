@@ -9,9 +9,16 @@ assembly: esegece.sgcWebSockets
 | --- | --- |
 | `string ContentType { get; set; }` | `string` |
 | `string CorrelationData { get; set; }` | `string` |
+| `bool Enabled { get; set; }` | `bool` |
 | `int MessageExpiryInterval { get; set; }` | `int` |
-| `TwsMQTTPayloadFormat PayloadFormat { get; set; }` | `TwsMQTTPayloadFormat` |
+| `TwsMQTTPayloadFormat PayloadFormat { get; set; }` | [TwsMQTTPayloadFormat](TwsMQTTPayloadFormat.md) |
 | `string ResponseTopic { get; set; }` | `string` |
-| `string UserProperties { get; set; }` | `string` |
+| `List<string> UserProperties { get; set; }` | `List<string>` |
 | `int WillDelayInterval { get; set; }` | `int` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
 

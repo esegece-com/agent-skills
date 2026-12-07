@@ -12,4 +12,5 @@ Enumeration.
 | `auth2ClientCredentials` |
 | `auth2ResourceOwnerPassword` |
 | `auth2DeviceCode` |
+| `auth2IdentityAssertion` |
 

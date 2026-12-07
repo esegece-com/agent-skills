@@ -18,15 +18,9 @@ Available in Standard and higher.
 | Component | unit |
 | --- | --- |
 | [TsgcWebView2](../reference/api/TsgcWebView2.md) | sgcWebView2 |
-| [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md) | sgcHTTP |
-| [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md) | sgcHTTP |
-| [TsgcHTTPRESTServer](../reference/api/TsgcHTTPRESTServer.md) | sgcHTTP_REST_Server |
-| [TsgcHTTPServer_Users](../reference/api/TsgcHTTPServer_Users.md) | sgcHTTP_REST_Server_Users |
-| [TsgcHTTPServer_Tenancy](../reference/api/TsgcHTTPServer_Tenancy.md) | sgcHTTP_REST_Server_Tenancy |
-| [TsgcHTTPServerStats](../reference/api/TsgcHTTPServerStats.md) | sgcHTTP_REST_Server_Stats |
+| [TsgcSSEClient](../reference/api/TsgcSSEClient.md) | sgcHTTP_SSE_Client |
 | [TsgcTCPClient](../reference/api/TsgcTCPClient.md) | sgcTCP_Client_WS |
 | [TsgcUDPCLient](../reference/api/TsgcUDPCLient.md) | sgcP2P |
-| [TsgcWSAPIServer_OpenAPI](../reference/api/TsgcWSAPIServer_OpenAPI.md) | sgcWebSocket_Server_API_OpenAPI |
 
 ## Professional
 
@@ -34,13 +28,21 @@ Available in Professional and higher.
 
 | Component | unit |
 | --- | --- |
+| [TsgcHTTPRESTServer](../reference/api/TsgcHTTPRESTServer.md) | sgcHTTP_REST_Server |
+| [TsgcHTTPServer_Users](../reference/api/TsgcHTTPServer_Users.md) | sgcHTTP_REST_Server_Users |
+| [TsgcHTTPServer_Tenancy](../reference/api/TsgcHTTPServer_Tenancy.md) | sgcHTTP_REST_Server_Tenancy |
+| [TsgcHTTPServerStats](../reference/api/TsgcHTTPServerStats.md) | sgcHTTP_REST_Server_Stats |
 | [TsgcUDPServer](../reference/api/TsgcUDPServer.md) | sgcP2P |
 
 ## Enterprise
 
 Available in Enterprise and higher.
 
-_No components at this edition in the current build._
+| Component | unit |
+| --- | --- |
+| [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md) | sgcHTTP |
+| [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md) | sgcHTTP |
+| [TsgcWSAPIServer_OpenAPI](../reference/api/TsgcWSAPIServer_OpenAPI.md) | sgcWebSocket_Server_API_OpenAPI |
 
 ## All-Access
 

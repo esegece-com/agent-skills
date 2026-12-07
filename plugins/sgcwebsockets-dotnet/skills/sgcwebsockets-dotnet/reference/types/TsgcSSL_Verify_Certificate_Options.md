@@ -10,3 +10,9 @@ assembly: esegece.sgcWebSockets
 | `bool FailIfNoCertificate { get; set; }` | `bool` |
 | `bool VerifyClientOnce { get; set; }` | `bool` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcSSL_Verify_Certificate_Options aSource)` | `void` |
+

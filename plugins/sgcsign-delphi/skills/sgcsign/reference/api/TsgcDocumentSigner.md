@@ -8,14 +8,14 @@ Add `sgcSign_DocumentSigner` to your `uses` clause. Property and event types tha
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property IsgcKeyProvider KeyProvider;` |
-| `Profile: TsgcSignatureProfile` | [TsgcSignatureProfile](../types/TsgcSignatureProfile.md) | `__property TsgcSignatureProfile * Profile;` |
-| `Format: TsgcSignatureFormat` | [TsgcSignatureFormat](../types/TsgcSignatureFormat.md) | `__property TsgcSignatureFormat * Format;` |
-| `TSAClient: IsgcTSAClient` | [IsgcTSAClient](../types/IsgcTSAClient.md) | `__property IsgcTSAClient TSAClient;` |
-| `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property IsgcOCSPClient OCSPClient;` |
+| `KeyProvider: IsgcKeyProvider` | [IsgcKeyProvider](../types/IsgcKeyProvider.md) | `__property _di_IsgcKeyProvider KeyProvider;` |
+| `Profile: TsgcSignatureProfile` | [TsgcSignatureProfile](../types/TsgcSignatureProfile.md) | `__property TsgcSignatureProfile Profile;` |
+| `Format: TsgcSignatureFormat` | [TsgcSignatureFormat](../types/TsgcSignatureFormat.md) | `__property TsgcSignatureFormat Format;` |
+| `TSAClient: IsgcTSAClient` | [IsgcTSAClient](../types/IsgcTSAClient.md) | `__property _di_IsgcTSAClient TSAClient;` |
+| `OCSPClient: IsgcOCSPClient` | [IsgcOCSPClient](../types/IsgcOCSPClient.md) | `__property _di_IsgcOCSPClient OCSPClient;` |
 | `AdditionalCertificates: TStrings` | `TStrings` | `__property TStrings * AdditionalCertificates;` |
 | `CRLFiles: TStrings` | `TStrings` | `__property TStrings * CRLFiles;` |
-| `XAdESType: TsgcXAdESType` | [TsgcXAdESType](../types/TsgcXAdESType.md) | `__property TsgcXAdESType * XAdESType;` |
+| `XAdESType: TsgcXAdESType` | [TsgcXAdESType](../types/TsgcXAdESType.md) | `__property TsgcXAdESType XAdESType;` |
 | `XMLDSig: TsgcXMLDSigOptions` | [TsgcXMLDSigOptions](../types/TsgcXMLDSigOptions.md) | `__property TsgcXMLDSigOptions * XMLDSig;` |
 | `Version: string (read-only)` | `string` | `__property UnicodeString Version /* read-only */;` |
 

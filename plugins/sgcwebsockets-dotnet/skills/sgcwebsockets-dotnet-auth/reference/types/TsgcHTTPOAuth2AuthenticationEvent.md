@@ -6,15 +6,14 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcHTTPOAuth2AuthenticationEvent(TsgcHTTP_OAuth2_Server Sender, TsgcWSConnection Connection, TsgcHTTPOAuth2Request OAuth2, string User, string Password, bool Authenticated);
+delegate void TsgcHTTPOAuth2AuthenticationEvent(TsgcWSConnection aConnection, TsgcHTTPOAuth2Request OAuth2, string aUser, string aPassword, ref bool Authenticated);
 ```
 
 | Parameter | Type |
 | --- | --- |
-| `Sender` | `TsgcHTTP_OAuth2_Server` |
-| `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
+| `aConnection` | [TsgcWSConnection](TsgcWSConnection.md) |
 | `OAuth2` | [TsgcHTTPOAuth2Request](TsgcHTTPOAuth2Request.md) |
-| `User` | `string` |
-| `Password` | `string` |
+| `aUser` | `string` |
+| `aPassword` | `string` |
 | `Authenticated` | `bool` |
 

@@ -1,7 +1,7 @@
 # TsgcAIDatabaseVectorPinecone
 
 unit: sgcAI
-Edition: Standard
+Edition: Enterprise
 
 Add `sgcAI` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -11,13 +11,14 @@ Add `sgcAI` to your `uses` clause. Property and event types that link below are 
 | --- | --- | --- | --- |
 | `PineconeOptions: TsgcHTTPPinecone_Options` | [TsgcHTTPPinecone_Options](../types/TsgcHTTPPinecone_Options.md) | `__property TsgcHTTPPinecone_Options * PineconeOptions;` | Pinecone account credentials and HTTP client options shared by all requests. |
 | `PineconeIndexOptions: TsgcAIDBVectorPineconeIndex_Options` | [TsgcAIDBVectorPineconeIndex_Options](../types/TsgcAIDBVectorPineconeIndex_Options.md) | `__property TsgcAIDBVectorPineconeIndex_Options * PineconeIndexOptions;` | Target Pinecone index and project used by upsert and query operations. |
+| `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](../types/TsgcHTTPTLS_Options.md) | `__property TsgcHTTPTLS_Options * TLSOptions;` |  |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only sgcWebSockets library version string. |
 
 ## Events
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnBeginAddData: TsgcAIOnBeginAddData` | [TsgcAIOnBeginAddData](../types/TsgcAIOnBeginAddData.md) | `__property TsgcAIOnBeginAddData * OnBeginAddData;` |
+| `OnBeginAddData: TsgcAIOnBeginAddData` | [TsgcAIOnBeginAddData](../types/TsgcAIOnBeginAddData.md) | `__property TsgcAIOnBeginAddData OnBeginAddData;` |
 
 ## Methods
 

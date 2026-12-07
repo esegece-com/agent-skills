@@ -7,6 +7,7 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
+| `bool EnableConnectProtocol { get; set; }` | `bool` |
 | `bool EnablePush { get; set; }` | `bool` |
 | `int HeaderTableSize { get; set; }` | `int` |
 | `int InitialWindowSize { get; set; }` | `int` |

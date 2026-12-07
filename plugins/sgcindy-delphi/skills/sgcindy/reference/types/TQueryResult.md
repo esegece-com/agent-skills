@@ -10,7 +10,7 @@ unit: IdDNSResolver
 | `QueryClass: UInt16 (read-only)` | `UInt16` |
 | `QueryType: UInt16 (read-only)` | `UInt16` |
 | `DomainName: String (read-only)` | `String` |
-| `Items[Index[Index: Integer]: TResultRecord` | [TResultRecord](./TResultRecord.md) |
+| `Items[Index: Integer]: TResultRecord` | [TResultRecord](./TResultRecord.md) |
 
 ## Methods
 

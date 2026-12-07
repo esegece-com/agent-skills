@@ -4,7 +4,7 @@ description: Use for third-party realtime and push service integrations in Delph
 compatibility: Requires Delphi 7 to Delphi 13, or C++Builder 2007 to 13. A valid eSeGeCe license is required.
 metadata:
   author: eSeGeCe
-  version: "2026.9.0"
+  version: "2026.11.0"
   product: sgcWebSockets
 ---
 

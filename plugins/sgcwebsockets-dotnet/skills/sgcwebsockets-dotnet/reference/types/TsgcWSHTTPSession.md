@@ -7,8 +7,15 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `string Content { get; set; }` | `string` |
-| `string LastTimeStamp { get; set; }` | `string` |
-| `string RemoteHost { get; set; }` | `string` |
-| `string SessionID { get; set; }` | `string` |
+| `List<string> Content { get; }` | `List<string>` |
+| `DateTime LastTimeStamp { get; }` | `DateTime` |
+| `string RemoteHost { get; }` | `string` |
+| `string SessionID { get; }` | `string` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Lock()` | `void` |
+| `void Unlock()` | `void` |
 

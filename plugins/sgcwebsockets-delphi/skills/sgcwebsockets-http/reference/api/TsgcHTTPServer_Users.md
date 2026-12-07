@@ -1,7 +1,7 @@
 # TsgcHTTPServer_Users
 
 unit: sgcHTTP_REST_Server_Users
-Edition: Standard
+Edition: Professional
 
 Add `sgcHTTP_REST_Server_Users` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -18,11 +18,11 @@ Add `sgcHTTP_REST_Server_Users` to your `uses` clause. Property and event types 
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnLoadUsers: TsgcUserOnLoadUsers` | [TsgcUserOnLoadUsers](../types/TsgcUserOnLoadUsers.md) | `__property TsgcUserOnLoadUsers * OnLoadUsers;` | Fires when a custom store is asked to load, so the application can supply the serialized accounts. |
-| `OnSaveUsers: TsgcUserOnSaveUsers` | [TsgcUserOnSaveUsers](../types/TsgcUserOnSaveUsers.md) | `__property TsgcUserOnSaveUsers * OnSaveUsers;` | Fires when a custom store is asked to save, so the application can persist the serialized accounts. |
-| `OnValidateCredentials: TsgcUserOnValidateCredentials` | [TsgcUserOnValidateCredentials](../types/TsgcUserOnValidateCredentials.md) | `__property TsgcUserOnValidateCredentials * OnValidateCredentials;` | Fires on a custom store so the application validates the username and password itself. |
-| `OnFindUser: TsgcUserOnFindUser` | [TsgcUserOnFindUser](../types/TsgcUserOnFindUser.md) | `__property TsgcUserOnFindUser * OnFindUser;` | Fires when an account is not found in the internal list, so the application can supply the record. |
-| `OnException: TsgcUserOnException` | [TsgcUserOnException](../types/TsgcUserOnException.md) | `__property TsgcUserOnException * OnException;` | Fires when persisting the store raises an exception, so the failure is not lost. |
+| `OnLoadUsers: TsgcUserOnLoadUsers` | [TsgcUserOnLoadUsers](../types/TsgcUserOnLoadUsers.md) | `__property TsgcUserOnLoadUsers OnLoadUsers;` | Fires when a custom store is asked to load, so the application can supply the serialized accounts. |
+| `OnSaveUsers: TsgcUserOnSaveUsers` | [TsgcUserOnSaveUsers](../types/TsgcUserOnSaveUsers.md) | `__property TsgcUserOnSaveUsers OnSaveUsers;` | Fires when a custom store is asked to save, so the application can persist the serialized accounts. |
+| `OnValidateCredentials: TsgcUserOnValidateCredentials` | [TsgcUserOnValidateCredentials](../types/TsgcUserOnValidateCredentials.md) | `__property TsgcUserOnValidateCredentials OnValidateCredentials;` | Fires on a custom store so the application validates the username and password itself. |
+| `OnFindUser: TsgcUserOnFindUser` | [TsgcUserOnFindUser](../types/TsgcUserOnFindUser.md) | `__property TsgcUserOnFindUser OnFindUser;` | Fires when an account is not found in the internal list, so the application can supply the record. |
+| `OnException: TsgcUserOnException` | [TsgcUserOnException](../types/TsgcUserOnException.md) | `__property TsgcUserOnException OnException;` | Fires when persisting the store raises an exception, so the failure is not lost. |
 
 ## Methods
 
@@ -58,14 +58,14 @@ C++Builder
 ```cpp
 UnicodeString __fastcall AddUser(const UnicodeString aUsername, const UnicodeString aPassword, const UnicodeString aRoles = '', const UnicodeString aMetadata = '');
 bool __fastcall DeleteUser(const UnicodeString aUsername);
-bool __fastcall FindUser(const UnicodeString aUsername, TsgcUserInfo * &aUser);
+bool __fastcall FindUser(const UnicodeString aUsername, TsgcUserInfo &aUser);
 bool __fastcall ValidateCredentials(const UnicodeString aUsername, const UnicodeString aPassword);
 bool __fastcall SetPassword(const UnicodeString aUsername, const UnicodeString aPassword);
 bool __fastcall EnableUser(const UnicodeString aUsername, bool aEnabled);
 bool __fastcall UserExists(const UnicodeString aUsername);
 int __fastcall Count();
 int __fastcall GetUserCount();
-bool __fastcall GetUserByIndex(int aIndex, TsgcUserInfo * &aUser);
+bool __fastcall GetUserByIndex(int aIndex, TsgcUserInfo &aUser);
 void __fastcall GetUsernames(TStrings * aList);
 bool __fastcall AddRole(const UnicodeString aUsername, const UnicodeString aRole);
 bool __fastcall RemoveRole(const UnicodeString aUsername, const UnicodeString aRole);

@@ -10,3 +10,9 @@ assembly: esegece.sgcWebSockets
 | `bool Enabled { get; set; }` | `bool` |
 | `string FileName { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSGateIOLog_Options aSource)` | `void` |
+

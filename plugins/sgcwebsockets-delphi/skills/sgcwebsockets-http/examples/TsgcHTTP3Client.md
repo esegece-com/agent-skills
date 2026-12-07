@@ -1,109 +1,143 @@
 # TsgcHTTP3Client - Example
 
-Extracted from `FBenchmarkHTTP.pas` in the **20.HTTP_Protocol/14.Benchmark_HTTP2_vs_HTTP3** demo: the interface `uses` clause, the `TsgcHTTP3Client` instance declarations and the routines that use them.
+Extracted from `FHTTP3Client.pas` in the **22.QUIC_Protocol/03.HTTP3_Client** demo: the interface `uses` clause, the `TsgcHTTP3Client` instance declarations and the routines that use them.
 
 API reference: [TsgcHTTP3Client](../reference/api/TsgcHTTP3Client.md)
-Source demo: `20.HTTP_Protocol/14.Benchmark_HTTP2_vs_HTTP3` (file `FBenchmarkHTTP.pas`)
+Source demo: `22.QUIC_Protocol/03.HTTP3_Client` (file `FHTTP3Client.pas`)
 
 ```pascal
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, ExtCtrls, ComCtrls, Math,
+  Dialogs, StdCtrls, ExtCtrls, ComCtrls,
   // sgc
-  sgcHTTP, sgcQUIC;
+  sgcQUIC, sgcHTTP3_Classes, sgcHTTP3_Types, sgcBase_Classes,
+  sgcHTTP_AltSvc, sgcWebSocket_Types;
 
-    FHTTP3: TsgcHTTP3Client;
+    FClient: TsgcHTTP3Client;
 
-procedure TfrmBenchmarkHTTP.FormCreate(Sender: TObject);
+procedure TfrmHTTP3Client.FormCreate(Sender: TObject);
 begin
-  FHTTP2 := TsgcHTTP2Client.Create(nil);
-  FHTTP3 := TsgcHTTP3Client.Create(nil);
-  FRunning := False;
-  memoResults.Lines.Clear;
-  Log('HTTP/2 vs HTTP/3 Benchmark Tool');
-  Log('================================');
-  Log(Format('Platform: %s | Compiler: %s', [GetPlatform, GetCompilerVersion]));
-  Log('Enter a URL and number of iterations, then click "Run Benchmark".');
-  Log('');
-  Caption := Format('HTTP/2 vs HTTP/3 Benchmark [%s]', [GetPlatform]);
+  FClient := TsgcHTTP3Client.Create(nil);
+  FClient.OnConnect := OnH3Connect;
+  FClient.OnError := OnH3Error;
+  FClient.OnResponse := OnH3Response;
+  FClient.OnAltSvc := OnAltSvc;
+  FClient.TLSOptions.VerifyCertificate := False;
+  FClient.TLSOptions.IOHandler := iohNativeTLS;
+  FClient.ConnectTimeout := 10000;
+  FClient.ReadTimeout := 30000;
+  FClient.UserAgent := 'sgcWebSockets/HTTP3Client';
+
+  edtURL.Text := 'https://www.google.com/';
+  cboContentType.Items.Add('application/json');
+  cboContentType.Items.Add('application/x-www-form-urlencoded');
+  cboContentType.Items.Add('text/plain');
+  cboContentType.ItemIndex := 0;
+
+  DoLog('HTTP/3 Client Ready');
 end;
 
-procedure TfrmBenchmarkHTTP.FormDestroy(Sender: TObject);
+procedure TfrmHTTP3Client.FormDestroy(Sender: TObject);
 begin
-  FHTTP2.Free;
-  FHTTP3.Free;
+  FClient.Free;
 end;
 
-function TfrmBenchmarkHTTP.RunHTTP3Benchmark(const aURL: string;
-  aIterations: Integer): TBenchmarkResult;
+procedure TfrmHTTP3Client.btnGetClick(Sender: TObject);
 var
-  I: Integer;
-  vStart, vEnd, vIterStart, vIterEnd: Int64;
-  vFreq: Int64;
-  vElapsed: Double;
-  vResponse: string;
+  vResult: string;
 begin
-  Result.Protocol := 'HTTP/3';
-  Result.Iterations := aIterations;
-  Result.Errors := 0;
-  Result.MinMs := MaxDouble;
-  Result.MaxMs := 0;
-  Result.BytesReceived := 0;
-
-  QueryPerformanceFrequency(vFreq);
-
-  FHTTP3.TLSOptions.VerifyCertificate := chkVerifyCert.Checked;
-  FHTTP3.ConnectTimeout := 10000;
-  FHTTP3.ReadTimeout := 30000;
-
-  // Warmup request
-  UpdateStatus('HTTP/3: Warmup...');
+  memoHeaders.Lines.Clear;
+  memoBody.Lines.Clear;
+  FClient.TLSOptions.VerifyCertificate := chkVerifyCert.Checked;
+  lblStatus.Caption := 'Status: Requesting...';
+  DoLog('GET ' + edtURL.Text);
   try
-    FHTTP3.Get(aURL);
-    FHTTP3.Disconnect;
+    vResult := FClient.Get(edtURL.Text);
+    memoBody.Lines.Text := vResult;
+    lblStatus.Caption := 'Status: Done';
+    DoLog('Response received: ' + IntToStr(Length(vResult)) + ' bytes');
+    DoLog('  QUIC features: CUBIC CC, Key Update, 0-RTT ready');
   except
-  end;
-
-  QueryPerformanceCounter(vStart);
-
-  for I := 1 to aIterations do
-  begin
-    UpdateStatus(Format('HTTP/3: Request %d / %d', [I, aIterations]));
-    pbProgress.Position := pbProgress.Position + 1;
-    Application.ProcessMessages;
-
-    QueryPerformanceCounter(vIterStart);
-    try
-      vResponse := FHTTP3.Get(aURL);
-      Result.BytesReceived := Result.BytesReceived + Length(vResponse);
-    except
-      on E: Exception do
-      begin
-        Inc(Result.Errors);
-        Log(Format('  HTTP/3 error on iteration %d: %s', [I, E.Message]));
-      end;
+    on E: Exception do
+    begin
+      DoLog('Error: ' + E.Message);
+      lblStatus.Caption := 'Status: Error';
     end;
-
-    try
-      FHTTP3.Disconnect;
-    except
-    end;
-
-    QueryPerformanceCounter(vIterEnd);
-    vElapsed := (vIterEnd - vIterStart) / vFreq * 1000;
-
-    if vElapsed < Result.MinMs then
-      Result.MinMs := vElapsed;
-    if vElapsed > Result.MaxMs then
-      Result.MaxMs := vElapsed;
   end;
+end;
 
-  QueryPerformanceCounter(vEnd);
-  Result.TotalMs := (vEnd - vStart) / vFreq * 1000;
-  Result.AvgMs := Result.TotalMs / aIterations;
+procedure TfrmHTTP3Client.btnPostClick(Sender: TObject);
+var
+  vResult: string;
+begin
+  memoHeaders.Lines.Clear;
+  memoBody.Lines.Clear;
+  FClient.TLSOptions.VerifyCertificate := chkVerifyCert.Checked;
+  lblStatus.Caption := 'Status: Requesting...';
+  DoLog('POST ' + edtURL.Text);
+  try
+    vResult := FClient.Post(edtURL.Text, edtPostData.Text, cboContentType.Text);
+    memoBody.Lines.Text := vResult;
+    lblStatus.Caption := 'Status: Done';
+    DoLog('Response received: ' + IntToStr(Length(vResult)) + ' bytes');
+  except
+    on E: Exception do
+    begin
+      DoLog('Error: ' + E.Message);
+      lblStatus.Caption := 'Status: Error';
+    end;
+  end;
+end;
 
-  if Result.MinMs = MaxDouble then
-    Result.MinMs := 0;
+procedure TfrmHTTP3Client.btnPutClick(Sender: TObject);
+var
+  vResult: string;
+begin
+  memoHeaders.Lines.Clear;
+  memoBody.Lines.Clear;
+  FClient.TLSOptions.VerifyCertificate := chkVerifyCert.Checked;
+  lblStatus.Caption := 'Status: Requesting...';
+  DoLog('PUT ' + edtURL.Text);
+  try
+    vResult := FClient.Put(edtURL.Text, edtPostData.Text, cboContentType.Text);
+    memoBody.Lines.Text := vResult;
+    lblStatus.Caption := 'Status: Done';
+    DoLog('Response received: ' + IntToStr(Length(vResult)) + ' bytes');
+  except
+    on E: Exception do
+    begin
+      DoLog('Error: ' + E.Message);
+      lblStatus.Caption := 'Status: Error';
+    end;
+  end;
+end;
+
+procedure TfrmHTTP3Client.btnDeleteClick(Sender: TObject);
+var
+  vResult: string;
+begin
+  memoHeaders.Lines.Clear;
+  memoBody.Lines.Clear;
+  FClient.TLSOptions.VerifyCertificate := chkVerifyCert.Checked;
+  lblStatus.Caption := 'Status: Requesting...';
+  DoLog('DELETE ' + edtURL.Text);
+  try
+    vResult := FClient.Delete(edtURL.Text);
+    memoBody.Lines.Text := vResult;
+    lblStatus.Caption := 'Status: Done';
+    DoLog('Response received: ' + IntToStr(Length(vResult)) + ' bytes');
+  except
+    on E: Exception do
+    begin
+      DoLog('Error: ' + E.Message);
+      lblStatus.Caption := 'Status: Error';
+    end;
+  end;
+end;
+
+procedure TfrmHTTP3Client.OnH3Connect(Sender: TObject);
+begin
+  DoLog('Connected to ' + FClient.Host + ':' + IntToStr(FClient.Port));
 end;
 
 ```

@@ -7,6 +7,6 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `bool Enable { get; set; }` | `bool` |
+| `bool Enabled { get; set; }` | `bool` |
 | `int Threads { get; set; }` | `int` |
 

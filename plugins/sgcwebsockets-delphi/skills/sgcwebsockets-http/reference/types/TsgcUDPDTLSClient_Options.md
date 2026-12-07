@@ -12,6 +12,7 @@ unit: sgcUDP_Client
 | `Password:  (read-only)` |  |
 | `Version: TwsDTLSVersions` | [TwsDTLSVersions](./TwsDTLSVersions.md) |
 | `CertFile: String` | `String` |
+| `IOHandler: TwsTLSIOHandler` | [TwsTLSIOHandler](./TwsTLSIOHandler.md) |
 | `KeyFile: String` | `String` |
 | `OpenSSL_Options: TsgcOpenSSLClient_Options` | [TsgcOpenSSLClient_Options](./TsgcOpenSSLClient_Options.md) |
 | `RootCertFile: string` | `string` |

@@ -11,6 +11,7 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 | --- | --- | --- |
 | `AWSOptions: TsgcHTTP_Amazon_AWS_Options` | [TsgcHTTP_Amazon_AWS_Options](../types/TsgcHTTP_Amazon_AWS_Options.md) | `__property TsgcHTTP_Amazon_AWS_Options * AWSOptions;` |
 | `LogFile: TsgcAWSLogFile` | [TsgcAWSLogFile](../types/TsgcAWSLogFile.md) | `__property TsgcAWSLogFile * LogFile;` |
+| `TLSOptions: TsgcHTTPTLS_Options` | [TsgcHTTPTLS_Options](../types/TsgcHTTPTLS_Options.md) | `__property TsgcHTTPTLS_Options * TLSOptions;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `StripAuthOnCrossHostRedirect: Boolean` | `Boolean` | `__property bool StripAuthOnCrossHostRedirect;` |
 | `NoInsecureRedirect: Boolean` | `Boolean` | `__property bool NoInsecureRedirect;` |
@@ -25,9 +26,9 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnSQSBeforeRequest: TsgcOnAWSSQSBeforeRequest` | [TsgcOnAWSSQSBeforeRequest](../types/TsgcOnAWSSQSBeforeRequest.md) | `__property TsgcOnAWSSQSBeforeRequest * OnSQSBeforeRequest;` |
-| `OnSQSResponse: TsgcOnAWSSQSResponse` | [TsgcOnAWSSQSResponse](../types/TsgcOnAWSSQSResponse.md) | `__property TsgcOnAWSSQSResponse * OnSQSResponse;` |
-| `OnSQSError: TsgcOnAWSSQSError` | [TsgcOnAWSSQSError](../types/TsgcOnAWSSQSError.md) | `__property TsgcOnAWSSQSError * OnSQSError;` |
+| `OnSQSBeforeRequest: TsgcOnAWSSQSBeforeRequest` | [TsgcOnAWSSQSBeforeRequest](../types/TsgcOnAWSSQSBeforeRequest.md) | `__property TsgcOnAWSSQSBeforeRequest OnSQSBeforeRequest;` |
+| `OnSQSResponse: TsgcOnAWSSQSResponse` | [TsgcOnAWSSQSResponse](../types/TsgcOnAWSSQSResponse.md) | `__property TsgcOnAWSSQSResponse OnSQSResponse;` |
+| `OnSQSError: TsgcOnAWSSQSError` | [TsgcOnAWSSQSError](../types/TsgcOnAWSSQSError.md) | `__property TsgcOnAWSSQSError OnSQSError;` |
 
 ## Methods
 
@@ -63,7 +64,7 @@ C++Builder
 void __fastcall SendMessageBatch(const UnicodeString aQueueName, TsgcSQSSendMessageRequests * aRequests, TsgcSQSSendMessageResponses * &aResponses);
 bool __fastcall ReceiveMessage(const UnicodeString aQueueName, TsgcSQSReceiveMessageResponses * &aResponses);
 bool __fastcall ChangeMessageVisibility(const UnicodeString aQueueName, const UnicodeString aReceiptHandle, int VisibilityTimeout);
-bool __fastcall ChangeMessageVisibilityBatch(const UnicodeString aQueueName, const TsgcSQSChangeMessageVisibilityBatchRequests * aRequests, TStringList * &aResponseIds);
+bool __fastcall ChangeMessageVisibilityBatch(const UnicodeString aQueueName, TsgcSQSChangeMessageVisibilityBatchRequests * const aRequests, TStringList * &aResponseIds);
 bool __fastcall DeleteMessage(const UnicodeString aQueueName, const UnicodeString aReceiptHandle);
 void __fastcall DeleteMessageBatch(const UnicodeString aQueueName, TsgcSQSDeleteMessageBatchRequestItems * aDeleteBatchItems);
 UnicodeString __fastcall GetQueueURL(const UnicodeString aQueueName);
@@ -72,14 +73,14 @@ bool __fastcall DeleteQueue(const UnicodeString aQueueName);
 bool __fastcall ListQueues(TStringList * &Queues, const UnicodeString aQueueNamePrefix = '');
 bool __fastcall ListQueueTags(const UnicodeString aQueueName, TsgcSQSTags * &Tags);
 bool __fastcall GetQueueAttributes(const UnicodeString aQueueName, TsgcSQSAttributes * &Attributes);
-bool __fastcall SetQueueAttributes(const UnicodeString aQueueName, const TsgcSQSAttributes * aAttributes);
+bool __fastcall SetQueueAttributes(const UnicodeString aQueueName, TsgcSQSAttributes * const aAttributes);
 bool __fastcall PurgueQueue(const UnicodeString aQueueName);
 bool __fastcall TagQueue(const UnicodeString aQueueName, TsgcSQSTags * aTags);
 bool __fastcall UnTagQueue(const UnicodeString aQueueName, TStringList * aTags);
-bool __fastcall AddPermission(const UnicodeString aQueueName, const UnicodeString aLabel, const TsgcSQSPermissions * aPermissions);
+bool __fastcall AddPermission(const UnicodeString aQueueName, const UnicodeString aLabel, TsgcSQSPermissions * const aPermissions);
 bool __fastcall RemovePermission(const UnicodeString aQueueName, const UnicodeString aLabel);
 bool __fastcall ListDeadLetterSourceQueues(const UnicodeString aQueueName, TStringList * aQueueURLs);
 bool __fastcall GetURL(const UnicodeString aURL, UnicodeString &aResponse, UnicodeString &aError);
-bool __fastcall PostURL(const UnicodeString aURL, const TStringStream * aBody, TStream * &aResponse, UnicodeString &aError);
+bool __fastcall PostURL(const UnicodeString aURL, TStringStream * const aBody, TStream * &aResponse, UnicodeString &aError);
 ```
 

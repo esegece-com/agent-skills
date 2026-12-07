@@ -7,13 +7,13 @@ unit: sgcAI_Chat
 
 | Delphi | Type |
 | --- | --- |
-| `Messages[aIndex[aIndex: Integer]: TsgcAIChatMessage (read-only)` | [TsgcAIChatMessage](./TsgcAIChatMessage.md) |
+| `Messages[aIndex: Integer]: TsgcAIChatMessage (read-only)` | [TsgcAIChatMessage](./TsgcAIChatMessage.md) |
 | `MaxMessages: Integer` | `Integer` |
 
 ## Methods
 
 ```pascal
-procedure AddMessage(aRole: TsgcAIChatRole; const aContent: string);
+procedure AddMessage(aRole: TsgcAIChatRole; const aContent: string; const aImageBase64: string = ''; const aImageMediaType: string = '');
 procedure Clear;
 function Count: Integer;
 ```

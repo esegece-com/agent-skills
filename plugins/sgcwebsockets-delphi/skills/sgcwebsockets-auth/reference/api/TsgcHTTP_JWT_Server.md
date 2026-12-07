@@ -1,7 +1,7 @@
 # TsgcHTTP_JWT_Server
 
 unit: sgcHTTP
-Edition: Standard
+Edition: Enterprise
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -9,7 +9,7 @@ Add `sgcHTTP` to your `uses` clause. Property and event types that link below ar
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `JWTOptions: TsgcHTTP_JWT_Server_Options` | [TsgcHTTP_JWT_Server_Options](../types/TsgcHTTP_JWT_Server_Options.md) | `__property TsgcHTTP_JWT_Server_Options * JWTOptions;` | Server-side validator configuration: enabled signing algorithms (HS/RS/ES) with their Secret or PublicKey, plus registered-claim validations (iat, nbf, exp). |
+| `JWTOptions: TsgcHTTP_JWT_Server_Options` | [TsgcHTTP_JWT_Server_Options](../types/TsgcHTTP_JWT_Server_Options.md) | `__property TsgcHTTP_JWT_Server_Options * JWTOptions;` | Server-side validator configuration: enabled signing algorithms (HS/RS/ES/ML-DSA) with their Secret or PublicKey, plus registered-claim validations (iat, nbf, exp) and the clock skew allowed. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string exposing the sgcWebSockets library version. |
 | `Users: TsgcHTTPServer_Users` | [TsgcHTTPServer_Users](../types/TsgcHTTPServer_Users.md) | `__property TsgcHTTPServer_Users * Users;` |  |
 
@@ -44,7 +44,7 @@ bool __fastcall ResolveUser(const UnicodeString aPayload, UnicodeString &aUserna
 bool __fastcall Validate(const UnicodeString aJWT, UnicodeString &aHeader, UnicodeString &aPayload, UnicodeString &aError);
 bool __fastcall IsJWTTokenValid(TsgcWSConnection * aConnection, TStringList * aHeaders);
 bool __fastcall IsJWTUnauthorized(TsgcWSConnection * aConnection);
-void __fastcall GetJWTResponseError(const TsgcWSConnection * aConnection, int &aResponseCode, UnicodeString &aResponseText, TStringList * &aHeaders);
+void __fastcall GetJWTResponseError(TsgcWSConnection * const aConnection, int &aResponseCode, UnicodeString &aResponseText, TStringList * &aHeaders);
 ```
 
 | Methods | Description |

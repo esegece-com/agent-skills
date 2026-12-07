@@ -44,14 +44,16 @@ unit: sgcSign_X509
 | `IssuerOrganizationIdentifier: string (read-only)` | `string` |
 | `IssuerPostalAddress: string (read-only)` | `string` |
 | `SubjectAttributeCount: Integer (read-only)` | `Integer` |
-| `SubjectAttributeOID[aIndex[aIndex: Integer]: string (read-only)` | `string` |
-| `SubjectAttributeValue[aIndex[aIndex: Integer]: string (read-only)` | `string` |
+| `SubjectAttributeOID[aIndex: Integer]: string (read-only)` | `string` |
+| `SubjectAttributeValue[aIndex: Integer]: string (read-only)` | `string` |
 | `IssuerAttributeCount: Integer (read-only)` | `Integer` |
-| `IssuerAttributeOID[aIndex[aIndex: Integer]: string (read-only)` | `string` |
-| `IssuerAttributeValue[aIndex[aIndex: Integer]: string (read-only)` | `string` |
+| `IssuerAttributeOID[aIndex: Integer]: string (read-only)` | `string` |
+| `IssuerAttributeValue[aIndex: Integer]: string (read-only)` | `string` |
 | `SubjectRFC2253: string (read-only)` | `string` |
 | `IssuerRFC2253: string (read-only)` | `string` |
 | `IsCA: Boolean (read-only)` | `Boolean` |
+| `PathLenConstraint: Integer (read-only)` | `Integer` |
+| `UnsupportedCriticalExtension: string (read-only)` | `string` |
 | `KeyUsage: Cardinal (read-only)` | `Cardinal` |
 | `SubjectKeyIdentifier: string (read-only)` | `string` |
 | `AuthorityKeyIdentifier: string (read-only)` | `string` |

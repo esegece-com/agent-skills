@@ -7,7 +7,7 @@ unit: sgcHTML_Component_TreeGrid
 
 | Delphi | Type |
 | --- | --- |
-| `Column[aIndex[aIndex: Integer]: TsgcHTMLTreeGridColumn (read-only)` | [TsgcHTMLTreeGridColumn](./TsgcHTMLTreeGridColumn.md) |
+| `Column[aIndex: Integer]: TsgcHTMLTreeGridColumn (read-only)` | [TsgcHTMLTreeGridColumn](./TsgcHTMLTreeGridColumn.md) |
 
 ## Methods
 

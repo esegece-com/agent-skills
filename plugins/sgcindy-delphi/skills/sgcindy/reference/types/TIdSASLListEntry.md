@@ -8,8 +8,8 @@ unit: IdSASLCollection
 | Delphi | Type |
 | --- | --- |
 | `OwnerComponent: TComponent (read-only)` | `TComponent` |
-| `SASLEntries: TIdSASLEntries (read-only)` | `TIdSASLEntries` |
-| `SASL: TIdSASL` | `TIdSASL` |
+| `SASLEntries: TIdSASLEntries (read-only)` | [TIdSASLEntries](./TIdSASLEntries.md) |
+| `SASL: TIdSASL` | [TIdSASL](./TIdSASL.md) |
 
 ## Methods
 

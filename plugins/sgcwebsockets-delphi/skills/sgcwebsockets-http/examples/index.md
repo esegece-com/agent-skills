@@ -1,168 +1,178 @@
 # Examples Catalog
 
-Every shipped sgcWebSockets demo, grouped by category. Each entry lists the components it uses (linked to their API page) and the demo `dir` (under `delphi\Demos`).
+Every shipped demo. Each entry lists the components it uses (linked to their API page) and the demo `dir`.
 
-Total demos: 19
+Total demos: 29
 
-## WebSocket Protocols
+### MQTT Client
 
-### AMQP 0.9.1 Client
+Components: [TsgcTCPClient](../reference/api/TsgcTCPClient.md)
 
-Full-featured AMQP 0.9.1 client with channels, exchanges, queues, publishing, consuming, QoS, and transactions
+Demo: `02.WebSocket_Protocols/08.MQTT_Client`
 
-Components: TsgcWSPClient_AMQP, TsgcWebSocketClient, [TsgcTCPClient](../reference/api/TsgcTCPClient.md)
+### AMQP Client
+
+Components: [TsgcTCPClient](../reference/api/TsgcTCPClient.md)
 
 Demo: `02.WebSocket_Protocols/10.AMQP_Client`
 
-## HTTP Protocol
+### AMQP1 Client
 
-### HTTP/2 Server and Client
+Components: [TsgcTCPClient](../reference/api/TsgcTCPClient.md)
 
-A complete HTTP/2 server and client demonstrating request/response, performance comparison with HTTP/1.1, latency testing, and httpbin.org API integration.
+Demo: `02.WebSocket_Protocols/11.AMQP1_Client`
 
-Components: TsgcWebSocketHTTPServer, [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+### Kafka
+
+Components: [TsgcTCPClient](../reference/api/TsgcTCPClient.md)
+
+Demo: `02.WebSocket_Protocols/13.Kafka`
+
+### HTTP2 Server And Client
+
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
 
 Demo: `20.HTTP_Protocol/01.HTTP2_Server_And_Client`
 
+### OAuth2 Authentication
+
+Components: [TsgcWebView2](../reference/api/TsgcWebView2.md)
+
+Demo: `20.HTTP_Protocol/02.OAuth2_Authentication`
+
 ### Apple Push Notifications
 
-Send Apple Push Notifications (APNs) via HTTP/2 using either certificate-based or token-based (JWT ES256) authentication with SChannel TLS.
-
-Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), TsgcHTTP_JWT_Client
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
 
 Demo: `20.HTTP_Protocol/07.Apple_Push_Notifications`
 
-### HTTP/2 Large File Transfer
+### HTTP2 LargeFile Transfer
 
-HTTP/2 server and client for transferring large files (1+ GB) with both synchronous and asynchronous download modes, progress tracking, and speed measurement.
-
-Components: TsgcWebSocketHTTPServer, [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
 
 Demo: `20.HTTP_Protocol/13.HTTP2_LargeFile_Transfer`
 
-### Benchmark HTTP/2 vs HTTP/3
+### SSE Client Component
 
-Performance benchmarking tool comparing HTTP/2 (TCP+TLS) and HTTP/3 (QUIC) with configurable iterations, high-resolution timing, and detailed statistical output.
+Components: [TsgcSSEClient](../reference/api/TsgcSSEClient.md)
 
-Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcHTTP3Client](../reference/api/TsgcHTTP3Client.md)
+Demo: `20.HTTP_Protocol/17.SSE_Client_Component`
 
-Demo: `20.HTTP_Protocol/14.Benchmark_HTTP2_vs_HTTP3`
+### GRPC Client
 
-## GRPC
-
-### gRPC Client
-
-Comprehensive gRPC client demonstrating all four RPC patterns, interceptors, retry policies, load balancing, health checks, reflection, and telemetry
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/01.GRPC_Client`
 
-### Google Cloud Pub/Sub gRPC
+### PubSub
 
-Publish and subscribe to messages on Google Cloud Pub/Sub using the native gRPC API with protobuf serialization
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), TsgcHTTPGoogleCloud_PubSub_Client
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/10.PubSub`
 
-### Google Cloud Speech-to-Text gRPC
+### Speech to Text
 
-Transcribe audio files stored in Google Cloud Storage using the Speech-to-Text v1 gRPC API
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/11.Speech_to_Text`
 
-### Google Cloud Translation gRPC
+### Translation
 
-Translate text, detect languages, and list supported languages using the Cloud Translation v3 gRPC API
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/12.Translation`
 
-### Google Cloud Vision gRPC
+### Vision
 
-Analyze images with the Cloud Vision API to detect labels, landmarks, logos, text, faces, and more via gRPC
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/13.Vision`
 
-### Google Cloud Natural Language gRPC
+### Natural Language
 
-Analyze text for sentiment, entities, and content classification using the Natural Language v1 gRPC API
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/14.Natural_Language`
 
-### Google Cloud Storage gRPC
+### Cloud Storage
 
-Manage buckets and objects in Google Cloud Storage using the Storage v2 gRPC API
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/15.Cloud_Storage`
 
-### Google Cloud BigQuery Storage gRPC
+### BigQuery
 
-Read large datasets from BigQuery tables using the high-throughput BigQuery Storage Read API via gRPC streaming
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/16.BigQuery`
 
-### Google Vertex AI gRPC
+### Vertex AI
 
-Generate content using Google Gemini models through the Vertex AI PredictionService gRPC API
-
-Components: [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md), [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md)
+Components: [TsgcHTTP2Client](../reference/api/TsgcHTTP2Client.md), [TsgcGRPCClient](../reference/api/TsgcGRPCClient.md)
 
 Demo: `21.GRPC/17.Vertex_AI`
 
-## QUIC Protocol
-
-### HTTP/3 Client
-
-High-level HTTP/3 client supporting GET, POST, PUT, and DELETE requests over the QUIC transport with Alt-Svc discovery
+### HTTP3 Client
 
 Components: [TsgcHTTP3Client](../reference/api/TsgcHTTP3Client.md)
 
 Demo: `22.QUIC_Protocol/03.HTTP3_Client`
 
-### HTTP/3 Server
-
-HTTP/3 web server built on QUIC that handles GET and POST requests with HTML and JSON responses
+### HTTP3 Server
 
 Components: [TsgcHTTP3Server](../reference/api/TsgcHTTP3Server.md)
 
 Demo: `22.QUIC_Protocol/04.HTTP3_Server`
 
-## P2P
+### WebTransport
 
-### UDP Server & Client
+Components: [TsgcHTTP3Client](../reference/api/TsgcHTTP3Client.md), [TsgcHTTP3Server](../reference/api/TsgcHTTP3Server.md)
 
-Basic UDP communication with optional DTLS encryption, demonstrating the foundation for P2P networking
+Demo: `22.QUIC_Protocol/05.WebTransport`
 
-Components: [TsgcUDPServer](../reference/api/TsgcUDPServer.md), [TsgcUDPClient](../reference/api/TsgcUDPCLient.md)
+### OpenAPI Server CodeFirst
+
+Components: [TsgcWSAPIServer_OpenAPI](../reference/api/TsgcWSAPIServer_OpenAPI.md)
+
+Demo: `23.OpenAPI/01.OpenAPI_Server_CodeFirst`
+
+### OpenAPI Server SpecFirst
+
+Components: [TsgcWSAPIServer_OpenAPI](../reference/api/TsgcWSAPIServer_OpenAPI.md)
+
+Demo: `23.OpenAPI/02.OpenAPI_Server_SpecFirst`
+
+### REST Server
+
+Components: [TsgcHTTPRESTServer](../reference/api/TsgcHTTPRESTServer.md), [TsgcHTTPServer_Users](../reference/api/TsgcHTTPServer_Users.md), [TsgcHTTPServer_Tenancy](../reference/api/TsgcHTTPServer_Tenancy.md), [TsgcHTTPServerStats](../reference/api/TsgcHTTPServerStats.md), [TsgcWSAPIServer_OpenAPI](../reference/api/TsgcWSAPIServer_OpenAPI.md)
+
+Demo: `24.REST/01.REST_Server`
+
+### REST Server OpenAPI
+
+Components: [TsgcHTTPRESTServer](../reference/api/TsgcHTTPRESTServer.md), [TsgcHTTPServerStats](../reference/api/TsgcHTTPServerStats.md), [TsgcWSAPIServer_OpenAPI](../reference/api/TsgcWSAPIServer_OpenAPI.md)
+
+Demo: `24.REST/02.REST_Server_OpenAPI`
+
+### REST Server SQLite CRUD
+
+Components: [TsgcHTTPRESTServer](../reference/api/TsgcHTTPRESTServer.md)
+
+Demo: `24.REST/04.REST_Server_SQLite_CRUD`
+
+### UDP Server Client
+
+Components: [TsgcUDPCLient](../reference/api/TsgcUDPCLient.md), [TsgcUDPServer](../reference/api/TsgcUDPServer.md)
 
 Demo: `35.P2P/01.UDP_Server_Client`
 
-## Other
-
 ### WebView2 Browser
-
-A full-featured web browser built with the sgcWebView2 component, demonstrating navigation, JavaScript execution, cookies, printing, downloads, virtual hosts, and comprehensive event logging
 
 Components: [TsgcWebView2](../reference/api/TsgcWebView2.md)
 
 Demo: `50.Other/06.WebView2_Browser`
 
 ### WebView2 Browser
-
-A full-featured web browser built with the sgcWebView2 component, demonstrating navigation, JavaScript execution, cookies, printing, downloads, virtual hosts, and comprehensive event logging
 
 Components: [TsgcWebView2](../reference/api/TsgcWebView2.md)
 

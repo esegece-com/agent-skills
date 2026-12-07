@@ -10,3 +10,9 @@ assembly: esegece.sgcWebSockets
 | `bool Enabled { get; set; }` | `bool` |
 | `int Interval { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcLightstreamerHeartBeat aSource)` | `void` |
+

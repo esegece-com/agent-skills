@@ -1,7 +1,7 @@
 # TsgcWSAPI_OpenAI
 
 unit: sgcWebSocket_APIs
-Edition: Standard
+Edition: Enterprise
 
 Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -28,8 +28,8 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
-| `OnAudioStart: TsgcOpenAIAudioStart` | [TsgcOpenAIAudioStart](../types/TsgcOpenAIAudioStart.md) | `__property TsgcOpenAIAudioStart * OnAudioStart;` |
-| `OnAudioStop: TsgcOpenAIAudioStop` | [TsgcOpenAIAudioStop](../types/TsgcOpenAIAudioStop.md) | `__property TsgcOpenAIAudioStop * OnAudioStop;` |
+| `OnAudioStart: TsgcOpenAIAudioStart` | [TsgcOpenAIAudioStart](../types/TsgcOpenAIAudioStart.md) | `__property TsgcOpenAIAudioStart OnAudioStart;` |
+| `OnAudioStop: TsgcOpenAIAudioStop` | [TsgcOpenAIAudioStop](../types/TsgcOpenAIAudioStop.md) | `__property TsgcOpenAIAudioStop OnAudioStop;` |
 | `OnOpenAIEvent: TsgcWSOnOpenAIEvent` | [TsgcWSOnOpenAIEvent](../types/TsgcWSOnOpenAIEvent.md) | `__property TsgcWSOnOpenAIEvent OnOpenAIEvent;` |
 | `OnOpenAIError: TsgcWSOnOpenAIError` | [TsgcWSOnOpenAIError](../types/TsgcWSOnOpenAIError.md) | `__property TsgcWSOnOpenAIError OnOpenAIError;` |
 | `OnOpenAIAudioTranscriptionDelta: TsgcWSOnOpenAIAudioTranscriptionDelta` | [TsgcWSOnOpenAIAudioTranscriptionDelta](../types/TsgcWSOnOpenAIAudioTranscriptionDelta.md) | `__property TsgcWSOnOpenAIAudioTranscriptionDelta OnOpenAIAudioTranscriptionDelta;` |
@@ -37,6 +37,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -44,13 +45,15 @@ Delphi
 
 ```pascal
 procedure AppendInputAudioBuffer(const aStream: TStream);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
 C++Builder
 
 ```cpp
-void __fastcall AppendInputAudioBuffer(const TStream * aStream);
+void __fastcall AppendInputAudioBuffer(TStream * const aStream);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

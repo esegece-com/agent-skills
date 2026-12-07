@@ -21,10 +21,14 @@ using esegece.sgcWebSockets;
 
             txtSymbol.Text = "BNBBTC";
 
+            WSClient = new TsgcWebSocketClient();
+
             Binance = new TsgcWSAPI_Binance();
-            Binance.OnConnect += Binance_OnConnect;
-            Binance.OnDisconnect += Binance_OnDisconnect;
-            Binance.OnMessage += Binance_OnMessage;
-            Binance.OnError += Binance_OnError;
+            Binance.Client = WSClient;
+
+            WSClient.OnConnect += Binance_OnConnect;
+            WSClient.OnDisconnect += Binance_OnDisconnect;
+            WSClient.OnMessage += Binance_OnMessage;
+            WSClient.OnError += Binance_OnError;
         }
 ```

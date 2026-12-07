@@ -7,5 +7,5 @@ unit: sgcSign_X509
 
 | Delphi | Type |
 | --- | --- |
-| `Items[aIndex[aIndex: Integer]: TsgcX509Certificate (read-only)` | [TsgcX509Certificate](./TsgcX509Certificate.md) |
+| `Items[aIndex: Integer]: TsgcX509Certificate (read-only)` | [TsgcX509Certificate](./TsgcX509Certificate.md) |
 

@@ -6,11 +6,11 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcSTUNBeforeSendEvent(object Sender, TsgcSTUN_Message Message);
+delegate void TsgcSTUNBeforeSendEvent(object Sender, TsgcSTUN_Message aMessage);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `Message` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
+| `aMessage` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
 

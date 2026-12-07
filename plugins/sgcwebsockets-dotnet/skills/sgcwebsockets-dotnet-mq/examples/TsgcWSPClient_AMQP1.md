@@ -13,13 +13,18 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using esegece.sgcWebSockets;
+            using Form inputForm = new Form();
 
         private TsgcWSPClient_AMQP1 AMQP1;
         public FRMAMQP1()
         {
             InitializeComponent();
+            btnAzureJWT.Enabled = false;
+            btnAzureJWT.Text = "Azure JWT (unavailable in this port)";
 
             WSClient = new TsgcWebSocketClient();
+            WSClient.NotifyEvents = TwsNotifyEvent.neAsynchronous;
+            WSClient.OnDisconnect += TransportDisconnected;
             WSClient.Host = "www.esegece.com";
             WSClient.Port = 5672;
             WSClient.Options.Parameters = "/ws";

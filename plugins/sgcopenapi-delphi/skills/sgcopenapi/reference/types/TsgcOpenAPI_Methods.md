@@ -8,10 +8,12 @@ unit: sgcOpenAPI_Parser_Client
 | Delphi | Type |
 | --- | --- |
 | `_Ref: string` | `string` |
+| `Extensions: TStringList (read-only)` | `TStringList` |
 
 ## Methods
 
 ```pascal
 procedure Read(const aObject: TJSONArray);
+procedure ClearItems;
 ```
 

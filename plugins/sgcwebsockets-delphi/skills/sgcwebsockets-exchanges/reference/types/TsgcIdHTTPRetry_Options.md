@@ -13,6 +13,7 @@ unit: sgcHTTP_Client
 | `Jitter: Double` | `Double` |
 | `MaxInterval: Integer` | `Integer` |
 | `MaxRetries: Integer` | `Integer` |
+| `Methods: String` | `String` |
 | `Multiplier: Double` | `Double` |
 | `StatusCodes: String` | `String` |
 

@@ -20,6 +20,7 @@ Delphi
 ```pascal
 function StartAuthenticate(const AChallenge, AHost, AProtocolName:string) : String;
 function ContinueAuthenticate(const ALastResponse, AHost, AProtocolName : string): string;
+class function ServiceName: TIdSASLServiceName;
 function IsReadyToStart: Boolean;
 function TryStartAuthenticate(const AHost, AProtocolName : string; var VInitialResponse: string): Boolean;
 procedure FinishAuthenticate;
@@ -32,6 +33,7 @@ C++Builder
 ```cpp
 UnicodeString __fastcall StartAuthenticate(const UnicodeString AChallenge, const UnicodeString AHost, const UnicodeString AProtocolName);
 UnicodeString __fastcall ContinueAuthenticate(const UnicodeString ALastResponse, const UnicodeString AHost, const UnicodeString AProtocolName);
+static TIdSASLServiceName __fastcall ServiceName();
 bool __fastcall IsReadyToStart();
 bool __fastcall TryStartAuthenticate(const UnicodeString AHost, const UnicodeString AProtocolName, UnicodeString &VInitialResponse);
 void __fastcall FinishAuthenticate();

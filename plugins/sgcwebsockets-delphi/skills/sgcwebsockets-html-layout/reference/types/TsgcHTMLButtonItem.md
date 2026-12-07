@@ -13,4 +13,11 @@ unit: sgcHTML_Component_ButtonGroup
 | `Active: Boolean` | `Boolean` |
 | `Disabled: Boolean` | `Boolean` |
 | `ButtonStyle: TsgcHTMLButtonStyle` | [TsgcHTMLButtonStyle](./TsgcHTMLButtonStyle.md) |
+| `Attributes: string` | `string` |
+
+## Methods
+
+```pascal
+procedure Assign(Source: TPersistent);
+```
 

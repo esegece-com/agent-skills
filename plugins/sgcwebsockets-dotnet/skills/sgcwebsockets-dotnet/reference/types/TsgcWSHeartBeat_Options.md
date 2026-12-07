@@ -8,6 +8,7 @@ assembly: esegece.sgcWebSockets
 | Property | Type |
 | --- | --- |
 | `bool Enabled { get; set; }` | `bool` |
+| `TsgcHeartBeatType HeartBeatType { get; set; }` | [TsgcHeartBeatType](TsgcHeartBeatType.md) |
 | `int Interval { get; set; }` | `int` |
 | `int Timeout { get; set; }` | `int` |
 

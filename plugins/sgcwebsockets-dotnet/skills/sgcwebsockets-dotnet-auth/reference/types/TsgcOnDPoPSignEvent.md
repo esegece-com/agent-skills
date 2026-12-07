@@ -6,12 +6,12 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcOnDPoPSignEvent(TsgcHTTP_OAuth2_Client Sender, string SigningInput, string Algorithm, string Signature, bool Handled);
+delegate void TsgcOnDPoPSignEvent(object Sender, string SigningInput, string Algorithm, ref string Signature, ref bool Handled);
 ```
 
 | Parameter | Type |
 | --- | --- |
-| `Sender` | `TsgcHTTP_OAuth2_Client` |
+| `Sender` | `object` |
 | `SigningInput` | `string` |
 | `Algorithm` | `string` |
 | `Signature` | `string` |

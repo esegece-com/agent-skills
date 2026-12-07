@@ -8,7 +8,7 @@ unit: IdCommandHandlers
 | Delphi | Type |
 | --- | --- |
 | `Base: TIdComponent (read-only)` | [TIdComponent](./TIdComponent.md) |
-| `Items[AIndex[AIndex: Integer]: TIdCommandHandler` | [TIdCommandHandler](./TIdCommandHandler.md) |
+| `Items[AIndex: Integer]: TIdCommandHandler` | [TIdCommandHandler](./TIdCommandHandler.md) |
 | `ParseParamsDefault: Boolean` | `Boolean` |
 | `PerformReplies: Boolean` | `Boolean` |
 | `ReplyClass: TIdReplyClass (read-only)` | [TIdReplyClass](./TIdReplyClass.md) |

@@ -9,6 +9,7 @@ unit: sgcHTML_Component
 | --- | --- |
 | `Title: string` | `string` |
 | `HtmlLang: string` | `string` |
+| `HtmlDir: string` | `string` |
 | `DarkMode: Boolean` | `Boolean` |
 | `IncludeBootstrap: Boolean` | `Boolean` |
 | `CustomCSS: string` | `string` |

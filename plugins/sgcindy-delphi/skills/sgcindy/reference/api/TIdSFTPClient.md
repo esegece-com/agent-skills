@@ -73,9 +73,9 @@ void __fastcall Rename(const UnicodeString aOldPath, const UnicodeString aNewPat
 TIdSFTPDirectoryItems * __fastcall ListDirectory(const UnicodeString aRemotePath);
 void __fastcall MakeDirectory(const UnicodeString aRemotePath);
 void __fastcall RemoveDirectory(const UnicodeString aRemotePath);
-TIdSFTPFileAttributes * __fastcall Stat(const UnicodeString aRemotePath);
-TIdSFTPFileAttributes * __fastcall LStat(const UnicodeString aRemotePath);
-void __fastcall SetStat(const UnicodeString aRemotePath, const TIdSFTPFileAttributes * aAttrs);
+TIdSFTPFileAttributes __fastcall Stat(const UnicodeString aRemotePath);
+TIdSFTPFileAttributes __fastcall LStat(const UnicodeString aRemotePath);
+void __fastcall SetStat(const UnicodeString aRemotePath, const TIdSFTPFileAttributes &aAttrs);
 bool __fastcall FileExists(const UnicodeString aRemotePath);
 bool __fastcall DirectoryExists(const UnicodeString aRemotePath);
 long long __fastcall FileSize(const UnicodeString aRemotePath);

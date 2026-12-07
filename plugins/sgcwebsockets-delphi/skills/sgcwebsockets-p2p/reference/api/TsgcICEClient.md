@@ -43,8 +43,8 @@ C++Builder
 
 ```cpp
 void __fastcall GatherCandidates();
-void __fastcall SetLocalDescription(TsgcICERTCSdpType * aType, const UnicodeString aRTCSessionDescription);
-void __fastcall SetRemoteDescription(TsgcICERTCSdpType * aType, const UnicodeString aRTCSessionDescription);
+void __fastcall SetLocalDescription(TsgcICERTCSdpType aType, const UnicodeString aRTCSessionDescription);
+void __fastcall SetRemoteDescription(TsgcICERTCSdpType aType, const UnicodeString aRTCSessionDescription);
 void __fastcall AddRTCIceCandidate(const UnicodeString aCandidate);
 void __fastcall ProcessCandidates();
 ```

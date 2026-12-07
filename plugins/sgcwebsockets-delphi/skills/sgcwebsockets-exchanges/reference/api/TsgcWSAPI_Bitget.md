@@ -11,7 +11,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | --- | --- | --- |
 | `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
 | `Bitget: TsgcWSBitget_Options` | [TsgcWSBitget_Options](../types/TsgcWSBitget_Options.md) | `__property TsgcWSBitget_Options * Bitget;` |
-| `BitgetChannel: TsgcWSBitgetChannel` | [TsgcWSBitgetChannel](../types/TsgcWSBitgetChannel.md) | `__property TsgcWSBitgetChannel * BitgetChannel;` |
+| `BitgetChannel: TsgcWSBitgetChannel` | [TsgcWSBitgetChannel](../types/TsgcWSBitgetChannel.md) | `__property TsgcWSBitgetChannel BitgetChannel;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_Bitget` | [TsgcHTTP_API_Bitget](../types/TsgcHTTP_API_Bitget.md) | `__property TsgcHTTP_API_Bitget * REST_API;` |
@@ -38,6 +38,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -59,6 +60,7 @@ function SubscribePositions(const aInstId: string; const aInstType: string = 'US
 function UnSubscribePositions(const aInstId: string; const aInstType: string = 'USDT-FUTURES'): string;
 function SubscribeAccount(const aCoin: string = ''): string;
 function UnSubscribeAccount(const aCoin: string = ''): string;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -80,6 +82,7 @@ UnicodeString __fastcall SubscribePositions(const UnicodeString aInstId, const U
 UnicodeString __fastcall UnSubscribePositions(const UnicodeString aInstId, const UnicodeString aInstType = 'USDT-FUTURES');
 UnicodeString __fastcall SubscribeAccount(const UnicodeString aCoin = '');
 UnicodeString __fastcall UnSubscribeAccount(const UnicodeString aCoin = '');
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

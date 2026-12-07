@@ -9,6 +9,7 @@ unit: sgcHTTP_JWT_Server
 | --- | --- |
 | `Expiration: Boolean` | `Boolean` |
 | `Issued: Boolean` | `Boolean` |
+| `Leeway: Integer` | `Integer` |
 | `NotBefore: Boolean` | `Boolean` |
 
 ## Methods

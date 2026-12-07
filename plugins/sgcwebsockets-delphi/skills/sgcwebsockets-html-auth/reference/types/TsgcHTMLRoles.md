@@ -7,7 +7,7 @@ unit: sgcHTML_Component_RolesPermissions
 
 | Delphi | Type |
 | --- | --- |
-| `Items[aIndex[aIndex: Integer]: TsgcHTMLRole (read-only)` | [TsgcHTMLRole](./TsgcHTMLRole.md) |
+| `Items[aIndex: Integer]: TsgcHTMLRole (read-only)` | [TsgcHTMLRole](./TsgcHTMLRole.md) |
 
 ## Methods
 

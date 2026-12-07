@@ -8,6 +8,8 @@ unit: sgcP2P_STUN_Client
 | Delphi | Type |
 | --- | --- |
 | `Authentication: TsgcSTUNClient_Authentication` | [TsgcSTUNClient_Authentication](./TsgcSTUNClient_Authentication.md) |
+| `Fingerprint: Boolean` | `Boolean` |
+| `Software: Boolean` | `Boolean` |
 
 ## Methods
 

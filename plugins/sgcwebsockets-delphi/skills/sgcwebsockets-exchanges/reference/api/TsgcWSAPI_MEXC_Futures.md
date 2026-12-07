@@ -38,6 +38,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -81,6 +82,7 @@ procedure UnSubscribePersonalADLLevel;
 procedure SubscribePersonalAsset;
 procedure UnSubscribePersonalAsset;
 procedure Ping;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -97,8 +99,8 @@ void __fastcall SubscribeDepth(const UnicodeString aSymbol, bool aCompress = Fal
 void __fastcall UnSubscribeDepth(const UnicodeString aSymbol, bool aCompress = False);
 void __fastcall SubscribeDepthFull(const UnicodeString aSymbol, int aLevel = 20);
 void __fastcall UnSubscribeDepthFull(const UnicodeString aSymbol, int aLevel = 20);
-void __fastcall SubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval * aInterval = mexcKlineMin15);
-void __fastcall UnSubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval * aInterval = mexcKlineMin15);
+void __fastcall SubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval aInterval = mexcKlineMin15);
+void __fastcall UnSubscribeKline(const UnicodeString aSymbol, TsgcWSMEXCKlineInterval aInterval = mexcKlineMin15);
 void __fastcall SubscribeFundingRate(const UnicodeString aSymbol);
 void __fastcall UnSubscribeFundingRate(const UnicodeString aSymbol);
 void __fastcall SubscribeIndexPrice(const UnicodeString aSymbol);
@@ -124,6 +126,7 @@ void __fastcall UnSubscribePersonalADLLevel();
 void __fastcall SubscribePersonalAsset();
 void __fastcall UnSubscribePersonalAsset();
 void __fastcall Ping();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

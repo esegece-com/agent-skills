@@ -11,4 +11,9 @@ unit: sgcHTML_Component_Calendar
 | `Title: string` | `string` |
 | `Color: string` | `string` |
 | `ColorStyle: TsgcHTMLColor` | [TsgcHTMLColor](./TsgcHTMLColor.md) |
+| `Date: TDateTime` | `TDateTime` |
+| `EndDate: TDateTime` | `TDateTime` |
+| `EventID: string` | `string` |
+| `RecurrenceRule: string` | `string` |
+| `RecurrenceExceptions: string` | `string` |
 

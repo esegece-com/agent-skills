@@ -11,6 +11,14 @@ assembly: esegece.sgcWebSockets
 | `string DeviceAuthorizationURL { get; set; }` | `string` |
 | `string IntrospectionURL { get; set; }` | `string` |
 | `string RevocationURL { get; set; }` | `string` |
-| `string Scope { get; set; }` | `string` |
+| `List<string> Scope { get; set; }` | `List<string>` |
 | `string TokenURL { get; set; }` | `string` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object aSource)` | `void` |
+| `string GetScope()` | `string` |
+| `string GetScopeUnEncoded()` | `string` |
 

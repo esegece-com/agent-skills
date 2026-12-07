@@ -7,7 +7,7 @@ unit: IdMessageCollection
 
 | Delphi | Type |
 | --- | --- |
-| `Messages[index[index: Integer]: TIdMessage` | [TIdMessage](./TIdMessage.md) |
+| `Messages[index: Integer]: TIdMessage` | [TIdMessage](./TIdMessage.md) |
 
 ## Methods
 

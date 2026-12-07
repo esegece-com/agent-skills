@@ -14,3 +14,9 @@ assembly: esegece.sgcWebSockets
 | `int Intents { get; set; }` | `int` |
 | `int Version { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSDiscord_Options aSource)` | `void` |
+

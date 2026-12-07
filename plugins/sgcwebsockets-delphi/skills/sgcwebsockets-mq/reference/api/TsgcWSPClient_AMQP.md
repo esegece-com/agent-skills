@@ -18,7 +18,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Channels: TsgcAMQPChannelThreads (read-only)` | [TsgcAMQPChannelThreads](../types/TsgcAMQPChannelThreads.md) | `__property TsgcAMQPChannelThreads * Channels /* read-only */;` |  |
 | `Authentication: TsgcWSAMQPAuthentication_Options` | [TsgcWSAMQPAuthentication_Options](../types/TsgcWSAMQPAuthentication_Options.md) | `__property TsgcWSAMQPAuthentication_Options * Authentication;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -59,6 +59,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -110,6 +111,7 @@ function CommitTransactionEx(const aChannel: string; aTimeout: Integer = CS_AMQP
 procedure RollbackTransaction(const aChannel: string);
 function RollbackTransactionEx(const aChannel: string; aTimeout: Integer = CS_AMQP_DEFAULT_TIMEOUT): Boolean;
 procedure WriteData(const aText: String);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -118,12 +120,12 @@ procedure QueueClear;
 C++Builder
 
 ```cpp
-void __fastcall Close(unsigned short aReplyCode, const UnicodeString aReplyText, TsgcAMQPClass * aFailClassId = amqpClassNone, TsgcAMQPMethod * aFailMethodId = amqpMethodNone);
-bool __fastcall CloseEx(unsigned short aReplyCode, const UnicodeString aReplyText, TsgcAMQPClass * aFailClassId = amqpClassNone, TsgcAMQPMethod * aFailMethodId = amqpMethodNone);
+void __fastcall Close(unsigned short aReplyCode, const UnicodeString aReplyText, TsgcAMQPClass aFailClassId = amqpClassNone, TsgcAMQPMethod aFailMethodId = amqpMethodNone);
+bool __fastcall CloseEx(unsigned short aReplyCode, const UnicodeString aReplyText, TsgcAMQPClass aFailClassId = amqpClassNone, TsgcAMQPMethod aFailMethodId = amqpMethodNone);
 void __fastcall OpenChannel(const UnicodeString aChannel);
 bool __fastcall OpenChannelEx(const UnicodeString aChannel, int aTimeout = CS_AMQP_DEFAULT_TIMEOUT);
-void __fastcall CloseChannel(const UnicodeString aChannel, unsigned short aReplyCode = 0, const UnicodeString aReplyText = '', TsgcAMQPClass * aFailClassId = amqpClassNone, TsgcAMQPMethod * aFailMethodId = amqpMethodNone);
-bool __fastcall CloseChannelEx(const UnicodeString aChannel, unsigned short aReplyCode = 0, const UnicodeString aReplyText = '', TsgcAMQPClass * aFailClassId = amqpClassNone, TsgcAMQPMethod * aFailMethodId = amqpMethodNone, int aTimeout = CS_AMQP_DEFAULT_TIMEOUT);
+void __fastcall CloseChannel(const UnicodeString aChannel, unsigned short aReplyCode = 0, const UnicodeString aReplyText = '', TsgcAMQPClass aFailClassId = amqpClassNone, TsgcAMQPMethod aFailMethodId = amqpMethodNone);
+bool __fastcall CloseChannelEx(const UnicodeString aChannel, unsigned short aReplyCode = 0, const UnicodeString aReplyText = '', TsgcAMQPClass aFailClassId = amqpClassNone, TsgcAMQPMethod aFailMethodId = amqpMethodNone, int aTimeout = CS_AMQP_DEFAULT_TIMEOUT);
 void __fastcall EnableChannel(const UnicodeString aChannel);
 bool __fastcall EnableChannelEx(const UnicodeString aChannel, int aTimeout = CS_AMQP_DEFAULT_TIMEOUT);
 void __fastcall DisableChannel(const UnicodeString aChannel);
@@ -163,6 +165,7 @@ bool __fastcall CommitTransactionEx(const UnicodeString aChannel, int aTimeout =
 void __fastcall RollbackTransaction(const UnicodeString aChannel);
 bool __fastcall RollbackTransactionEx(const UnicodeString aChannel, int aTimeout = CS_AMQP_DEFAULT_TIMEOUT);
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

@@ -6,13 +6,13 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSSTOMPPingEvent(TsgcWSConnection Connection, int PingMode, double LastIncoming, double LastOutgoing);
+delegate void TsgcWSSTOMPPingEvent(TsgcWSConnection Connection, TsgcSTOMPPingMode aPing, DateTime aLastIncoming, DateTime aLastOutgoing);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
-| `PingMode` | `int` |
-| `LastIncoming` | `double` |
-| `LastOutgoing` | `double` |
+| `aPing` | [TsgcSTOMPPingMode](TsgcSTOMPPingMode.md) |
+| `aLastIncoming` | `DateTime` |
+| `aLastOutgoing` | `DateTime` |
 

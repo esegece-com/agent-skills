@@ -15,7 +15,7 @@ assembly: esegece.sgcWebSockets
 | `string Currency { get; set; }` | `string` |
 | `TsgcForexDirection Direction { get; set; }` | [TsgcForexDirection](TsgcForexDirection.md) |
 | `DateTime ExpiryDateTimeUTC { get; set; }` | `DateTime` |
-| `TsgcHTTPForexIfDone IfDone { get; set; }` | [TsgcHTTPForexIfDone](TsgcHTTPForexIfDone.md) |
+| `TsgcHTTPForexIfDone IfDone { get; }` | [TsgcHTTPForexIfDone](TsgcHTTPForexIfDone.md) |
 | `DateTime LastChangedDateTimeUTC { get; set; }` | `DateTime` |
 | `long MarketId { get; set; }` | `long` |
 | `string MarketName { get; set; }` | `string` |

@@ -8,8 +8,8 @@ unit: IdTelnet
 | Delphi | Type |
 | --- | --- |
 | `TelnetThread: TIdTelnetReadThread (read-only)` | `TIdTelnetReadThread` |
-| `Host: String` | `String` |
-| `Port` |  |
+| `Host: string` | `string` |
+| `Port: TIdPort` | `TIdPort` |
 | `Terminal: string` | `string` |
 | `ThreadedEvent: Boolean` | `Boolean` |
 | `BoundIP: string` | `string` |

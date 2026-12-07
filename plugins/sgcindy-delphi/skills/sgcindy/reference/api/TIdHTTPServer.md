@@ -11,7 +11,7 @@ Add `IdHTTPServer` to your `uses` clause. Property and event types that link bel
 | `MIMETable: TIdThreadSafeMimeTable (read-only)` | [TIdThreadSafeMimeTable](../types/TIdThreadSafeMimeTable.md) | `__property TIdThreadSafeMimeTable * MIMETable /* read-only */;` |
 | `SessionList: TIdHTTPCustomSessionList` | [TIdHTTPCustomSessionList](../types/TIdHTTPCustomSessionList.md) | `__property TIdHTTPCustomSessionList * SessionList;` |
 | `AutoStartSession: boolean` | `boolean` | `__property bool AutoStartSession;` |
-| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort * DefaultPort;` |
+| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort DefaultPort;` |
 | `KeepAlive: Boolean` | `Boolean` | `__property bool KeepAlive;` |
 | `MaximumHeaderLineCount: Integer` | `Integer` | `__property int MaximumHeaderLineCount;` |
 | `ParseParams: boolean` | `boolean` | `__property bool ParseParams;` |
@@ -20,7 +20,7 @@ Add `IdHTTPServer` to your `uses` clause. Property and event types that link bel
 | `SessionTimeOut: Integer` | `Integer` | `__property int SessionTimeOut;` |
 | `SessionIDCookieName: string` | `string` | `__property UnicodeString SessionIDCookieName;` |
 | `Contexts: TIdContextThreadList (read-only)` | `TIdContextThreadList` | `__property TIdContextThreadList * Contexts /* read-only */;` |
-| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass * ContextClass;` |
+| `ContextClass: TIdServerContextClass` | [TIdServerContextClass](../types/TIdServerContextClass.md) | `__property TIdServerContextClass ContextClass;` |
 | `ImplicitIOHandler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitIOHandler /* read-only */;` |
 | `ImplicitScheduler: Boolean (read-only)` | `Boolean` | `__property bool ImplicitScheduler /* read-only */;` |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
@@ -29,7 +29,7 @@ Add `IdHTTPServer` to your `uses` clause. Property and event types that link bel
 | `IOHandler: TIdServerIOHandler` | [TIdServerIOHandler](../types/TIdServerIOHandler.md) | `__property TIdServerIOHandler * IOHandler;` |
 | `ListenQueue: integer` | `integer` | `__property int ListenQueue;` |
 | `MaxConnections: Integer` | `Integer` | `__property int MaxConnections;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: boolean` | `boolean` | `__property bool UseNagle;` |
 | `TerminateWaitTime: Integer` | `Integer` | `__property int TerminateWaitTime;` |
 | `Scheduler: TIdScheduler` | [TIdScheduler](../types/TIdScheduler.md) | `__property TIdScheduler * Scheduler;` |
@@ -40,12 +40,12 @@ Add `IdHTTPServer` to your `uses` clause. Property and event types that link bel
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnCreatePostStream: TIdHTTPCreatePostStream` | [TIdHTTPCreatePostStream](../types/TIdHTTPCreatePostStream.md) | `__property TIdHTTPCreatePostStream * OnCreatePostStream;` |
-| `OnDoneWithPostStream: TIdHTTPDoneWithPostStream` | [TIdHTTPDoneWithPostStream](../types/TIdHTTPDoneWithPostStream.md) | `__property TIdHTTPDoneWithPostStream * OnDoneWithPostStream;` |
+| `OnCreatePostStream: TIdHTTPCreatePostStream` | [TIdHTTPCreatePostStream](../types/TIdHTTPCreatePostStream.md) | `__property TIdHTTPCreatePostStream OnCreatePostStream;` |
+| `OnDoneWithPostStream: TIdHTTPDoneWithPostStream` | [TIdHTTPDoneWithPostStream](../types/TIdHTTPDoneWithPostStream.md) | `__property TIdHTTPDoneWithPostStream OnDoneWithPostStream;` |
 | `OnCommandGet: TIdHTTPCommandEvent` | [TIdHTTPCommandEvent](../types/TIdHTTPCommandEvent.md) | `__property TIdHTTPCommandEvent OnCommandGet;` |
-| `OnCommandError: TIdHTTPCommandError` | [TIdHTTPCommandError](../types/TIdHTTPCommandError.md) | `__property TIdHTTPCommandError * OnCommandError;` |
+| `OnCommandError: TIdHTTPCommandError` | [TIdHTTPCommandError](../types/TIdHTTPCommandError.md) | `__property TIdHTTPCommandError OnCommandError;` |
 | `OnCommandOther: TIdHTTPCommandEvent` | [TIdHTTPCommandEvent](../types/TIdHTTPCommandEvent.md) | `__property TIdHTTPCommandEvent OnCommandOther;` |
-| `OnCreateSession: TIdHTTPCreateSession` | [TIdHTTPCreateSession](../types/TIdHTTPCreateSession.md) | `__property TIdHTTPCreateSession * OnCreateSession;` |
+| `OnCreateSession: TIdHTTPCreateSession` | [TIdHTTPCreateSession](../types/TIdHTTPCreateSession.md) | `__property TIdHTTPCreateSession OnCreateSession;` |
 | `OnInvalidSession: TIdHTTPInvalidSessionEvent` | [TIdHTTPInvalidSessionEvent](../types/TIdHTTPInvalidSessionEvent.md) | `__property TIdHTTPInvalidSessionEvent OnInvalidSession;` |
 | `OnHeadersAvailable: TIdHTTPHeadersAvailableEvent` | [TIdHTTPHeadersAvailableEvent](../types/TIdHTTPHeadersAvailableEvent.md) | `__property TIdHTTPHeadersAvailableEvent OnHeadersAvailable;` |
 | `OnHeadersBlocked: TIdHTTPHeadersBlockedEvent` | [TIdHTTPHeadersBlockedEvent](../types/TIdHTTPHeadersBlockedEvent.md) | `__property TIdHTTPHeadersBlockedEvent OnHeadersBlocked;` |
@@ -86,9 +86,9 @@ TIdHTTPSession * __fastcall CreateSession(TIdContext * AContext, TIdHTTPResponse
 bool __fastcall EndSession(const UnicodeString SessionName, const UnicodeString RemoteIP = '');
 void __fastcall StartListening();
 void __fastcall StopListening();
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

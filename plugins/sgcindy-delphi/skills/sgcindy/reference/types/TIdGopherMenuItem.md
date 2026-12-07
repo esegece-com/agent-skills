@@ -10,20 +10,19 @@ unit: IdGopher
 | `Title: String` | `String` |
 | `ItemType: Char` | `Char` |
 | `Selector: String` | `String` |
-| `to` |  |
 | `Server: String` | `String` |
 | `Port: TIdPort` | `TIdPort` |
 | `GopherPlusItem: Boolean` | `Boolean` |
-| `GopherBlock: TIdHeaderList (read-only)` | `TIdHeaderList` |
+| `GopherBlock: TIdHeaderList (read-only)` | [TIdHeaderList](./TIdHeaderList.md) |
 | `URL: String (read-only)` | `String` |
 | `Views: TStrings (read-only)` | `TStrings` |
 | `AAbstract: TStrings (read-only)` | `TStrings` |
 | `LastModified: String (read-only)` | `String` |
-| `AdminEMail: TIdEMailAddressItem (read-only)` | `TIdEMailAddressItem` |
+| `AdminEMail: TIdEMailAddressItem (read-only)` | [TIdEMailAddressItem](./TIdEMailAddressItem.md) |
 | `Organization: String (read-only)` | `String` |
 | `Location: String (read-only)` | `String` |
 | `Geog: String (read-only)` | `String` |
-| `Ask: TIdHeaderList (read-only)` | `TIdHeaderList` |
+| `Ask: TIdHeaderList (read-only)` | [TIdHeaderList](./TIdHeaderList.md) |
 
 ## Methods
 

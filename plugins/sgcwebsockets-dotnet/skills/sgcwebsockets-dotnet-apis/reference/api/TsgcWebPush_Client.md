@@ -11,27 +11,35 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `string ID { get; set; }` | `string` |
-| `int MaxChunkSize { get; set; }` | `int` |
-| `long MaxResponseSize { get; set; }` | `long` |
-| `bool NoInsecureRedirect { get; set; }` | `bool` |
-| `bool RejectPublicSuffixCookies { get; set; }` | `bool` |
-| `bool StripAuthOnCrossHostRedirect { get; set; }` | `bool` |
-| `bool UseChunkedTransferEncoding { get; set; }` | `bool` |
-| `bool UseExpect100Continue { get; set; }` | `bool` |
-| `TsgcHTTPWebPush_VAPID_Options VAPID { get; set; }` | [TsgcHTTPWebPush_VAPID_Options](../types/TsgcHTTPWebPush_VAPID_Options.md) |
-| `string Version { get; }` | `string` |
-| `TsgcHTTPWebPush_Options WebPushOptions { get; set; }` | [TsgcHTTPWebPush_Options](../types/TsgcHTTPWebPush_Options.md) |
+| `string LastError { get; }` | `string` |
+| `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcHTTP_API_WebPush_VAPID_Options VAPID { get; set; }` | [TsgcHTTP_API_WebPush_VAPID_Options](../types/TsgcHTTP_API_WebPush_VAPID_Options.md) |
+| `TsgcHTTP_API_WebPush_Client_Options WebPushOptions { get; set; }` | [TsgcHTTP_API_WebPush_Client_Options](../types/TsgcHTTP_API_WebPush_Client_Options.md) |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnException` | [TsgcHTTPWebPushExceptionHandler](../types/TsgcHTTPWebPushExceptionHandler.md) |
+| `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
+| `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
+| `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
+| `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
+| `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `void SendNotification(string Endpoint, string PublicKey, string AuthSecret, string Text)` | `void` |
+| `void Dispose()` | `void` |
+| `string DoJWTSign(TsgcHTTP_API_WebPush_PushSubscription aPushSubscription)` | `string` |
+| `byte[] EncryptPayload(TsgcHTTP_API_WebPush_PushSubscription aPushSubscription, string aText)` | `byte[]` |
+| `void GenerateVAPIDKeys()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SendNotification(TsgcHTTP_API_WebPush_PushSubscription aPushSubscription, string aText)` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 

@@ -1,7 +1,7 @@
 # TsgcSignHTTPProxy
 
 kind: class
-unit: sgcSign_WinHTTP
+unit: sgcSign_HTTP
 
 ## Properties
 

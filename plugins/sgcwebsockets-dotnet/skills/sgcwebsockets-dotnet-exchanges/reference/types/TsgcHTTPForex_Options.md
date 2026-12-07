@@ -12,3 +12,9 @@ assembly: esegece.sgcWebSockets
 | `string AppVersion { get; set; }` | `string` |
 | `string UserName { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcHTTPForex_Options aSource)` | `void` |
+

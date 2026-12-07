@@ -15,7 +15,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `WSBrokerBinaryWrite: TsgcWSBrokerBinary` | [TsgcWSBrokerBinary](../types/TsgcWSBrokerBinary.md) | `__property TsgcWSBrokerBinary * WSBrokerBinaryWrite;` |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |
 
@@ -31,6 +31,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -41,6 +42,7 @@ procedure DoRegisterProtocol(aObject: TsgcWSProtocol);
 procedure DoUnRegisterProtocol(aObject: TsgcWSProtocol);
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
 procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -53,6 +55,7 @@ void __fastcall DoRegisterProtocol(TsgcWSProtocol * aObject);
 void __fastcall DoUnRegisterProtocol(TsgcWSProtocol * aObject);
 void __fastcall RegisterProtocol(TsgcWSProtocol * aObject);
 void __fastcall UnRegisterProtocol(TsgcWSProtocol * aObject);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

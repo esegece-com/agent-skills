@@ -36,6 +36,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -60,6 +61,7 @@ procedure SubscribeUser(const aProductId: string);
 procedure UnSubscribeUser(const aProductId: string);
 procedure SubscribeFuturesBalanceSummary;
 procedure UnSubscribeFuturesBalanceSummary;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -84,6 +86,7 @@ void __fastcall SubscribeUser(const UnicodeString aProductId);
 void __fastcall UnSubscribeUser(const UnicodeString aProductId);
 void __fastcall SubscribeFuturesBalanceSummary();
 void __fastcall UnSubscribeFuturesBalanceSummary();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

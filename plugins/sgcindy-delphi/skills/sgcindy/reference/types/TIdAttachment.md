@@ -40,6 +40,7 @@ procedure LoadFromFile(const FileName: String);
 procedure LoadFromStream(AStream: TStream);
 procedure SaveToFile(const FileName: String);
 procedure SaveToStream(AStream: TStream);
+class function PartType: TIdMessagePartType;
 procedure Assign(Source: TPersistent);
 function GetCharSet(AHeader: string): String;
 function ResolveContentType(AContentType: string): string;

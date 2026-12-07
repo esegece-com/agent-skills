@@ -31,6 +31,10 @@ begin
   Translator.OpenAIOptions.ApiKey := txtAPIKey.Text;
   // speech to text
   Translator.TranslatorOptions.Translation.Model := txtSpeechToTextModel.Text;
+  Translator.TranslatorOptions.Translation.ChatModel :=
+    txtTranslationChatModel.Text;
+  Translator.TranslatorOptions.Translation.Language :=
+    txtTranslationLanguage.Text;
   AudioRecorderMCI.RecorderOptions.Filename :=
     txtSpeechToTextFilename.Text;
   AudioRecorderMCI.RecorderOptions.Mode :=

@@ -6,13 +6,13 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcSTUNResponseSuccessEvent(object Sender, TsgcSocketConnection Socket, TsgcSTUN_Message Message, TsgcSTUN_ResponseBinding Binding);
+delegate void TsgcSTUNResponseSuccessEvent(object Sender, TsgcUDPSocket aSocket, TsgcSTUN_Message aMessage, TsgcSTUN_ResponseBinding aBinding);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `Socket` | [TsgcSocketConnection](TsgcSocketConnection.md) |
-| `Message` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
-| `Binding` | [TsgcSTUN_ResponseBinding](TsgcSTUN_ResponseBinding.md) |
+| `aSocket` | [TsgcUDPSocket](TsgcUDPSocket.md) |
+| `aMessage` | [TsgcSTUN_Message](TsgcSTUN_Message.md) |
+| `aBinding` | [TsgcSTUN_ResponseBinding](TsgcSTUN_ResponseBinding.md) |
 

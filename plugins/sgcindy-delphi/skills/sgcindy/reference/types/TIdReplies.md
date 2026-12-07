@@ -7,7 +7,7 @@ unit: IdReply
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TIdReply` | [TIdReply](./TIdReply.md) |
+| `Items[Index: Integer]: TIdReply` | [TIdReply](./TIdReply.md) |
 
 ## Methods
 

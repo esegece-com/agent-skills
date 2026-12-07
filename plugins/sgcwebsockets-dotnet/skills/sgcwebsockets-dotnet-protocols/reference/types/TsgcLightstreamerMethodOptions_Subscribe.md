@@ -14,3 +14,9 @@ assembly: esegece.sgcWebSockets
 | `string RequestedSnapshot { get; set; }` | `string` |
 | `string Selector { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcLightstreamerMethodOptions_Subscribe aSource)` | `void` |
+

@@ -9,7 +9,7 @@ Source demo: `50.Other/03.Cryptohopper` (file `FCryptohopper.pas`)
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ExtCtrls, StdCtrls, ComCtrls, sgcBase_Classes, sgcHTTP_Classes,
-  sgcHTTP_API, sgcHTTP_API_Cryptohopper, sgcLibs;
+  sgcHTTP_API, sgcHTTP_API_Cryptohopper, sgcLibs, sgcWebSocket_Types;
 
     cryptohopper: TsgcHTTP_Cryptohopper;
 
@@ -71,6 +71,7 @@ begin
   cryptohopper.CryptohopperOptions.OAuth2.LocalPort :=
     StrToInt(txtLocalPort.Text);
 
+  cryptohopper.TLSOptions.IOHandler := iohNativeTLS;
   cryptohopper.CryptohopperOptions.Webhook.Enabled := chkWebhook.Checked;
   cryptohopper.CryptohopperOptions.Webhook.Host := txtHost.Text;
   cryptohopper.CryptohopperOptions.Webhook.Port := StrToInt(txtPort.Text);

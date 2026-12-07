@@ -18,7 +18,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `AutoSynchronize: Boolean` | `Boolean` | `__property bool AutoSynchronize;` | Send metadata and a full dataset snapshot automatically as soon as a client connects. |
 | `NotifyUpdates: Boolean` | `Boolean` | `__property bool NotifyUpdates;` | Broadcast inserts and updates to connected clients whenever the server dataset posts a record. |
 | `ApplyUpdates: Boolean` | `Boolean` | `__property bool ApplyUpdates;` | Apply client-originated insert, update and delete messages to the server dataset. |
-| `UpdateMode: TwsDatasetUpdateMode` | [TwsDatasetUpdateMode](../types/TwsDatasetUpdateMode.md) | `__property TwsDatasetUpdateMode * UpdateMode;` | Strategy used to match an incoming update against a row in the server dataset. |
+| `UpdateMode: TwsDatasetUpdateMode` | [TwsDatasetUpdateMode](../types/TwsDatasetUpdateMode.md) | `__property TwsDatasetUpdateMode UpdateMode;` | Strategy used to match an incoming update against a row in the server dataset. |
 | `FormatSettings: TsgcWSDatasetFormatSettings` | [TsgcWSDatasetFormatSettings](../types/TsgcWSDatasetFormatSettings.md) | `__property TsgcWSDatasetFormatSettings * FormatSettings;` | Date, time and numeric format settings used when serialising field values. |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier used to route messages to a specific server-side protocol instance. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only subprotocol version string. |
@@ -28,7 +28,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Subscriptions: TsgcQueueListChannels` | [TsgcQueueListChannels](../types/TsgcQueueListChannels.md) | `__property TsgcQueueListChannels * Subscriptions;` |  |
 | `UseMatchesMask: Boolean` | `Boolean` | `__property bool UseMatchesMask;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -45,7 +45,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBeforeSubscription: TsgcWSBeforeSubscriptionEvent` | [TsgcWSBeforeSubscriptionEvent](../types/TsgcWSBeforeSubscriptionEvent.md) | `__property TsgcWSBeforeSubscriptionEvent OnBeforeSubscription;` | Fires before a subscription is accepted; the handler can deny or authorise it. |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` | Fires after a client successfully subscribes to a channel. |
 | `OnUnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnUnSubscription;` | Fires after a client unsubscribes from a channel. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fires before a text message is decoded, allowing the handler to consume it. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fires before a text message is decoded, allowing the handler to consume it. |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fires when an unhandled exception is raised while processing a connection. |
 | `OnBeforeNewRecord: TsgcWSBeforeRecordEvent` | [TsgcWSBeforeRecordEvent](../types/TsgcWSBeforeRecordEvent.md) | `__property TsgcWSBeforeRecordEvent OnBeforeNewRecord;` | Fires before the server applies a client-originated insert to the dataset. |
 | `OnBeforeUpdateRecord: TsgcWSBeforeRecordEvent` | [TsgcWSBeforeRecordEvent](../types/TsgcWSBeforeRecordEvent.md) | `__property TsgcWSBeforeRecordEvent OnBeforeUpdateRecord;` | Fires before the server applies a client-originated update to the dataset. |
@@ -57,9 +57,10 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnNotification: TsgcWSNotificationEvent` | [TsgcWSNotificationEvent](../types/TsgcWSNotificationEvent.md) | `__property TsgcWSNotificationEvent OnNotification;` | Fires when a client sends a JSON-RPC Notification (no Id, no reply expected). |
 | `OnRPC: TsgcWSRPCEvent` | [TsgcWSRPCEvent](../types/TsgcWSRPCEvent.md) | `__property TsgcWSRPCEvent OnRPC;` | Fires when a client invokes a JSON-RPC method on this server. |
 | `OnRPCAuthentication: TsgcWSRPCAuthenticationEvent` | [TsgcWSRPCAuthenticationEvent](../types/TsgcWSRPCAuthenticationEvent.md) | `__property TsgcWSRPCAuthenticationEvent OnRPCAuthentication;` | Fires when an RPC method is not on the allow-list, letting the handler authorise it. |
-| `OnBeforePublish: TsgcWSBeforePublish` | [TsgcWSBeforePublish](../types/TsgcWSBeforePublish.md) | `__property TsgcWSBeforePublish * OnBeforePublish;` | Fires before a client publication is broadcast; the handler can rewrite or deny it. |
-| `OnAcknowledgment: TsgcWSAcknowledgment` | [TsgcWSAcknowledgment](../types/TsgcWSAcknowledgment.md) | `__property TsgcWSAcknowledgment * OnAcknowledgment;` |  |
+| `OnBeforePublish: TsgcWSBeforePublish` | [TsgcWSBeforePublish](../types/TsgcWSBeforePublish.md) | `__property TsgcWSBeforePublish OnBeforePublish;` | Fires before a client publication is broadcast; the handler can rewrite or deny it. |
+| `OnAcknowledgment: TsgcWSAcknowledgment` | [TsgcWSAcknowledgment](../types/TsgcWSAcknowledgment.md) | `__property TsgcWSAcknowledgment OnAcknowledgment;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -80,6 +81,7 @@ procedure InjectClusterMessage(const aMsg: TsgcWSClusterMessage);
 procedure SetCluster(const aCluster: TObject);
 procedure EnterCS;
 procedure LeaveCS;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -92,14 +94,15 @@ void __fastcall BroadcastRecord();
 bool __fastcall WriteData(UnicodeString aGuid, UnicodeString aMessage);
 void __fastcall Broadcast(UnicodeString aMessage, UnicodeString aChannel = '', UnicodeString Exclude = '', UnicodeString Include = '');
 bool __fastcall ClearQueue(const UnicodeString aChannel);
-void __fastcall Publish(const UnicodeString aMessage, const UnicodeString aChannel, const UnicodeString aExclude = '', const UnicodeString aInclude = '', const TwsQueue * aQueue = queueLevel0);
+void __fastcall Publish(const UnicodeString aMessage, const UnicodeString aChannel, const UnicodeString aExclude = '', const UnicodeString aInclude = '', const TwsQueue aQueue = queueLevel0);
 void __fastcall RPCResult(UnicodeString aID, UnicodeString aResult);
 void __fastcall RPCError(UnicodeString aID, int aCode, UnicodeString aMessage, UnicodeString aData = '');
 UnicodeString __fastcall ClusterProtocolName();
-void __fastcall InjectClusterMessage(const TsgcWSClusterMessage * aMsg);
-void __fastcall SetCluster(const TObject * aCluster);
+void __fastcall InjectClusterMessage(TsgcWSClusterMessage * const aMsg);
+void __fastcall SetCluster(TObject * const aCluster);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

@@ -11,4 +11,11 @@ assembly: esegece.sgcWebSockets
 | `string ApiSecret { get; set; }` | `string` |
 | `TsgcWSBitgetLog_Options HTTPLogOptions { get; set; }` | [TsgcWSBitgetLog_Options](TsgcWSBitgetLog_Options.md) |
 | `string Passphrase { get; set; }` | `string` |
+| `bool Resubscribe { get; set; }` | `bool` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSBitget_Options aSource)` | `void` |
 

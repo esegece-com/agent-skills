@@ -41,6 +41,7 @@ unit: sgcWebSocket_Classes
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](./TsgcWSErrorEvent.md) |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](./TsgcExceptionEvent.md) |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](./TsgcWSSendBufferFullEvent.md) |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](./TsgcWSQueueDrainedEvent.md) |
 
 ## Methods
 
@@ -54,6 +55,7 @@ function WriteAndWaitData(const aText: String; const aTimeOut: Integer = 10000):
 procedure EnterCS;
 procedure LeaveCS;
 function AssignedCS: Boolean;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 

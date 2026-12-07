@@ -15,6 +15,7 @@ unit: sgcHTMX_Fragment
 | `CSSID: string` | `string` |
 | `CSSClass: string` | `string` |
 | `HTML: string (read-only)` | `string` |
+| `ColumnWidthSet: Boolean (read-only)` | `Boolean` |
 | `PageBuilder: TsgcHTMLPageBuilder` | [TsgcHTMLPageBuilder](./TsgcHTMLPageBuilder.md) |
 | `Section: string` | `string` |
 | `SectionTitle: string` | `string` |
@@ -29,15 +30,18 @@ unit: sgcHTMX_Fragment
 | `Style: string` | `string` |
 | `Attributes: string` | `string` |
 | `Slot: string` | `string` |
+| `AriaLabel: string` | `string` |
+| `AriaRole: string` | `string` |
+| `AriaDescribedBy: string` | `string` |
 | `Left` |  |
 | `Top` |  |
 | `Width` |  |
 | `Height` |  |
 | `Align` |  |
-| `Anchors` |  |
-| `Constraints` |  |
-| `Hint` |  |
-| `ShowHint` |  |
+| `Anchors: TAnchors` | `TAnchors` |
+| `Constraints: TSizeConstraints` | `TSizeConstraints` |
+| `Hint: string` | `string` |
+| `ShowHint: Boolean` | `Boolean` |
 | `PopupMenu` |  |
 | `Version: String (read-only)` | `String` |
 
@@ -48,12 +52,18 @@ unit: sgcHTMX_Fragment
 | `OnDataChanged: TNotifyEvent` | `TNotifyEvent` |
 | `OnBeforeRefresh: TNotifyEvent` | `TNotifyEvent` |
 | `OnAfterRefresh: TNotifyEvent` | `TNotifyEvent` |
-| `OnClick: string` | `string` |
-| `OnDblClick` |  |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` |
 
 ## Methods
 
 ```pascal
 function GetOOBFragment: string;
+class function Build(const aID, aContent: string; aSwapMode: TsgcHTMXSwapMode = hxInnerHTML): string;
+class function GetOOBSwapValue(const aSwap, aID: string): string;
+function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
+function ServesComponentFiles: Boolean;
+function MaxComponentEventBody: Int64;
+function DispatchComponentFile(const aParams: TStrings; var aStatus: Integer; var aContentType: string; const aHeaders: TStrings; var aStream: TStream): Boolean;
 ```
 

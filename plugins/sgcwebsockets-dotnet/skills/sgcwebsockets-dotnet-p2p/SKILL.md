@@ -4,7 +4,7 @@ description: Use for peer-to-peer and WebRTC work in C# or .NET with sgcWebSocke
 compatibility: Requires .NET Framework 2.0 to 4.5, .NET Core 1.0 to 3.0, .NET 5 to 9, or .NET Standard 1.6 or 2.0. A valid eSeGeCe license is required.
 metadata:
   author: eSeGeCe
-  version: "2026.9.0"
+  version: "2026.11.0"
   product: sgcWebSockets .NET
 ---
 
@@ -97,8 +97,10 @@ anywhere. Decide how peers find each other before writing the handler.
 - The signalling server relays. It has no idea whether the peer connection
   succeeded, so "connected to the signalling server" is not "connected to the
   peer", and a UI that conflates them will lie to the user.
-- The Delphi library also has ICE and a native WebRTC media engine. Neither is
-  in this assembly. `concepts/coverage.md` is the list.
+- ICE (`TsgcICEClient`) and the native WebRTC peer connection
+  (`TsgcRTCPeerConnection`) are in this assembly too. Read their pages under
+  `reference/api/` before using them. `concepts/coverage.md` lists what is still
+  Delphi only.
 
 ## Routing
 

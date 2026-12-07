@@ -25,6 +25,13 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcGCloudKMSKeyProvider](api/TsgcGCloudKMSKeyProvider.md) | sgcSign_KeyProvider_GCloud |
 | [TsgcCertumSimplySignProvider](api/TsgcCertumSimplySignProvider.md) | sgcSign_KeyProvider_Certum |
 | [TsgcHashiCorpVaultKeyProvider](api/TsgcHashiCorpVaultKeyProvider.md) | sgcSign_KeyProvider_Vault |
+| [TsgcClickOnceSigner](api/TsgcClickOnceSigner.md) | sgcSign_ClickOnce |
+| [TsgcNuGetSigner](api/TsgcNuGetSigner.md) | sgcSign_NuGet |
+| [TsgcVSIXSigner](api/TsgcVSIXSigner.md) | sgcSign_VSIX |
+| [TsgcEETClient](api/TsgcEETClient.md) | sgcSign_EET_Client |
 | [TsgcAuthenticodeSigner](api/TsgcAuthenticodeSigner.md) | sgcSign_Authenticode |
 | [TsgcAuthenticodeVerifier](api/TsgcAuthenticodeVerifier.md) | sgcSign_Authenticode |
+| [TsgcMSISigner](api/TsgcMSISigner.md) | sgcSign_MSI |
+| [TsgcAppxSigner](api/TsgcAppxSigner.md) | sgcSign_APPX |
+| [TsgcPowerShellSigner](api/TsgcPowerShellSigner.md) | sgcSign_Authenticode |
 

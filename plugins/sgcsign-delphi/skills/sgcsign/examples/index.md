@@ -2,7 +2,7 @@
 
 Every shipped demo. Each entry lists the components it uses (linked to their API page) and the demo `dir`.
 
-Total demos: 33
+Total demos: 34
 
 ### Authenticode
 
@@ -24,9 +24,15 @@ Demo: `CertificateInfo`
 
 ### ClickOnce
 
-Components: [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md)
+Components: [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcClickOnceSigner](../reference/api/TsgcClickOnceSigner.md)
 
 Demo: `ClickOnce`
+
+### EET
+
+Components: [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcEETClient](../reference/api/TsgcEETClient.md)
+
+Demo: `EET`
 
 ### EFactura
 
@@ -138,7 +144,7 @@ Demo: `NAVOnline`
 
 ### NuGet
 
-Components: [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md)
+Components: [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcNuGetSigner](../reference/api/TsgcNuGetSigner.md)
 
 Demo: `NuGet`
 
@@ -186,7 +192,7 @@ Demo: `VeriFactu`
 
 ### VSIX
 
-Components: [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md)
+Components: [TsgcTSAClient](../reference/api/TsgcTSAClient.md), [TsgcWindowsCertStoreProvider](../reference/api/TsgcWindowsCertStoreProvider.md), [TsgcPFXKeyProvider](../reference/api/TsgcPFXKeyProvider.md), [TsgcVSIXSigner](../reference/api/TsgcVSIXSigner.md)
 
 Demo: `VSIX`
 

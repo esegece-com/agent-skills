@@ -12,7 +12,7 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | `Active: Boolean` | `Boolean` | `__property bool Active;` | Starts or stops the TURN server; set to True to begin accepting ALLOCATE, Binding and relay requests. |
 | `Host: string` | `string` | `__property UnicodeString Host;` | Local IP address or host name the TURN server binds to when Active is set to True. |
 | `Port: Integer` | `Integer` | `__property int Port;` | UDP port the TURN server listens on; defaults to 3478 as reserved by RFC 5766. |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` | Address family used by the listening socket; defaults to IPv4. |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` | Address family used by the listening socket; defaults to IPv4. |
 | `STUNOptions: TsgcSTUNServer_Options` | [TsgcSTUNServer_Options](../types/TsgcSTUNServer_Options.md) | `__property TsgcSTUNServer_Options * STUNOptions;` | STUN-level options inherited from TsgcSTUNServer: FINGERPRINT, SOFTWARE, Authentication and Binding-Response attributes. |
 | `LogFile: TsgcSTUNLogFile` | [TsgcSTUNLogFile](../types/TsgcSTUNLogFile.md) | `__property TsgcSTUNLogFile * LogFile;` | Appends every STUN/TURN message received or sent by the server to a file for debugging. |
 | `NotifyEvents: TwsNotifyEvent` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | `__property TwsNotifyEvent NotifyEvents;` | Selects how threaded server events are synchronized with the main VCL/FMX thread. |

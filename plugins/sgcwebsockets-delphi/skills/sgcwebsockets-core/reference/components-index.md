@@ -8,6 +8,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | Component | unit | edition |
 | --- | --- | --- |
 | [TsgcHTTPServer](api/TsgcHTTPServer.md) | sgcHTTP_Server | Standard |
+| [TsgcHTTPGateway](api/TsgcHTTPGateway.md) | sgcHTTP_Gateway | Enterprise |
 
 ## sgcWebSocket_Reg
 

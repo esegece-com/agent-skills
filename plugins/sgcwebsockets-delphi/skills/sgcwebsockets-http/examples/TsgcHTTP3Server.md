@@ -11,7 +11,7 @@ uses
   Dialogs, StdCtrls, ExtCtrls,
   // sgc
   sgcQUIC, sgcHTTP3_Classes, sgcHTTP3_Types,
-  sgcQUIC_Server;
+  sgcQUIC_Server, sgcWebSocket_Types;
 
     FServer: TsgcHTTP3Server;
 
@@ -30,7 +30,10 @@ begin
   edtKeyFile.Text := 'server.key';
 
   DoLog('HTTP/3 Server Ready');
-  DoLog('Generate cert: openssl req -x509 -newkey rsa:2048 -keyout server.key -out server.crt -days 365 -nodes');
+  DoLog('Generate cert: openssl req -x509 -newkey rsa:2048 -nodes -days 825' +
+    ' -keyout server.key -out server.crt' +
+    ' -subj "/CN=localhost"' +
+    ' -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"');
 end;
 
 procedure TfrmHTTP3Server.FormDestroy(Sender: TObject);
@@ -45,6 +48,7 @@ begin
   FServer.QUICOptions.SSLOptions.CertFile := edtCertFile.Text;
   FServer.QUICOptions.SSLOptions.KeyFile := edtKeyFile.Text;
   FServer.QUICOptions.SSLOptions.VerifyCertificate := False;
+  FServer.QUICOptions.SSLOptions.IOHandler := iohNativeTLS;
 
   DoLog('Starting on ' + edtHost.Text + ':' + edtPort.Text + '...');
   try

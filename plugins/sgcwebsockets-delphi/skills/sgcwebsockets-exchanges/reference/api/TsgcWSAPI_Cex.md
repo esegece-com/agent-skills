@@ -37,6 +37,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -64,6 +65,7 @@ procedure OpenPosition(const aSymbolPair1, aSymbolPair2, aSymbol: String; aAmoun
 procedure GetPosition(const aId: String);
 procedure GetOpenPositions(const aSymbolPair1, aSymbolPair2: String);
 procedure ClosePosition(const aId, aSymbolPair1, aSymbolPair2: String);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -76,14 +78,14 @@ void __fastcall SubscribeTickers();
 void __fastcall UnSubscribeTickers();
 void __fastcall SubscribePair(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
 void __fastcall UnSubscribePair(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
-void __fastcall SubscribeChart(TsgcWSCexPeriods * aPeriod, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
+void __fastcall SubscribeChart(TsgcWSCexPeriods aPeriod, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
 void __fastcall GetTicker(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
 void __fastcall GetBalance();
 void __fastcall SubscribeOrderBook(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, bool aSubscribe = True, const int aDepth = -1);
 void __fastcall UnSubscribeOrderBook(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
 void __fastcall GetOpenOrders(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
-void __fastcall PlaceOrder(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, double aAmount, double aPrice, TsgcWSCexOrderType * aType);
-void __fastcall CancelReplaceOrder(const UnicodeString aOrderId, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, double aAmount, double aPrice, TsgcWSCexOrderType * aType);
+void __fastcall PlaceOrder(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, double aAmount, double aPrice, TsgcWSCexOrderType aType);
+void __fastcall CancelReplaceOrder(const UnicodeString aOrderId, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, double aAmount, double aPrice, TsgcWSCexOrderType aType);
 void __fastcall GetOrderRequest(const UnicodeString aOrderId);
 void __fastcall CancelOrderRequest(const UnicodeString aOrderId);
 void __fastcall GetArchivedOrders(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2, const int aLimit = 10);
@@ -91,6 +93,7 @@ void __fastcall OpenPosition(const UnicodeString aSymbolPair1, const UnicodeStri
 void __fastcall GetPosition(const UnicodeString aId);
 void __fastcall GetOpenPositions(const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
 void __fastcall ClosePosition(const UnicodeString aId, const UnicodeString aSymbolPair1, const UnicodeString aSymbolPair2);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

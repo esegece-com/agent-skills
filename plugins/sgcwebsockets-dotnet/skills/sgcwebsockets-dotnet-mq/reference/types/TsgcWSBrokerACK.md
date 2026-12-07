@@ -7,7 +7,7 @@ Enumeration.
 
 | Value |
 | --- |
-| `Automatic` |
-| `AutoIndividual` |
-| `Manual` |
+| `ackAutomatic` |
+| `ackAutoIndividual` |
+| `ackManual` |
 

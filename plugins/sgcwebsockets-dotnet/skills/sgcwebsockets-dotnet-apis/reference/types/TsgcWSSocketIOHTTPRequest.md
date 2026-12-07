@@ -7,5 +7,5 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `string Headers { get; }` | `string` |
+| `List<string> Headers { get; set; }` | `List<string>` |
 

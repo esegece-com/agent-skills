@@ -9,6 +9,7 @@ unit: sgcWebSocket_Server_API_MCP
 | --- | --- |
 | `ValidateOrigin: Boolean` | `Boolean` |
 | `AllowedOrigins: TStringList` | `TStringList` |
+| `Enabled: Boolean` | `Boolean` |
 
 ## Methods
 

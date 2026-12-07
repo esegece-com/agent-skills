@@ -14,9 +14,9 @@ Add `sgcWebView2` to your `uses` clause. Property and event types that link belo
 | `CanGoBack: Boolean (read-only)` | `Boolean` | `__property bool CanGoBack /* read-only */;` |
 | `CanGoForward: Boolean (read-only)` | `Boolean` | `__property bool CanGoForward /* read-only */;` |
 | `Initialized: Boolean (read-only)` | `Boolean` | `__property bool Initialized /* read-only */;` |
-| `WebView: ICoreWebView2 (read-only)` | [ICoreWebView2](../types/ICoreWebView2.md) | `__property ICoreWebView2 WebView /* read-only */;` |
-| `Controller: ICoreWebView2Controller (read-only)` | [ICoreWebView2Controller](../types/ICoreWebView2Controller.md) | `__property ICoreWebView2Controller Controller /* read-only */;` |
-| `Environment: ICoreWebView2Environment (read-only)` | [ICoreWebView2Environment](../types/ICoreWebView2Environment.md) | `__property ICoreWebView2Environment Environment /* read-only */;` |
+| `WebView: ICoreWebView2 (read-only)` | [ICoreWebView2](../types/ICoreWebView2.md) | `__property _di_ICoreWebView2 WebView /* read-only */;` |
+| `Controller: ICoreWebView2Controller (read-only)` | [ICoreWebView2Controller](../types/ICoreWebView2Controller.md) | `__property _di_ICoreWebView2Controller Controller /* read-only */;` |
+| `Environment: ICoreWebView2Environment (read-only)` | [ICoreWebView2Environment](../types/ICoreWebView2Environment.md) | `__property _di_ICoreWebView2Environment Environment /* read-only */;` |
 | `CookieManager: TsgcWebView2CookieManager (read-only)` | [TsgcWebView2CookieManager](../types/TsgcWebView2CookieManager.md) | `__property TsgcWebView2CookieManager * CookieManager /* read-only */;` |
 | `IsMuted: Boolean` | `Boolean` | `__property bool IsMuted;` |
 | `IsDocumentPlayingAudio: Boolean (read-only)` | `Boolean` | `__property bool IsDocumentPlayingAudio /* read-only */;` |
@@ -29,11 +29,11 @@ Add `sgcWebView2` to your `uses` clause. Property and event types that link belo
 | `BrowserExecutableFolder: string` | `string` | `__property UnicodeString BrowserExecutableFolder;` |
 | `Settings: TsgcWebView2Settings (read-only)` | [TsgcWebView2Settings](../types/TsgcWebView2Settings.md) | `__property TsgcWebView2Settings * Settings /* read-only */;` |
 | `Align` |  | `__property Align;` |
-| `Anchors` |  | `__property Anchors;` |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
 | `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `Enabled` |  | `__property Enabled;` |
-| `TabOrder` |  | `__property TabOrder;` |
-| `TabStop` |  | `__property TabStop;` |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |
 | `PopupMenu` |  | `__property PopupMenu;` |
 
 ## Events
@@ -65,16 +65,16 @@ Add `sgcWebView2` to your `uses` clause. Property and event types that link belo
 | `OnBasicAuthRequested: TsgcWebView2BasicAuthRequestedEvent` | [TsgcWebView2BasicAuthRequestedEvent](../types/TsgcWebView2BasicAuthRequestedEvent.md) | `__property TsgcWebView2BasicAuthRequestedEvent OnBasicAuthRequested;` |
 | `OnCapturePreviewCompleted: TsgcWebView2CapturePreviewCompletedEvent` | [TsgcWebView2CapturePreviewCompletedEvent](../types/TsgcWebView2CapturePreviewCompletedEvent.md) | `__property TsgcWebView2CapturePreviewCompletedEvent OnCapturePreviewCompleted;` |
 | `OnInitScriptCompleted: TsgcWebView2InitScriptCompletedEvent` | [TsgcWebView2InitScriptCompletedEvent](../types/TsgcWebView2InitScriptCompletedEvent.md) | `__property TsgcWebView2InitScriptCompletedEvent OnInitScriptCompleted;` |
-| `OnClick: string` | `string` | `__property UnicodeString OnClick;` |
-| `OnDblClick` |  | `__property OnDblClick;` |
-| `OnEnter` |  | `__property OnEnter;` |
-| `OnExit` |  | `__property OnExit;` |
-| `OnKeyDown` |  | `__property OnKeyDown;` |
-| `OnKeyPress` |  | `__property OnKeyPress;` |
-| `OnKeyUp` |  | `__property OnKeyUp;` |
-| `OnMouseDown` |  | `__property OnMouseDown;` |
-| `OnMouseMove` |  | `__property OnMouseMove;` |
-| `OnMouseUp` |  | `__property OnMouseUp;` |
+| `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
+| `OnDblClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDblClick;` |
+| `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |
+| `OnExit: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnExit;` |
+| `OnKeyDown: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyDown;` |
+| `OnKeyPress: TKeyPressEvent` | `TKeyPressEvent` | `__property TKeyPressEvent OnKeyPress;` |
+| `OnKeyUp: TKeyEvent` | `TKeyEvent` | `__property TKeyEvent OnKeyUp;` |
+| `OnMouseDown: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseDown;` |
+| `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` | `__property TMouseMoveEvent OnMouseMove;` |
+| `OnMouseUp: TMouseEvent` | `TMouseEvent` | `__property TMouseEvent OnMouseUp;` |
 
 ## Methods
 
@@ -133,7 +133,7 @@ void __fastcall PrintToPdf(const UnicodeString aFilePath);
 void __fastcall ShowPrintUI();
 void __fastcall SetVirtualHostNameToFolderMapping(const UnicodeString aHostName, const UnicodeString aFolderPath, int aAccessKind);
 void __fastcall ClearVirtualHostNameToFolderMapping(const UnicodeString aHostName);
-void __fastcall PostSharedBufferToScript(const IUnknown aSharedBuffer, int aAccess, const UnicodeString aAdditionalDataAsJson);
+void __fastcall PostSharedBufferToScript(const _di_IUnknown aSharedBuffer, int aAccess, const UnicodeString aAdditionalDataAsJson);
 void __fastcall OpenTaskManagerWindow();
 void __fastcall CapturePreview(TStream * aStream, int aFormat);
 void __fastcall CapturePreviewToFile(const UnicodeString aFilePath, int aFormat);

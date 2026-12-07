@@ -21,6 +21,7 @@ unit: sgcHTTP2_Client
 | `Active: Boolean (read-only)` | `Boolean` |
 | `Guid: String (read-only)` | `String` |
 | `IP: String (read-only)` | `String` |
+| `PeerIP: String (read-only)` | `String` |
 | `LocalIP: String (read-only)` | `String` |
 | `LocalPort: Integer (read-only)` | `Integer` |
 | `IPVersion: TwsIPVersion (read-only)` | [TwsIPVersion](./TwsIPVersion.md) |
@@ -70,6 +71,8 @@ procedure Head(const aPath: string; const aRequest: TsgcHTTP2Request = nil);
 procedure DisconnectPeer(aCallOnDisconnectIfClosed : Boolean = False);
 procedure AddTCPEndOfFrame(aByte: Byte);
 procedure ClearTCPEndOfFrame;
+procedure BeforeDestruction;
+procedure SetResolvedIP(const aIP: String);
 procedure Free;
 ```
 

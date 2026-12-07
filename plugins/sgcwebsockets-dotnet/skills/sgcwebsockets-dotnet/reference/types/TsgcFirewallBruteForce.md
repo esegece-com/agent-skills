@@ -12,3 +12,9 @@ assembly: esegece.sgcWebSockets
 | `int MaxAttempts { get; set; }` | `int` |
 | `int TimeWindowSec { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallBruteForce aSource)` | `void` |
+

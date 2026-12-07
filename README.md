@@ -58,12 +58,12 @@ In Codex CLI:
 
 | Plugin | Version | Covers |
 | --- | --- | --- |
-| `sgcwebsockets-delphi` | 2026.9.0 | sgcWebSockets for Delphi and C++Builder: public API, uses mapping, editions, examples. |
-| `sgcsign-delphi` | 2026.9.0 | sgcSign for Delphi and C++Builder: public API, uses mapping, examples. |
-| `sgcopenapi-delphi` | 2026.8.0 | sgcOpenAPI for Delphi and C++Builder: public API, uses mapping, examples. |
+| `sgcwebsockets-delphi` | 2026.11.0 | sgcWebSockets for Delphi and C++Builder: public API, uses mapping, editions, examples. |
+| `sgcsign-delphi` | 2026.11.0 | sgcSign for Delphi and C++Builder: public API, uses mapping, examples. |
+| `sgcopenapi-delphi` | 2026.11.0 | sgcOpenAPI for Delphi and C++Builder: public API, uses mapping, examples. |
 | `sgcbiometrics-delphi` | 2.4.0 | sgcBiometrics for Delphi and C++Builder: public API, uses mapping, examples. |
-| `sgcindy-delphi` | 2026.8.0 | sgcIndy for Delphi and C++Builder: public API, uses mapping, examples. |
-| `sgcwebsockets-dotnet` | 2026.9.0 | sgcWebSockets for C# and .NET: public API, using directive, examples. |
+| `sgcindy-delphi` | 2026.11.0 | sgcIndy for Delphi and C++Builder: public API, uses mapping, examples. |
+| `sgcwebsockets-dotnet` | 2026.11.0 | sgcWebSockets for C# and .NET: public API, using directive, examples. |
 | `sgcui-delphi` | 2026.11.0 | sgcUI for Delphi and C++Builder: public API, uses mapping, examples. |
 | `sgcui-dotnet` | 2026.11.0 | sgcUI .NET for C# and .NET: public API, using directive, examples. |
 

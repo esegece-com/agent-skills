@@ -13,7 +13,13 @@ assembly: esegece.sgcWebSockets
 | `bool NoInsecureRedirect { get; set; }` | `bool` |
 | `bool RejectPublicSuffixCookies { get; set; }` | `bool` |
 | `bool StripAuthOnCrossHostRedirect { get; set; }` | `bool` |
-| `TsgcTCPTLS_Options TLSOptions { get; set; }` | [TsgcTCPTLS_Options](TsgcTCPTLS_Options.md) |
+| `TsgcHTTPTLS_Options TLSOptions { get; set; }` | [TsgcHTTPTLS_Options](TsgcHTTPTLS_Options.md) |
 | `bool UseChunkedTransferEncoding { get; set; }` | `bool` |
 | `bool UseExpect100Continue { get; set; }` | `bool` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object aSource)` | `void` |
 

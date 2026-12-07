@@ -7,8 +7,8 @@ unit: sgcIdCookie
 
 | Delphi | Type |
 | --- | --- |
-| `Cookie[const[const AName, ADomain: string]: TIdCookie (read-only)` | `TIdCookie` |
-| `Cookies[Index[Index: Integer]: TIdCookie` | `TIdCookie` |
+| `Cookie[const AName, ADomain: string]: TIdCookie (read-only)` | [TIdCookie](./TIdCookie.md) |
+| `Cookies[Index: Integer]: TIdCookie` | [TIdCookie](./TIdCookie.md) |
 | `RejectPublicSuffixCookies: Boolean` | `Boolean` |
 
 ## Methods

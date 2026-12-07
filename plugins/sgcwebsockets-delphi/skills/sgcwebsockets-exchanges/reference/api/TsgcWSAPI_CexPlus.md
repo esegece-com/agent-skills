@@ -37,6 +37,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -76,6 +77,7 @@ procedure FundsWithdrawalToWallet(const aClientTxId, aAccountId, aCurrency, aAmo
 procedure GetWalletBalance;
 procedure SubscribeAccountEvents;
 procedure UnSubscribeAccountEvents;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -85,8 +87,8 @@ C++Builder
 void __fastcall Ping();
 void __fastcall GetTicker(const UnicodeString aPair = '');
 void __fastcall GetOrderBook(const UnicodeString aPair);
-void __fastcall GetCandles(const UnicodeString aPair, TsgcWSCexPlusDataType * aDataType, TsgcWSCexPlusResolution * aResolution, System::TDateTime aFrom = 0, System::TDateTime aTo = 0, int aLimit = 0);
-void __fastcall GetTradeHistory(const UnicodeString aPair, TsgcWSCexPlusSide * aSide = cxpsUnknown, System::TDateTime aFromDateISO = 0, System::TDateTime aToDateISO = 0, UnicodeString aFromTradeId = '', UnicodeString aToTradeId = '', int aPageSize = 0);
+void __fastcall GetCandles(const UnicodeString aPair, TsgcWSCexPlusDataType aDataType, TsgcWSCexPlusResolution aResolution, System::TDateTime aFrom = 0, System::TDateTime aTo = 0, int aLimit = 0);
+void __fastcall GetTradeHistory(const UnicodeString aPair, TsgcWSCexPlusSide aSide = cxpsUnknown, System::TDateTime aFromDateISO = 0, System::TDateTime aToDateISO = 0, UnicodeString aFromTradeId = '', UnicodeString aToTradeId = '', int aPageSize = 0);
 void __fastcall GetServerTime();
 void __fastcall GetPairsInfo(const UnicodeString aPair = '');
 void __fastcall GetCurrenciesInfo(const UnicodeString aCurrency = '');
@@ -101,9 +103,9 @@ void __fastcall GetVolume();
 void __fastcall CreateAccount(const UnicodeString aAccountId, const UnicodeString aCurrency);
 void __fastcall GetAccountStatus();
 void __fastcall GetOrders(const UnicodeString aClientOrderId = '', const long long aOrderId = 0, const UnicodeString aPair = '', const UnicodeString aSide = '');
-void __fastcall NewOrder(const TsgcWSCexPlusOrder * aOrder);
-void __fastcall NewMarketOrder(const UnicodeString aCurrency1, const UnicodeString aCurrency2, TsgcWSCexPlusSide * aSide);
-void __fastcall NewLimitOrder(const UnicodeString aCurrency1, const UnicodeString aCurrency2, TsgcWSCexPlusSide * aSide, UnicodeString aPrice);
+void __fastcall NewOrder(TsgcWSCexPlusOrder * const aOrder);
+void __fastcall NewMarketOrder(const UnicodeString aCurrency1, const UnicodeString aCurrency2, TsgcWSCexPlusSide aSide);
+void __fastcall NewLimitOrder(const UnicodeString aCurrency1, const UnicodeString aCurrency2, TsgcWSCexPlusSide aSide, UnicodeString aPrice);
 void __fastcall CancelOrder(const UnicodeString aCancelRequestId, const UnicodeString aOrderId = '', const UnicodeString aClientOrderId = '');
 void __fastcall CancelAllOrders();
 void __fastcall GetTransactionHistory(const UnicodeString aAccountId = '', const UnicodeString aType = '', System::TDateTime aDateFrom = 0, System::TDateTime aDateTo = 0, UnicodeString aSortOrder = '', int aPageSize = 0, int aPageNumber = 0);
@@ -115,6 +117,7 @@ void __fastcall FundsWithdrawalToWallet(const UnicodeString aClientTxId, const U
 void __fastcall GetWalletBalance();
 void __fastcall SubscribeAccountEvents();
 void __fastcall UnSubscribeAccountEvents();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

@@ -18,13 +18,13 @@ Add `IdSSLOpenSSL` to your `uses` clause. Property and event types that link bel
 | `URIToCheck: String` | `String` | `__property UnicodeString URIToCheck;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
 | `Binding: TIdSocketHandle (read-only)` | [TIdSocketHandle](../types/TIdSocketHandle.md) | `__property TIdSocketHandle * Binding /* read-only */;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
-| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort * DefaultPort;` |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
+| `DefaultPort: TIdPort` | `TIdPort` | `__property TIdPort DefaultPort;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `TransparentProxy: TIdCustomTransparentProxy` | [TIdCustomTransparentProxy](../types/TIdCustomTransparentProxy.md) | `__property TIdCustomTransparentProxy * TransparentProxy;` |
 | `UseNagle: boolean` | `boolean` | `__property bool UseNagle;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
@@ -37,13 +37,13 @@ Add `IdSSLOpenSSL` to your `uses` clause. Property and event types that link bel
 | `Opened: Boolean (read-only)` | `Boolean` | `__property bool Opened /* read-only */;` |
 | `ReadLnTimedout: Boolean (read-only)` | `Boolean` | `__property bool ReadLnTimedout /* read-only */;` |
 | `WriteBufferThreshold: Integer (read-only)` | `Integer` | `__property int WriteBufferThreshold /* read-only */;` |
-| `DefStringEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property IIdTextEncoding DefStringEncoding;` |
-| `DefAnsiEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property IIdTextEncoding DefAnsiEncoding;` |
+| `DefStringEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property _di_IIdTextEncoding DefStringEncoding;` |
+| `DefAnsiEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property _di_IIdTextEncoding DefAnsiEncoding;` |
 | `Destination: string` | `string` | `__property UnicodeString Destination;` |
 | `Host: string` | `string` | `__property UnicodeString Host;` |
 | `Intercept: TIdConnectionIntercept` | [TIdConnectionIntercept](../types/TIdConnectionIntercept.md) | `__property TIdConnectionIntercept * Intercept;` |
 | `MaxLineLength: Integer` | `Integer` | `__property int MaxLineLength;` |
-| `MaxLineAction: TIdMaxLineAction` | [TIdMaxLineAction](../types/TIdMaxLineAction.md) | `__property TIdMaxLineAction * MaxLineAction;` |
+| `MaxLineAction: TIdMaxLineAction` | [TIdMaxLineAction](../types/TIdMaxLineAction.md) | `__property TIdMaxLineAction MaxLineAction;` |
 | `Port: Integer` | `Integer` | `__property int Port;` |
 | `RecvBufferSize: Integer` | `Integer` | `__property int RecvBufferSize;` |
 | `SendBufferSize: Integer` | `Integer` | `__property int SendBufferSize;` |
@@ -58,7 +58,7 @@ Add `IdSSLOpenSSL` to your `uses` clause. Property and event types that link bel
 | `OnStatusInfo: TCallbackEvent` | [TCallbackEvent](../types/TCallbackEvent.md) | `__property TCallbackEvent OnStatusInfo;` |
 | `OnStatusInfoEx: TCallbackExEvent` | [TCallbackExEvent](../types/TCallbackExEvent.md) | `__property TCallbackExEvent OnStatusInfoEx;` |
 | `OnGetPassword: TPasswordEvent` | [TPasswordEvent](../types/TPasswordEvent.md) | `__property TPasswordEvent OnGetPassword;` |
-| `OnGetPasswordEx: TPasswordEventEx` | [TPasswordEventEx](../types/TPasswordEventEx.md) | `__property TPasswordEventEx * OnGetPasswordEx;` |
+| `OnGetPasswordEx: TPasswordEventEx` | [TPasswordEventEx](../types/TPasswordEventEx.md) | `__property TPasswordEventEx OnGetPasswordEx;` |
 | `OnVerifyPeer: TVerifyPeerEvent` | [TVerifyPeerEvent](../types/TVerifyPeerEvent.md) | `__property TVerifyPeerEvent OnVerifyPeer;` |
 | `OnBeforeBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeBind;` |
 | `OnAfterBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterBind;` |
@@ -155,40 +155,40 @@ bool __fastcall BindingAllocated();
 long long __fastcall WriteFile(const UnicodeString AFile, bool AEnableTransferFile = False);
 bool __fastcall CheckForDataOnSource(int ATimeout = 0);
 void __fastcall CloseGracefully();
-TIdIOHandler * __fastcall MakeDefaultIOHandler(TComponent * AOwner = nil);
-TIdIOHandler * __fastcall MakeIOHandler(TIdIOHandlerClass * ABaseType, TComponent * AOwner = nil);
-TIdIOHandler * __fastcall TryMakeIOHandler(TIdIOHandlerClass * ABaseType, TComponent * AOwner = nil);
-void __fastcall RegisterIOHandler();
-void __fastcall SetDefaultClass();
-UnicodeString __fastcall WaitFor(const UnicodeString AString, bool ARemoveFromBuffer = True, bool AInclusive = False, IIdTextEncoding AByteEncoding = nil, int ATimeout = IdTimeoutDefault, IIdTextEncoding AAnsiEncoding = nil);
-void __fastcall Write(const TIdBytes * ABuffer, const int ALength = -1, const int AOffset = 0);
-void __fastcall WriteDirect(const TIdBytes * ABuffer, const int ALength = -1, const int AOffset = 0);
-void __fastcall WriteLn(IIdTextEncoding AEncoding = nil);
-void __fastcall WriteLnRFC(const UnicodeString AOut = '', IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ASrcEncoding = nil);
-void __fastcall WriteRFCStrings(TStrings * AStrings, bool AWriteTerminator = True, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ASrcEncoding = nil);
-UnicodeString __fastcall AllData(IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-UnicodeString __fastcall InputLn(const UnicodeString AMask = '', bool AEcho = True, int ATabWidth = 8, int AMaxLineLength = -1, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding AAnsiEncoding = nil);
-void __fastcall Capture(TStream * ADest, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-void __fastcall ReadBytes(TIdBytes * &VBuffer, int AByteCount, bool AAppend = True);
-UnicodeString __fastcall ReadLn(IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-UnicodeString __fastcall ReadLnRFC(bool &VMsgEnd, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-UnicodeString __fastcall ReadLnWait(int AFailCount = MaxInt, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-UnicodeString __fastcall ReadLnSplit(bool &AWasSplit, UnicodeString ATerminator = LF, int ATimeout = IdTimeoutDefault, int AMaxLineLength = -1, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-wchar_t __fastcall ReadChar(IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
+static TIdIOHandler * __fastcall MakeDefaultIOHandler(TComponent * AOwner = nil);
+static TIdIOHandler * __fastcall MakeIOHandler(TIdIOHandlerClass ABaseType, TComponent * AOwner = nil);
+static TIdIOHandler * __fastcall TryMakeIOHandler(TIdIOHandlerClass ABaseType, TComponent * AOwner = nil);
+static void __fastcall RegisterIOHandler();
+static void __fastcall SetDefaultClass();
+UnicodeString __fastcall WaitFor(const UnicodeString AString, bool ARemoveFromBuffer = True, bool AInclusive = False, _di_IIdTextEncoding AByteEncoding = nil, int ATimeout = IdTimeoutDefault, _di_IIdTextEncoding AAnsiEncoding = nil);
+void __fastcall Write(const TIdBytes ABuffer, const int ALength = -1, const int AOffset = 0);
+void __fastcall WriteDirect(const TIdBytes ABuffer, const int ALength = -1, const int AOffset = 0);
+void __fastcall WriteLn(_di_IIdTextEncoding AEncoding = nil);
+void __fastcall WriteLnRFC(const UnicodeString AOut = '', _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
+void __fastcall WriteRFCStrings(TStrings * AStrings, bool AWriteTerminator = True, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
+UnicodeString __fastcall AllData(_di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall InputLn(const UnicodeString AMask = '', bool AEcho = True, int ATabWidth = 8, int AMaxLineLength = -1, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding AAnsiEncoding = nil);
+void __fastcall Capture(TStream * ADest, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+void __fastcall ReadBytes(TIdBytes &VBuffer, int AByteCount, bool AAppend = True);
+UnicodeString __fastcall ReadLn(_di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall ReadLnRFC(bool &VMsgEnd, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall ReadLnWait(int AFailCount = MaxInt, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall ReadLnSplit(bool &AWasSplit, UnicodeString ATerminator = LF, int ATimeout = IdTimeoutDefault, int AMaxLineLength = -1, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+wchar_t __fastcall ReadChar(_di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
 unsigned char __fastcall ReadByte();
-UnicodeString __fastcall ReadString(int ABytes, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall ReadString(int ABytes, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
 Int16 __fastcall ReadInt16(bool AConvert = True);
 UInt16 __fastcall ReadUInt16(bool AConvert = True);
 Int32 __fastcall ReadInt32(bool AConvert = True);
 UInt32 __fastcall ReadUInt32(bool AConvert = True);
 long long __fastcall ReadInt64(bool AConvert = True);
-TIdUInt64 * __fastcall ReadUInt64(bool AConvert = True);
+TIdUInt64 __fastcall ReadUInt64(bool AConvert = True);
 Int16 __fastcall ReadSmallInt(bool AConvert = True);
 UInt16 __fastcall ReadWord(bool AConvert = True);
 Int32 __fastcall ReadLongInt(bool AConvert = True);
 UInt32 __fastcall ReadLongWord(bool AConvert = True);
-void __fastcall ReadStream(TStream * AStream, TIdStreamSize * AByteCount = -1, bool AReadUntilDisconnect = False);
-void __fastcall ReadStrings(TStrings * ADest, int AReadLinesCount = -1, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
+void __fastcall ReadStream(TStream * AStream, TIdStreamSize AByteCount = -1, bool AReadUntilDisconnect = False);
+void __fastcall ReadStrings(TStrings * ADest, int AReadLinesCount = -1, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
 void __fastcall Discard(long long AByteCount);
 void __fastcall DiscardAll();
 void __fastcall WriteBufferCancel();
@@ -199,10 +199,10 @@ void __fastcall WriteBufferOpen();
 bool __fastcall WriteBufferingActive();
 bool __fastcall InputBufferIsEmpty();
 void __fastcall InputBufferToStream(TStream * AStream, int AByteCount = -1);
-UnicodeString __fastcall InputBufferAsString(IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+UnicodeString __fastcall InputBufferAsString(_di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

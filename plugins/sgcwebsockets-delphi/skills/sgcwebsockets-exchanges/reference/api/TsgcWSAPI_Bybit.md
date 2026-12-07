@@ -11,7 +11,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | --- | --- | --- |
 | `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
 | `Bybit: TsgcWSBybit_Options` | [TsgcWSBybit_Options](../types/TsgcWSBybit_Options.md) | `__property TsgcWSBybit_Options * Bybit;` |
-| `BybitClient: TsgcWSBybitClient` | [TsgcWSBybitClient](../types/TsgcWSBybitClient.md) | `__property TsgcWSBybitClient * BybitClient;` |
+| `BybitClient: TsgcWSBybitClient` | [TsgcWSBybitClient](../types/TsgcWSBybitClient.md) | `__property TsgcWSBybitClient BybitClient;` |
 | `RawMessages: Boolean` | `Boolean` | `__property bool RawMessages;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_Bybit` | [TsgcHTTP_API_Bybit](../types/TsgcHTTP_API_Bybit.md) | `__property TsgcHTTP_API_Bybit * REST_API;` |
@@ -38,6 +38,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -82,6 +83,7 @@ function SubscribeDcp: string;
 function UnSubscribeDcp: string;
 function SubscribeFastExecution: string;
 function UnSubscribeFastExecution: string;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -96,12 +98,12 @@ UnicodeString __fastcall SubscribeTrade(const UnicodeString aSymbol);
 UnicodeString __fastcall UnSubscribeTrade(const UnicodeString aSymbol);
 UnicodeString __fastcall SubscribeTicker(const UnicodeString aSymbol);
 UnicodeString __fastcall UnSubscribeTicker(const UnicodeString aSymbol);
-UnicodeString __fastcall SubscribeKLine(const UnicodeString aSymbol, TsgcBybitKLineInterval * aInterval = bbkl5min);
-UnicodeString __fastcall UnSubscribeKLine(const UnicodeString aSymbol, TsgcBybitKLineInterval * aInterval = bbkl5min);
+UnicodeString __fastcall SubscribeKLine(const UnicodeString aSymbol, TsgcBybitKLineInterval aInterval = bbkl5min);
+UnicodeString __fastcall UnSubscribeKLine(const UnicodeString aSymbol, TsgcBybitKLineInterval aInterval = bbkl5min);
 UnicodeString __fastcall SubscribeLiquidation(const UnicodeString aSymbol);
 UnicodeString __fastcall UnSubscribeLiquidation(const UnicodeString aSymbol);
-UnicodeString __fastcall SubscribeLT_KLine(const UnicodeString aSymbol, TsgcBybitKLineInterval * aInterval = bbkl5min);
-UnicodeString __fastcall UnSubscribeLT_KLine(const UnicodeString aSymbol, TsgcBybitKLineInterval * aInterval = bbkl5min);
+UnicodeString __fastcall SubscribeLT_KLine(const UnicodeString aSymbol, TsgcBybitKLineInterval aInterval = bbkl5min);
+UnicodeString __fastcall UnSubscribeLT_KLine(const UnicodeString aSymbol, TsgcBybitKLineInterval aInterval = bbkl5min);
 UnicodeString __fastcall SubscribeLT_Ticker(const UnicodeString aSymbol);
 UnicodeString __fastcall UnSubscribeLT_Ticker(const UnicodeString aSymbol);
 UnicodeString __fastcall SubscribeLT_Nav(const UnicodeString aSymbol);
@@ -126,6 +128,7 @@ UnicodeString __fastcall SubscribeDcp();
 UnicodeString __fastcall UnSubscribeDcp();
 UnicodeString __fastcall SubscribeFastExecution();
 UnicodeString __fastcall UnSubscribeFastExecution();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

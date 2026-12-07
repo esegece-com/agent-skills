@@ -7,8 +7,8 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `TsgcHTTPForexIfDoneOrder StopLoss { get; set; }` | `TsgcHTTPForexIfDoneOrder` |
-| `TsgcHTTPForexIfDoneOrder TakeProfit { get; set; }` | `TsgcHTTPForexIfDoneOrder` |
+| `TsgcHTTPForexIfDoneOrder StopLoss { get; }` | `TsgcHTTPForexIfDoneOrder` |
+| `TsgcHTTPForexIfDoneOrder TakeProfit { get; }` | `TsgcHTTPForexIfDoneOrder` |
 
 ## Methods
 

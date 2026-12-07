@@ -15,7 +15,7 @@ Add `IdFTP` to your `uses` clause. Property and event types that link below are 
 | `DirectoryListing: TIdFTPListItems (read-only)` | [TIdFTPListItems](../types/TIdFTPListItems.md) | `__property TIdFTPListItems * DirectoryListing /* read-only */;` |
 | `DirFormat: String (read-only)` | `String` | `__property UnicodeString DirFormat /* read-only */;` |
 | `LangsSupported: TStrings (read-only)` | `TStrings` | `__property TStrings * LangsSupported /* read-only */;` |
-| `ListParserClass: TIdFTPListParseClass` | [TIdFTPListParseClass](../types/TIdFTPListParseClass.md) | `__property TIdFTPListParseClass * ListParserClass;` |
+| `ListParserClass: TIdFTPListParseClass` | [TIdFTPListParseClass](../types/TIdFTPListParseClass.md) | `__property TIdFTPListParseClass ListParserClass;` |
 | `LoginMsg: TIdReplyFTP (read-only)` | [TIdReplyFTP](../types/TIdReplyFTP.md) | `__property TIdReplyFTP * LoginMsg /* read-only */;` |
 | `ListResult: TStrings (read-only)` | `TStrings` | `__property TStrings * ListResult /* read-only */;` |
 | `SystemDesc: string (read-only)` | `string` | `__property UnicodeString SystemDesc /* read-only */;` |
@@ -23,30 +23,30 @@ Add `IdFTP` to your `uses` clause. Property and event types that link below are 
 | `UsingExtDataPort: Boolean (read-only)` | `Boolean` | `__property bool UsingExtDataPort /* read-only */;` |
 | `UsingNATFastTrack: Boolean (read-only)` | `Boolean` | `__property bool UsingNATFastTrack /* read-only */;` |
 | `UsingSFTP: Boolean (read-only)` | `Boolean` | `__property bool UsingSFTP /* read-only */;` |
-| `CurrentTransferMode: TIdFTPTransferMode` | [TIdFTPTransferMode](../types/TIdFTPTransferMode.md) | `__property TIdFTPTransferMode * CurrentTransferMode;` |
-| `DefStringEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property IIdTextEncoding DefStringEncoding;` |
+| `CurrentTransferMode: TIdFTPTransferMode` | [TIdFTPTransferMode](../types/TIdFTPTransferMode.md) | `__property TIdFTPTransferMode CurrentTransferMode;` |
+| `DefStringEncoding: IIdTextEncoding` | [IIdTextEncoding](../types/IIdTextEncoding.md) | `__property _di_IIdTextEncoding DefStringEncoding;` |
 | `ServerInfo: TIdFTPServerIdentifier (read-only)` | [TIdFTPServerIdentifier](../types/TIdFTPServerIdentifier.md) | `__property TIdFTPServerIdentifier * ServerInfo /* read-only */;` |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |
 | `AutoIssueFEAT: Boolean` | `Boolean` | `__property bool AutoIssueFEAT;` |
 | `AutoLogin: Boolean` | `Boolean` | `__property bool AutoLogin;` |
 | `Compressor: TIdZLibCompressorBase` | [TIdZLibCompressorBase](../types/TIdZLibCompressorBase.md) | `__property TIdZLibCompressorBase * Compressor;` |
-| `Host: String` | `String` | `__property UnicodeString Host;` |
+| `Host: string` | `string` | `__property UnicodeString Host;` |
 | `UseCCC: Boolean` | `Boolean` | `__property bool UseCCC;` |
 | `Passive: boolean` | `boolean` | `__property bool Passive;` |
 | `PassiveUseControlHost: Boolean` | `Boolean` | `__property bool PassiveUseControlHost;` |
-| `DataPortProtection: TIdFTPDataPortSecurity` | [TIdFTPDataPortSecurity](../types/TIdFTPDataPortSecurity.md) | `__property TIdFTPDataPortSecurity * DataPortProtection;` |
-| `AUTHCmd: TAuthCmd` | [TAuthCmd](../types/TAuthCmd.md) | `__property TAuthCmd * AUTHCmd;` |
+| `DataPortProtection: TIdFTPDataPortSecurity` | [TIdFTPDataPortSecurity](../types/TIdFTPDataPortSecurity.md) | `__property TIdFTPDataPortSecurity DataPortProtection;` |
+| `AUTHCmd: TAuthCmd` | [TAuthCmd](../types/TAuthCmd.md) | `__property TAuthCmd AUTHCmd;` |
 | `ConnectTimeout: Integer` | `Integer` | `__property int ConnectTimeout;` |
-| `DataPort: TIdPort` | `TIdPort` | `__property TIdPort * DataPort;` |
-| `DataPortMin: TIdPort` | `TIdPort` | `__property TIdPort * DataPortMin;` |
-| `DataPortMax: TIdPort` | `TIdPort` | `__property TIdPort * DataPortMax;` |
+| `DataPort: TIdPort` | `TIdPort` | `__property TIdPort DataPort;` |
+| `DataPortMin: TIdPort` | `TIdPort` | `__property TIdPort DataPortMin;` |
+| `DataPortMax: TIdPort` | `TIdPort` | `__property TIdPort DataPortMax;` |
 | `ExternalIP: String` | `String` | `__property UnicodeString ExternalIP;` |
-| `Password: String` | `String` | `__property UnicodeString Password;` |
-| `TransferType: TIdFTPTransferType` | [TIdFTPTransferType](../types/TIdFTPTransferType.md) | `__property TIdFTPTransferType * TransferType;` |
+| `Password: string` | `string` | `__property UnicodeString Password;` |
+| `TransferType: TIdFTPTransferType` | [TIdFTPTransferType](../types/TIdFTPTransferType.md) | `__property TIdFTPTransferType TransferType;` |
 | `TransferTimeout: Integer` | `Integer` | `__property int TransferTimeout;` |
 | `ListenTimeout: Integer` | `Integer` | `__property int ListenTimeout;` |
-| `Username: String` | `String` | `__property UnicodeString Username;` |
-| `Port` |  | `__property Port;` |
+| `Username: string` | `string` | `__property UnicodeString Username;` |
+| `Port: TIdPort` | `TIdPort` | `__property TIdPort Port;` |
 | `UseExtensionDataPort: Boolean` | `Boolean` | `__property bool UseExtensionDataPort;` |
 | `UseMLIS: Boolean` | `Boolean` | `__property bool UseMLIS;` |
 | `TryNATFastTrack: Boolean` | `Boolean` | `__property bool TryNATFastTrack;` |
@@ -56,15 +56,15 @@ Add `IdFTP` to your `uses` clause. Property and event types that link below are 
 | `ClientInfo: TIdFTPClientIdentifier` | [TIdFTPClientIdentifier](../types/TIdFTPClientIdentifier.md) | `__property TIdFTPClientIdentifier * ClientInfo;` |
 | `UseHOST: Boolean` | `Boolean` | `__property bool UseHOST;` |
 | `ServerHOST: String` | `String` | `__property UnicodeString ServerHOST;` |
-| `UseTLS: TIdUseTLS` | [TIdUseTLS](../types/TIdUseTLS.md) | `__property TIdUseTLS * UseTLS;` |
+| `UseTLS: TIdUseTLS` | [TIdUseTLS](../types/TIdUseTLS.md) | `__property TIdUseTLS UseTLS;` |
 | `ReadTimeout: Integer` | `Integer` | `__property int ReadTimeout;` |
 | `SupportsTLS: boolean (read-only)` | `boolean` | `__property bool SupportsTLS /* read-only */;` |
 | `Capabilities: TStrings (read-only)` | `TStrings` | `__property TStrings * Capabilities /* read-only */;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `UseNagle: Boolean` | `Boolean` | `__property bool UseNagle;` |
 | `LingerState: Integer` | `Integer` | `__property int LingerState;` |
 | `Greeting: TIdReply` | [TIdReply](../types/TIdReply.md) | `__property TIdReply * Greeting;` |
@@ -80,25 +80,25 @@ Add `IdFTP` to your `uses` clause. Property and event types that link below are 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `OnTLSNotAvailable: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure * OnTLSNotAvailable;` |
+| `OnTLSNotAvailable: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure OnTLSNotAvailable;` |
 | `OnBannerBeforeLogin: TIdFTPBannerEvent` | [TIdFTPBannerEvent](../types/TIdFTPBannerEvent.md) | `__property TIdFTPBannerEvent OnBannerBeforeLogin;` |
 | `OnBannerAfterLogin: TIdFTPBannerEvent` | [TIdFTPBannerEvent](../types/TIdFTPBannerEvent.md) | `__property TIdFTPBannerEvent OnBannerAfterLogin;` |
 | `OnBannerWarning: TIdFTPBannerEvent` | [TIdFTPBannerEvent](../types/TIdFTPBannerEvent.md) | `__property TIdFTPBannerEvent OnBannerWarning;` |
 | `OnBeforeGet: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeGet;` |
-| `OnBeforePut: TIdFtpAfterGet` | [TIdFtpAfterGet](../types/TIdFtpAfterGet.md) | `__property TIdFtpAfterGet * OnBeforePut;` |
+| `OnBeforePut: TIdFtpAfterGet` | [TIdFtpAfterGet](../types/TIdFtpAfterGet.md) | `__property TIdFtpAfterGet OnBeforePut;` |
 | `OnAfterClientLogin: TOnAfterClientLogin` | `TOnAfterClientLogin` | `__property TOnAfterClientLogin OnAfterClientLogin;` |
-| `OnCreateFTPList: TIdCreateFTPList` | [TIdCreateFTPList](../types/TIdCreateFTPList.md) | `__property TIdCreateFTPList * OnCreateFTPList;` |
-| `OnAfterGet: TIdFtpAfterGet` | [TIdFtpAfterGet](../types/TIdFtpAfterGet.md) | `__property TIdFtpAfterGet * OnAfterGet;` |
+| `OnCreateFTPList: TIdCreateFTPList` | [TIdCreateFTPList](../types/TIdCreateFTPList.md) | `__property TIdCreateFTPList OnCreateFTPList;` |
+| `OnAfterGet: TIdFtpAfterGet` | [TIdFtpAfterGet](../types/TIdFtpAfterGet.md) | `__property TIdFtpAfterGet OnAfterGet;` |
 | `OnAfterPut: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterPut;` |
 | `OnNeedAccount: TIdNeedAccountEvent` | [TIdNeedAccountEvent](../types/TIdNeedAccountEvent.md) | `__property TIdNeedAccountEvent OnNeedAccount;` |
 | `OnCustomFTPProxy: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnCustomFTPProxy;` |
-| `OnDataChannelCreate: TIdOnDataChannelCreate` | [TIdOnDataChannelCreate](../types/TIdOnDataChannelCreate.md) | `__property TIdOnDataChannelCreate * OnDataChannelCreate;` |
-| `OnDataChannelDestroy: TIdOnDataChannelDestroy` | [TIdOnDataChannelDestroy](../types/TIdOnDataChannelDestroy.md) | `__property TIdOnDataChannelDestroy * OnDataChannelDestroy;` |
+| `OnDataChannelCreate: TIdOnDataChannelCreate` | [TIdOnDataChannelCreate](../types/TIdOnDataChannelCreate.md) | `__property TIdOnDataChannelCreate OnDataChannelCreate;` |
+| `OnDataChannelDestroy: TIdOnDataChannelDestroy` | [TIdOnDataChannelDestroy](../types/TIdOnDataChannelDestroy.md) | `__property TIdOnDataChannelDestroy OnDataChannelDestroy;` |
 | `OnRetrievedDir: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnRetrievedDir;` |
 | `OnDirParseStart: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDirParseStart;` |
 | `OnDirParseEnd: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnDirParseEnd;` |
-| `OnTLSHandShakeFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure * OnTLSHandShakeFailed;` |
-| `OnTLSNegCmdFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure * OnTLSNegCmdFailed;` |
+| `OnTLSHandShakeFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure OnTLSHandShakeFailed;` |
+| `OnTLSNegCmdFailed: TIdOnTLSNegotiationFailure` | [TIdOnTLSNegotiationFailure](../types/TIdOnTLSNegotiationFailure.md) | `__property TIdOnTLSNegotiationFailure OnTLSNegCmdFailed;` |
 | `OnBeforeBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnBeforeBind;` |
 | `OnAfterBind: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnAfterBind;` |
 | `OnSocketAllocated: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSocketAllocated;` |
@@ -180,8 +180,8 @@ procedure RemoveFreeNotification(AComponent: TComponent);
 C++Builder
 
 ```cpp
-void __fastcall GetInternalResponse(IIdTextEncoding AEncoding = nil);
-Int16 __fastcall CheckResponse(const Int16 AResponse, const array of Int16 AAllowedResponses);
+void __fastcall GetInternalResponse(_di_IIdTextEncoding AEncoding = nil);
+Int16 __fastcall CheckResponse(const Int16 AResponse, const Int16 *AAllowedResponses, const NativeInt AAllowedResponses_High);
 bool __fastcall IsExtSupported(const UnicodeString ACmd);
 void __fastcall ExtractFeatFacts(const UnicodeString ACmd, TStrings * AResults);
 UnicodeString __fastcall GetLoginPassword();
@@ -191,7 +191,7 @@ void __fastcall ChangeDir(const UnicodeString ADirName);
 void __fastcall ChangeDirUp();
 void __fastcall Connect();
 void __fastcall Delete(const UnicodeString AFilename);
-void __fastcall FileStructure(TIdFTPDataStructure * AStructure);
+void __fastcall FileStructure(TIdFTPDataStructure AStructure);
 void __fastcall Get(const UnicodeString ASourceFile, TStream * ADest, bool AResume = false);
 void __fastcall Help(TStrings * AHelpContents, UnicodeString ACommand = '');
 void __fastcall KillDataChannel();
@@ -203,10 +203,10 @@ void __fastcall Login();
 void __fastcall MakeDir(const UnicodeString ADirName);
 void __fastcall Noop();
 void __fastcall SetCmdOpt(const UnicodeString ACMD, const UnicodeString AOptions);
-void __fastcall Put(const TStream * ASource, const UnicodeString ADestFile, const bool AAppend = False, const TIdStreamSize * AStartPos = -1);
-void __fastcall StoreUnique(const TStream * ASource, const TIdStreamSize * AStartPos = -1);
-void __fastcall SiteToSiteUpload(const TIdFTP * AToSite, const UnicodeString ASourceFile, const UnicodeString ADestFile = '');
-void __fastcall SiteToSiteDownload(const TIdFTP * AFromSite, const UnicodeString ASourceFile, const UnicodeString ADestFile = '');
+void __fastcall Put(TStream * const ASource, const UnicodeString ADestFile, const bool AAppend = False, const TIdStreamSize AStartPos = -1);
+void __fastcall StoreUnique(TStream * const ASource, const TIdStreamSize AStartPos = -1);
+void __fastcall SiteToSiteUpload(TIdFTP * const AToSite, const UnicodeString ASourceFile, const UnicodeString ADestFile = '');
+void __fastcall SiteToSiteDownload(TIdFTP * const AFromSite, const UnicodeString ASourceFile, const UnicodeString ADestFile = '');
 void __fastcall DisconnectNotifyPeer();
 void __fastcall Quit();
 Int16 __fastcall Quote(const UnicodeString ACommand);
@@ -218,28 +218,28 @@ void __fastcall Site(const UnicodeString ACommand);
 long long __fastcall Size(const UnicodeString AFileName);
 void __fastcall Status(TStrings * AStatusList);
 void __fastcall StructureMount(UnicodeString APath);
-void __fastcall TransferMode(TIdFTPTransferMode * ATransferMode);
+void __fastcall TransferMode(TIdFTPTransferMode ATransferMode);
 void __fastcall ReInitialize(UInt32 ADelay = 10);
 void __fastcall SetLang(const UnicodeString ALangTag);
 long long __fastcall CRC(const UnicodeString AFIleName, const long long AStartPoint = 0, const long long AEndPoint = 0);
-bool __fastcall VerifyFile(TStream * ALocalFile, const UnicodeString ARemoteFile, const TIdStreamSize * AStartPoint = 0, const TIdStreamSize * AByteCount = 0);
+bool __fastcall VerifyFile(TStream * ALocalFile, const UnicodeString ARemoteFile, const TIdStreamSize AStartPoint = 0, const TIdStreamSize AByteCount = 0);
 void __fastcall CombineFiles(const UnicodeString ATargetFile, TStrings * AFileParts);
 void __fastcall SetModTime(const UnicodeString AFileName, const System::TDateTime ALocalTime);
 void __fastcall SetModTimeGMT(const UnicodeString AFileName, const System::TDateTime AGMTTime);
 bool __fastcall IsServerMDTZAndListTForm();
 UnicodeString __fastcall ConnectAndGetAll();
-void __fastcall CreateIOHandler(TIdIOHandlerClass * ABaseType = nil);
+void __fastcall CreateIOHandler(TIdIOHandlerClass ABaseType = nil);
 void __fastcall CheckForGracefulDisconnect(bool ARaiseExceptionIfDisconnected = True);
 bool __fastcall Connected();
 void __fastcall Disconnect();
-Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, IIdTextEncoding AEncoding = nil);
+Int16 __fastcall GetResponse(const Int16 AAllowedResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall RaiseExceptionForLastCmdResult();
-Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, IIdTextEncoding AEncoding = nil);
+Int16 __fastcall SendCmd(UnicodeString AOut, const Int16 AResponse = -1, _di_IIdTextEncoding AEncoding = nil);
 void __fastcall WriteHeader(TStrings * AHeader);
 void __fastcall WriteRFCStrings(TStrings * AStrings);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

@@ -9,9 +9,11 @@ unit: sgcQUIC_Server
 | --- | --- |
 | `CertFile: string` | `string` |
 | `KeyFile: string` | `string` |
+| `Password: string` | `string` |
 | `RootCertFile: string` | `string` |
 | `VerifyCertificate: Boolean` | `Boolean` |
 | `OpenSSL_Options: TsgcOpenSSLClient_Options` | `TsgcOpenSSLClient_Options` |
+| `IOHandler: TwsTLSIOHandler` | `TwsTLSIOHandler` |
 
 ## Methods
 

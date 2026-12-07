@@ -17,3 +17,9 @@ unit: sgcHTML_Component_Site
 | `LogoutHref: string` | `string` |
 | `ExtraHTML: string` | `string` |
 
+## Methods
+
+```pascal
+procedure Assign(aSource: TPersistent);
+```
+

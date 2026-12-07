@@ -1,7 +1,7 @@
 # TsgcHTTP_OAuth2_Server
 
 unit: sgcHTTP
-Edition: Standard
+Edition: Enterprise
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -62,18 +62,18 @@ C++Builder
 bool __fastcall AddToken(const UnicodeString aAppName, const UnicodeString aToken, System::TDateTime aExpires, const UnicodeString aRefreshToken, const UnicodeString aScope = '');
 bool __fastcall RemoveToken(const UnicodeString aToken);
 bool __fastcall RemoveTokenByRefreshToken(const UnicodeString aRefreshToken);
-bool __fastcall DoProcessHTTP(const TsgcWSConnection * aConnection, const TStringList * aHeaders);
-bool __fastcall IsOAuth2TokenValid(const TsgcWSConnection * aConnection, const TStringList * aHeaders);
+bool __fastcall DoProcessHTTP(TsgcWSConnection * const aConnection, TStringList * const aHeaders);
+bool __fastcall IsOAuth2TokenValid(TsgcWSConnection * const aConnection, TStringList * const aHeaders);
 bool __fastcall IsOAuth2Unauthorized(TsgcWSConnection * aConnection);
-void __fastcall GetOAuth2ResponseError(const TsgcWSConnection * aConnection, int &aResponseCode, UnicodeString &aResponseText, TStringList * &aHeaders);
+void __fastcall GetOAuth2ResponseError(TsgcWSConnection * const aConnection, int &aResponseCode, UnicodeString &aResponseText, TStringList * &aHeaders);
 bool __fastcall RegisterApp(const UnicodeString aName, const UnicodeString aRedirectURI, UnicodeString &ClientId, UnicodeString &ClientSecret);
 bool __fastcall UnRegisterApp(const UnicodeString aName);
 TsgcHTTPOAuthApp * __fastcall GetApp(const UnicodeString aName);
 TsgcHTTPOAuthApp * __fastcall GetAppByClientId(const UnicodeString aClientId);
 bool __fastcall RegisterProvider(const UnicodeString aName, const UnicodeString aClientId, const UnicodeString aClientSecret, const UnicodeString aAuthorizeURL, const UnicodeString aTokenURL, const UnicodeString aScope, const UnicodeString aURL, const UnicodeString aCallbackURL);
 bool __fastcall UnRegisterProvider(const UnicodeString aName);
-TsgcHTTPOAuthProvider * __fastcall GetProviderByLoginRequest(const TStringList * aHeaders);
-TsgcHTTPOAuthProvider * __fastcall GetProviderByCallbackRequest(const TStringList * aHeaders);
+TsgcHTTPOAuthProvider * __fastcall GetProviderByLoginRequest(TStringList * const aHeaders);
+TsgcHTTPOAuthProvider * __fastcall GetProviderByCallbackRequest(TStringList * const aHeaders);
 void __fastcall ClearProviders();
 ```
 

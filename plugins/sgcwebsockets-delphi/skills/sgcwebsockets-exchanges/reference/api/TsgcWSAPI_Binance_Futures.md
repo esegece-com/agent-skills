@@ -11,7 +11,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | --- | --- | --- |
 | `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` |
 | `Binance: TsgcWSBinance_Options` | [TsgcWSBinance_Options](../types/TsgcWSBinance_Options.md) | `__property TsgcWSBinance_Options * Binance;` |
-| `FuturesContracts: TsgcWSBinanceFuturesContracts` | [TsgcWSBinanceFuturesContracts](../types/TsgcWSBinanceFuturesContracts.md) | `__property TsgcWSBinanceFuturesContracts * FuturesContracts;` |
+| `FuturesContracts: TsgcWSBinanceFuturesContracts` | [TsgcWSBinanceFuturesContracts](../types/TsgcWSBinanceFuturesContracts.md) | `__property TsgcWSBinanceFuturesContracts FuturesContracts;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 | `REST_API: TsgcHTTP_API_Binance_Futures_Rest` | [TsgcHTTP_API_Binance_Futures_Rest](../types/TsgcHTTP_API_Binance_Futures_Rest.md) | `__property TsgcHTTP_API_Binance_Futures_Rest * REST_API;` |
 | `ListenKey: string (read-only)` | `string` | `__property UnicodeString ListenKey /* read-only */;` |
@@ -36,6 +36,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -88,6 +89,7 @@ function SubscribeMarkPriceKLine(const aSymbol: String; const aInterval: TsgcWSB
 function UnSubscribeMarkPriceKLine(const aSymbol: String; const aInterval: TsgcWSBinanceChartIntervals): Integer;
 function SubscribeStreams(const aStreams: array of string): Integer;
 function UnsubscribeStreams(const aStreams: array of string): Integer;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -100,8 +102,8 @@ int __fastcall SubscribeMarkPrice(const UnicodeString aSymbol, const UnicodeStri
 int __fastcall UnSubscribeMarkPrice(const UnicodeString aSymbol, const UnicodeString aUpdateSpeed = '@1s');
 int __fastcall SubscribeMarkPriceAllMarket(const UnicodeString aSymbol, const UnicodeString aUpdateSpeed = '@1s');
 int __fastcall UnSubscribeMarkPriceAllMarket(const UnicodeString aSymbol, const UnicodeString aUpdateSpeed = '@1s');
-int __fastcall SubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals * aInterval);
-int __fastcall UnSubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals * aInterval);
+int __fastcall SubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals aInterval);
+int __fastcall UnSubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals aInterval);
 int __fastcall SubscribeMiniTicker(const UnicodeString aSymbol);
 int __fastcall UnSubscribeMiniTicker(const UnicodeString aSymbol);
 int __fastcall SubscribeAllMiniTickers();
@@ -118,12 +120,12 @@ int __fastcall SubscribeLiquidationOrders(const UnicodeString aSymbol);
 int __fastcall UnSubscribeLiquidationOrders(const UnicodeString aSymbol);
 int __fastcall SubscribeAllMarketLiquidationOrders();
 int __fastcall UnSubscribeAllMarketLiquidationOrders();
-int __fastcall SubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels * aDepth, const UnicodeString aUpdateSpeed = '');
-int __fastcall UnSubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels * aDepth, const UnicodeString aUpdateSpeed = '');
+int __fastcall SubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels aDepth, const UnicodeString aUpdateSpeed = '');
+int __fastcall UnSubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels aDepth, const UnicodeString aUpdateSpeed = '');
 int __fastcall SubscribeDiffDepth(const UnicodeString aSymbol, const UnicodeString aUpdateSpeed = '');
 int __fastcall UnSubscribeDiffDepth(const UnicodeString aSymbol, const UnicodeString aUpdateSpeed = '');
-int __fastcall SubscribeContinuousKLine(const UnicodeString aPair, const UnicodeString aContractType, const TsgcWSBinanceChartIntervals * aInterval);
-int __fastcall UnSubscribeContinuousKLine(const UnicodeString aPair, const UnicodeString aContractType, const TsgcWSBinanceChartIntervals * aInterval);
+int __fastcall SubscribeContinuousKLine(const UnicodeString aPair, const UnicodeString aContractType, const TsgcWSBinanceChartIntervals aInterval);
+int __fastcall UnSubscribeContinuousKLine(const UnicodeString aPair, const UnicodeString aContractType, const TsgcWSBinanceChartIntervals aInterval);
 int __fastcall SubscribeCompositeIndex(const UnicodeString aSymbol);
 int __fastcall UnSubscribeCompositeIndex(const UnicodeString aSymbol);
 int __fastcall SubscribeContractInfo();
@@ -134,12 +136,13 @@ int __fastcall SubscribeAllAssetIndex();
 int __fastcall UnSubscribeAllAssetIndex();
 int __fastcall SubscribeIndexPrice(const UnicodeString aPair, const UnicodeString aUpdateSpeed = '');
 int __fastcall UnSubscribeIndexPrice(const UnicodeString aPair, const UnicodeString aUpdateSpeed = '');
-int __fastcall SubscribeIndexPriceKLine(const UnicodeString aPair, const TsgcWSBinanceChartIntervals * aInterval);
-int __fastcall UnSubscribeIndexPriceKLine(const UnicodeString aPair, const TsgcWSBinanceChartIntervals * aInterval);
-int __fastcall SubscribeMarkPriceKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals * aInterval);
-int __fastcall UnSubscribeMarkPriceKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals * aInterval);
-int __fastcall SubscribeStreams(const array of string aStreams);
-int __fastcall UnsubscribeStreams(const array of string aStreams);
+int __fastcall SubscribeIndexPriceKLine(const UnicodeString aPair, const TsgcWSBinanceChartIntervals aInterval);
+int __fastcall UnSubscribeIndexPriceKLine(const UnicodeString aPair, const TsgcWSBinanceChartIntervals aInterval);
+int __fastcall SubscribeMarkPriceKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals aInterval);
+int __fastcall UnSubscribeMarkPriceKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals aInterval);
+int __fastcall SubscribeStreams(const UnicodeString *aStreams, const NativeInt aStreams_High);
+int __fastcall UnsubscribeStreams(const UnicodeString *aStreams, const NativeInt aStreams_High);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

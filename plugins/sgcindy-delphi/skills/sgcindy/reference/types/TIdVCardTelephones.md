@@ -7,7 +7,7 @@ unit: IdVCard
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TIdCardPhoneNumber` | [TIdCardPhoneNumber](./TIdCardPhoneNumber.md) |
+| `Items[Index: Integer]: TIdCardPhoneNumber` | [TIdCardPhoneNumber](./TIdCardPhoneNumber.md) |
 
 ## Methods
 

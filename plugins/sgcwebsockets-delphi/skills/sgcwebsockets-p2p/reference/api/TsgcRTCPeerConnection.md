@@ -9,9 +9,9 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `RTCOptions: TsgcRTCPeerConnection_Options` | [TsgcRTCPeerConnection_Options](../types/TsgcRTCPeerConnection_Options.md) | `__property TsgcRTCPeerConnection_Options * RTCOptions;` | Connection options: STUN/TURN server, signalling WebSocket endpoint and DTLS encryption settings. |
+| `RTCOptions: TsgcRTCPeerConnection_Options` | [TsgcRTCPeerConnection_Options](../types/TsgcRTCPeerConnection_Options.md) | `__property TsgcRTCPeerConnection_Options * RTCOptions;` | Connection options: STUN/TURN server, ICE transport policy, signalling WebSocket endpoint and DTLS encryption settings. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only component version string. |
-| `ConnectionState: TsgcRTCConnectionState (read-only)` | [TsgcRTCConnectionState](../types/TsgcRTCConnectionState.md) | `__property TsgcRTCConnectionState * ConnectionState /* read-only */;` |  |
+| `ConnectionState: TsgcRTCConnectionState (read-only)` | [TsgcRTCConnectionState](../types/TsgcRTCConnectionState.md) | `__property TsgcRTCConnectionState ConnectionState /* read-only */;` |  |
 | `IsDTLSClient: Boolean (read-only)` | `Boolean` | `__property bool IsDTLSClient /* read-only */;` |  |
 | `LocalDescription: string (read-only)` | `string` | `__property UnicodeString LocalDescription /* read-only */;` |  |
 | `RemoteDescription: string (read-only)` | `string` | `__property UnicodeString RemoteDescription /* read-only */;` |  |
@@ -20,12 +20,12 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 | `Renegotiating: Boolean (read-only)` | `Boolean` | `__property bool Renegotiating /* read-only */;` |  |
 | `NegotiationNeeded: Boolean (read-only)` | `Boolean` | `__property bool NegotiationNeeded /* read-only */;` |  |
 | `Polite: Boolean` | `Boolean` | `__property bool Polite;` |  |
-| `SignalingState: TsgcRTCSignalingState (read-only)` | [TsgcRTCSignalingState](../types/TsgcRTCSignalingState.md) | `__property TsgcRTCSignalingState * SignalingState /* read-only */;` |  |
+| `SignalingState: TsgcRTCSignalingState (read-only)` | [TsgcRTCSignalingState](../types/TsgcRTCSignalingState.md) | `__property TsgcRTCSignalingState SignalingState /* read-only */;` |  |
 | `TrickleICE: Boolean` | `Boolean` | `__property bool TrickleICE;` |  |
 | `DataChannelCount: Integer (read-only)` | `Integer` | `__property int DataChannelCount /* read-only */;` |  |
-| `DataChannels[aIndex[aIndex: Integer]: TsgcRTCDataChannel (read-only)` | [TsgcRTCDataChannel](../types/TsgcRTCDataChannel.md) | `__property TsgcRTCDataChannel * DataChannels[aIndex[aIndex: Integer] /* read-only */;` |  |
+| `DataChannels[aIndex: Integer]: TsgcRTCDataChannel (read-only)` | [TsgcRTCDataChannel](../types/TsgcRTCDataChannel.md) | `__property TsgcRTCDataChannel * DataChannels[aIndex: Integer] /* read-only */;` |  |
 | `TrackCount: Integer (read-only)` | `Integer` | `__property int TrackCount /* read-only */;` |  |
-| `Tracks[aIndex[aIndex: Integer]: TsgcRTCTrack (read-only)` | [TsgcRTCTrack](../types/TsgcRTCTrack.md) | `__property TsgcRTCTrack * Tracks[aIndex[aIndex: Integer] /* read-only */;` |  |
+| `Tracks[aIndex: Integer]: TsgcRTCTrack (read-only)` | [TsgcRTCTrack](../types/TsgcRTCTrack.md) | `__property TsgcRTCTrack * Tracks[aIndex: Integer] /* read-only */;` |  |
 | `SelectedSRTPProfile: string (read-only)` | `string` | `__property UnicodeString SelectedSRTPProfile /* read-only */;` |  |
 
 ## Events
@@ -88,7 +88,7 @@ void __fastcall AddIceCandidate(const UnicodeString aCandidate, const UnicodeStr
 void __fastcall RestartIce();
 void __fastcall Close();
 TsgcRTCDataChannel * __fastcall CreateDataChannel(const UnicodeString aLabel, bool aOrdered = True, int aMaxRetransmits = -1, int aMaxPacketLifeTime = -1, const UnicodeString aProtocol = '');
-TsgcRTCTrack * __fastcall AddTrack(TsgcRTCTrackKind * aKind, TsgcCodecType * aCodec, const UnicodeString aTrackId = '');
+TsgcRTCTrack * __fastcall AddTrack(TsgcRTCTrackKind aKind, TsgcCodecType aCodec, const UnicodeString aTrackId = '');
 void __fastcall RemoveTrack(TsgcRTCTrack * aTrack);
 ```
 

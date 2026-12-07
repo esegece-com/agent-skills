@@ -15,9 +15,9 @@ unit: IdCommandHandlers
 | `Description: TStrings` | `TStrings` |
 | `Disconnect: boolean` | `boolean` |
 | `Enabled: boolean` | `boolean` |
-| `ExceptionReply: TIdReply` | `TIdReply` |
+| `ExceptionReply: TIdReply` | [TIdReply](./TIdReply.md) |
 | `Name: string` | `string` |
-| `NormalReply: TIdReply` | `TIdReply` |
+| `NormalReply: TIdReply` | [TIdReply](./TIdReply.md) |
 | `ParamDelimiter: Char` | `Char` |
 | `ParseParams: Boolean` | `Boolean` |
 | `Response: TStrings` | `TStrings` |
@@ -29,7 +29,7 @@ unit: IdCommandHandlers
 
 | Delphi | Type |
 | --- | --- |
-| `OnCommand: TIdCommandEvent` | `TIdCommandEvent` |
+| `OnCommand: TIdCommandEvent` | [TIdCommandEvent](./TIdCommandEvent.md) |
 
 ## Methods
 

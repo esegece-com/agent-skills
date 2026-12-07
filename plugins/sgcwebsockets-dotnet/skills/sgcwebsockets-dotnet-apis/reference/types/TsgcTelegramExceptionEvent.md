@@ -6,11 +6,11 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcTelegramExceptionEvent(TsgcTDLib_Telegram Sender, Exception e);
+delegate void TsgcTelegramExceptionEvent(object sender, Exception e);
 ```
 
 | Parameter | Type |
 | --- | --- |
-| `Sender` | `TsgcTDLib_Telegram` |
+| `sender` | `object` |
 | `e` | `Exception` |
 

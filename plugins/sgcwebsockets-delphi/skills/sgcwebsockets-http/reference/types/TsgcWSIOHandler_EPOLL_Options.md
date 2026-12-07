@@ -12,7 +12,7 @@ unit: sgcServer_Indy_Base
 | `AcceptBatchSize: Integer` | `Integer` |
 | `WaitTimeoutMS: Integer` | `Integer` |
 | `WorkOpThreads: Integer` | `Integer` |
-| `WorkOpRoundRobin: Boolean` | `Boolean` |
+| `PartialRequestTimeout: Integer` | `Integer` |
 | `TCPKeepAlive: TsgcWSTCPKeepAlive_Options` | `TsgcWSTCPKeepAlive_Options` |
 
 ## Methods

@@ -8,8 +8,15 @@ assembly: esegece.sgcWebSockets
 | Property | Type |
 | --- | --- |
 | `string IP { get; set; }` | `string` |
+| `TsgcHTTPOAuthLogFile LogOptions { get; set; }` | [TsgcHTTPOAuthLogFile](TsgcHTTPOAuthLogFile.md) |
 | `int Port { get; set; }` | `int` |
 | `string RedirectURL { get; set; }` | `string` |
 | `bool SSL { get; set; }` | `bool` |
-| `TsgcTCPSSL_Options SSLOptions { get; set; }` | [TsgcTCPSSL_Options](TsgcTCPSSL_Options.md) |
+| `TsgcHTTPOAuthSSL_Options SSLOptions { get; set; }` | [TsgcHTTPOAuthSSL_Options](TsgcHTTPOAuthSSL_Options.md) |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object aSource)` | `void` |
 

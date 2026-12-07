@@ -11,38 +11,57 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
+| `TsgcWSAckServer_Options Acknowledgment { get; set; }` | [TsgcWSAckServer_Options](../types/TsgcWSAckServer_Options.md) |
+| `TsgcWSProtocol_Broker_Server Broker { get; set; }` | [TsgcWSProtocol_Broker_Server](../types/TsgcWSProtocol_Broker_Server.md) |
+| `string ClusterProtocolName { get; }` | `string` |
 | `bool EncodeBase64 { get; set; }` | `bool` |
 | `string Guid { get; set; }` | `string` |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
+| `TwsProtocolMessage MsgType { get; set; }` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcTCPComponent_Server Server { get; set; }` | [TsgcTCPComponent_Server](../types/TsgcTCPComponent_Server.md) |
+| `string Protocol { get; }` | `string` |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcWSComponent_Server Server { get; set; }` | [TsgcWSComponent_Server](../types/TsgcWSComponent_Server.md) |
 | `string Version { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
+| `OnBeforeNewChannel` | [TsgcWSPresenceBeforeNewChannel](../types/TsgcWSPresenceBeforeNewChannel.md) |
+| `OnBeforeNewChannelMember` | [TsgcWSPresenceBeforeNewMemberChannel](../types/TsgcWSPresenceBeforeNewMemberChannel.md) |
+| `OnBeforeNewMember` | [TsgcWSPresenceBeforeNewMember](../types/TsgcWSPresenceBeforeNewMember.md) |
+| `OnBeforePublishMsg` | [TsgcWSPresenceBeforePublishMsgEvent](../types/TsgcWSPresenceBeforePublishMsgEvent.md) |
+| `OnBeforeSendMembers` | [TsgcWSPresenceBeforeSendMembersEvent](../types/TsgcWSPresenceBeforeSendMembersEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnErrorMemberChannel` | [TsgcWSPresenceMemberChannelErrorEvent](../types/TsgcWSPresenceMemberChannelErrorEvent.md) |
+| `OnErrorPublishMsg` | [TsgcWSPresencePublishMsgErrorEvent](../types/TsgcWSPresencePublishMsgErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnNewChannel` | [TsgcWSPresenceServerNewChannelEvent](../types/TsgcWSPresenceServerNewChannelEvent.md) |
-| `OnNewChannelMember` | [TsgcWSPresenceServerNewChannelMemberEvent](../types/TsgcWSPresenceServerNewChannelMemberEvent.md) |
-| `OnNewMember` | [TsgcWSPresenceServerNewMemberEvent](../types/TsgcWSPresenceServerNewMemberEvent.md) |
-| `OnPresenceError` | [TsgcWSPresenceServerPresenceErrorEvent](../types/TsgcWSPresenceServerPresenceErrorEvent.md) |
-| `OnRawMessage` | [TsgcWSP_OnRawMessage](../types/TsgcWSP_OnRawMessage.md) |
-| `OnRemoveChannelMember` | [TsgcWSPresenceServerRemoveChannelMemberEvent](../types/TsgcWSPresenceServerRemoveChannelMemberEvent.md) |
-| `OnRemoveMember` | [TsgcWSPresenceServerRemoveMemberEvent](../types/TsgcWSPresenceServerRemoveMemberEvent.md) |
+| `OnNewChannel` | [TsgcWSPresenceNewChannel](../types/TsgcWSPresenceNewChannel.md) |
+| `OnNewChannelMember` | [TsgcWSPresenceNewMemberChannelEvent](../types/TsgcWSPresenceNewMemberChannelEvent.md) |
+| `OnNewMember` | [TsgcWSPresenceNewMemberEvent](../types/TsgcWSPresenceNewMemberEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnRawMessage` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) |
+| `OnRemoveChannelMember` | [TsgcWSPresenceRemoveMemberChannelEvent](../types/TsgcWSPresenceRemoveMemberChannelEvent.md) |
+| `OnRemoveMember` | [TsgcWSPresenceRemoveMemberEvent](../types/TsgcWSPresenceRemoveMemberEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
 | `void Broadcast(string aText, string aChannel)` | `void` |
+| `void Dispose()` | `void` |
+| `void EnterCS()` | `void` |
+| `void InjectClusterMessage(TsgcWSClusterMessage msg)` | `void` |
+| `void LeaveCS()` | `void` |
+| `void QueueClear()` | `void` |
+| `void SetCluster(object aCluster)` | `void` |
+| `void SetForwarder(Action<TsgcWSClusterMessage> forward)` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 

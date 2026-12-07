@@ -36,7 +36,7 @@ C++Builder
 
 ```cpp
 void __fastcall AddServerCookie(const UnicodeString ACookie, TIdURI * AURL);
-void __fastcall AddServerCookies(const TStrings * ACookies, TIdURI * AURL);
+void __fastcall AddServerCookies(TStrings * const ACookies, TIdURI * AURL);
 void __fastcall AddCookies(TIdCookieManager * ASource);
 void __fastcall CopyCookie(TIdCookie * ACookie);
 void __fastcall GenerateClientCookies(TIdURI * AURL, bool SecureOnly, TIdHeaderList * Headers);

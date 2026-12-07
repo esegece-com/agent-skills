@@ -4,7 +4,7 @@ description: Use when writing C# or .NET code with the eSeGeCe sgcWebSockets lib
 compatibility: Requires .NET Framework 2.0 to 4.5, .NET Core 1.0 to 3.0, .NET 5 to 9, or .NET Standard 1.6 or 2.0. A valid eSeGeCe license is required.
 metadata:
   author: eSeGeCe
-  version: "2026.9.0"
+  version: "2026.11.0"
   product: sgcWebSockets .NET
 ---
 
@@ -122,8 +122,9 @@ fire": there is no message loop to synchronise with.
 - `TsgcWebSocketHTTPServer` serves HTTP as well as WebSocket. If you need a page
   and a socket on the same port, this is the one; `TsgcWebSocketServer` will not
   answer a plain HTTP request.
-- The Delphi library has a separate `TsgcHTTPServer` and a REST server. Neither
-  is in this assembly. `concepts/coverage.md` is the list.
+- For plain HTTP with no WebSocket, this assembly also has `TsgcHTTPServer`, and
+  `TsgcHTTPRESTServer` for REST endpoints. Their pages are under `reference/api/`.
+  `concepts/coverage.md` lists what is still Delphi only.
 - Watch the disconnect path in a UI application: closing a form while a
   connection is open and events are synchronising is where a shutdown hangs.
   Set `Active = false` before the form closes.

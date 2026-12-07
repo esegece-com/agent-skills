@@ -12,12 +12,12 @@ Enumeration.
 | `bbkl5min` |
 | `bbkl15min` |
 | `bbkl30min` |
-| `bbkl1h` |
-| `bbkl2h` |
-| `bbkl4h` |
-| `bbkl6h` |
-| `bbkl12h` |
-| `bbkl1d` |
-| `bbkl1w` |
-| `bbkl1M` |
+| `bbkl60min` |
+| `bbkl120min` |
+| `bbkl240min` |
+| `bbkl360min` |
+| `bbkl720min` |
+| `bbkl1day` |
+| `bbkl1week` |
+| `bbkl1month` |
 

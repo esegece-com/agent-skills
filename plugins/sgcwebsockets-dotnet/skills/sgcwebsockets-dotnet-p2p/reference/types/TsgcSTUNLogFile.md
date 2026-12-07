@@ -8,5 +8,5 @@ assembly: esegece.sgcWebSockets
 | Property | Type |
 | --- | --- |
 | `bool Enabled { get; set; }` | `bool` |
-| `string FileName { get; set; }` | `string` |
+| `string Filename { get; set; }` | `string` |
 

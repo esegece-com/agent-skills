@@ -7,8 +7,8 @@ unit: IdCookie
 
 | Delphi | Type |
 | --- | --- |
-| `Cookie[const[const AName, ADomain: string]: TIdCookie (read-only)` | [TIdCookie](./TIdCookie.md) |
-| `Cookies[Index[Index: Integer]: TIdCookie` | [TIdCookie](./TIdCookie.md) |
+| `Cookie[const AName, ADomain: string]: TIdCookie (read-only)` | [TIdCookie](./TIdCookie.md) |
+| `Cookies[Index: Integer]: TIdCookie` | [TIdCookie](./TIdCookie.md) |
 
 ## Methods
 

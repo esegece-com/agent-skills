@@ -4,7 +4,7 @@ description: Use for third-party realtime and push service integrations in C# or
 compatibility: Requires .NET Framework 2.0 to 4.5, .NET Core 1.0 to 3.0, .NET 5 to 9, or .NET Standard 1.6 or 2.0. A valid eSeGeCe license is required.
 metadata:
   author: eSeGeCe
-  version: "2026.9.0"
+  version: "2026.11.0"
   product: sgcWebSockets .NET
 ---
 
@@ -116,9 +116,11 @@ the subscription endpoint.
   and immediately closes.
 - The OpenAI realtime component holds a live session. `UpdateSession()` pushes
   a changed configuration to it; changing the options object alone does not.
-- The Delphi library also has AWS SQS, Google Cloud Pub/Sub, Calendar and FCM
-  components, plus the AI and MCP client components. None of those are in this
-  assembly. `concepts/coverage.md` is the list.
+- This skill also covers AWS SQS, Google Cloud Pub/Sub, Calendar and FCM, the AI
+  components (`TsgcAIChat`, `TsgcAIAgent` and the rest) and the MCP client and
+  server (`TsgcWSAPIClient_MCP`, `TsgcWSAPIServer_MCP`). Read their pages under
+  `reference/api/` before using them. `concepts/coverage.md` lists what is still
+  Delphi only.
 
 ## Routing
 

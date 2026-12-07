@@ -9,7 +9,7 @@ Add `sgcHTMLDesign_Server_Indy` to your `uses` clause. Property and event types 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Server: TsgcWSHTTPServer` | [TsgcWSHTTPServer](../types/TsgcWSHTTPServer.md) | `__property TsgcWSHTTPServer * Server;` |
+| `Server: TsgcHTMLServer` | `TsgcHTMLServer` | `__property TsgcHTMLServer * Server;` |
 | `PagePath: string` | `string` | `__property UnicodeString PagePath;` |
 | `ChangeCount: Integer (read-only)` | `Integer` | `__property int ChangeCount /* read-only */;` |
 | `DesignRoot: TComponent` | `TComponent` | `__property TComponent * DesignRoot;` |
@@ -17,6 +17,8 @@ Add `sgcHTMLDesign_Server_Indy` to your `uses` clause. Property and event types 
 | `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
 | `BasePath: string` | `string` | `__property UnicodeString BasePath;` |
 | `SourceUnitName: string` | `string` | `__property UnicodeString SourceUnitName;` |
+| `ExportFolder: string` | `string` | `__property UnicodeString ExportFolder;` |
+| `Generator: TsgcHTMLDesignAIGenerator` | [TsgcHTMLDesignAIGenerator](../types/TsgcHTMLDesignAIGenerator.md) | `__property TsgcHTMLDesignAIGenerator * Generator;` |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` |
 
 ## Events

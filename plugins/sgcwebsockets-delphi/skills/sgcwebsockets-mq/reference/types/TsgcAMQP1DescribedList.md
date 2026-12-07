@@ -19,5 +19,6 @@ unit: sgcAMQP1_Classes
 ```pascal
 procedure Read(const aBytes: TsgcAMQP1ByteArray);
 function Write: TBytes;
+class function DescriptorCode: TsgcAMQP1Descriptor;
 ```
 

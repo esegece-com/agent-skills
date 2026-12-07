@@ -7,8 +7,8 @@ unit: IdAuthentication
 
 | Delphi | Type |
 | --- | --- |
-| `AuthParams: TIdHeaderList` | `TIdHeaderList` |
-| `Params: TIdHeaderList (read-only)` | `TIdHeaderList` |
+| `AuthParams: TIdHeaderList` | [TIdHeaderList](./TIdHeaderList.md) |
+| `Params: TIdHeaderList (read-only)` | [TIdHeaderList](./TIdHeaderList.md) |
 | `Username: String` | `String` |
 | `Password: String` | `String` |
 | `Steps: Integer (read-only)` | `Integer` |

@@ -7,7 +7,7 @@ unit: sgcHTML_Component_UserManagement
 
 | Delphi | Type |
 | --- | --- |
-| `Items[aIndex[aIndex: Integer]: TsgcHTMLUser (read-only)` | [TsgcHTMLUser](./TsgcHTMLUser.md) |
+| `Items[aIndex: Integer]: TsgcHTMLUser (read-only)` | [TsgcHTMLUser](./TsgcHTMLUser.md) |
 
 ## Methods
 

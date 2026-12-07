@@ -18,7 +18,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `Subscriptions: TsgcQueueListChannels` | [TsgcQueueListChannels](../types/TsgcQueueListChannels.md) | `__property TsgcQueueListChannels * Subscriptions;` |  |
 | `UseMatchesMask: Boolean` | `Boolean` | `__property bool UseMatchesMask;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -35,9 +35,10 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnBeforeSubscription: TsgcWSBeforeSubscriptionEvent` | [TsgcWSBeforeSubscriptionEvent](../types/TsgcWSBeforeSubscriptionEvent.md) | `__property TsgcWSBeforeSubscriptionEvent OnBeforeSubscription;` | Fires when a peer asks to join a signalling channel, giving the server the chance to accept or reject the subscription. |
 | `OnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnSubscription;` | Fires after a peer subscription has been accepted and the signalling server has registered the peer on the channel. |
 | `OnUnSubscription: TsgcWSSubscriptionEvent` | [TsgcWSSubscriptionEvent](../types/TsgcWSSubscriptionEvent.md) | `__property TsgcWSSubscriptionEvent OnUnSubscription;` | Fires when a peer leaves a signalling channel and the server has removed it from the subscriber list. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fires before signalling decoding, letting the server inspect every incoming text frame and optionally suppress further processing. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fires before signalling decoding, letting the server inspect every incoming text frame and optionally suppress further processing. |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fires when a Delphi exception is raised inside the server's worker threads or user event handlers. |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -48,6 +49,7 @@ procedure Broadcast(aMessage: string; aChannel: string = ''; Exclude: String = '
 function WriteData(aGuid, aMessage: string): Boolean;
 procedure EnterCS;
 procedure LeaveCS;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -58,6 +60,7 @@ void __fastcall Broadcast(UnicodeString aMessage, UnicodeString aChannel = '', U
 bool __fastcall WriteData(UnicodeString aGuid, UnicodeString aMessage);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

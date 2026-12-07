@@ -1,7 +1,7 @@
 # TsgcGRPCClient
 
 unit: sgcHTTP
-Edition: Standard
+Edition: Enterprise
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
@@ -53,14 +53,14 @@ function CallString(const aService, aMethod: string; const aRequestData: string)
 C++Builder
 
 ```cpp
-TsgcGRPCResponse * __fastcall Call(const UnicodeString aService, const UnicodeString aMethod, const System::DynamicArray<System::Byte> aRequestData, const TsgcGRPCCallOptions * aCallOptions = nil);
-void __fastcall CallAsync(const UnicodeString aService, const UnicodeString aMethod, const System::DynamicArray<System::Byte> aRequestData, const TsgcGRPCCallOptions * aCallOptions = nil);
-void __fastcall ServerStreamingCall(const UnicodeString aService, const UnicodeString aMethod, const System::DynamicArray<System::Byte> aRequestData, const TsgcGRPCCallOptions * aCallOptions = nil);
-int __fastcall OpenClientStream(const UnicodeString aService, const UnicodeString aMethod, const TsgcGRPCCallOptions * aCallOptions = nil);
+TsgcGRPCResponse * __fastcall Call(const UnicodeString aService, const UnicodeString aMethod, const System::DynamicArray<System::Byte> aRequestData, TsgcGRPCCallOptions * const aCallOptions = nil);
+void __fastcall CallAsync(const UnicodeString aService, const UnicodeString aMethod, const System::DynamicArray<System::Byte> aRequestData, TsgcGRPCCallOptions * const aCallOptions = nil);
+void __fastcall ServerStreamingCall(const UnicodeString aService, const UnicodeString aMethod, const System::DynamicArray<System::Byte> aRequestData, TsgcGRPCCallOptions * const aCallOptions = nil);
+int __fastcall OpenClientStream(const UnicodeString aService, const UnicodeString aMethod, TsgcGRPCCallOptions * const aCallOptions = nil);
 void __fastcall SendStreamMessage(int aStreamId, const System::DynamicArray<System::Byte> aData, bool aCompress = False);
 TsgcGRPCResponse * __fastcall CloseClientStream(int aStreamId);
 void __fastcall CloseClientStreamAsync(int aStreamId);
-int __fastcall OpenBidiStream(const UnicodeString aService, const UnicodeString aMethod, const TsgcGRPCCallOptions * aCallOptions = nil);
+int __fastcall OpenBidiStream(const UnicodeString aService, const UnicodeString aMethod, TsgcGRPCCallOptions * const aCallOptions = nil);
 void __fastcall SendBidiMessage(int aStreamId, const System::DynamicArray<System::Byte> aData, bool aCompress = False);
 void __fastcall CloseBidiStream(int aStreamId);
 void __fastcall CancelCall(int aStreamId);

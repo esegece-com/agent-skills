@@ -16,6 +16,7 @@ unit: sgcOpenAPI_Parser_Client
 | `_Name: string` | `string` |
 | `Initialized: Boolean` | `Boolean` |
 | `_Ref: string` | `string` |
+| `Extensions: TStringList (read-only)` | `TStringList` |
 
 ## Methods
 

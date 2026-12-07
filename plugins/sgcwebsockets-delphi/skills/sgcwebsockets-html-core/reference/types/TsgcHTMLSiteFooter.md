@@ -11,3 +11,9 @@ unit: sgcHTML_Component_Site
 | `Text: string` | `string` |
 | `HTML: string` | `string` |
 
+## Methods
+
+```pascal
+procedure Assign(aSource: TPersistent);
+```
+

@@ -14,8 +14,8 @@ unit: sgcIdCustomHTTPServer
 
 | Delphi | Type |
 | --- | --- |
-| `OnSessionEnd: TIdHTTPSessionEndEvent` | `TIdHTTPSessionEndEvent` |
-| `OnSessionStart: TIdHTTPSessionStartEvent` | `TIdHTTPSessionStartEvent` |
+| `OnSessionEnd: TIdHTTPSessionEndEvent` | [TIdHTTPSessionEndEvent](./TIdHTTPSessionEndEvent.md) |
+| `OnSessionStart: TIdHTTPSessionStartEvent` | [TIdHTTPSessionStartEvent](./TIdHTTPSessionStartEvent.md) |
 
 ## Methods
 

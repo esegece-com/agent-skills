@@ -1,8 +1,8 @@
-# TsgcUDPClient - Example
+# TsgcUDPCLient - Example
 
-Extracted from `FUDP_Client.pas` in the **35.P2P/01.UDP_Server_Client** demo: the interface `uses` clause, the `TsgcUDPClient` instance declarations and the routines that use them.
+Extracted from `FUDP_Client.pas` in the **35.P2P/01.UDP_Server_Client** demo: the interface `uses` clause, the `TsgcUDPCLient` instance declarations and the routines that use them.
 
-API reference: [TsgcUDPClient](../reference/api/TsgcUDPCLient.md)
+API reference: [TsgcUDPCLient](../reference/api/TsgcUDPCLient.md)
 Source demo: `35.P2P/01.UDP_Server_Client` (file `FUDP_Client.pas`)
 
 ```pascal

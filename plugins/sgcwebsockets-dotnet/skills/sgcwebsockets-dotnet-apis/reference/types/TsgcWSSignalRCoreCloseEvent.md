@@ -6,11 +6,11 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSSignalRCoreCloseEvent(object Sender, string RawMessage);
+delegate void TsgcWSSignalRCoreCloseEvent(object Sender, TSignalRCore_Close Close);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `RawMessage` | `string` |
+| `Close` | [TSignalRCore_Close](TSignalRCore_Close.md) |
 

@@ -13,14 +13,14 @@ Add `IdSNTP` to your `uses` clause. Property and event types that link below are
 | `RoundTripDelay: TDateTime (read-only)` | `TDateTime` | `__property System::TDateTime RoundTripDelay /* read-only */;` |
 | `CheckStratum: Boolean` | `Boolean` | `__property bool CheckStratum;` |
 | `BoundIP: string` | `string` | `__property UnicodeString BoundIP;` |
-| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort * BoundPort;` |
-| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMin;` |
-| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort * BoundPortMax;` |
-| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion * IPVersion;` |
-| `Host: String` | `String` | `__property UnicodeString Host;` |
-| `Port` |  | `__property Port;` |
+| `BoundPort: TIdPort` | `TIdPort` | `__property TIdPort BoundPort;` |
+| `BoundPortMin: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMin;` |
+| `BoundPortMax: TIdPort` | `TIdPort` | `__property TIdPort BoundPortMax;` |
+| `IPVersion: TIdIPVersion` | [TIdIPVersion](../types/TIdIPVersion.md) | `__property TIdIPVersion IPVersion;` |
+| `Host: string` | `string` | `__property UnicodeString Host;` |
+| `Port: TIdPort` | `TIdPort` | `__property TIdPort Port;` |
 | `ReceiveTimeout: Integer` | `Integer` | `__property int ReceiveTimeout;` |
-| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket * ReuseSocket;` |
+| `ReuseSocket: TIdReuseSocket` | [TIdReuseSocket](../types/TIdReuseSocket.md) | `__property TIdReuseSocket ReuseSocket;` |
 | `TransparentProxy: TIdCustomTransparentProxy` | [TIdCustomTransparentProxy](../types/TIdCustomTransparentProxy.md) | `__property TIdCustomTransparentProxy * TransparentProxy;` |
 | `Binding: TIdSocketHandle (read-only)` | [TIdSocketHandle](../types/TIdSocketHandle.md) | `__property TIdSocketHandle * Binding /* read-only */;` |
 | `Active: Boolean` | `Boolean` | `__property bool Active;` |
@@ -68,14 +68,14 @@ void __fastcall CloseProxy();
 void __fastcall Connect();
 void __fastcall Disconnect();
 bool __fastcall Connected();
-int __fastcall ReceiveBuffer(TIdBytes * &ABuffer, const int AMSec = IdTimeoutDefault);
-void __fastcall Send(const UnicodeString AData, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ASrcEncoding = nil);
-void __fastcall SendBuffer(const UnicodeString AHost, const TIdPort * APort, const TIdBytes * ABuffer);
-void __fastcall Broadcast(const UnicodeString AData, const TIdPort * APort, const UnicodeString AIP = '', IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ASrcEncoding = nil);
-UnicodeString __fastcall ReceiveString(const int AMSec = IdTimeoutDefault, IIdTextEncoding AByteEncoding = nil, IIdTextEncoding ADestEncoding = nil);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+int __fastcall ReceiveBuffer(TIdBytes &ABuffer, const int AMSec = IdTimeoutDefault);
+void __fastcall Send(const UnicodeString AData, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
+void __fastcall SendBuffer(const UnicodeString AHost, const TIdPort APort, const TIdBytes ABuffer);
+void __fastcall Broadcast(const UnicodeString AData, const TIdPort APort, const UnicodeString AIP = '', _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
+UnicodeString __fastcall ReceiveString(const int AMSec = IdTimeoutDefault, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

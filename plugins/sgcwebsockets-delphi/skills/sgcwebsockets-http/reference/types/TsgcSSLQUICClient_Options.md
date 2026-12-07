@@ -18,6 +18,7 @@ unit: sgcQUIC_Client
 | `VerifyCertificate_Options: TsgcSSL_Verify_Certificate_Options` | [TsgcSSL_Verify_Certificate_Options](./TsgcSSL_Verify_Certificate_Options.md) |
 | `VerifyDepth: Integer` | `Integer` |
 | `Version: TwsTLSVersions` | [TwsTLSVersions](./TwsTLSVersions.md) |
+| `IOHandler: TwsTLSIOHandler` | [TwsTLSIOHandler](./TwsTLSIOHandler.md) |
 
 ## Methods
 

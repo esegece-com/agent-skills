@@ -6,11 +6,12 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcWSPusherErrorEvent(object Sender, string Error);
+delegate void TsgcWSPusherErrorEvent(object Sender, int Code, string Msg);
 ```
 
 | Parameter | Type |
 | --- | --- |
 | `Sender` | `object` |
-| `Error` | `string` |
+| `Code` | `int` |
+| `Msg` | `string` |
 

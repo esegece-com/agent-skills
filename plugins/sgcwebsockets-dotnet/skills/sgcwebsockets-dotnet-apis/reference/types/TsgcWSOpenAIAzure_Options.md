@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `string DeploymentId { get; set; }` | `string` |
 | `string ResourceName { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
+

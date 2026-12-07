@@ -9,6 +9,8 @@ unit: sgcP2P_STUN_Server
 | --- | --- |
 | `Authentication: TsgcSTUNServer_Authentication` | [TsgcSTUNServer_Authentication](./TsgcSTUNServer_Authentication.md) |
 | `BindingAttributes: TsgcSTUNServer_BindingAttributes_Options` | [TsgcSTUNServer_BindingAttributes_Options](./TsgcSTUNServer_BindingAttributes_Options.md) |
+| `Fingerprint: Boolean` | `Boolean` |
+| `Software: Boolean` | `Boolean` |
 
 ## Methods
 

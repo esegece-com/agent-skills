@@ -8,14 +8,14 @@ Add `IdMailBox` to your `uses` clause. Property and event types that link below 
 
 | Delphi | Type | C++Builder |
 | --- | --- | --- |
-| `Attributes: TIdMailBoxAttributes` | [TIdMailBoxAttributes](../types/TIdMailBoxAttributes.md) | `__property TIdMailBoxAttributes * Attributes;` |
-| `ChangeableFlags: TIdMessageFlagsSet` | `TIdMessageFlagsSet` | `__property TIdMessageFlagsSet * ChangeableFlags;` |
+| `Attributes: TIdMailBoxAttributes` | [TIdMailBoxAttributes](../types/TIdMailBoxAttributes.md) | `__property TIdMailBoxAttributes Attributes;` |
+| `ChangeableFlags: TIdMessageFlagsSet` | `TIdMessageFlagsSet` | `__property TIdMessageFlagsSet ChangeableFlags;` |
 | `FirstUnseenMsg: UInt32` | `UInt32` | `__property UInt32 FirstUnseenMsg;` |
-| `Flags: TIdMessageFlagsSet` | `TIdMessageFlagsSet` | `__property TIdMessageFlagsSet * Flags;` |
+| `Flags: TIdMessageFlagsSet` | `TIdMessageFlagsSet` | `__property TIdMessageFlagsSet Flags;` |
 | `Name: String` | `String` | `__property UnicodeString Name;` |
 | `MessageList: TIdMessageCollection` | [TIdMessageCollection](../types/TIdMessageCollection.md) | `__property TIdMessageCollection * MessageList;` |
 | `RecentMsgs: Integer` | `Integer` | `__property int RecentMsgs;` |
-| `State: TIdMailBoxState` | [TIdMailBoxState](../types/TIdMailBoxState.md) | `__property TIdMailBoxState * State;` |
+| `State: TIdMailBoxState` | [TIdMailBoxState](../types/TIdMailBoxState.md) | `__property TIdMailBoxState State;` |
 | `TotalMsgs: Integer` | `Integer` | `__property int TotalMsgs;` |
 | `UIDNext: String` | `String` | `__property UnicodeString UIDNext;` |
 | `UIDValidity: String` | `String` | `__property UnicodeString UIDValidity;` |

@@ -7,7 +7,7 @@ unit: IdFTPListOutput
 
 | Delphi | Type |
 | --- | --- |
-| `Items[AIndex[AIndex: Integer]: TIdFTPListOutputItem` | [TIdFTPListOutputItem](./TIdFTPListOutputItem.md) |
+| `Items[AIndex: Integer]: TIdFTPListOutputItem` | [TIdFTPListOutputItem](./TIdFTPListOutputItem.md) |
 | `DirFormat: TIdDirOutputFormat` | [TIdDirOutputFormat](./TIdDirOutputFormat.md) |
 | `Switches: String` | `String` |
 | `Output: String` | `String` |

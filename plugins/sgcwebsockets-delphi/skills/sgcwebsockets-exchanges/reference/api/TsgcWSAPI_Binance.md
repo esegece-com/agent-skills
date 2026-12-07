@@ -35,6 +35,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -72,6 +73,7 @@ function UnSubscribeAllRollingWindowTickers(const aWindowSize : TsgcWSBinanceRol
 function ListSubscriptions: Integer;
 function SubscribeStreams(const aStreams: array of string): Integer;
 function UnsubscribeStreams(const aStreams: array of string): Integer;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -82,8 +84,8 @@ int __fastcall SubscribeAggregateTrades(const UnicodeString aSymbol);
 int __fastcall UnSubscribeAggregateTrades(const UnicodeString aSymbol);
 int __fastcall SubscribeTrades(const UnicodeString aSymbol);
 int __fastcall UnSubscribeTrades(const UnicodeString aSymbol);
-int __fastcall SubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals * aInterval);
-int __fastcall UnSubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals * aInterval);
+int __fastcall SubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals aInterval);
+int __fastcall UnSubscribeKLine(const UnicodeString aSymbol, const TsgcWSBinanceChartIntervals aInterval);
 int __fastcall SubscribeMiniTicker(const UnicodeString aSymbol);
 int __fastcall UnSubscribeMiniTicker(const UnicodeString aSymbol);
 int __fastcall SubscribeAllMiniTickers();
@@ -96,19 +98,20 @@ int __fastcall SubscribeBookTicker(const UnicodeString aSymbol);
 int __fastcall UnSubscribeBookTicker(const UnicodeString aSymbol);
 int __fastcall SubscribeAllBookTickers();
 int __fastcall UnSubscribeAllBookTickers();
-int __fastcall SubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels * aDepth, UnicodeString aUpdateSpeed = '');
-int __fastcall UnSubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels * aDepth, const UnicodeString aUpdateSpeed = '');
+int __fastcall SubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels aDepth, UnicodeString aUpdateSpeed = '');
+int __fastcall UnSubscribePartialBookDepth(const UnicodeString aSymbol, const TsgcWSBinanceDepthLevels aDepth, const UnicodeString aUpdateSpeed = '');
 int __fastcall SubscribeDiffDepth(const UnicodeString aSymbol);
 int __fastcall UnSubscribeDiffDepth(const UnicodeString aSymbol);
 int __fastcall SubscribeAvgPrice(const UnicodeString aSymbol);
 int __fastcall UnSubscribeAvgPrice(const UnicodeString aSymbol);
-int __fastcall SubscribeRollingWindowTicker(const UnicodeString aSymbol, const TsgcWSBinanceRollingWindowSize * aWindowSize);
-int __fastcall UnSubscribeRollingWindowTicker(const UnicodeString aSymbol, const TsgcWSBinanceRollingWindowSize * aWindowSize);
-int __fastcall SubscribeAllRollingWindowTickers(const TsgcWSBinanceRollingWindowSize * aWindowSize);
-int __fastcall UnSubscribeAllRollingWindowTickers(const TsgcWSBinanceRollingWindowSize * aWindowSize);
+int __fastcall SubscribeRollingWindowTicker(const UnicodeString aSymbol, const TsgcWSBinanceRollingWindowSize aWindowSize);
+int __fastcall UnSubscribeRollingWindowTicker(const UnicodeString aSymbol, const TsgcWSBinanceRollingWindowSize aWindowSize);
+int __fastcall SubscribeAllRollingWindowTickers(const TsgcWSBinanceRollingWindowSize aWindowSize);
+int __fastcall UnSubscribeAllRollingWindowTickers(const TsgcWSBinanceRollingWindowSize aWindowSize);
 int __fastcall ListSubscriptions();
-int __fastcall SubscribeStreams(const array of string aStreams);
-int __fastcall UnsubscribeStreams(const array of string aStreams);
+int __fastcall SubscribeStreams(const UnicodeString *aStreams, const NativeInt aStreams_High);
+int __fastcall UnsubscribeStreams(const UnicodeString *aStreams, const NativeInt aStreams_High);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

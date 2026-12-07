@@ -6,13 +6,13 @@ assembly: esegece.sgcWebSockets
 Delegate. Assign a method with this signature to the matching event.
 
 ```csharp
-delegate void TsgcHTTPOAuth2ValidateDPoPEvent(TsgcHTTP_OAuth2_Server Sender, TsgcWSConnection Connection, string DPoPProof, string AccessToken, bool IsValid);
+delegate void TsgcHTTPOAuth2ValidateDPoPEvent(object Sender, TsgcWSConnection aConnection, string DPoPProof, string AccessToken, ref bool IsValid);
 ```
 
 | Parameter | Type |
 | --- | --- |
-| `Sender` | `TsgcHTTP_OAuth2_Server` |
-| `Connection` | [TsgcWSConnection](TsgcWSConnection.md) |
+| `Sender` | `object` |
+| `aConnection` | [TsgcWSConnection](TsgcWSConnection.md) |
 | `DPoPProof` | `string` |
 | `AccessToken` | `string` |
 | `IsValid` | `bool` |

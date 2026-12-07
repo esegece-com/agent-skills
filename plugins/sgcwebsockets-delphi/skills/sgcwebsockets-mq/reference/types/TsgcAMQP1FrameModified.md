@@ -21,6 +21,7 @@ unit: sgcAMQP1_Frames
 ## Methods
 
 ```pascal
+class function DescriptorCode: TsgcAMQP1Descriptor;
 procedure Read(const aBytes: TsgcAMQP1ByteArray);
 function Write: TBytes;
 ```

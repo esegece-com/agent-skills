@@ -10,6 +10,7 @@ Add `sgcOpenAPI_Classes` to your `uses` clause. Property and event types that li
 | --- | --- | --- |
 | `Initialized: Boolean` | `Boolean` | `__property bool Initialized;` |
 | `_Ref: string` | `string` | `__property UnicodeString _Ref;` |
+| `Extensions: TStringList (read-only)` | `TStringList` | `__property TStringList * Extensions /* read-only */;` |
 
 ## Methods
 
@@ -24,6 +25,6 @@ C++Builder
 
 ```cpp
 TsgcOpenAPI_Object * __fastcall Clone();
-void __fastcall Read(const TJSONObject * aObject);
+void __fastcall Read(TJSONObject * const aObject);
 ```
 

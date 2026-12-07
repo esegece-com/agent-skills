@@ -21,7 +21,7 @@ uses
   sgcWebSocket_API_SignalRCore, sgcBase_Classes,
   sgcTCP_Classes, sgcWebSocket_API_Discord,
   sgcHTTP_API_Coinbase, sgcHTTP_API_Kraken, sgcHTTP,
-  sgcSocket_Classes;
+  sgcSocket_Classes, sgcWebSocket_Client_Base;
 
     MQTT: TsgcWSPClient_MQTT;
 

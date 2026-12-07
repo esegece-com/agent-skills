@@ -14,3 +14,9 @@ assembly: esegece.sgcWebSockets
 | `string Topic { get; set; }` | `string` |
 | `TsgcWSMQTTWill_Properties WillProperties { get; set; }` | [TsgcWSMQTTWill_Properties](TsgcWSMQTTWill_Properties.md) |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
+

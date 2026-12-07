@@ -49,13 +49,13 @@ TIdIOHandler * __fastcall MakeClientIOHandler(TIdYarn * AYarn);
 TIdIOHandler * __fastcall Accept(TIdSocketHandle * ASocket, TIdThread * AListenerThread, TIdYarn * AYarn);
 void __fastcall Listen(TIdSocketHandle * ASocket);
 void __fastcall StopListening();
-void __fastcall SetServer(const TObject * aValue);
+void __fastcall SetServer(TObject * const aValue);
 void __fastcall Init();
 void __fastcall Shutdown();
 void __fastcall SetScheduler(TIdScheduler * AScheduler);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

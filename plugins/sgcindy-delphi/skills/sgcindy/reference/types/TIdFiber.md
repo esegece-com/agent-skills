@@ -27,6 +27,7 @@ procedure Relinquish;
 procedure SetRelinquishHandler(AValue: TIdFiberRelinquishEvent);
 procedure Stop;
 procedure Yield;
+class function HaveFiberSupport: Boolean;
 procedure SwitchTo(AFiber: TIdFiberBase);
 ```
 

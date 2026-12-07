@@ -45,6 +45,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -61,6 +62,7 @@ function CancelOrder(const aOrderId, aTradingAccountId, aMarketId: Int64) : stri
 procedure WatchMarket(const aMarketId: Int64);
 procedure UnwatchMarket(const aMarketId: Int64);
 function IsWatching(const aMarketId: Int64): Boolean;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -70,13 +72,14 @@ C++Builder
 void __fastcall Connect();
 void __fastcall Disconnect();
 UnicodeString __fastcall NewTradeOrder(const long long aMarketId, const long long aTradingAccountId, const UnicodeString aDirection, const double aQuantity, const double aBidPrice, const double aOfferPrice, const UnicodeString aAuditId);
-UnicodeString __fastcall UpdateTradeOrder(const TsgcHTTPForexTradeOrder * aOrder);
-UnicodeString __fastcall NewStopLimitOrder(const TsgcHTTPForexStopLimitOrder * aOrder);
-UnicodeString __fastcall UpdateStopLimitOrder(const TsgcHTTPForexStopLimitOrder * aOrder);
+UnicodeString __fastcall UpdateTradeOrder(TsgcHTTPForexTradeOrder * const aOrder);
+UnicodeString __fastcall NewStopLimitOrder(TsgcHTTPForexStopLimitOrder * const aOrder);
+UnicodeString __fastcall UpdateStopLimitOrder(TsgcHTTPForexStopLimitOrder * const aOrder);
 UnicodeString __fastcall CancelOrder(const long long aOrderId, const long long aTradingAccountId, const long long aMarketId);
 void __fastcall WatchMarket(const long long aMarketId);
 void __fastcall UnwatchMarket(const long long aMarketId);
 bool __fastcall IsWatching(const long long aMarketId);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

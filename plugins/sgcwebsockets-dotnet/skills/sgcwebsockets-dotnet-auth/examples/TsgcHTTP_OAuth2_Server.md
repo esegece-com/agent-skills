@@ -50,32 +50,35 @@ using esegece.sgcWebSockets;
             btnStart_Click(null, null);
         }
 
-        private void OnOAuth2AfterRevokeTokenEvent(TsgcHTTP_OAuth2_Server Sender, TsgcWSConnection Connection, string Token, string TokenTypeHint, ref bool Revoked)
+        private void btnStart_Click(object sender, EventArgs e)
         {
-            Revoked = true;
-            DoLog("#revoke token: " + Token + " (" + TokenTypeHint + ")");
-        }
+            server.Port = Int32.Parse(txtDefaultPort.Text);
+            server.SSLOptions.Port = Int32.Parse(txtDefaultPort.Text);
+            server.SSLOptions.CertFile = "sgc.pem";
+            server.SSLOptions.KeyFile = "sgc.pem";
+            server.SSLOptions.RootCertFile = "sgc.pem";
+            server.SSLOptions.Version = TwsTLSVersions.tlsUndefined;
+            server.SSLOptions.OpenSSL_Options.APIVersion = TwsOpenSSLAPI.oslAPI_1_0;
 
-        private void OnOAuth2AfterIntrospectTokenEvent(TsgcHTTP_OAuth2_Server Sender, TsgcWSConnection Connection, TsgcHTTPOAuth2Request OAuth2, string Token, ref bool IsActive)
-        {
-            IsActive = true;
-            DoLog("#introspect token: " + Token + " active=" + IsActive.ToString());
-        }
+            // ... bindings
+            // NOTE: server.Bindings string-assignment not available in the managed library (Bindings is TsgcWSBindings)
+            // server.Bindings = txtHost.Text + ":" + txtDefaultPort.Text;
 
-        private void OnOAuth2DeviceAuthorizationEvent(TsgcHTTP_OAuth2_Server Sender, TsgcWSConnection Connection, string ClientId, string Scope, ref bool Authorized)
-        {
-            Authorized = true;
-            DoLog("#device authorization: ClientId=" + ClientId + " Scope=" + Scope);
-        }
+            server.SSL = true;
 
-        private void OnOAuth2DeviceCodeVerificationEvent(TsgcHTTP_OAuth2_Server Sender, TsgcWSConnection Connection, string UserCode, ref bool Authenticated)
-        {
-            Authenticated = true;
-            DoLog("#device code verification: UserCode=" + UserCode);
-        }
+            // ... oauth2
+            server.Authentication.Enabled = false;
+            server.Authentication.OAuth.OAuth2 = null;
+            if (chkOAuth2.Checked)
+            {
+                server.Authentication.Enabled = true;
+                server.Authentication.OAuth.OAuth2 = oAuth2;
 
-        private void OnOAuth2AfterRefreshTokenEvent(TsgcHTTP_OAuth2_Server Sender, TsgcWSConnection Connection, TsgcHTTPOAuth2Request OAuth2, string Response)
-        {
-            DoLog("#refresh token: token refreshed");
+                // NOTE: AddApp is exposed on the Apps registry in the managed library (oAuth2.Apps.AddApp), not directly on TsgcHTTP_OAuth2_Server.
+                oAuth2.Apps.AddApp(txtAppName.Text, txtRedirectURI.Text, txtClientId.Text, txtClientSecret.Text);
+            }
+
+            // ... active
+            server.Active = true;
         }
 ```

@@ -34,6 +34,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |
 | `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -61,6 +62,7 @@ procedure SubscribeTradeClearing(const aSymbol: String; aMode: Integer = 0);
 procedure UnSubscribeTradeClearing(const aSymbol: String; aMode: Integer = 0);
 procedure SubscribeAccountChange(aMode: Integer = 0);
 procedure UnSubscribeAccountChange(aMode: Integer = 0);
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -68,10 +70,10 @@ C++Builder
 
 ```cpp
 void __fastcall Ping();
-void __fastcall SubscribeKLine(const UnicodeString aSymbol, TsgcWSHuobiPeriods * aPeriod, const UnicodeString aId = '');
-void __fastcall UnSubscribeKLine(const UnicodeString aSymbol, TsgcWSHuobiPeriods * aPeriod, const UnicodeString aId = '');
-void __fastcall SubscribeMarketDepth(const UnicodeString aSymbol, TsgcWSHuobiDepths * aDepth, const UnicodeString aId = '');
-void __fastcall UnSubscribeMarketDepth(const UnicodeString aSymbol, TsgcWSHuobiDepths * aDepth, const UnicodeString aId = '');
+void __fastcall SubscribeKLine(const UnicodeString aSymbol, TsgcWSHuobiPeriods aPeriod, const UnicodeString aId = '');
+void __fastcall UnSubscribeKLine(const UnicodeString aSymbol, TsgcWSHuobiPeriods aPeriod, const UnicodeString aId = '');
+void __fastcall SubscribeMarketDepth(const UnicodeString aSymbol, TsgcWSHuobiDepths aDepth, const UnicodeString aId = '');
+void __fastcall UnSubscribeMarketDepth(const UnicodeString aSymbol, TsgcWSHuobiDepths aDepth, const UnicodeString aId = '');
 void __fastcall SubscribeTradeDetail(const UnicodeString aSymbol, const UnicodeString aId = '');
 void __fastcall UnSubscribeTradeDetail(const UnicodeString aSymbol, const UnicodeString aId = '');
 void __fastcall SubscribeMarketDetail(const UnicodeString aSymbol, const UnicodeString aId = '');
@@ -80,14 +82,15 @@ void __fastcall SubscribeBBO(const UnicodeString aSymbol, const UnicodeString aI
 void __fastcall UnSubscribeBBO(const UnicodeString aSymbol, const UnicodeString aId = '');
 void __fastcall SubscribeMarketTicker(const UnicodeString aSymbol, const UnicodeString aId = '');
 void __fastcall UnSubscribeMarketTicker(const UnicodeString aSymbol, const UnicodeString aId = '');
-void __fastcall SubscribeMarketByPrice(const UnicodeString aSymbol, TsgcWSHuobiLevels * aLevel, const UnicodeString aId = '');
-void __fastcall UnSubscribeMarketByPrice(const UnicodeString aSymbol, TsgcWSHuobiLevels * aLevel, const UnicodeString aId = '');
+void __fastcall SubscribeMarketByPrice(const UnicodeString aSymbol, TsgcWSHuobiLevels aLevel, const UnicodeString aId = '');
+void __fastcall UnSubscribeMarketByPrice(const UnicodeString aSymbol, TsgcWSHuobiLevels aLevel, const UnicodeString aId = '');
 void __fastcall SubscribeOrderUpdates(const UnicodeString aSymbol);
 void __fastcall UnSubscribeOrderUpdates(const UnicodeString aSymbol);
 void __fastcall SubscribeTradeClearing(const UnicodeString aSymbol, int aMode = 0);
 void __fastcall UnSubscribeTradeClearing(const UnicodeString aSymbol, int aMode = 0);
 void __fastcall SubscribeAccountChange(int aMode = 0);
 void __fastcall UnSubscribeAccountChange(int aMode = 0);
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

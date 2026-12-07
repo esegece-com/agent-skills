@@ -7,7 +7,7 @@ unit: IdNetworkCalculator
 
 | Delphi | Type |
 | --- | --- |
-| `Bits[Index[Index: Byte]: Boolean` | `Boolean` |
+| `Bits[Index: Byte]: Boolean` | `Boolean` |
 | `AddressType: TIdIPAddressType (read-only)` | [TIdIPAddressType](./TIdIPAddressType.md) |
 | `Byte1: Byte` | `Byte` |
 | `Byte2: Byte` | `Byte` |

@@ -1,8 +1,8 @@
 {
   "product": "sgcOpenAPI",
-  "version": "2026.8.0",
-  "generated": "2026-08-21",
+  "version": "2026.11.0",
+  "generated": "2026-12-07",
   "components": 5,
-  "type_pages": 28,
+  "type_pages": 30,
   "example_pages": 2
 }

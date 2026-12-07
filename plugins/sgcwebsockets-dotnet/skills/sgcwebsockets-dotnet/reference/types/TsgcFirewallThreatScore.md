@@ -20,3 +20,9 @@ assembly: esegece.sgcWebSockets
 | `int WeightSQLInjection { get; set; }` | `int` |
 | `int WeightXSS { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallThreatScore aSource)` | `void` |
+

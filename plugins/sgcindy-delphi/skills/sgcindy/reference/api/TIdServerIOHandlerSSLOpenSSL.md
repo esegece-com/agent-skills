@@ -21,7 +21,7 @@ Add `IdSSLOpenSSL` to your `uses` clause. Property and event types that link bel
 | `OnStatusInfo: TCallbackEvent` | [TCallbackEvent](../types/TCallbackEvent.md) | `__property TCallbackEvent OnStatusInfo;` |
 | `OnStatusInfoEx: TCallbackExEvent` | [TCallbackExEvent](../types/TCallbackExEvent.md) | `__property TCallbackExEvent OnStatusInfoEx;` |
 | `OnGetPassword: TPasswordEvent` | [TPasswordEvent](../types/TPasswordEvent.md) | `__property TPasswordEvent OnGetPassword;` |
-| `OnGetPasswordEx: TPasswordEventEx` | [TPasswordEventEx](../types/TPasswordEventEx.md) | `__property TPasswordEventEx * OnGetPasswordEx;` |
+| `OnGetPasswordEx: TPasswordEventEx` | [TPasswordEventEx](../types/TPasswordEventEx.md) | `__property TPasswordEventEx OnGetPasswordEx;` |
 | `OnVerifyPeer: TVerifyPeerEvent` | [TVerifyPeerEvent](../types/TVerifyPeerEvent.md) | `__property TVerifyPeerEvent OnVerifyPeer;` |
 | `OnALPNSelect: TALPNSelectEvent` | [TALPNSelectEvent](../types/TALPNSelectEvent.md) | `__property TALPNSelectEvent OnALPNSelect;` |
 | `OnSocketAccept: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSocketAccept;` |
@@ -59,11 +59,11 @@ TIdSSLIOHandlerSocketBase * __fastcall MakeFTPSvrPort();
 TIdSSLIOHandlerSocketBase * __fastcall MakeFTPSvrPasv();
 void __fastcall Listen(TIdSocketHandle * ASocket);
 void __fastcall StopListening();
-void __fastcall SetServer(const TObject * aValue);
+void __fastcall SetServer(TObject * const aValue);
 void __fastcall SetScheduler(TIdScheduler * AScheduler);
-void __fastcall BeginWork(TWorkMode * AWorkMode, const long long ASize = 0);
-void __fastcall DoWork(TWorkMode * AWorkMode, const long long ACount);
-void __fastcall EndWork(TWorkMode * AWorkMode);
+void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
+void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
+void __fastcall EndWork(TWorkMode AWorkMode);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

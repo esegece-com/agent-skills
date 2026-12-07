@@ -8,6 +8,8 @@ unit: sgcAMQP1_Session
 | Delphi | Type |
 | --- | --- |
 | `IsCBSLink: Boolean` | `Boolean` |
+| `MaxMessageSize: Int64` | `Int64` |
+| `MessageSizeExceeded: Boolean (read-only)` | `Boolean` |
 | `Available: TsgcSerialNumberArithmetic` | [TsgcSerialNumberArithmetic](./TsgcSerialNumberArithmetic.md) |
 | `CreditConsumed: TsgcSerialNumberArithmetic` | [TsgcSerialNumberArithmetic](./TsgcSerialNumberArithmetic.md) |
 | `CreditLimit: Cardinal` | `Cardinal` |

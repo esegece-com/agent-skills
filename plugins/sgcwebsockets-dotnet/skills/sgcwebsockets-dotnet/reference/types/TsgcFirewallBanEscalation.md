@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `List<string> Levels { get; set; }` | `List<string>` |
 | `int ResetAfterSec { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcFirewallBanEscalation aSource)` | `void` |
+

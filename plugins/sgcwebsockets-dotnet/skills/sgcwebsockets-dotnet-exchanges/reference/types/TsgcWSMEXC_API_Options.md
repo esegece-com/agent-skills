@@ -9,4 +9,11 @@ assembly: esegece.sgcWebSockets
 | --- | --- |
 | `string ApiKey { get; set; }` | `string` |
 | `string ApiSecret { get; set; }` | `string` |
+| `bool Resubscribe { get; set; }` | `bool` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcWSMEXC_API_Options aSource)` | `void` |
 

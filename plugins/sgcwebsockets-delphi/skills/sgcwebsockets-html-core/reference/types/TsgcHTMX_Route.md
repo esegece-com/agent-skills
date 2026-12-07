@@ -8,6 +8,9 @@ unit: sgcHTMX_Router
 | Delphi | Type |
 | --- | --- |
 | `Path: string` | `string` |
+| `Methods: TsgcHTMXRouteMethods` | `TsgcHTMXRouteMethods` |
+| `RequireLogin: Boolean` | `Boolean` |
+| `RequireRoles: string` | `string` |
 
 ## Events
 

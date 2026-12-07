@@ -32,6 +32,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -81,6 +82,7 @@ function UnSubscribeCrossMarginPosition(aAck: Boolean = False): Integer;
 function SubscribeIsolatedMarginPosition(const aSymbol: string; aAck: Boolean = False): Integer;
 function UnSubscribeIsolatedMarginPosition(const aSymbol: string; aAck: Boolean = False): Integer;
 procedure Ping;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
@@ -101,8 +103,8 @@ int __fastcall SubscribeLevel2_5BestAskBid(const UnicodeString aSymbol, bool aAc
 int __fastcall UnSubscribeLevel2_5BestAskBid(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall SubscribeLevel2_50BestAskBid(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall UnSubscribeLevel2_50BestAskBid(const UnicodeString aSymbol, bool aAck = False);
-int __fastcall SubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines * aKlines, bool aAck = False);
-int __fastcall UnSubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines * aKlines, bool aAck = False);
+int __fastcall SubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines aKlines, bool aAck = False);
+int __fastcall UnSubscribeKlines(const UnicodeString aSymbol, TsgcWSKucoinKlines aKlines, bool aAck = False);
 int __fastcall SubscribeMatchExecutionData(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall UnSubscribeMatchExecutionData(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall SubscribeIndexPrice(const UnicodeString aSymbol, bool aAck = False);
@@ -130,6 +132,7 @@ int __fastcall UnSubscribeCrossMarginPosition(bool aAck = False);
 int __fastcall SubscribeIsolatedMarginPosition(const UnicodeString aSymbol, bool aAck = False);
 int __fastcall UnSubscribeIsolatedMarginPosition(const UnicodeString aSymbol, bool aAck = False);
 void __fastcall Ping();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

@@ -13,6 +13,10 @@ unit: sgcAI_Chat
 | `Temperature: Double` | `Double` |
 | `TopP: Double` | `Double` |
 | `BaseUrl: string` | `string` |
+| `ImageOutput: Boolean` | `Boolean` |
+| `ResponseFormat: TsgcAIChatResponseFormat` | [TsgcAIChatResponseFormat](./TsgcAIChatResponseFormat.md) |
+| `JSONSchema: string` | `string` |
+| `JSONSchemaName: string` | `string` |
 
 ## Methods
 

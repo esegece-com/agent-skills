@@ -18,6 +18,7 @@ using esegece.sgcWebSockets;
         public FRMServerPresence()
         {
             InitializeComponent();
+            chkBase64.Checked = true;
 
             Server = new TsgcWebSocketHTTPServer();
             Presence = new TsgcWSPServer_Presence();

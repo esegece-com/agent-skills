@@ -8,9 +8,11 @@ unit: sgcOpenAPI_Classes
 | Delphi | Type |
 | --- | --- |
 | `_Name: string` | `string` |
+| `Identifier: string` | `string` |
 | `Url: string` | `string` |
 | `Initialized: Boolean` | `Boolean` |
 | `_Ref: string` | `string` |
+| `Extensions: TStringList (read-only)` | `TStringList` |
 
 ## Methods
 

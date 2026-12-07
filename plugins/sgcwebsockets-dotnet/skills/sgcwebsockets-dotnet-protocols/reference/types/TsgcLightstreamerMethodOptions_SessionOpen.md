@@ -13,3 +13,9 @@ assembly: esegece.sgcWebSockets
 | `bool ReduceHead { get; set; }` | `bool` |
 | `bool SendSync { get; set; }` | `bool` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(TsgcLightstreamerMethodOptions_SessionOpen aSource)` | `void` |
+

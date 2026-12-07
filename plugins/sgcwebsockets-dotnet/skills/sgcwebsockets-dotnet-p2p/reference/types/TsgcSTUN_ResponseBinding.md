@@ -7,6 +7,9 @@ assembly: esegece.sgcWebSockets
 
 | Property | Type |
 | --- | --- |
-| `string RemoteIP { get; }` | `string` |
-| `int RemotePort { get; }` | `int` |
+| `TwsIPVersion IPVersion { get; set; }` | [TwsIPVersion](TwsIPVersion.md) |
+| `string LocalIP { get; set; }` | `string` |
+| `int LocalPort { get; set; }` | `int` |
+| `string RemoteIP { get; set; }` | `string` |
+| `int RemotePort { get; set; }` | `int` |
 

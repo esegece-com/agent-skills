@@ -11,40 +11,45 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `TsgcTCPComponent_Client Client { get; set; }` | [TsgcTCPComponent_Client](../types/TsgcTCPComponent_Client.md) |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `TsgcAudioRecorderStreaming AudioRecorder { get; set; }` | [TsgcAudioRecorderStreaming](../types/TsgcAudioRecorderStreaming.md) |
+| `TsgcWSComponent_WSClient Client { get; set; }` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcWSOpenAI_Options OpenAIOptions { get; set; }` | [TsgcWSOpenAI_Options](../types/TsgcWSOpenAI_Options.md) |
+| `TsgcWS_API_OpenAI_Options OpenAIOptions { get; set; }` | [TsgcWS_API_OpenAI_Options](../types/TsgcWS_API_OpenAI_Options.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
 | `bool RawMessages { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
+| `TsgcWSAPIThrottle_Options Throttle { get; set; }` | [TsgcWSAPIThrottle_Options](../types/TsgcWSAPIThrottle_Options.md) |
+| `string URL { get; }` | `string` |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
+| `OnAudioStart` | [TsgcOpenAIAudioStart](../types/TsgcOpenAIAudioStart.md) |
+| `OnAudioStop` | [TsgcOpenAIAudioStop](../types/TsgcOpenAIAudioStop.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
-| `OnConnect` | [TsgcWSOpenAIConnectEvent](../types/TsgcWSOpenAIConnectEvent.md) |
-| `OnConnectChanged` | [TsgcWSOpenAIConnectEvent](../types/TsgcWSOpenAIConnectEvent.md) |
-| `OnDisconnect` | [TsgcWSOpenAIDisconnectEvent](../types/TsgcWSOpenAIDisconnectEvent.md) |
-| `OnDisconnectChanged` | [TsgcWSOpenAIDisconnectEvent](../types/TsgcWSOpenAIDisconnectEvent.md) |
-| `OnError` | [TsgcWSOpenAIErrorEvent](../types/TsgcWSOpenAIErrorEvent.md) |
-| `OnEvent` | [TsgcWSOpenAIEventEvent](../types/TsgcWSOpenAIEventEvent.md) |
-| `OnException` | [TsgcWSOpenAIExceptionEvent](../types/TsgcWSOpenAIExceptionEvent.md) |
+| `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
+| `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHTTPException` | [TsgcWSOpenAIHTTPExceptionEvent](../types/TsgcWSOpenAIHTTPExceptionEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnOpenAIAudioTranscriptionCompleted` | [TsgcWSOpenAIAudioTranscriptionCompletedEvent](../types/TsgcWSOpenAIAudioTranscriptionCompletedEvent.md) |
-| `OnOpenAIAudioTranscriptionDelta` | [TsgcWSOpenAIAudioTranscriptionDeltaEvent](../types/TsgcWSOpenAIAudioTranscriptionDeltaEvent.md) |
-| `OnOpenAIError` | [TsgcWSOpenAIErrorEvent](../types/TsgcWSOpenAIErrorEvent.md) |
+| `OnOpenAIAudioTranscriptionCompleted` | [TsgcWSOnOpenAIAudioTranscriptionCompleted](../types/TsgcWSOnOpenAIAudioTranscriptionCompleted.md) |
+| `OnOpenAIAudioTranscriptionDelta` | [TsgcWSOnOpenAIAudioTranscriptionDelta](../types/TsgcWSOnOpenAIAudioTranscriptionDelta.md) |
+| `OnOpenAIError` | [TsgcWSOnOpenAIError](../types/TsgcWSOnOpenAIError.md) |
+| `OnOpenAIEvent` | [TsgcWSOnOpenAIEvent](../types/TsgcWSOnOpenAIEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `void Connect(TsgcWSConnection aClient)` | `void` |
-| `void Disconnect()` | `void` |
-| `int UpdateSession()` | `int` |
+| `void AppendInputAudioBuffer(Stream aStream)` | `void` |
+| `void Dispose()` | `void` |
+| `bool DoKeepAlive()` | `bool` |
+| `void QueueClear()` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
+| `void WriteData(string aText)` | `void` |
+| `void WriteData(Stream aStream, int aSize, TwsStreaming aStreaming)` | `void` |
 

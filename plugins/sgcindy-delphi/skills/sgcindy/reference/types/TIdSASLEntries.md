@@ -7,7 +7,7 @@ unit: IdSASLCollection
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TIdSASLListEntry` | [TIdSASLListEntry](./TIdSASLListEntry.md) |
+| `Items[Index: Integer]: TIdSASLListEntry` | [TIdSASLListEntry](./TIdSASLListEntry.md) |
 | `OwnerComponent: TComponent (read-only)` | `TComponent` |
 
 ## Methods

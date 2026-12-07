@@ -11,34 +11,40 @@ event types that link below are documented under `reference/types/`.
 
 | Property | Type |
 | --- | --- |
-| `string ID { get; set; }` | `string` |
-| `SynchronizationContext MainThreadContext { get; set; }` | `SynchronizationContext` |
+| `string LastError { get; }` | `string` |
 | `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `bool RawMessages { get; set; }` | `bool` |
-| `TsgcTCPComponent_Server Server { get; set; }` | [TsgcTCPComponent_Server](../types/TsgcTCPComponent_Server.md) |
-| `string Version { get; }` | `string` |
-| `TsgcWSServerAPIWebPush_Options WebPush { get; set; }` | [TsgcWSServerAPIWebPush_Options](../types/TsgcWSServerAPIWebPush_Options.md) |
+| `bool QueueMessages { get; set; }` | `bool` |
+| `TsgcWSComponent_Server Server { get; set; }` | [TsgcWSComponent_Server](../types/TsgcWSComponent_Server.md) |
+| `TsgcWebPushSubscriptions Subscriptions { get; set; }` | [TsgcWebPushSubscriptions](../types/TsgcWebPushSubscriptions.md) |
+| `TsgcWSWebPush_Options WebPush { get; set; }` | [TsgcWSWebPush_Options](../types/TsgcWSWebPush_Options.md) |
 
 ## Events
 
 | Event | Handler |
 | --- | --- |
-| `OnBeforeHeartBeat` | [TsgcWSBeforeHeartBeatEvent](../types/TsgcWSBeforeHeartBeatEvent.md) |
 | `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
 | `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
 | `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcWSExceptionEvent](../types/TsgcWSExceptionEvent.md) |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
 | `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
 | `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnWebPushException` | [TsgcWSServerAPIWebPushExceptionEvent](../types/TsgcWSServerAPIWebPushExceptionEvent.md) |
-| `OnWebPushSubscription` | [TsgcWSServerAPIWebPushSubscriptionEvent](../types/TsgcWSServerAPIWebPushSubscriptionEvent.md) |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
+| `OnWebPushSendNotificationException` | [TsgcWSWebPushSendNotificationException](../types/TsgcWSWebPushSendNotificationException.md) |
+| `OnWebPushSubscription` | [TsgcWSWebPushSubscription](../types/TsgcWSWebPushSubscription.md) |
+| `OnWebPushUnsubscription` | [TsgcWSWebPushUnsubscription](../types/TsgcWSWebPushUnsubscription.md) |
 
 ## Methods
 
 | Method | Returns |
 | --- | --- |
-| `void BroadcastNotification(string Message)` | `void` |
-| `void SendNotification(string Endpoint, string PublicKey, string AuthSecret, string Message)` | `void` |
+| `void BroadcastNotification(TsgcWebPushMessage aMessage)` | `void` |
+| `void BroadcastNotification(string aMessage)` | `void` |
+| `void Dispose()` | `void` |
+| `bool DoHTTPRequestAPI(TsgcHTTPRequest aRequest, TsgcHTTPResponse aResponse)` | `bool` |
+| `void QueueClear()` | `void` |
+| `void SendNotification(TsgcHTTP_API_WebPush_PushSubscription aSubscription, TsgcWebPushMessage aMessage)` | `void` |
+| `void SendNotification(TsgcHTTP_API_WebPush_PushSubscription aSubscription, string aMessage)` | `void` |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
 

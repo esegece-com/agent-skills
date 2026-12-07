@@ -7,6 +7,7 @@ unit: sgcWebSocket_Server_Base
 
 | Delphi | Type |
 | --- | --- |
+| `HSTS_Options: TsgcWSHSTS_Options` | [TsgcWSHSTS_Options](./TsgcWSHSTS_Options.md) |
 | `OriginsAllowed: String` | `String` |
 | `EnforceWebSocketVersion: Boolean` | `Boolean` |
 | `ValidateWebSocketKey: Boolean` | `Boolean` |

@@ -29,7 +29,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnKrakenSystemStatus: TsgcWSKrakenSystemStatusEvent` | [TsgcWSKrakenSystemStatusEvent](../types/TsgcWSKrakenSystemStatusEvent.md) | `__property TsgcWSKrakenSystemStatusEvent OnKrakenSystemStatus;` |
 | `OnKrakenSubscribed: TsgcWSKrakenSubscribedEvent` | [TsgcWSKrakenSubscribedEvent](../types/TsgcWSKrakenSubscribedEvent.md) | `__property TsgcWSKrakenSubscribedEvent OnKrakenSubscribed;` |
 | `OnKrakenUnSubscribed: TsgcWSKrakenUnSubscribedEvent` | [TsgcWSKrakenUnSubscribedEvent](../types/TsgcWSKrakenUnSubscribedEvent.md) | `__property TsgcWSKrakenUnSubscribedEvent OnKrakenUnSubscribed;` |
-| `OnKrakenSubscriptionError: TsgcWSKrakenSubscriptionError` | [TsgcWSKrakenSubscriptionError](../types/TsgcWSKrakenSubscriptionError.md) | `__property TsgcWSKrakenSubscriptionError * OnKrakenSubscriptionError;` |
+| `OnKrakenSubscriptionError: TsgcWSKrakenSubscriptionError` | [TsgcWSKrakenSubscriptionError](../types/TsgcWSKrakenSubscriptionError.md) | `__property TsgcWSKrakenSubscriptionError OnKrakenSubscriptionError;` |
 | `OnKrakenData: TsgcWSKrakenDataEvent` | [TsgcWSKrakenDataEvent](../types/TsgcWSKrakenDataEvent.md) | `__property TsgcWSKrakenDataEvent OnKrakenData;` |
 | `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` |
 | `OnKrakenHTTPException: TsgcWSKrakenHTTPExceptionEvent` | [TsgcWSKrakenHTTPExceptionEvent](../types/TsgcWSKrakenHTTPExceptionEvent.md) | `__property TsgcWSKrakenHTTPExceptionEvent OnKrakenHTTPException;` |
@@ -39,6 +39,7 @@ Add `sgcWebSocket_APIs` to your `uses` clause. Property and event types that lin
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |
 
 ## Methods
 
@@ -65,24 +66,25 @@ procedure UnSubscribeOpenOrders(aReqId: Integer = 0);
 procedure AddOrder(aOrder: TsgcWSKrakenOrder; aReqId: Integer = 0);
 procedure CancelOrder(const aOrderId: String; aReqId: Integer = 0);
 procedure Ping;
+procedure BeforeDestruction;
 procedure QueueClear;
 ```
 
 C++Builder
 
 ```cpp
-void __fastcall SubscribeTicker(const Array of Const aPairs, int aReqId = 0);
-void __fastcall UnSubscribeTicker(const Array of Const aPairs, int aReqId = 0);
-void __fastcall SubscribeOHLC(const Array of Const aPairs, TsgcWSKrakenInterval * aInterval, int aReqId = 0);
-void __fastcall UnSubscribeOHLC(const Array of Const aPairs, TsgcWSKrakenInterval * aInterval, int aReqId = 0);
-void __fastcall SubscribeTrade(const Array of Const aPairs, int aReqId = 0);
-void __fastcall UnSubscribeTrade(const Array of Const aPairs, int aReqId = 0);
-void __fastcall SubscribeBook(const Array of Const aPairs, TsgcWSKrakenDepth * aDepth, int aReqId = 0);
-void __fastcall UnSubscribeBook(const Array of Const aPairs, TsgcWSKrakenDepth * aDepth, int aReqId = 0);
-void __fastcall SubscribeSpread(const Array of Const aPairs, int aReqId = 0);
-void __fastcall UnSubscribeSpread(const Array of Const aPairs, int aReqId = 0);
-void __fastcall SubscribeAll(const Array of Const aPairs, int aReqId = 0);
-void __fastcall UnSubscribeAll(const Array of Const aPairs, int aReqId = 0);
+void __fastcall SubscribeTicker(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
+void __fastcall UnSubscribeTicker(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
+void __fastcall SubscribeOHLC(const System::TVarRec *aPairs, const NativeInt aPairs_High, TsgcWSKrakenInterval aInterval, int aReqId = 0);
+void __fastcall UnSubscribeOHLC(const System::TVarRec *aPairs, const NativeInt aPairs_High, TsgcWSKrakenInterval aInterval, int aReqId = 0);
+void __fastcall SubscribeTrade(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
+void __fastcall UnSubscribeTrade(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
+void __fastcall SubscribeBook(const System::TVarRec *aPairs, const NativeInt aPairs_High, TsgcWSKrakenDepth aDepth, int aReqId = 0);
+void __fastcall UnSubscribeBook(const System::TVarRec *aPairs, const NativeInt aPairs_High, TsgcWSKrakenDepth aDepth, int aReqId = 0);
+void __fastcall SubscribeSpread(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
+void __fastcall UnSubscribeSpread(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
+void __fastcall SubscribeAll(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
+void __fastcall UnSubscribeAll(const System::TVarRec *aPairs, const NativeInt aPairs_High, int aReqId = 0);
 void __fastcall UnSubscribe(long long aChannelId);
 void __fastcall SubscribeOwnTrades(int aReqId = 0);
 void __fastcall UnSubscribeOwnTrades(int aReqId = 0);
@@ -91,6 +93,7 @@ void __fastcall UnSubscribeOpenOrders(int aReqId = 0);
 void __fastcall AddOrder(TsgcWSKrakenOrder * aOrder, int aReqId = 0);
 void __fastcall CancelOrder(const UnicodeString aOrderId, int aReqId = 0);
 void __fastcall Ping();
+void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```
 

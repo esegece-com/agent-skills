@@ -7,14 +7,14 @@ unit: IdDNSServer
 
 | Delphi | Type |
 | --- | --- |
-| `ParentNode: TIdDNTreeNode` | `TIdDNTreeNode` |
+| `ParentNode: TIdDNTreeNode` | [TIdDNTreeNode](./TIdDNTreeNode.md) |
 | `CLabel: String` | `String` |
-| `RRs: TIdTextModeRRs` | `TIdTextModeRRs` |
-| `Children[Index[Index : Integer]: TIdDNTreeNode` | `TIdDNTreeNode` |
+| `RRs: TIdTextModeRRs` | [TIdTextModeRRs](./TIdTextModeRRs.md) |
+| `Children[Index : Integer]: TIdDNTreeNode` | [TIdDNTreeNode](./TIdDNTreeNode.md) |
 | `ChildIndex: TStrings` | `TStrings` |
 | `AutoSortChild: Boolean` | `Boolean` |
 | `FullName: string (read-only)` | `string` |
-| `FundmentalClass: TIdMWayTreeNodeClass` | `TIdMWayTreeNodeClass` |
+| `FundmentalClass: TIdMWayTreeNodeClass` | [TIdMWayTreeNodeClass](./TIdMWayTreeNodeClass.md) |
 
 ## Methods
 

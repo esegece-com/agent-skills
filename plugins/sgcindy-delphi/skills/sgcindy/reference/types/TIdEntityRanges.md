@@ -7,7 +7,7 @@ unit: IdHTTPHeaderInfo
 
 | Delphi | Type |
 | --- | --- |
-| `Ranges[Index[Index: Integer]: TIdEntityRange` | `TIdEntityRange` |
+| `Ranges[Index: Integer]: TIdEntityRange` | `TIdEntityRange` |
 | `Text: String` | `String` |
 | `Units: String` | `String` |
 

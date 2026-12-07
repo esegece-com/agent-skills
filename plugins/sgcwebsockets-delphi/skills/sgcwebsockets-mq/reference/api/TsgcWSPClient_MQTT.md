@@ -16,13 +16,13 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `LastWillTestament: TsgcWSMQTTLWT_Options` | [TsgcWSMQTTLWT_Options](../types/TsgcWSMQTTLWT_Options.md) | `__property TsgcWSMQTTLWT_Options * LastWillTestament;` | Registers a Will message the broker publishes on behalf of this client if the connection is lost ungracefully. |
 | `QoS: TsgcWSMQTTQoS_Options` | [TsgcWSMQTTQoS_Options](../types/TsgcWSMQTTQoS_Options.md) | `__property TsgcWSMQTTQoS_Options * QoS;` | Default Quality of Service level and retry/timeout behavior for outbound QoS 1 and QoS 2 messages. |
 | `ConnectProperties: TsgcWSMQTTConnect_Properties` | [TsgcWSMQTTConnect_Properties](../types/TsgcWSMQTTConnect_Properties.md) | `__property TsgcWSMQTTConnect_Properties * ConnectProperties;` | MQTT 5.0 properties sent with the CONNECT packet: session expiry, receive maximum, packet size, topic aliases and extended authentication. |
-| `MQTTVersion: TwsMQTTVersion` | [TwsMQTTVersion](../types/TwsMQTTVersion.md) | `__property TwsMQTTVersion * MQTTVersion;` | Selects the MQTT protocol level advertised in the CONNECT packet (3.1.1 or 5.0). |
+| `MQTTVersion: TwsMQTTVersion` | [TwsMQTTVersion](../types/TwsMQTTVersion.md) | `__property TwsMQTTVersion MQTTVersion;` | Selects the MQTT protocol level advertised in the CONNECT packet (3.1.1 or 5.0). |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier that binds this subprotocol instance to its WebSocket or broker connection. |
 | `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only string with the sgcWebSockets build version of the MQTT subprotocol component. |
 | `SndMsg: TsgcWSMQTTMessage (read-only)` | [TsgcWSMQTTMessage](../types/TsgcWSMQTTMessage.md) | `__property TsgcWSMQTTMessage * SndMsg /* read-only */;` |  |
 | `RcvMsg: TsgcWSMQTTMessage (read-only)` | [TsgcWSMQTTMessage](../types/TsgcWSMQTTMessage.md) | `__property TsgcWSMQTTMessage * RcvMsg /* read-only */;` |  |
 | `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
-| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage * MsgType;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
 | `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
 | `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
@@ -51,6 +51,7 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` |  |
 | `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` |  |
 | `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -66,6 +67,7 @@ function Subscribe(const aTopic: String; aQoS: TmqttQoS = mtqsAtMostOnce; const 
 function UnSubscribe(const aTopic: string; aUnsubscribeProperties: TsgcWSMQTTUnsubscribe_Properties = nil) : Word;
 procedure Disconnect;
 procedure Auth(aReAuthenticate: Boolean; aAuthProperties: TsgcWSMQTTAuth_Properties = nil);
+procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
 procedure QueueClear;
@@ -77,12 +79,13 @@ C++Builder
 void __fastcall WriteData(const UnicodeString aText);
 void __fastcall Connect();
 void __fastcall Ping();
-unsigned short __fastcall Publish(const UnicodeString aTopic, const UnicodeString aText, TmqttQoS * aQoS = mtqsAtMostOnce, bool aRetain = False, const TsgcWSMQTTPublish_Properties * aPublishProperties = nil);
-bool __fastcall PublishAndWait(const UnicodeString aTopic, const UnicodeString aText, TmqttQoS * aQoS = mtqsAtMostOnce, bool aRetain = False, const TsgcWSMQTTPublish_Properties * aPublishProperties = nil, const int aTimeout = 10000);
-unsigned short __fastcall Subscribe(const UnicodeString aTopic, TmqttQoS * aQoS = mtqsAtMostOnce, const TsgcWSMQTTSubscribe_Properties * aSubscribeProperties = nil);
+unsigned short __fastcall Publish(const UnicodeString aTopic, const UnicodeString aText, TmqttQoS aQoS = mtqsAtMostOnce, bool aRetain = False, TsgcWSMQTTPublish_Properties * const aPublishProperties = nil);
+bool __fastcall PublishAndWait(const UnicodeString aTopic, const UnicodeString aText, TmqttQoS aQoS = mtqsAtMostOnce, bool aRetain = False, TsgcWSMQTTPublish_Properties * const aPublishProperties = nil, const int aTimeout = 10000);
+unsigned short __fastcall Subscribe(const UnicodeString aTopic, TmqttQoS aQoS = mtqsAtMostOnce, TsgcWSMQTTSubscribe_Properties * const aSubscribeProperties = nil);
 unsigned short __fastcall UnSubscribe(const UnicodeString aTopic, TsgcWSMQTTUnsubscribe_Properties * aUnsubscribeProperties = nil);
 void __fastcall Disconnect();
 void __fastcall Auth(bool aReAuthenticate, TsgcWSMQTTAuth_Properties * aAuthProperties = nil);
+void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 void __fastcall QueueClear();

@@ -13,6 +13,7 @@ unit: IdIntercept
 | `DataValue: PtrInt` | `PtrInt` |
 | `Data: TObject` | `TObject` |
 | `Intercept: TIdConnectionIntercept` | [TIdConnectionIntercept](./TIdConnectionIntercept.md) |
+| `Version: string (read-only)` | `string` |
 
 ## Events
 
@@ -30,5 +31,6 @@ procedure Connect(AConnection: TComponent);
 procedure Disconnect;
 procedure Receive(var VBuffer: TIdBytes);
 procedure Send(var VBuffer: TIdBytes);
+procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 

@@ -10,22 +10,26 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
 | `Presence: TsgcWSPresenceMember_Options` | [TsgcWSPresenceMember_Options](../types/TsgcWSPresenceMember_Options.md) | `__property TsgcWSPresenceMember_Options * Presence;` | Local member identity (name and arbitrary info) published to the server on join. |
-| `Acknowledgment` |  | `__property Acknowledgment;` | Enables per-message acknowledgments for Presence traffic and configures retry behavior. |
+| `Acknowledgment: TsgcWSAckClient_Options` | [TsgcWSAckClient_Options](../types/TsgcWSAckClient_Options.md) | `__property TsgcWSAckClient_Options * Acknowledgment;` | Enables per-message acknowledgments for Presence traffic and configures retry behavior. |
 | `EncodeBase64: Boolean` | `Boolean` | `__property bool EncodeBase64;` | Base64-encodes the message payload before sending to keep binary-safe transport. |
-| `Client` |  | `__property Client;` | WebSocket client component used as transport for the Presence subprotocol. |
-| `Broker` |  | `__property Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
+| `Client: TsgcWSComponent_WSClient` | [TsgcWSComponent_WSClient](../types/TsgcWSComponent_WSClient.md) | `__property TsgcWSComponent_WSClient * Client;` | WebSocket client component used as transport for the Presence subprotocol. |
+| `Broker: TsgcWSProtocol_Broker_Client` | [TsgcWSProtocol_Broker_Client](../types/TsgcWSProtocol_Broker_Client.md) | `__property TsgcWSProtocol_Broker_Client * Broker;` | Optional TsgcWSPClient_Broker that lets several subprotocols share a single WebSocket connection instead of each subprotocol owning its own Client. |
 | `Guid: String` | `String` | `__property UnicodeString Guid;` | Unique identifier used to route messages to a specific Presence protocol instance. |
-| `Version` |  | `__property Version;` | Read-only Presence subprotocol version string. |
+| `Version: String (read-only)` | `String` | `__property UnicodeString Version /* read-only */;` | Read-only Presence subprotocol version string. |
+| `Protocol: string (read-only)` | `string` | `__property UnicodeString Protocol /* read-only */;` |  |
+| `MsgType: TwsProtocolMessage` | [TwsProtocolMessage](../types/TwsProtocolMessage.md) | `__property TwsProtocolMessage MsgType;` |  |
+| `QueueMessages: Boolean` | `Boolean` | `__property bool QueueMessages;` |  |
+| `LastError: string (read-only)` | `string` | `__property UnicodeString LastError /* read-only */;` |  |
 
 ## Events
 
 | Delphi | Type | C++Builder | Description |
 | --- | --- | --- | --- |
-| `OnConnect` |  | `__property OnConnect;` | Fires when the underlying WebSocket transport has connected to the server. |
-| `OnDisconnect` |  | `__property OnDisconnect;` | Fires after the WebSocket transport has been disconnected. |
-| `OnError` |  | `__property OnError;` | Fires when the transport reports a protocol-level error string. |
-| `OnRawMessage` |  | `__property OnRawMessage;` | Fires for every incoming frame before Presence parsing; set Handled to skip default handling. |
-| `OnException` |  | `__property OnException;` | Fires when an unhandled exception is raised while processing a Presence message. |
+| `OnConnect: TsgcWSConnectEvent` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | `__property TsgcWSConnectEvent OnConnect;` | Fires when the underlying WebSocket transport has connected to the server. |
+| `OnDisconnect: TsgcWSDisconnectEvent` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | `__property TsgcWSDisconnectEvent OnDisconnect;` | Fires after the WebSocket transport has been disconnected. |
+| `OnError: TsgcWSErrorEvent` | [TsgcWSErrorEvent](../types/TsgcWSErrorEvent.md) | `__property TsgcWSErrorEvent OnError;` | Fires when the transport reports a protocol-level error string. |
+| `OnRawMessage: TsgcWSRawMessageEvent` | [TsgcWSRawMessageEvent](../types/TsgcWSRawMessageEvent.md) | `__property TsgcWSRawMessageEvent OnRawMessage;` | Fires for every incoming frame before Presence parsing; set Handled to skip default handling. |
+| `OnException: TsgcExceptionEvent` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | `__property TsgcExceptionEvent OnException;` | Fires when an unhandled exception is raised while processing a Presence message. |
 | `OnSession: TsgcWSPresenceSessionEvent` | [TsgcWSPresenceSessionEvent](../types/TsgcWSPresenceSessionEvent.md) | `__property TsgcWSPresenceSessionEvent OnSession;` | Fires when the server returns the session id assigned to this member. |
 | `OnNewMember: TsgcWSPresenceNewMemberEvent` | [TsgcWSPresenceNewMemberEvent](../types/TsgcWSPresenceNewMemberEvent.md) | `__property TsgcWSPresenceNewMemberEvent OnNewMember;` | Fires when a new member joins the server. |
 | `OnRemoveMember: TsgcWSPresenceRemoveMemberEvent` | [TsgcWSPresenceRemoveMemberEvent](../types/TsgcWSPresenceRemoveMemberEvent.md) | `__property TsgcWSPresenceRemoveMemberEvent OnRemoveMember;` | Fires when an existing member disconnects from the server. |
@@ -37,6 +41,11 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 | `OnErrorPublishMsg: TsgcWSPresencePublishMsgErrorEvent` | [TsgcWSPresencePublishMsgErrorEvent](../types/TsgcWSPresencePublishMsgErrorEvent.md) | `__property TsgcWSPresencePublishMsgErrorEvent OnErrorPublishMsg;` | Fires when the server rejects a publication with an error. |
 | `OnChannelInvitation: TsgcWSPresenceChannelInvitationEvent` | [TsgcWSPresenceChannelInvitationEvent](../types/TsgcWSPresenceChannelInvitationEvent.md) | `__property TsgcWSPresenceChannelInvitationEvent OnChannelInvitation;` | Fires when this member is invited to a channel; set Accept to join. |
 | `OnChannelInvitationResponse: TsgcWSPresenceChannelResultEvent` | [TsgcWSPresenceChannelResultEvent](../types/TsgcWSPresenceChannelResultEvent.md) | `__property TsgcWSPresenceChannelResultEvent OnChannelInvitationResponse;` | Fires on the inviter with the response returned by the invited member. |
+| `OnMessage: TsgcWSMessageEvent` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | `__property TsgcWSMessageEvent OnMessage;` |  |
+| `OnBinary: TsgcWSBinaryEvent` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | `__property TsgcWSBinaryEvent OnBinary;` |  |
+| `OnFragmented: TsgcWSFragmentedEvent` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | `__property TsgcWSFragmentedEvent OnFragmented;` |  |
+| `OnSendBufferFull: TsgcWSSendBufferFullEvent` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | `__property TsgcWSSendBufferFullEvent OnSendBufferFull;` |  |
+| `OnQueueDrained: TsgcWSQueueDrainedEvent` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | `__property TsgcWSQueueDrainedEvent OnQueueDrained;` |  |
 
 ## Methods
 
@@ -49,6 +58,10 @@ procedure UnSubscribe(const aChannel: String);
 procedure Invite(const aChannel, aMemberID: String);
 procedure GetMembers;
 procedure Publish(const aText: String; const aChannel: String = '');
+procedure BeforeDestruction;
+procedure EnterCS;
+procedure LeaveCS;
+procedure QueueClear;
 ```
 
 C++Builder
@@ -60,6 +73,10 @@ void __fastcall UnSubscribe(const UnicodeString aChannel);
 void __fastcall Invite(const UnicodeString aChannel, const UnicodeString aMemberID);
 void __fastcall GetMembers();
 void __fastcall Publish(const UnicodeString aText, const UnicodeString aChannel = '');
+void __fastcall BeforeDestruction();
+void __fastcall EnterCS();
+void __fastcall LeaveCS();
+void __fastcall QueueClear();
 ```
 
 | Methods | Description |

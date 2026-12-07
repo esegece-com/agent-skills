@@ -11,3 +11,9 @@ assembly: esegece.sgcWebSockets
 | `int Incoming { get; set; }` | `int` |
 | `int Outgoing { get; set; }` | `int` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void Assign(object source)` | `void` |
+

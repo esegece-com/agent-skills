@@ -19,6 +19,7 @@ function ContinueAuthenticate(const ALastResponse, AHost, AProtocolName : string
 procedure FinishAuthenticate;
 function IsReadyToStart: Boolean;
 function IsAuthProtocolAvailable(AFeatStrings : TStrings) : Boolean;
+class function ServiceName: TIdSASLServiceName;
 procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 

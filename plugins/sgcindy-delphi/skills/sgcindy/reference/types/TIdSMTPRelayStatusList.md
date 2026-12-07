@@ -7,7 +7,7 @@ unit: IdSMTPRelay
 
 | Delphi | Type |
 | --- | --- |
-| `Items[Index[Index: Integer]: TIdSMTPRelayStatusItem` | [TIdSMTPRelayStatusItem](./TIdSMTPRelayStatusItem.md) |
+| `Items[Index: Integer]: TIdSMTPRelayStatusItem` | [TIdSMTPRelayStatusItem](./TIdSMTPRelayStatusItem.md) |
 
 ## Methods
 
