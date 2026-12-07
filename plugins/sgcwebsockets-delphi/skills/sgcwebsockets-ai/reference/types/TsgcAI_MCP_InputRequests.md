@@ -16,7 +16,7 @@ unit: sgcAI_MCP_Classes
 
 ```pascal
 procedure AddRequest(const aKey, aMethod, aParamsJSON: string);
-procedure AddElicitation(const aKey, aMessage, aRequestedSchemaJSON : string);
+procedure AddElicitation(const aKey, aMessage, aRequestedSchemaJSON: string);
 procedure AddElicitationURL(const aKey, aMessage, aURL: string);
 procedure AddSampling(const aKey, aMessagesJSON, aSystemPrompt: string; aMaxTokens: Integer);
 procedure AddRoots(const aKey: string);

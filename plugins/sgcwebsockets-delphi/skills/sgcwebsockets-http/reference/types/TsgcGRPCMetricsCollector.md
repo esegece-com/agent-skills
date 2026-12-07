@@ -22,7 +22,7 @@ unit: sgcGRPC_OpenTelemetry
 ```pascal
 procedure RecordCall(const aMetrics: TsgcGRPCCallMetrics);
 procedure Clear;
-function GetMethodStats(const aService, aMethod: string) : TsgcGRPCMethodStats;
+function GetMethodStats(const aService, aMethod: string): TsgcGRPCMethodStats;
 function MethodStatsCount: Integer;
 function GetMethodStatsByIndex(aIndex: Integer): TsgcGRPCMethodStats;
 function GetTotalAverageDurationMs: Double;

@@ -14,8 +14,8 @@ unit: sgcAI_Chat
 ```pascal
 function DoRedact(const aText: string): string;
 function DoRestore(const aText: string): string;
-function DoValidateAnswer(const aAnswer: string; var aError: string) : Boolean;
+function DoValidateAnswer(const aAnswer: string; var aError: string): Boolean;
 function DoIsToolAllowed(const aToolName: string): Boolean;
-function DoToolNeedsApproval(const aToolName: string; aReadOnly: Boolean) : Boolean;
+function DoToolNeedsApproval(const aToolName: string; aReadOnly: Boolean): Boolean;
 ```
 

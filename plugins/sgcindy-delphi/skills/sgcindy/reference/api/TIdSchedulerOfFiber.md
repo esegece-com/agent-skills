@@ -17,9 +17,9 @@ Add `IdSchedulerOfFiber` to your `uses` clause. Property and event types that li
 Delphi
 
 ```pascal
-function AcquireYarn : TIdYarn;
-procedure StartYarn( AYarn: TIdYarn; ATask: TIdTask );
-procedure TerminateYarn( AYarn: TIdYarn );
+function AcquireYarn: TIdYarn;
+procedure StartYarn( AYarn: TIdYarn; ATask: TIdTask);
+procedure TerminateYarn( AYarn: TIdYarn);
 procedure Init;
 procedure ReleaseYarn(AYarn: TIdYarn);
 procedure TerminateAllYarns;

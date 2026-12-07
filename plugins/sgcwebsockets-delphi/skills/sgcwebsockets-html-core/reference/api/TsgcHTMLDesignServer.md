@@ -36,6 +36,7 @@ function DispatchRequest(ARequestInfo: TIdHTTPRequestInfo; AResponseInfo: TIdHTT
 function HandleRequest(const aPath, aQuery: string; var aContent, aContentType: string): Boolean;
 function IsDesignerPath(const aPath: string): Boolean;
 function HandleActionRequest(const aPath: string; var aContent, aContentType: string): Boolean;
+function HandleActionRequest(const aPath: string; aParams: TStrings; var aContent, aContentType: string): Boolean;
 function SaveToFolder(const aFolder: string): Integer;
 function PopSelectedNode: string;
 function GetTreeJSON: string;
@@ -49,6 +50,7 @@ bool __fastcall DispatchRequest(TIdHTTPRequestInfo * ARequestInfo, TIdHTTPRespon
 bool __fastcall HandleRequest(const UnicodeString aPath, const UnicodeString aQuery, UnicodeString &aContent, UnicodeString &aContentType);
 bool __fastcall IsDesignerPath(const UnicodeString aPath);
 bool __fastcall HandleActionRequest(const UnicodeString aPath, UnicodeString &aContent, UnicodeString &aContentType);
+bool __fastcall HandleActionRequest(const UnicodeString aPath, TStrings * aParams, UnicodeString &aContent, UnicodeString &aContentType);
 int __fastcall SaveToFolder(const UnicodeString aFolder);
 UnicodeString __fastcall PopSelectedNode();
 UnicodeString __fastcall GetTreeJSON();

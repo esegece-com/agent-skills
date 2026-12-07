@@ -31,8 +31,8 @@ unit: sgcAMQP1_Session
 procedure AddFrame(const aFrame: TsgcAMQP1Frame);
 procedure DoSessionState(const aState: TsgcAMQP1SessionState);
 function CreateSenderLink(const aName: string = ''): TsgcAMQP1SenderLink;
-function CreateReceiverLink(const aName: string = '') : TsgcAMQP1ReceiverLink;
+function CreateReceiverLink(const aName: string = ''): TsgcAMQP1ReceiverLink;
 function CloseLink(const aName: string; const aError: string = ''): Boolean;
-function GetMessage(const aLink: string; aTimeout: Integer = 10000) : Boolean;
+function GetMessage(const aLink: string; aTimeout: Integer = 10000): Boolean;
 ```
 

@@ -35,6 +35,7 @@ Delphi
 ```pascal
 function IsValidMulticastGroup(const Value: string): Boolean;
 class function SetIPv6AddrScope(const AVarIPv6Addr : String; const AScope : TIdIPMv6Scope ) : String;
+class function SetIPv6AddrScope(const AVarIPv6Addr : String; const AScope : TIdIPMCValidScopes): String;
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
 procedure DoWork(AWorkMode: TWorkMode; const ACount: Int64);
 procedure EndWork(AWorkMode: TWorkMode);
@@ -46,6 +47,7 @@ C++Builder
 ```cpp
 bool __fastcall IsValidMulticastGroup(const UnicodeString Value);
 static UnicodeString __fastcall SetIPv6AddrScope(const UnicodeString AVarIPv6Addr, const TIdIPMv6Scope AScope);
+static UnicodeString __fastcall SetIPv6AddrScope(const UnicodeString AVarIPv6Addr, const TIdIPMCValidScopes AScope);
 void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
 void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
 void __fastcall EndWork(TWorkMode AWorkMode);

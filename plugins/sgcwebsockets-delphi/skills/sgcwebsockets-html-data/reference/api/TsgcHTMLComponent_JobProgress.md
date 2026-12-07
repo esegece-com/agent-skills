@@ -65,7 +65,7 @@ Add `sgcHTML_Component_JobProgress` to your `uses` clause. Property and event ty
 Delphi
 
 ```pascal
-function AddJob(const aId, aName: string; const aDescription: string = '') : TsgcHTMLJobItem;
+function AddJob(const aId, aName: string; const aDescription: string = ''): TsgcHTMLJobItem;
 procedure UpdateJob(const aId: string; aPercent: Integer; aStatus: TsgcHTMLJobStatus; const aStatusText: string = '');
 procedure RemoveJob(const aId: string);
 function GetJobFragmentHTML(const aId: string): string;

@@ -70,6 +70,7 @@ function SubscriptionsListen(aToolsListChanged, aPromptsListChanged, aResourcesL
 procedure SubscriptionsCancel(const aSubscriptionId: string);
 function TasksGet(const aTaskId: string): TsgcAI_MCP_TaskStatus;
 procedure TasksUpdate(const aTaskId: string; const aInputResponses: TsgcAI_MCP_Client_InputRequests);
+procedure TasksUpdate(const aTaskId, aInputResponses: string);
 procedure TasksCancel(const aTaskId: string);
 procedure Ping;
 function Initialize: Boolean;
@@ -84,8 +85,8 @@ procedure SubscribeResource(const aUri: string);
 procedure UnsubscribeResource(const aUri: string);
 procedure SetLoggingLevel(aLevel: TsgcAI_MCP_LoggingLevel);
 procedure Complete(const aRefType, aRefName, aArgumentName, aArgumentValue: string);
-function GetToolsList(const aCursor: string = '') : TsgcAI_MCP_Response_ToolsList;
-function CallTool(const aName: string; const aArguments: IsgcJSON = nil) : TsgcAI_MCP_Response_ToolsCall;
+function GetToolsList(const aCursor: string = ''): TsgcAI_MCP_Response_ToolsList;
+function CallTool(const aName: string; const aArguments: IsgcJSON = nil): TsgcAI_MCP_Response_ToolsCall;
 function IsToolBlocked(const aName: string): Boolean;
 procedure PinTool(const aName: string);
 procedure UnpinTool(const aName: string);

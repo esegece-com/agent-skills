@@ -27,7 +27,7 @@ unit: sgcHTTP_REST_Server_Users
 ```pascal
 function AddUser(const aUsername, aPassword: string; const aRoles: string = ''; const aMetadata: string = ''): string;
 function DeleteUser(const aUsername: string): Boolean;
-function FindUser(const aUsername: string; var aUser: TsgcUserInfo) : Boolean;
+function FindUser(const aUsername: string; var aUser: TsgcUserInfo): Boolean;
 function ValidateCredentials(const aUsername, aPassword: string): Boolean;
 function SetPassword(const aUsername, aPassword: string): Boolean;
 function EnableUser(const aUsername: string; aEnabled: Boolean): Boolean;

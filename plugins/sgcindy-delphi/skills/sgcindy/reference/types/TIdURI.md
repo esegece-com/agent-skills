@@ -25,9 +25,9 @@ unit: IdURI
 function GetFullURI(const AOptionalFields: TIdURIOptionalFieldsSet = [ofAuthInfo, ofBookmark]): String;
 function GetPathAndParams: String;
 class procedure NormalizePath(var APath: string);
-class function URLDecode(ASrc: string; AByteEncoding: IIdTextEncoding = nil ; ADestEncoding: IIdTextEncoding = nil ): string;
-class function URLEncode(const ASrc: string; AByteEncoding: IIdTextEncoding = nil ; ASrcEncoding: IIdTextEncoding = nil ): string;
-class function ParamsEncode(const ASrc: string; AByteEncoding: IIdTextEncoding = nil ; ASrcEncoding: IIdTextEncoding = nil ): string;
-class function PathEncode(const ASrc: string; AByteEncoding: IIdTextEncoding = nil ; ASrcEncoding: IIdTextEncoding = nil ): string;
+class function URLDecode(ASrc: string; AByteEncoding: IIdTextEncoding = nil; ADestEncoding: IIdTextEncoding = nil): string;
+class function URLEncode(const ASrc: string; AByteEncoding: IIdTextEncoding = nil; ASrcEncoding: IIdTextEncoding = nil): string;
+class function ParamsEncode(const ASrc: string; AByteEncoding: IIdTextEncoding = nil; ASrcEncoding: IIdTextEncoding = nil): string;
+class function PathEncode(const ASrc: string; AByteEncoding: IIdTextEncoding = nil; ASrcEncoding: IIdTextEncoding = nil): string;
 ```
 

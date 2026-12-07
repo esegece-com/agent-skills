@@ -5,6 +5,30 @@ Edition: Standard
 
 Add `sgcHTTP_Server` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+Plain HTTP server component — the same engine as TsgcWebSocketHTTPServer, without WebSocket support, for publishing HTTP-only services such as an MCP server.
+
+TsgcHTTPServer is a plain HTTP server component: it shares the same underlying engine as TsgcWebSocketHTTPServer (document root, sessions, keep-alive, HTTP compression, HTTP/2, HTTP/3, TLS, authentication, thread pool, IOCP/EPOLL engines, file uploads, firewall, rate limiter...) but it never upgrades a connection to the WebSocket protocol. There is no handshake, no frames, and none of the WebSocket-only members (Extensions, Specifications, HeartBeat, QueueOptions, OnMessage/OnBinary/OnFragmented/OnHandshake, LoadBalancer/OnLoadBalancer*, Groups) are published on it.
+
+Use TsgcHTTPServer when your application only needs to publish an HTTP endpoint and you do not want to link any WebSocket code at all, for example to host an MCP (Model Context Protocol) server, a REST/JSON API, or a plain file/document server. If you also need WebSocket support on the same port, use TsgcWebSocketHTTPServer instead.
+
+Follow the steps below to configure this component:
+
+**1.** Drop a TsgcHTTPServer component in the form
+
+**2.** Set Port (default is 80). If you are behind a firewall probably you will need to configure it.
+
+**3.** Handle OnCommandGet / OnCommandOther to answer requests, or set DocumentRoot to serve static files automatically.
+
+AResponseInfo.ContentText := '<HTML><HEADER>TEST</HEAD><BODY>Hello!</BODY></HTML>';
+
+**OnHTTPUploadBeforeCreatePostStream:** this event is called after the headers have been read and before the post stream is created.
+
+* In some cases, you may get a high consume of cpu due to unsolicited connections, in these cases, just return an error 500 or close the connection from OnUnknownProtocol.
+
+**4.** Create a procedure and set property Active = true.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -124,11 +148,15 @@ procedure DisconnectAll;
 procedure AddBeforeStopHandler(const aHandler: TNotifyEvent);
 procedure RemoveBeforeStopHandler(const aHandler: TNotifyEvent);
 procedure Broadcast(const aMessage: string; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = '');
+procedure Broadcast(aStream: TStream; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = ''; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 function WriteData(const aGuid, aMessage: string): Boolean;
+function WriteData(const aGuid: String; aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone): Boolean;
 procedure Ping(const aText: string = '');
 procedure SetNotifyEvents(const Value: TwsNotifyEvent);
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
+procedure RegisterProtocol(aProtocol: String);
 procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
+procedure UnRegisterProtocol(aProtocol: String);
 procedure EnterCS;
 procedure LeaveCS;
 function AssignedCS: Boolean;
@@ -153,11 +181,15 @@ void __fastcall DisconnectAll();
 void __fastcall AddBeforeStopHandler(const TNotifyEvent aHandler);
 void __fastcall RemoveBeforeStopHandler(const TNotifyEvent aHandler);
 void __fastcall Broadcast(const UnicodeString aMessage, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '');
+void __fastcall Broadcast(TStream * aStream, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '', const int aSize = 0, const TwsStreaming aStreaming = stmNone);
 bool __fastcall WriteData(const UnicodeString aGuid, const UnicodeString aMessage);
+bool __fastcall WriteData(const UnicodeString aGuid, TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
 void __fastcall Ping(const UnicodeString aText = '');
 void __fastcall SetNotifyEvents(const TwsNotifyEvent Value);
 void __fastcall RegisterProtocol(TsgcWSProtocol * aObject);
+void __fastcall RegisterProtocol(UnicodeString aProtocol);
 void __fastcall UnRegisterProtocol(TsgcWSProtocol * aObject);
+void __fastcall UnRegisterProtocol(UnicodeString aProtocol);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 bool __fastcall AssignedCS();
@@ -173,4 +205,194 @@ void __fastcall QueueClear();
 | `Stop` | Stops the HTTP server from a secondary thread so the calling thread is not blocked while connections are closed. |
 | `ReStart` | Stops and then restarts the server from a secondary thread, useful after changing bindings or ports at runtime. |
 | `DisconnectAll` | Disconnects every active client connection while keeping the server listening for new connections. |
+
+## Method details
+
+### PushPromiseAddPreLoadLinks
+
+Registers an HTTP/2 Server Push rule that preloads a set of related resources whenever a matching request path is served.
+
+```pascal
+procedure PushPromiseAddPreLoadLinks(const aPathMatch: String; const aLinks: TStrings);
+```
+
+```cpp
+void __fastcall PushPromiseAddPreLoadLinks(const UnicodeString aPathMatch, TStrings * const aLinks);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aPathMatch` | `const String` | Request path that triggers the push, for example `/index.html`. When a client requests this resource over HTTP/2 the server also pushes the links registered for it. |
+| `aLinks` | `const TStrings` | List of resource paths (one per line) that will be pushed alongside the matched request, such as stylesheets, scripts or images referenced by the primary document. |
+
+**Remarks**
+
+PushPromiseAddPreLoadLinks appends a new entry to the internal HTTP/2 push-promise table. Whenever an HTTP/2 client requests the path given by `aPathMatch`, the server emits a PUSH_PROMISE frame for every link in `aLinks` before the main response so the client can populate its cache without issuing extra round-trips; see HTTP/2 Server Push for the full workflow. The link list is copied, so the caller is free to free the supplied `TStrings` after the call. Push promise is only honoured on HTTP/2 connections negotiated via ALPN; HTTP/1.1 clients receive the main response without the promised resources. Call PushPromiseRemovePreLoadLinks to drop the rule.
+
+**Example**
+
+```pascal
+oServer := TsgcHTTPServer.Create(nil);
+oLinks := TStringList.Create;
+try
+  oLinks.Add('/styles.css');
+  oServer.PushPromiseAddPreLoadLinks('/index.html', oLinks);
+finally
+  oLinks.Free;
+end;
+```
+
+```cpp
+TsgcHTTPServer *oServer = new TsgcHTTPServer(this);
+TStringList *oLinks = new TStringList();
+try
+{
+  oLinks->Add("/styles.css");
+  oServer->PushPromiseAddPreLoadLinks("/index.html", oLinks);
+}
+__finally
+{
+  oLinks->Free();
+}
+```
+
+### PushPromiseRemovePreLoadLinks
+
+Removes the HTTP/2 Server Push rule previously registered for the given request path.
+
+```pascal
+procedure PushPromiseRemovePreLoadLinks(const aPathMatch: String);
+```
+
+```cpp
+void __fastcall PushPromiseRemovePreLoadLinks(const UnicodeString aPathMatch);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aPathMatch` | `const String` | Request path whose push-promise rule should be removed, using the same value originally passed to PushPromiseAddPreLoadLinks (for example `/index.html`). |
+
+**Remarks**
+
+PushPromiseRemovePreLoadLinks locates the entry stored for `aPathMatch` in the internal push-promise table and deletes it, so subsequent HTTP/2 requests for that path are served without any PUSH_PROMISE frames. The lookup is an exact match against the value originally supplied to PushPromiseAddPreLoadLinks; calls for paths that were never registered (or have already been removed) are silently ignored. See HTTP/2 Server Push for a full overview of the push-promise workflow.
+
+**Example**
+
+```pascal
+oServer.PushPromiseRemovePreLoadLinks('/index.html');
+```
+
+```cpp
+oServer->PushPromiseRemovePreLoadLinks("/index.html");
+```
+
+### Start
+
+Starts the HTTP server from a secondary thread so the calling thread is not blocked while bindings are opened.
+
+```pascal
+procedure Start;
+```
+
+```cpp
+void __fastcall Start();
+```
+
+**Remarks**
+
+Start spawns an internal worker thread that sets Active := True, so the caller (typically the main UI thread) returns immediately instead of freezing while the server binds to its configured ports and initialises TLS/ALPN for HTTP/2. The server is not guaranteed to be listening when Start returns; subscribe to OnStartup to be notified once the server is accepting connections. Set Port, any Bindings, and the TLS / HTTP2 options before calling Start. Use the Active property directly if you prefer a synchronous start that runs on the calling thread.
+
+**Example**
+
+```pascal
+oServer := TsgcHTTPServer.Create(nil);
+oServer.Port := 80;
+oServer.Start();
+```
+
+```cpp
+oServer = new TsgcHTTPServer(this);
+oServer->Port = 80;
+oServer->Start();
+```
+
+### Stop
+
+Stops the HTTP server from a secondary thread so the calling thread is not blocked while connections are closed.
+
+```pascal
+procedure Stop;
+```
+
+```cpp
+void __fastcall Stop();
+```
+
+**Remarks**
+
+Stop spawns an internal worker thread that sets Active := False, so the caller returns immediately instead of blocking while every active connection is torn down. The server closes its listening sockets and calls DisconnectAll internally to drop every open HTTP connection, including keep-alive ones. Subscribe to OnShutdown to be notified once the server has fully stopped and no further connections are accepted. Use the Active property directly if you prefer a synchronous shutdown that runs on the calling thread.
+
+**Example**
+
+```pascal
+oServer.Stop();
+```
+
+```cpp
+oServer->Stop();
+```
+
+### ReStart
+
+Stops and then restarts the server from a secondary thread, useful after changing bindings or ports at runtime.
+
+```pascal
+procedure ReStart;
+```
+
+```cpp
+void __fastcall ReStart();
+```
+
+**Remarks**
+
+ReStart chains a Stop followed by a Start inside an internal worker thread, so the caller is not blocked while connections are closed and bindings reopened. It is the recommended way to apply configuration changes that require the server to re-bind its HTTP, HTTPS or HTTP/2 sockets at runtime. The OnShutdown event fires once the old listener stops, and OnStartup fires again once the new listener is accepting connections. When changing Port or Bindings, call `Bindings.Clear` after stopping so the old bindings are not reused.
+
+**Example**
+
+```pascal
+oServer.Port := 8080;
+oServer.ReStart();
+```
+
+```cpp
+oServer->Port = 8080;
+oServer->ReStart();
+```
+
+### DisconnectAll
+
+Disconnects every active client connection while keeping the server listening for new connections.
+
+```pascal
+procedure DisconnectAll;
+```
+
+```cpp
+void __fastcall DisconnectAll();
+```
+
+**Remarks**
+
+DisconnectAll walks the internal connection list under a lock and calls `DisconnectPeer` on each active client, dropping the sockets at the TCP level. Both short-lived and HTTP/HTTP2 keep-alive connections are closed. The server keeps listening for new incoming connections; this method does not stop or unbind the server. OnDisconnect fires once for each client that is closed. The method is invoked automatically when the server stops, but you can call it at any time to forcibly clear the session table (for example after a configuration change or when draining a pool for restart).
+
+**Example**
+
+```pascal
+oServer.DisconnectAll;
+```
+
+```cpp
+oServer->DisconnectAll();
+```
 

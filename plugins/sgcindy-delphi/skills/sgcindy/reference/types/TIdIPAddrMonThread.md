@@ -33,6 +33,7 @@ unit: IdIPAddrMon
 procedure Start;
 procedure Stop;
 procedure Synchronize(Method: TThreadMethod);
+procedure Synchronize(Method: TThreadProcedure);
 procedure Terminate;
 procedure TerminateAndWaitFor;
 ```

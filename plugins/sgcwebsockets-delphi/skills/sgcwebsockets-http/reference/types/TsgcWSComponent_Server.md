@@ -39,9 +39,13 @@ unit: sgcWebSocket_Classes
 ```pascal
 procedure SetNotifyEvents(const Value: TwsNotifyEvent);
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
+procedure RegisterProtocol(aProtocol: String);
 procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
+procedure UnRegisterProtocol(aProtocol: String);
 procedure Broadcast(const aMessage: string; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = '');
+procedure Broadcast(aStream: TStream; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = ''; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 function WriteData(const aGuid, aMessage: string): Boolean;
+function WriteData(const aGuid: string; aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone): Boolean;
 function LockList: TList <;
 procedure UnLockList;
 procedure EnterCS;

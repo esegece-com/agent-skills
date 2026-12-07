@@ -46,15 +46,19 @@ procedure Disconnect;
 function EnumerateSlots: TStringList;
 function TokenSlotCount: Integer;
 function EnumerateCertificates: TStringList;
-function EnumerateCertificateList (aFilters: sgcSign_Types.TsgcCertificateFilters = []) : TsgcX509CertificateList;
-function EnumerateCertificateListAllSlots (aFilters: sgcSign_Types.TsgcCertificateFilters = []) : TsgcX509CertificateList;
+function EnumerateCertificates(aDetails: sgcSign_Types.TsgcCertificateDetails; aFilters: sgcSign_Types.TsgcCertificateFilters = []): TStringList;
+function EnumerateCertificateList (aFilters: sgcSign_Types.TsgcCertificateFilters = []): TsgcX509CertificateList;
+function EnumerateCertificateList(aSlotIndex: Integer; aFilters: sgcSign_Types.TsgcCertificateFilters = []; aLogin: Boolean = False): TsgcX509CertificateList;
+function EnumerateCertificateListAllSlots (aFilters: sgcSign_Types.TsgcCertificateFilters = []): TsgcX509CertificateList;
 procedure SelectCertificateByThumbprint(const aThumbprint: string);
 function SupportsSignDigest: Boolean;
 procedure ResetPinGuard;
 function GetIssuerCertificate: TBytes;
+function GetIssuerCertificate(const aCertDER: TBytes): TBytes;
 function GetCertificateChain: TsgcCertificateChain;
+function GetCertificateChain(const aCertDER: TBytes): TsgcCertificateChain;
 function SignDigest(const aDigest: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
-function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm) : TBytes;
+function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
 ```
 
 C++Builder
@@ -65,13 +69,17 @@ void __fastcall Disconnect();
 TStringList * __fastcall EnumerateSlots();
 int __fastcall TokenSlotCount();
 TStringList * __fastcall EnumerateCertificates();
+TStringList * __fastcall EnumerateCertificates(sgcSign_Types.TsgcCertificateDetails aDetails, sgcSign_Types.TsgcCertificateFilters aFilters = []);
 TsgcX509CertificateList * __fastcall EnumerateCertificateList(sgcSign_Types.TsgcCertificateFilters aFilters = []);
+TsgcX509CertificateList * __fastcall EnumerateCertificateList(int aSlotIndex, sgcSign_Types.TsgcCertificateFilters aFilters = [], bool aLogin = False);
 TsgcX509CertificateList * __fastcall EnumerateCertificateListAllSlots(sgcSign_Types.TsgcCertificateFilters aFilters = []);
 void __fastcall SelectCertificateByThumbprint(const UnicodeString aThumbprint);
 bool __fastcall SupportsSignDigest();
 void __fastcall ResetPinGuard();
 System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate(const System::DynamicArray<System::Byte> aCertDER);
 TsgcCertificateChain __fastcall GetCertificateChain();
+TsgcCertificateChain __fastcall GetCertificateChain(const System::DynamicArray<System::Byte> aCertDER);
 System::DynamicArray<System::Byte> __fastcall SignDigest(const System::DynamicArray<System::Byte> aDigest, TsgcHashAlgorithm aHashAlg);
 System::DynamicArray<System::Byte> __fastcall SignDataWithHash(const System::DynamicArray<System::Byte> aData, TsgcHashAlgorithm aHashAlg);
 ```

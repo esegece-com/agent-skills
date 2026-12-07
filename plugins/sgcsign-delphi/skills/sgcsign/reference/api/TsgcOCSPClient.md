@@ -24,7 +24,7 @@ Add `sgcSign_OCSP` to your `uses` clause. Property and event types that link bel
 Delphi
 
 ```pascal
-function CheckCertificateAuto(const aCertData, aIssuerData: TBytes) : TsgcVerificationStatus;
+function CheckCertificateAuto(const aCertData, aIssuerData: TBytes): TsgcVerificationStatus;
 function CheckCertificateURL(const aCertData, aIssuerData: TBytes; const aOCSPURL: string): TsgcVerificationStatus;
 function GetRawOCSPResponse(const aCertData, aIssuerData: TBytes; const aOCSPURL: string): TBytes;
 function BuildCertID(const aCertData, aIssuerData: TBytes; aHashAlgorithm: TsgcHashAlgorithm = haSHA1): TBytes;

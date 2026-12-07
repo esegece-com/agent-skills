@@ -33,9 +33,12 @@ unit: sgcWebSocket_CircuitBreaker
 
 ```pascal
 function Execute(const aKey: string; aAction: TProc): Boolean;
+function Execute(aAction: TProc): Boolean;
 function ExecuteWithResult(const aKey: string; aAction: TFunc<TObject>; out aResult: TObject): Boolean;
 procedure RecordSuccess(const aKey: string);
+procedure RecordSuccess;
 procedure RecordFailure(const aKey: string; const aException: string = '');
+procedure RecordFailure(const aException: string = '');
 procedure ForceOpen(const aKey: string);
 procedure ForceClose(const aKey: string);
 procedure Reset(const aKey: string);

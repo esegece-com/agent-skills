@@ -20,6 +20,6 @@ unit: sgcAI_OCR
 
 ```pascal
 function RecognizeFile(const aFileName: string): string;
-function RecognizeStream(const aStream: TStream; const aExtension: string) : string;
+function RecognizeStream(const aStream: TStream; const aExtension: string): string;
 ```
 

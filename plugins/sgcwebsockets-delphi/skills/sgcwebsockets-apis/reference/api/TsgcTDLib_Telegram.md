@@ -220,7 +220,7 @@ procedure GetMessageLocally(const aChatId: string; const aMessageId: string);
 procedure GetMessages(const aChatId: string; const aMessageIds: string);
 procedure GetNetworkStatistics(aOnlyCurrent: Boolean);
 procedure GetOption(const aName: string);
-procedure GetPassportAuthorizationFormAvailableElements(aAutorizationFormId : Int64; const aPassword: string);
+procedure GetPassportAuthorizationFormAvailableElements(aAutorizationFormId: Int64; const aPassword: string);
 procedure GetPassportElement(const aType: string; const aPassword: string);
 procedure GetPassportAuthorizationForm(aBotUserId: Int64; const aScope: string; const aPublicKey: string; const aNonce: string);
 procedure GetPasswordState;

@@ -18,6 +18,7 @@ function ExistsClassName(const aName: string): Boolean;
 function MatchesClassName(const aName: string): Boolean;
 function ExistsName(const aName: string): Boolean;
 procedure Read(const aObject: TJSONArray);
+procedure Read(const aObject: TJSONObject);
 procedure ClearItems;
 ```
 

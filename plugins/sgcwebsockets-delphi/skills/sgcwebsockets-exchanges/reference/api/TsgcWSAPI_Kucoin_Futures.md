@@ -72,7 +72,7 @@ function UnSubscribePositionChange(const aSymbol: string; const aAck: Boolean = 
 function SubscribeMarginMode(const aAck: Boolean = False): Integer;
 function UnSubscribeMarginMode(const aAck: Boolean = False): Integer;
 function SubscribeCrossMarginLeverage(const aAck: Boolean = False): Integer;
-function UnSubscribeCrossMarginLeverage(const aAck : Boolean = False): Integer;
+function UnSubscribeCrossMarginLeverage(const aAck: Boolean = False): Integer;
 procedure Ping;
 procedure BeforeDestruction;
 procedure QueueClear;

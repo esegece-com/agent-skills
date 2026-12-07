@@ -18,5 +18,6 @@ unit: sgcHTTP_JWT_Classes
 procedure Assign(aSource: TPersistent);
 procedure ClearKeyValues;
 procedure AddKeyValue(const aKey, aValue: string);
+procedure AddKeyValue(const aKey: string; aValue: Boolean);
 ```
 

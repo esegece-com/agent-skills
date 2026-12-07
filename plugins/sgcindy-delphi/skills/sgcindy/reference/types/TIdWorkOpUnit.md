@@ -25,7 +25,7 @@ unit: IdWorkOpUnit
 ```pascal
 procedure Complete;
 procedure MarkComplete;
-procedure Process( AOverlapped: PIdOverlapped; AByteCount: Integer );
+procedure Process( AOverlapped: PIdOverlapped; AByteCount: Integer);
 procedure RaiseException;
 procedure Start;
 ```

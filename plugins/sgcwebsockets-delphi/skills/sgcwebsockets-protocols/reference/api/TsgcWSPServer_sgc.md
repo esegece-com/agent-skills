@@ -5,6 +5,12 @@ Edition: Professional
 
 Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+This is the Server Protocol Default Component.
+
+This is the Server Protocol Default Component. You need to drop this component in the form and select a TsgcWebSocketServer Component using Server Property.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -53,8 +59,10 @@ Delphi
 ```pascal
 function WriteData(aGuid, aMessage: string): Boolean;
 procedure Broadcast(aMessage: string; aChannel: string = ''; Exclude: String = ''; Include: String = '');
+procedure Broadcast(aStream: TStream; aChannel: string = ''; Exclude: String = ''; Include: String = ''; aSize: Integer = 0; aStreaming: TwsStreaming = stmNone);
 function ClearQueue(const aChannel: String): Boolean;
 procedure Publish(const aMessage, aChannel: String; const aExclude: String = ''; const aInclude: String = ''; const aQueue: TwsQueue = queueLevel0);
+procedure Publish(const aMessage, aChannel: String; const aQueue: TwsQueue);
 procedure RPCResult(aID, aResult: String);
 procedure RPCError(aID: String; aCode: Integer; aMessage: String; aData: String = '');
 function ClusterProtocolName: string;
@@ -71,8 +79,10 @@ C++Builder
 ```cpp
 bool __fastcall WriteData(UnicodeString aGuid, UnicodeString aMessage);
 void __fastcall Broadcast(UnicodeString aMessage, UnicodeString aChannel = '', UnicodeString Exclude = '', UnicodeString Include = '');
+void __fastcall Broadcast(TStream * aStream, UnicodeString aChannel = '', UnicodeString Exclude = '', UnicodeString Include = '', int aSize = 0, TwsStreaming aStreaming = stmNone);
 bool __fastcall ClearQueue(const UnicodeString aChannel);
 void __fastcall Publish(const UnicodeString aMessage, const UnicodeString aChannel, const UnicodeString aExclude = '', const UnicodeString aInclude = '', const TwsQueue aQueue = queueLevel0);
+void __fastcall Publish(const UnicodeString aMessage, const UnicodeString aChannel, const TwsQueue aQueue);
 void __fastcall RPCResult(UnicodeString aID, UnicodeString aResult);
 void __fastcall RPCError(UnicodeString aID, int aCode, UnicodeString aMessage, UnicodeString aData = '');
 UnicodeString __fastcall ClusterProtocolName();
@@ -92,4 +102,204 @@ void __fastcall QueueClear();
 | `Publish` | Publishes a message to every client subscribed to a channel. |
 | `RPCResult` | Replies to a pending RPC request with a successful result. |
 | `RPCError` | Replies to a pending RPC request with a JSON-RPC error object. |
+
+## Method details
+
+### WriteData
+
+Sends a message to the connection identified by its Guid using the sgc envelope.
+
+```pascal
+function WriteData(aGuid, aMessage: string): Boolean;
+```
+
+```cpp
+bool __fastcall WriteData(UnicodeString aGuid, UnicodeString aMessage);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGuid` | `string` | Connection Guid of the target client; pass a semicolon-separated list to reach several connections at once. |
+| `aMessage` | `string` | Text payload wrapped in a method=message envelope and surfaced on the client through its OnMessage event. |
+
+**Returns:** True when the underlying transport accepts the message, False when no matching connection is found or the send fails (`Boolean`)
+
+**Remarks**
+
+Unlike Publish and Broadcast, WriteData targets specific clients by Guid and bypasses the PubSub fan-out. The payload is wrapped in the sgc envelope (method=message) so recipients raise OnMessage, not OnBinary or OnEvent.
+
+**Example**
+
+```pascal
+oProtocol.WriteData(aConnection.Guid, 'welcome');
+```
+
+### Broadcast
+
+Broadcasts a text or stream payload to all connected clients, optionally filtered by channel.
+
+```pascal
+procedure Broadcast(aMessage: string; aChannel: string = ''; Exclude: String = ''; Include: String = '');
+procedure Broadcast(aStream: TStream; aChannel: string = ''; Exclude: String = ''; Include: String = ''; aSize: Integer = 0; aStreaming: TwsStreaming = stmNone);
+```
+
+```cpp
+void __fastcall Broadcast(UnicodeString aMessage, UnicodeString aChannel = '', UnicodeString Exclude = '', UnicodeString Include = '');
+void __fastcall Broadcast(TStream * aStream, UnicodeString aChannel = '', UnicodeString Exclude = '', UnicodeString Include = '', int aSize = 0, TwsStreaming aStreaming = stmNone);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aMessage` | `string` | Text payload wrapped in the sgc envelope and delivered to recipients through OnMessage. |
+| `aChannel` | `string` | Optional channel filter. When supplied, only clients subscribed to that channel receive the payload; leave empty to reach every connection. |
+| `Exclude` | `String` | Semicolon-separated list of connection Guids that must not receive the broadcast. |
+| `Include` | `String` | Semicolon-separated list of connection Guids that the broadcast is restricted to, overriding the channel filter. |
+| `aStream` | `TStream` | Binary payload sent as-is on the WebSocket; recipients receive it through OnBinary. |
+| `aSize` | `Integer` | Chunk size in bytes when the payload is fragmented; pass 0 to send the stream as a single frame. |
+| `aStreaming` | `TwsStreaming` | Streaming strategy (`stmNone`, `stmFragmented`, `stmCustom`) used to chop the stream into frames. |
+
+**Remarks**
+
+Text overload. Sends a method=message envelope to the selected recipients. When QoS is Level 1 or Level 2 the server stores the message in the pending list and waits for per-connection acknowledgements, resending if necessary; with QoS Level 0 the message is transmitted once without tracking.
+
+Binary overload. Dispatches the stream directly to selected recipients without wrapping it in the sgc JSON envelope, so clients see a raw binary frame. Unlike the text overload this path does not use the QoS pending list; delivery is best-effort on the underlying WebSocket transport.
+
+**Example**
+
+```pascal
+oProtocol.Broadcast('hello everyone');
+oProtocol.Broadcast('channel update', 'news');
+```
+
+```pascal
+oStream := TFileStream.Create('image.png', fmOpenRead);
+try
+  oProtocol.Broadcast(oStream, 'news');
+finally
+  oStream.Free;
+end;
+```
+
+### ClearQueue
+
+Discards queued retained publications pending on a channel.
+
+```pascal
+function ClearQueue(const aChannel: String): Boolean;
+```
+
+```cpp
+bool __fastcall ClearQueue(const UnicodeString aChannel);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel whose queued publications must be discarded. |
+
+**Returns:** True when a queue was found for the channel and emptied, False when no queue exists for that channel (`Boolean`)
+
+**Remarks**
+
+When clients publish with QoS Level 1 or Level 2 the server keeps the latest (Level 1) or the full history (Level 2) of messages per channel so late subscribers can receive them on connect or on Subscribe. ClearQueue drops those retained messages for the given channel without affecting currently connected subscribers.
+
+**Example**
+
+```pascal
+oProtocol.ClearQueue('news');
+```
+
+### Publish
+
+Publishes a message to every client subscribed to a channel.
+
+```pascal
+procedure Publish(const aMessage, aChannel: String; const aExclude: String = ''; const aInclude: String = ''; const aQueue: TwsQueue = queueLevel0);
+procedure Publish(const aMessage, aChannel: String; const aQueue: TwsQueue);
+```
+
+```cpp
+void __fastcall Publish(const UnicodeString aMessage, const UnicodeString aChannel, const UnicodeString aExclude = '', const UnicodeString aInclude = '', const TwsQueue aQueue = queueLevel0);
+void __fastcall Publish(const UnicodeString aMessage, const UnicodeString aChannel, const TwsQueue aQueue);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aMessage` | `const String` | Payload to publish; delivered to subscribers through their OnEvent handler. |
+| `aChannel` | `const String` | Channel the message is published on; wildcards such as `news*` fan out to every matching channel with active subscribers. |
+| `aExclude` | `const String` | Semicolon-separated list of connection Guids to skip when fanning out. |
+| `aInclude` | `const String` | Semicolon-separated list of connection Guids the publication is restricted to. |
+| `aQueue` | `const TwsQueue` | Retention policy: `queueLevel0` (no retention), `queueLevel1` (keep last message per channel), or `queueLevel2` (queue every message) so subscribers that connect later receive them. |
+
+**Remarks**
+
+Full overload. Expands wildcard channels against current subscriptions, writes a retained copy into the server-side queue when `aQueue` is `queueLevel1` or `queueLevel2`, and then broadcasts the payload to all matching subscribers honouring the Exclude/Include filters.
+
+Convenience overload that delegates to the full overload with empty Exclude and Include filters. Use this when you only need to select a retention level and want every matching subscriber to receive the message.
+
+**Example**
+
+```pascal
+oProtocol.Publish('breaking news', 'news');
+oProtocol.Publish('sticky banner', 'news', '', '', queueLevel1);
+```
+
+```pascal
+oProtocol.Publish('tick', 'prices', queueLevel1);
+```
+
+### RPCResult
+
+Replies to a pending RPC request with a successful result.
+
+```pascal
+procedure RPCResult(aID, aResult: String);
+```
+
+```cpp
+void __fastcall RPCResult(UnicodeString aID, UnicodeString aResult);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aID` | `String` | Id of the RPC request originally received by OnRPC; used to route the reply back to the calling client. |
+| `aResult` | `String` | Result payload placed in the JSON-RPC `result` field; can be a literal value or a JSON-encoded object/array. |
+
+**Remarks**
+
+Call from the OnRPC handler once the method has executed successfully. The server locates the pending connection by `aID`, clears it from the method-id tracker and sends a JSON-RPC 2.0 success reply which the client surfaces through its OnRPCResult event. When QoS is Level 1 or 2 the reply is also added to the pending list so the server can resend it if no acknowledgment arrives.
+
+**Example**
+
+```pascal
+oProtocol.RPCResult(aID, '{"balance":1250}');
+```
+
+### RPCError
+
+Replies to a pending RPC request with a JSON-RPC error object.
+
+```pascal
+procedure RPCError(aID: String; aCode: Integer; aMessage: String; aData: String = '');
+```
+
+```cpp
+void __fastcall RPCError(UnicodeString aID, int aCode, UnicodeString aMessage, UnicodeString aData = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aID` | `String` | Id of the RPC request originally received by OnRPC; used to route the reply back to the calling client. |
+| `aCode` | `Integer` | JSON-RPC error code (for example -32601 for Method not found or an application-defined negative code). |
+| `aMessage` | `String` | Human-readable error message placed in the `error.message` field. |
+| `aData` | `String` | Optional implementation-defined payload placed in the `error.data` field; leave empty to omit it. |
+
+**Remarks**
+
+Call from the OnRPC handler when the requested method cannot be fulfilled. The server looks up the connection that issued `aID`, removes the pending method tracker, and sends a JSON-RPC 2.0 error reply. The client surfaces it through its OnRPCError event.
+
+**Example**
+
+```pascal
+oProtocol.RPCError(aID, -32602, 'Invalid params', 'missing "amount"');
+```
 

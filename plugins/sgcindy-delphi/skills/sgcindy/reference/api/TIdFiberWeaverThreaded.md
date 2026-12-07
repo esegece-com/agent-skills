@@ -16,8 +16,8 @@ Add `IdFiberWeaverThreaded` to your `uses` clause. Property and event types that
 Delphi
 
 ```pascal
-procedure Add( AFiber: TIdFiber );
-function WaitForFibers( ATimeout: Cardinal = Infinite ): Boolean;
+procedure Add( AFiber: TIdFiber);
+function WaitForFibers( ATimeout: Cardinal = Infinite): Boolean;
 procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 

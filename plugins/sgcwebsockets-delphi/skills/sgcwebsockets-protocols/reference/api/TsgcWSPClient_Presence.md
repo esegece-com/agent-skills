@@ -5,6 +5,12 @@ Edition: Professional
 
 Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+This is the Client Presence Protocol Component.
+
+This is the Client Presence Protocol Component. You need to drop this component in the form and select a TsgcWebSocketClient Component using Client Property.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -57,7 +63,9 @@ procedure Subscribe(const aChannel: String);
 procedure UnSubscribe(const aChannel: String);
 procedure Invite(const aChannel, aMemberID: String);
 procedure GetMembers;
+procedure GetMembers(const aChannel: String);
 procedure Publish(const aText: String; const aChannel: String = '');
+procedure WriteData(aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
@@ -72,7 +80,9 @@ void __fastcall Subscribe(const UnicodeString aChannel);
 void __fastcall UnSubscribe(const UnicodeString aChannel);
 void __fastcall Invite(const UnicodeString aChannel, const UnicodeString aMemberID);
 void __fastcall GetMembers();
+void __fastcall GetMembers(const UnicodeString aChannel);
 void __fastcall Publish(const UnicodeString aText, const UnicodeString aChannel = '');
+void __fastcall WriteData(TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
 void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
@@ -86,4 +96,141 @@ void __fastcall QueueClear();
 | `UnSubscribe` | Removes the local member from the given channel. |
 | `Invite` | Invites another member by id to join a channel. |
 | `Publish` | Publishes a text message to every member of a channel. |
+
+## Method details
+
+### WriteData
+
+Low-level raw write hook; disabled on the Presence client and kept only for API compatibility.
+
+```pascal
+procedure WriteData(const aText: String);
+procedure WriteData(aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
+```
+
+```cpp
+void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `const String` | Raw text that would be written on the transport. Ignored by the Presence client. |
+
+**Remarks**
+
+Presence messages must carry a structured envelope (member, channel, method), so the Presence client intentionally overrides WriteData with an empty implementation to prevent raw payloads from being sent. Use Subscribe, UnSubscribe, Publish or Invite instead of writing text directly. The method is kept in the public API for polymorphism with TsgcWSProtocol_Client_Base descendants.
+
+**Example**
+
+```pascal
+// Do not call oPresence.WriteData directly; use Publish instead.
+oPresence.Publish('hello everyone', 'chat');
+```
+
+### Subscribe
+
+Joins the local member to the given channel.
+
+```pascal
+procedure Subscribe(const aChannel: String);
+```
+
+```cpp
+void __fastcall Subscribe(const UnicodeString aChannel);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel to join. |
+
+**Remarks**
+
+Sends a new-channel-member request for the channel. When the server accepts it, every member already subscribed to the channel receives an OnNewChannelMember event with this client's member info, and every Publish on that channel is then delivered through OnPublishMsg.
+
+**Example**
+
+```pascal
+oPresence.Subscribe('chat');
+```
+
+### UnSubscribe
+
+Removes the local member from the given channel.
+
+```pascal
+procedure UnSubscribe(const aChannel: String);
+```
+
+```cpp
+void __fastcall UnSubscribe(const UnicodeString aChannel);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel to leave. |
+
+**Remarks**
+
+Sends a remove-channel-member request. After the server processes it the client no longer receives publications on the channel, and the remaining subscribers are notified through their OnRemoveChannelMember event.
+
+**Example**
+
+```pascal
+oPresence.UnSubscribe('chat');
+```
+
+### Invite
+
+Invites another member by id to join a channel.
+
+```pascal
+procedure Invite(const aChannel, aMemberID: String);
+```
+
+```cpp
+void __fastcall Invite(const UnicodeString aChannel, const UnicodeString aMemberID);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel the invited member is asked to join. |
+| `aMemberID` | `const String` | Session id of the target member (typically the Session value received through OnSession by the invitee). |
+
+**Remarks**
+
+Sends a channel invitation to the member identified by aMemberID. The remote client receives OnChannelInvitation; if it sets Accept to True it is automatically subscribed to the channel, otherwise an error is returned to the inviter. Either way the inviter is notified through OnChannelInvitationResponse.
+
+**Example**
+
+```pascal
+oPresence.Invite('chat', 'remote-session-id');
+```
+
+### Publish
+
+Publishes a text message to every member of a channel.
+
+```pascal
+procedure Publish(const aText: String; const aChannel: String = '');
+```
+
+```cpp
+void __fastcall Publish(const UnicodeString aText, const UnicodeString aChannel = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `const String` | Payload delivered to every subscriber of the channel. |
+| `aChannel` | `const String` | Channel on which the message is published. Leave empty to address the default channel. |
+
+**Remarks**
+
+Sends a Presence publish message tagged with the caller's session id and member info. Every client currently subscribed to the channel receives it through OnPublishMsg. If the server cannot deliver it (for example because the channel does not exist or the sender is not allowed to publish), OnErrorPublishMsg fires on this client instead.
+
+**Example**
+
+```pascal
+oPresence.Publish('hello everyone', 'chat');
+```
 

@@ -24,9 +24,9 @@ Add `IdServerIOHandlerChain` to your `uses` clause. Property and event types tha
 Delphi
 
 ```pascal
-function Accept( ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TIdYarn ): TIdIOHandler;
-function MakeClientIOHandler( AYarn: TIdYarn ): TIdIOHandler;
-procedure SetScheduler( AScheduler: TIdScheduler );
+function Accept( ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TIdYarn): TIdIOHandler;
+function MakeClientIOHandler( AYarn: TIdYarn): TIdIOHandler;
+procedure SetScheduler( AScheduler: TIdScheduler);
 procedure Listen(ASocket: TIdSocketHandle);
 procedure StopListening;
 procedure SetServer(const aValue: TObject);

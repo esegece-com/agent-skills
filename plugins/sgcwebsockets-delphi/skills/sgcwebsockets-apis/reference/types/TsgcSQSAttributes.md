@@ -18,10 +18,13 @@ unit: sgcHTTP_Amazon_SQS
 
 ```pascal
 procedure AddSQSAttribute(const aName, aValue: String);
+procedure AddSQSAttribute(const aAttribute: TsgcAWSSQSAttribute; aValue: String);
 procedure SortByOrder(aAscending: Boolean = True);
 procedure AddItem(const aItem: TsgcQueueItemBase);
 function DeleteItem(const aID: String): Boolean;
+function DeleteItem(const Index: Integer): Boolean;
 function GetItem(const aID: String): TsgcQueueItemBase;
+function GetItem(const Index: Integer): TsgcQueueItemBase;
 procedure Clear;
 procedure Add(Item: Pointer);
 procedure AddKey(Item: Pointer; const aKey: String);

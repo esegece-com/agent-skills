@@ -47,11 +47,15 @@ unit: sgcWebSocket_Classes
 
 ```pascal
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
+procedure RegisterProtocol(aProtocol: String);
 procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
+procedure UnRegisterProtocol(aProtocol: String);
 procedure RegisterAPI(aObject: TsgcWSAPI);
 procedure UnRegisterAPI(aObject: TsgcWSAPI);
 procedure WriteData(const aText: String; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
+procedure WriteData(const aStream: TStream; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 function WriteAndWaitData(const aText: String; const aTimeOut: Integer = 10000): string;
+function WriteAndWaitData(const aStream: TStream; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone; const aTimeOut: Integer = 10000): TStream;
 procedure EnterCS;
 procedure LeaveCS;
 function AssignedCS: Boolean;

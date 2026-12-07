@@ -34,9 +34,14 @@ Delphi
 
 ```pascal
 procedure Ping(const ABuffer: TIdBytes = nil; SequenceID: Word = 0);
+procedure Ping(const ABuffer: String; SequenceID: Word = 0);
 procedure Send(const AHost: string; const APort: TIdPort; const ABuffer : TIdBytes);
+procedure Send(const ABuffer : TIdBytes);
 function Receive(ATimeOut: Integer): TReplyStatus;
 function ReceiveBuffer(var VBuffer : TIdBytes; ATimeOut: Integer = -1): Integer;
+procedure Send(const AData: string; AByteEncoding: IIdTextEncoding = nil; ASrcEncoding: IIdTextEncoding = nil);
+procedure Send(const AData: TIdBytes);
+procedure Send(const AHost: string; const APort: TIdPort; const AData: string; AByteEncoding: IIdTextEncoding = nil; ASrcEncoding: IIdTextEncoding = nil);
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
 procedure DoWork(AWorkMode: TWorkMode; const ACount: Int64);
 procedure EndWork(AWorkMode: TWorkMode);
@@ -47,9 +52,14 @@ C++Builder
 
 ```cpp
 void __fastcall Ping(const TIdBytes ABuffer = nil, unsigned short SequenceID = 0);
+void __fastcall Ping(const UnicodeString ABuffer, unsigned short SequenceID = 0);
 void __fastcall Send(const UnicodeString AHost, const TIdPort APort, const TIdBytes ABuffer);
+void __fastcall Send(const TIdBytes ABuffer);
 TReplyStatus * __fastcall Receive(int ATimeOut);
 int __fastcall ReceiveBuffer(TIdBytes &VBuffer, int ATimeOut = -1);
+void __fastcall Send(const UnicodeString AData, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
+void __fastcall Send(const TIdBytes AData);
+void __fastcall Send(const UnicodeString AHost, const TIdPort APort, const UnicodeString AData, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ASrcEncoding = nil);
 void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
 void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
 void __fastcall EndWork(TWorkMode AWorkMode);

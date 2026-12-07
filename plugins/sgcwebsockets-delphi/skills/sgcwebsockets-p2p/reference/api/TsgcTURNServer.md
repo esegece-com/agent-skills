@@ -5,6 +5,58 @@ Edition: Enterprise
 
 Add `sgcP2P` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+TURN Server supports Long-Term Authentication, Allocation, Permissions, Channel Data and more.
+
+**TsgcTURNServer** is the server that implements the TURN protocol and allows you to process requests from TURN clients. The component inherits from TsgcSTUNServer, so all methods and properties are available on TsgcTURNServer.
+
+TURN Server supports Long-Term Authentication, Allocation, Permissions, Channel Data and more.
+
+### Basic usage
+
+Usually TURN servers run on UDP port 3478 and require Long-Term credentials, so in order to configure a TURN server, set the listening port (by default 3478) and start the server.
+
+Configure the server
+
+- Port: the listening Server port, example: 3478
+- Define the Long-Term Credentials properties in TURNOptions.Authentication.LongTermCredentials
+- Handle the OnSTUNRequestAuthorization to set the password when a TURN client sends a request to TURN Server.
+
+Set the property **Active = True** to start the TURN server.
+
+```pascal
+    oTURN := TsgcTURNServer.Create(nil);
+    oTURN.Port := 3478;
+    oTURN.TURNOptions.Authentication.Enabled := True;
+    oTURN.TURNOptions.Authentication.LongTermCredentials.Enabled := True;
+    oTURN.TURNOptions.Authentication.LongTermCredentials.Realm := 'esegece.com';
+    oTURN.Active := True;
+    procedure OnSTUNRequestAuthorization(Sender: TObject; const aRequest: TsgcSTUN_Message;
+      const aUsername, aRealm: string; var Password: string);
+    begin
+      if (aUsername = 'user') and (aRealm = 'esegece.com') then
+        Password := 'password';
+    end;
+```
+
+```cpp
+    TsgcTURNServer oTURN = new TsgcTURNServer();
+    oTURN->Port = 3478;
+    oTURN->TURNOptions->Authentication->Enabled = true;
+    oTURN->TURNOptions->Authentication->LongTermCredentials->Enabled = true;
+    oTURN->TURNOptions->Authentication->LongTermCredentials->Realm = "esegece.com";
+    oTURN->Active = true;
+    void OnSTUNRequestAuthorization(TObject *Sender, const TsgcSTUN_Message *aRequest,
+      const string aUsername, const string aRealm, ref string Password)
+    {
+      if ((aUsername == "user") && (aRealm == "esegece.com"))
+      {
+        Password = "password";
+      }
+    }
+```
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -41,7 +93,7 @@ Add `sgcP2P` to your `uses` clause. Property and event types that link below are
 Delphi
 
 ```pascal
-function AddBinding(const aIPAddress: string; aPort: Integer) : TIdSocketHandle;
+function AddBinding(const aIPAddress: string; aPort: Integer): TIdSocketHandle;
 function RemoveBinding(const aIPAddress: string; aPort: Integer): Boolean;
 ```
 
@@ -56,4 +108,67 @@ bool __fastcall RemoveBinding(const UnicodeString aIPAddress, int aPort);
 | --- | --- |
 | `AddBinding` | Adds an extra listening endpoint (IP/port) to the TURN server without stopping the bindings already in place. |
 | `RemoveBinding` | Removes a previously added listening endpoint and closes its socket without stopping the TURN server. |
+
+## Method details
+
+### AddBinding
+
+Adds an extra listening endpoint (IP/port) to the TURN server without stopping the bindings already in place.
+
+```pascal
+function AddBinding(const aIPAddress: string; aPort: Integer): TIdSocketHandle;
+```
+
+```cpp
+TIdSocketHandle * __fastcall AddBinding(const UnicodeString aIPAddress, int aPort);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aIPAddress` | `const string` | Local IPv4/IPv6 address to bind to. Use an empty string, `0.0.0.0` or `::` to listen on every interface. |
+| `aPort` | `Integer` | Local UDP port (1 to 65535) on which the TURN server accepts client requests. Use `3478` to match the IANA-reserved TURN port. |
+
+**Returns:** The newly created TIdSocketHandle, or the existing one when an entry for the same IP/port is already present. The handle is owned by the internal Bindings collection and must not be freed by the caller. (`TIdSocketHandle`)
+
+**Remarks**
+
+AddBinding adds a listening endpoint to the server while Active is True, without stopping any binding already in place. Use it to expose the TURN service on several interfaces (for example IPv4 and IPv6 on the same host) or to accept clients on an alternate port. Each additional endpoint receives the full TURN method set (ALLOCATE, REFRESH, CREATE-PERMISSION, CHANNEL-BIND, Send/Data indications and ChannelData) plus plain STUN Binding Requests. When the supplied IP/port is already bound the existing handle is returned and no additional socket is opened. The relay ports assigned to individual Allocations are not affected by this call — they are drawn from the TURNOptions.Allocation.MinPort–MaxPort range.
+
+**Example**
+
+```pascal
+oTURN.AddBinding('0.0.0.0', 3478);
+oTURN.AddBinding('::', 3478);
+oTURN.Active := True;
+```
+
+### RemoveBinding
+
+Removes a previously added listening endpoint and closes its socket without stopping the TURN server.
+
+```pascal
+function RemoveBinding(const aIPAddress: string; aPort: Integer): Boolean;
+```
+
+```cpp
+bool __fastcall RemoveBinding(const UnicodeString aIPAddress, int aPort);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aIPAddress` | `const string` | Local IP address of the binding to remove. Must match the value previously passed to AddBinding (or the Host of the default binding). |
+| `aPort` | `Integer` | Local UDP port of the binding to remove. |
+
+**Returns:** True when a matching endpoint was found and removed; False when no binding with the supplied IP/port exists. (`Boolean`)
+
+**Remarks**
+
+RemoveBinding is the runtime counterpart of AddBinding: it stops the listener attached to the matching endpoint, closes its UDP socket and removes the entry from the internal Bindings collection while the remaining endpoints keep serving TURN requests unchanged. Existing Allocations owned by clients that were reached through the removed endpoint stay alive on their relay sockets until they expire or the client issues a REFRESH with `lifetime = 0`; only the listener for new requests on that IP/port is torn down. When no entry matches the supplied IP/port the server is left untouched and the method returns False.
+
+**Example**
+
+```pascal
+if not oTURN.RemoveBinding('0.0.0.0', 3478) then
+  ShowMessage('TURN binding not found');
+```
 

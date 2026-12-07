@@ -70,7 +70,9 @@ Delphi
 function ProcessBodyClick: string;
 function ProcessClose: string;
 class function Build(const aTitle, aBody: string; const aColor: string = ''; const aTimestamp: string = ''): string;
+class function Build(const aTitle, aBody: string; aColor: TsgcHTMLColor; const aTimestamp: string = ''): string;
 class function BuildContainer(const aToasts: string; const aPosition: string = 'top-0 end-0'): string;
+class function BuildContainer(const aToasts: string; aPosition: TsgcHTMLToastPosition): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;
 function MaxComponentEventBody: Int64;
@@ -83,7 +85,9 @@ C++Builder
 UnicodeString __fastcall ProcessBodyClick();
 UnicodeString __fastcall ProcessClose();
 static UnicodeString __fastcall Build(const UnicodeString aTitle, const UnicodeString aBody, const UnicodeString aColor = '', const UnicodeString aTimestamp = '');
+static UnicodeString __fastcall Build(const UnicodeString aTitle, const UnicodeString aBody, TsgcHTMLColor aColor, const UnicodeString aTimestamp = '');
 static UnicodeString __fastcall BuildContainer(const UnicodeString aToasts, const UnicodeString aPosition = 'top-0 end-0');
+static UnicodeString __fastcall BuildContainer(const UnicodeString aToasts, TsgcHTMLToastPosition aPosition);
 bool __fastcall DispatchComponentEvent(const UnicodeString aEvent, TStrings * const aParams, UnicodeString &aResponse);
 bool __fastcall ServesComponentFiles();
 long long __fastcall MaxComponentEventBody();

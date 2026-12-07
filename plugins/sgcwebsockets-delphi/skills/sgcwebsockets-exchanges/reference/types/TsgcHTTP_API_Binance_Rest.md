@@ -49,7 +49,7 @@ function PlaceLimitMakerOrder(aSide: TsgcHTTPBinanceOrderSide; const aSymbol: st
 function TestNewOrder(const aSymbol, aSide, aType: String; aTimeInForce: String = ''; aQuantity: Double = 0; aQuoteOrderQty: Double = 0; aPrice: Double = 0; aNewClientOrderId: String = ''; aStopPrice: Double = 0; aIcebergQty: Double = 0; aTrailingDelta: Int64 = 0; aNewOrderRespType: String = ''; aSelfTradePreventionMode: String = ''; aStrategyId: Int64 = 0; aStrategyType: Integer = 0): String;
 function QueryOrder(const aSymbol: String; aOrderId: Int64 = 0; const aOrigClientOrderId: String = ''): string;
 function CancelOrder(const aSymbol: String; aOrderId: Int64 = 0; const aOrigClientOrderId: String = ''; aCancelRestrictions: String = ''): string;
-function CancelReplaceOrder(const aSymbol, aSide, aType, aCancelReplaceMode : String; aTimeInForce: String = ''; aQuantity: Double = 0; aQuoteOrderQty: Double = 0; aPrice: Double = 0; aCancelNewClientOrderId: String = ''; aCancelOrigClientOrderId: String = ''; aCancelOrderId: Int64 = 0; aNewClientOrderId: String = ''; aStopPrice: Double = 0; aTrailingDelta: Int64 = 0; aIcebergQty: Double = 0; aNewOrderRespType: String = ''; aSelfTradePreventionMode: String = ''; aCancelRestrictions: String = ''; aStrategyId: Int64 = 0; aStrategyType: Integer = 0): String;
+function CancelReplaceOrder(const aSymbol, aSide, aType, aCancelReplaceMode: String; aTimeInForce: String = ''; aQuantity: Double = 0; aQuoteOrderQty: Double = 0; aPrice: Double = 0; aCancelNewClientOrderId: String = ''; aCancelOrigClientOrderId: String = ''; aCancelOrderId: Int64 = 0; aNewClientOrderId: String = ''; aStopPrice: Double = 0; aTrailingDelta: Int64 = 0; aIcebergQty: Double = 0; aNewOrderRespType: String = ''; aSelfTradePreventionMode: String = ''; aCancelRestrictions: String = ''; aStrategyId: Int64 = 0; aStrategyType: Integer = 0): String;
 function CancelAllOpenOrders(const aSymbol: String): string;
 function GetOpenOrders(const aSymbol: String = ''): string;
 function GetAllOrders(const aSymbol: String; aOrderId: Int64 = 0; aStartTime: Int64 = 0; aEndTime: Int64 = 0; aLimit: Integer = 500): string;
@@ -116,9 +116,11 @@ function GetBookTicker(const aSymbol: String = ''): string;
 procedure Abort;
 function Get(const aURL: String; const aHeaders: TStrings = nil; aSSE: Boolean = False): String;
 function Post(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
+procedure Post(const aURL, aBody: String; const aResponseStream: TStream; const aHeaders: TStrings = nil);
 function Delete(const aURL: String; const aHeader: TStrings = nil; const aBody: string = ''): String;
 function Patch(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Put(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Query(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
+procedure Query(const aURL, aBody: String; const aResponseStream: TStream; const aHeaders: TStrings = nil);
 ```
 

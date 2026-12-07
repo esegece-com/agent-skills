@@ -65,7 +65,8 @@ Add `sgcHTML_Component_InputGroup` to your `uses` clause. Property and event typ
 Delphi
 
 ```pascal
-class function Build(const aPrepend, aInputName: string; const aPlaceholder: string = ''; const aAppend: string = '') : string;
+class function Build(const aPrepend, aInputName: string; const aPlaceholder: string = ''; const aAppend: string = ''): string;
+class function Build(const aPrepend, aInputName: string; aInputType: TsgcHTMLInputType; const aPlaceholder: string = ''; const aAppend: string = ''): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;
 function MaxComponentEventBody: Int64;
@@ -76,6 +77,7 @@ C++Builder
 
 ```cpp
 static UnicodeString __fastcall Build(const UnicodeString aPrepend, const UnicodeString aInputName, const UnicodeString aPlaceholder = '', const UnicodeString aAppend = '');
+static UnicodeString __fastcall Build(const UnicodeString aPrepend, const UnicodeString aInputName, TsgcHTMLInputType aInputType, const UnicodeString aPlaceholder = '', const UnicodeString aAppend = '');
 bool __fastcall DispatchComponentEvent(const UnicodeString aEvent, TStrings * const aParams, UnicodeString &aResponse);
 bool __fastcall ServesComponentFiles();
 long long __fastcall MaxComponentEventBody();

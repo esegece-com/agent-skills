@@ -66,6 +66,7 @@ function GetThreatScore(const aIP: string): Integer;
 procedure ResetThreatScore(const aIP: string);
 function GetTopThreats(aCount: Integer): TStringList;
 function GetBotClassification(const aIP: string): TsgcBotClassification;
-function ResolveClientIP(const aPeerIP: string; aHeaders: TStrings) : string;
+function ResolveClientIP(const aPeerIP: string; aHeaders: TStrings): string;
+function ResolveClientIP(const aPeerIP, aXForwardedFor, aXRealIP: string): string;
 ```
 

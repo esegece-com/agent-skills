@@ -37,20 +37,24 @@ Delphi
 ```pascal
 procedure SendMessageBatch(const aQueueName: String; aRequests: TsgcSQSSendMessageRequests; var aResponses: TsgcSQSSendMessageResponses);
 function ReceiveMessage(const aQueueName: String; var aResponses: TsgcSQSReceiveMessageResponses): Boolean;
+function ReceiveMessage(const aQueueName: String; const aRequest: TsgcSQSReceiveMessageRequest; var aResponses: TsgcSQSReceiveMessageResponses): Boolean;
 function ChangeMessageVisibility(const aQueueName, aReceiptHandle: String; VisibilityTimeout: Integer): Boolean;
 function ChangeMessageVisibilityBatch(const aQueueName: String; const aRequests: TsgcSQSChangeMessageVisibilityBatchRequests; var aResponseIds: TStringList): Boolean;
 function DeleteMessage(const aQueueName, aReceiptHandle: String): Boolean;
 procedure DeleteMessageBatch(const aQueueName: String; aDeleteBatchItems: TsgcSQSDeleteMessageBatchRequestItems);
 function GetQueueURL(const aQueueName: String): String;
 function CreateQueue(const aQueueName: String): string;
+function CreateQueue(const aQueue: TsgcSQSCreateQueue): string;
 function DeleteQueue(const aQueueName: String): Boolean;
 function ListQueues(var Queues: TStringList; const aQueueNamePrefix: String = ''): Boolean;
 function ListQueueTags(const aQueueName: String; var Tags: TsgcSQSTags): Boolean;
 function GetQueueAttributes(const aQueueName: String; var Attributes: TsgcSQSAttributes): Boolean;
 function SetQueueAttributes(const aQueueName: String; const aAttributes: TsgcSQSAttributes): Boolean;
 function PurgueQueue(const aQueueName: String): Boolean;
-function TagQueue(const aQueueName: String; aTags: TsgcSQSTags) : Boolean;
-function UnTagQueue(const aQueueName: String; aTags: TStringList) : Boolean;
+function TagQueue(const aQueueName: String; aTags: TsgcSQSTags): Boolean;
+function TagQueue(const aQueueName: String; aKey, aValue: String): Boolean;
+function UnTagQueue(const aQueueName: String; aTags: TStringList): Boolean;
+function UnTagQueue(const aQueueName: String; aKey: String): Boolean;
 function AddPermission(const aQueueName, aLabel: String; const aPermissions: TsgcSQSPermissions): Boolean;
 function RemovePermission(const aQueueName, aLabel: String): Boolean;
 function ListDeadLetterSourceQueues(const aQueueName: String; aQueueURLs: TStringList): Boolean;
@@ -63,12 +67,14 @@ C++Builder
 ```cpp
 void __fastcall SendMessageBatch(const UnicodeString aQueueName, TsgcSQSSendMessageRequests * aRequests, TsgcSQSSendMessageResponses * &aResponses);
 bool __fastcall ReceiveMessage(const UnicodeString aQueueName, TsgcSQSReceiveMessageResponses * &aResponses);
+bool __fastcall ReceiveMessage(const UnicodeString aQueueName, TsgcSQSReceiveMessageRequest * const aRequest, TsgcSQSReceiveMessageResponses * &aResponses);
 bool __fastcall ChangeMessageVisibility(const UnicodeString aQueueName, const UnicodeString aReceiptHandle, int VisibilityTimeout);
 bool __fastcall ChangeMessageVisibilityBatch(const UnicodeString aQueueName, TsgcSQSChangeMessageVisibilityBatchRequests * const aRequests, TStringList * &aResponseIds);
 bool __fastcall DeleteMessage(const UnicodeString aQueueName, const UnicodeString aReceiptHandle);
 void __fastcall DeleteMessageBatch(const UnicodeString aQueueName, TsgcSQSDeleteMessageBatchRequestItems * aDeleteBatchItems);
 UnicodeString __fastcall GetQueueURL(const UnicodeString aQueueName);
 UnicodeString __fastcall CreateQueue(const UnicodeString aQueueName);
+UnicodeString __fastcall CreateQueue(TsgcSQSCreateQueue * const aQueue);
 bool __fastcall DeleteQueue(const UnicodeString aQueueName);
 bool __fastcall ListQueues(TStringList * &Queues, const UnicodeString aQueueNamePrefix = '');
 bool __fastcall ListQueueTags(const UnicodeString aQueueName, TsgcSQSTags * &Tags);
@@ -76,7 +82,9 @@ bool __fastcall GetQueueAttributes(const UnicodeString aQueueName, TsgcSQSAttrib
 bool __fastcall SetQueueAttributes(const UnicodeString aQueueName, TsgcSQSAttributes * const aAttributes);
 bool __fastcall PurgueQueue(const UnicodeString aQueueName);
 bool __fastcall TagQueue(const UnicodeString aQueueName, TsgcSQSTags * aTags);
+bool __fastcall TagQueue(const UnicodeString aQueueName, UnicodeString aKey, UnicodeString aValue);
 bool __fastcall UnTagQueue(const UnicodeString aQueueName, TStringList * aTags);
+bool __fastcall UnTagQueue(const UnicodeString aQueueName, UnicodeString aKey);
 bool __fastcall AddPermission(const UnicodeString aQueueName, const UnicodeString aLabel, TsgcSQSPermissions * const aPermissions);
 bool __fastcall RemovePermission(const UnicodeString aQueueName, const UnicodeString aLabel);
 bool __fastcall ListDeadLetterSourceQueues(const UnicodeString aQueueName, TStringList * aQueueURLs);

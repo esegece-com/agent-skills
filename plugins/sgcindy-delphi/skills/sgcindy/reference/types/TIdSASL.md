@@ -16,6 +16,9 @@ unit: IdSASL
 function TryStartAuthenticate(const AHost, AProtocolName : string; var VInitialResponse: string): Boolean;
 function StartAuthenticate(const AChallenge, AHost, AProtocolName : string): string;
 function ContinueAuthenticate(const ALastResponse, AHost, AProtocolName : string): string;
+function TryStartAuthenticate(const AHost: string; const APort: TIdPort; const AProtocolName : string; var VInitialResponse: string): Boolean;
+function StartAuthenticate(const AChallenge, AHost: string; const APort: TIdPort; const AProtocolName : string): string;
+function ContinueAuthenticate(const ALastResponse, AHost: string; const APort: TIdPort; const AProtocolName : string): string;
 procedure FinishAuthenticate;
 function IsReadyToStart: Boolean;
 function IsAuthProtocolAvailable(AFeatStrings : TStrings) : Boolean;

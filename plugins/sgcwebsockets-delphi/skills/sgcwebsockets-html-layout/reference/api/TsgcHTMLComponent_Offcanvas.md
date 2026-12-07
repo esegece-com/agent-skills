@@ -65,6 +65,7 @@ Delphi
 ```pascal
 class function Build(const aID, aTitle, aBody: string; aPlacement: TsgcHTMLOffcanvasPlacement = opStart; aDark: Boolean = False): string;
 class function BuildTriggerButton(const aOffcanvasID, aText: string; const aBtnClass: string = 'btn btn-primary'): string;
+class function BuildTriggerButton(const aOffcanvasID, aText: string; aStyle: TsgcHTMLButtonStyle): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;
 function MaxComponentEventBody: Int64;
@@ -76,6 +77,7 @@ C++Builder
 ```cpp
 static UnicodeString __fastcall Build(const UnicodeString aID, const UnicodeString aTitle, const UnicodeString aBody, TsgcHTMLOffcanvasPlacement aPlacement = opStart, bool aDark = False);
 static UnicodeString __fastcall BuildTriggerButton(const UnicodeString aOffcanvasID, const UnicodeString aText, const UnicodeString aBtnClass = 'btn btn-primary');
+static UnicodeString __fastcall BuildTriggerButton(const UnicodeString aOffcanvasID, const UnicodeString aText, TsgcHTMLButtonStyle aStyle);
 bool __fastcall DispatchComponentEvent(const UnicodeString aEvent, TStrings * const aParams, UnicodeString &aResponse);
 bool __fastcall ServesComponentFiles();
 long long __fastcall MaxComponentEventBody();

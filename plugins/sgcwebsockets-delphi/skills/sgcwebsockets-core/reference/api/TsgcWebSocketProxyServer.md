@@ -5,6 +5,12 @@ Edition: Professional
 
 Add `sgcWebSocket` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+TsgcWebSocketProxyServer implements a WebSocket Server Component that listens for client WebSocket connections and forwards data connections to a normal TCP/IP server.
+
+TsgcWebSocketProxyServer implements a WebSocket Server Component that listens for client WebSocket connections and forwards data connections to a normal TCP/IP server. This is especially useful for browser connections because it allows a browser to virtually connect to any server.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -104,11 +110,15 @@ procedure DisconnectAll;
 procedure AddBeforeStopHandler(const aHandler: TNotifyEvent);
 procedure RemoveBeforeStopHandler(const aHandler: TNotifyEvent);
 procedure Broadcast(const aMessage: string; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = '');
+procedure Broadcast(aStream: TStream; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = ''; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 function WriteData(const aGuid, aMessage: string): Boolean;
+function WriteData(const aGuid: String; aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone): Boolean;
 procedure Ping(const aText: string = '');
 procedure SetNotifyEvents(const Value: TwsNotifyEvent);
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
+procedure RegisterProtocol(aProtocol: String);
 procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
+procedure UnRegisterProtocol(aProtocol: String);
 procedure EnterCS;
 procedure LeaveCS;
 function AssignedCS: Boolean;
@@ -131,11 +141,15 @@ void __fastcall DisconnectAll();
 void __fastcall AddBeforeStopHandler(const TNotifyEvent aHandler);
 void __fastcall RemoveBeforeStopHandler(const TNotifyEvent aHandler);
 void __fastcall Broadcast(const UnicodeString aMessage, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '');
+void __fastcall Broadcast(TStream * aStream, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '', const int aSize = 0, const TwsStreaming aStreaming = stmNone);
 bool __fastcall WriteData(const UnicodeString aGuid, const UnicodeString aMessage);
+bool __fastcall WriteData(const UnicodeString aGuid, TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
 void __fastcall Ping(const UnicodeString aText = '');
 void __fastcall SetNotifyEvents(const TwsNotifyEvent Value);
 void __fastcall RegisterProtocol(TsgcWSProtocol * aObject);
+void __fastcall RegisterProtocol(UnicodeString aProtocol);
 void __fastcall UnRegisterProtocol(TsgcWSProtocol * aObject);
+void __fastcall UnRegisterProtocol(UnicodeString aProtocol);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 bool __fastcall AssignedCS();
@@ -153,4 +167,291 @@ void __fastcall QueueClear();
 | `Broadcast` | Sends the same message to all connected WebSocket clients on the proxy, optionally filtered by channel, protocol, or connection GUID list. |
 | `WriteData` | Sends a message to a single WebSocket client on the proxy identified by its connection GUID. |
 | `Ping` | Sends a WebSocket ping frame to every connected client on the browser-facing side of the proxy. |
+
+## Method details
+
+### ReloadCertificates
+
+Installs a renewed TLS certificate without stopping the server; new TLS handshakes use it and open connections keep the old one until they close.
+
+```pascal
+procedure ReloadCertificates;
+```
+
+```cpp
+void __fastcall ReloadCertificates();
+```
+
+**Remarks**
+
+Call ReloadCertificates after a certificate renewal (for example an ACME or Let's Encrypt renewal) to install the new certificate without a restart. New TLS handshakes use the new certificate, and connections that are already open keep working with the old one until they close. Overwrite the certificate and key files in place, or assign new values to SSLOptions.CertFile, KeyFile, RootCertFile and Password, and then call ReloadCertificates. It can be called from any thread while the server is active. If the server is not active, or SSL is disabled, the call does nothing. The new certificate and private key are loaded and checked before anything changes (the key must match the certificate). If the check fails an exception is raised and the server keeps serving the previous certificate. Only the certificate is reloaded: the other SSLOptions (cipher list, TLS versions and so on) and the changes made in OnSSLAfterCreateHandler keep their running values, so changing those still needs a restart. The supported TLS back ends are OpenSSL (thread per connection, IOCP on Windows and EPOLL on Linux), SChannel and the sgc native TLS (thread and IOCP/EPOLL). A custom TLS provider plugged into the IOCP/EPOLL engines reloads through its DoCreateTLSContext. With stock Indy (not the sgc Indy fork) the classic OpenSSL handler cannot reload, and ReloadCertificates raises a "not supported" exception. With the native TLS, TLS session tickets issued before the reload are not resumed after it, so clients simply do a full handshake. See Secure Connections.
+
+**Example**
+
+```pascal
+procedure TForm1.RenewCertificate;
+begin
+  try
+    oServer.SSLOptions.CertFile := 'C:\certs\renewed\fullchain.pem';
+    oServer.SSLOptions.KeyFile := 'C:\certs\renewed\privkey.pem';
+    oServer.ReloadCertificates;
+  except
+    on E: Exception do
+      ShowMessage('Certificate reload failed: ' + E.Message);
+  end;
+end;
+```
+
+```cpp
+void __fastcall TForm1::RenewCertificate()
+{
+  try
+  {
+    oServer->SSLOptions->CertFile = "C:\\certs\\renewed\\fullchain.pem";
+    oServer->SSLOptions->KeyFile = "C:\\certs\\renewed\\privkey.pem";
+    oServer->ReloadCertificates();
+  }
+  catch (Exception &E)
+  {
+    ShowMessage("Certificate reload failed: " + E.Message);
+  }
+}
+```
+
+### Start
+
+Starts the proxy server from a secondary thread so the calling thread is not blocked while bindings are opened.
+
+```pascal
+procedure Start;
+```
+
+```cpp
+void __fastcall Start();
+```
+
+**Remarks**
+
+Start spawns an internal worker thread that sets Active := True, so the caller (typically the main UI thread) returns immediately instead of freezing while the server binds to its configured ports. The proxy is not guaranteed to be listening when Start returns; subscribe to OnStartup to be notified once the server is accepting WebSocket connections. Set Port, any Bindings, and the upstream Proxy target host and port before calling Start so each accepted client can be forwarded to the backend TCP server. Use the Active property directly if you prefer a synchronous start that runs on the calling thread.
+
+**Example**
+
+```pascal
+oServer := TsgcWebSocketProxyServer.Create(nil);
+oServer.Port := 80;
+oServer.Proxy.Host := '127.0.0.1';
+oServer.Proxy.Port := 8080;
+oServer.Start();
+```
+
+```cpp
+oServer = new TsgcWebSocketProxyServer();
+oServer->Port = 80;
+oServer->Proxy->Host = "127.0.0.1";
+oServer->Proxy->Port = 8080;
+oServer->Start();
+```
+
+### Stop
+
+Stops the proxy server from a secondary thread so the calling thread is not blocked while connections are closed.
+
+```pascal
+procedure Stop;
+```
+
+```cpp
+void __fastcall Stop();
+```
+
+**Remarks**
+
+Stop spawns an internal worker thread that sets Active := False, so the caller returns immediately instead of blocking while every active WebSocket connection and its paired upstream TCP link are torn down. The server closes its listening sockets and calls DisconnectAll internally to drop open connections, which also disposes of the outbound TCP clients that were forwarding data to the backend. Subscribe to OnShutdown to be notified once the server has fully stopped and no further connections are accepted. Use the Active property directly if you prefer a synchronous shutdown that runs on the calling thread.
+
+**Example**
+
+```pascal
+oServer.Stop();
+```
+
+```cpp
+oServer->Stop();
+```
+
+### ReStart
+
+Stops and then restarts the proxy server from a secondary thread, useful after changing bindings, ports, or the upstream target at runtime.
+
+```pascal
+procedure ReStart;
+```
+
+```cpp
+void __fastcall ReStart();
+```
+
+**Remarks**
+
+ReStart chains a Stop followed by a Start inside an internal worker thread, so the caller is not blocked while existing WebSocket connections and their paired upstream TCP links are closed and bindings reopened. It is the recommended way to apply configuration changes that require the proxy to re-bind its sockets at runtime, such as changing the listening Port, adjusting Bindings, or redirecting traffic to a different Proxy backend. The OnShutdown event fires once the old listener stops, and OnStartup fires again once the new listener is accepting connections. When changing Port or Bindings, call `Bindings.Clear` after stopping so the old bindings are not reused.
+
+**Example**
+
+```pascal
+oServer.Port := 8080;
+oServer.ReStart();
+```
+
+```cpp
+oServer->Port = 8080;
+oServer->ReStart();
+```
+
+### DisconnectAll
+
+Disconnects every active WebSocket client and its paired upstream TCP link while keeping the proxy listening for new connections.
+
+```pascal
+procedure DisconnectAll;
+```
+
+```cpp
+void __fastcall DisconnectAll();
+```
+
+**Remarks**
+
+DisconnectAll walks the internal connection list under a lock and calls `DisconnectPeer` on each active WebSocket client, dropping the sockets at the TCP level without sending a WebSocket Close frame. The outbound TCP client that was forwarding data to the upstream Proxy target is torn down alongside the browser-facing side, so no half-open tunnels remain. The server keeps listening for new incoming connections; this method does not stop or unbind the server. OnDisconnect fires once for each client that is closed. The method is invoked automatically when the proxy stops, but you can call it at any time to forcibly clear the session table (for example after a configuration change or when draining a pool for restart).
+
+**Example**
+
+```pascal
+oServer.DisconnectAll;
+```
+
+```cpp
+oServer->DisconnectAll();
+```
+
+### Broadcast
+
+Sends the same message to all connected WebSocket clients on the proxy, optionally filtered by channel, protocol, or connection GUID list.
+
+```pascal
+procedure Broadcast(const aMessage: string; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = '');
+procedure Broadcast(aStream: TStream; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = ''; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
+```
+
+```cpp
+void __fastcall Broadcast(const UnicodeString aMessage, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '');
+void __fastcall Broadcast(TStream * aStream, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '', const int aSize = 0, const TwsStreaming aStreaming = stmNone);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aMessage` | `const string` | Text payload delivered to each matching WebSocket client as a text frame. |
+| `aChannel` | `const string` | When non-empty, the message is sent only to clients subscribed to the given channel. |
+| `aProtocol` | `const string` | When non-empty, the message is sent only to clients using the given WebSocket sub-protocol. |
+| `Exclude` | `const String` | Comma-separated list of connection GUIDs that must be skipped by this broadcast. |
+| `Include` | `const String` | Comma-separated list of connection GUIDs restricting the broadcast to that subset; ignored when empty. |
+| `aStream` | `TStream` | Source stream whose contents are delivered to each matching WebSocket client as a binary frame. The caller remains the owner of the stream. |
+| `aSize` | `const Integer` | Optional fragment size in bytes; when greater than zero each client receives the stream split into fragments of this size. Use 0 (the default) to send the whole stream as a single frame. |
+| `aStreaming` | `const TwsStreaming` | Streaming mode for fragmented transmission (`stmNone`, `stmStart`, `stmContinue`, `stmFinish`). Defaults to `stmNone`, which sends a complete standalone message. |
+
+**Remarks**
+
+This overload sends a text frame to every active WebSocket connection that matches the supplied filters. Filters are combined with AND semantics: a connection receives the message only when it satisfies every non-empty filter, and is never reached when its GUID appears in `Exclude`. The frames are written to the browser-facing side of each tunnel; the paired upstream TCP link is not touched, so data intended for the backend must instead be pushed through the per-connection forwarding path. When LoadBalancer is enabled the call is forwarded across the cluster so remote nodes also deliver the message to their local clients. The call runs on the caller's thread and returns once the frames are handed to each socket; per-connection write errors are reported through OnException without aborting the broadcast.
+
+This overload broadcasts the stream contents as a binary frame to every WebSocket connection that passes the channel, protocol, Include and Exclude filters. The stream is read from its current position; the server does not take ownership, so the caller must keep the stream alive until Broadcast returns. The binary payload is delivered only on the browser-facing side of each tunnel; the upstream TCP clients feeding the Proxy backend are not written to by this call. When LoadBalancer is enabled the binary payload is forwarded to other nodes so they can re-deliver it to their local clients. Use `aSize` together with `aStreaming` to stream very large payloads as multiple WebSocket fragments instead of one oversized frame.
+
+**Example**
+
+```pascal
+oServer.Broadcast('Hello From Proxy Server');
+```
+
+```pascal
+oStream := TMemoryStream.Create;
+try
+  oStream.LoadFromFile('payload.bin');
+  oServer.Broadcast(oStream);
+finally
+  oStream.Free;
+end;
+```
+
+### WriteData
+
+Sends a message to a single WebSocket client on the proxy identified by its connection GUID.
+
+```pascal
+function WriteData(const aGuid, aMessage: string): Boolean;
+function WriteData(const aGuid: String; aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone): Boolean;
+```
+
+```cpp
+bool __fastcall WriteData(const UnicodeString aGuid, const UnicodeString aMessage);
+bool __fastcall WriteData(const UnicodeString aGuid, TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGuid` | `const string` | Identifier of the target connection as assigned by the proxy when the client handshake completed. |
+| `aMessage` | `const string` | Text payload to deliver to that client as a WebSocket text frame. |
+| `aStream` | `TStream` | Source stream whose contents are sent to the client as a WebSocket binary frame. The caller remains the owner of the stream. |
+| `aSize` | `Integer` | Optional fragment size in bytes; when greater than zero the stream is split into multiple fragments of this size. Use 0 (the default) to send the whole stream as a single frame. |
+| `aStreaming` | `const TwsStreaming` | Streaming mode for fragmented transmission (`stmNone`, `stmStart`, `stmContinue`, `stmFinish`). Defaults to `stmNone`, which sends a complete standalone message. |
+
+**Returns:** `True` when a connection with the given GUID was located and the frame was handed to its socket; `False` when no matching active connection exists. (`Boolean`)
+
+**Remarks**
+
+This overload looks up the WebSocket connection whose GUID matches `aGuid` and sends the text message to that single client on the browser-facing side of the tunnel. The GUID is the value exposed by `TsgcWSConnection.Guid`, typically captured in OnConnect and stored by the application. The paired upstream TCP link is not written to by this call; use it to push data from the proxy to the browser client without routing the bytes through the backend TCP server. Use Broadcast to reach every active WebSocket client in one call.
+
+This overload targets a single WebSocket client on the browser-facing side of the proxy with a binary payload read from the supplied stream. The stream is consumed from its current position and the server does not take ownership, so the caller must keep it alive until WriteData returns. The upstream TCP connection associated with this GUID is not written to here; the bytes are delivered only to the WebSocket peer. Use `aSize` together with `aStreaming` when sending very large payloads that should be fragmented across multiple WebSocket frames.
+
+**Example**
+
+```pascal
+oServer.WriteData('guid', 'My First sgcWebSockets Message!.');
+```
+
+```pascal
+oStream := TMemoryStream.Create;
+try
+  oStream.LoadFromFile('payload.bin');
+  oServer.WriteData('guid', oStream);
+finally
+  oStream.Free;
+end;
+```
+
+### Ping
+
+Sends a WebSocket ping frame to every connected client on the browser-facing side of the proxy.
+
+```pascal
+procedure Ping(const aText: string = '');
+```
+
+```cpp
+void __fastcall Ping(const UnicodeString aText = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `const string` | Optional payload to carry inside the ping frame; pass an empty string to send a ping with no payload. |
+
+**Remarks**
+
+Ping iterates the active WebSocket connection list and sends a WebSocket ping frame to each client, returning once the frames are handed to the underlying sockets. The ping only targets the WebSocket side of each tunnel, since the paired upstream TCP connection is a raw byte stream that does not carry WebSocket control frames. It is a convenient way to keep idle browser connections alive or to probe liveness manually. Any pong replies are delivered asynchronously through the standard connection events and exceptions raised while writing are routed to OnException.
+
+**Example**
+
+```pascal
+oServer.Ping('keepalive');
+```
+
+```cpp
+oServer->Ping("keepalive");
+```
 

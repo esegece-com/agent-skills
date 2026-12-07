@@ -41,5 +41,7 @@ unit: sgcAMQP1_Session
 procedure AddDelivery(const aDelivery: TsgcAMQP1Delivery);
 function RemoveDelivery(const aDelivery: TsgcAMQP1Delivery): Boolean;
 procedure CloseLink(const aError: TsgcAMQP1RecordError);
+procedure CloseLink(const aError: string);
+procedure CloseLink;
 ```
 

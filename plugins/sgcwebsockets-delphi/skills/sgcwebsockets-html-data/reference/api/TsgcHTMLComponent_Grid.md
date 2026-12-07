@@ -140,6 +140,8 @@ Delphi
 procedure Clear;
 procedure AddRow(const aValues: array of string);
 procedure LoadFromDataSet(aDataSet: TDataSet);
+procedure LoadFromDataSet(aDataSet: TDataSet; const aFieldNames: array of string);
+procedure LoadFromDataSet(aDataSet: TDataSet; aMaxRows: Integer);
 procedure LoadFromDataSetTree(aDataSet: TDataSet; const aIdField, aParentIdField: string);
 procedure LoadFromDataSource;
 procedure ProcessAIQuery(const aQuery: string);
@@ -171,6 +173,8 @@ C++Builder
 void __fastcall Clear();
 void __fastcall AddRow(const UnicodeString *aValues, const NativeInt aValues_High);
 void __fastcall LoadFromDataSet(TDataSet * aDataSet);
+void __fastcall LoadFromDataSet(TDataSet * aDataSet, const UnicodeString *aFieldNames, const NativeInt aFieldNames_High);
+void __fastcall LoadFromDataSet(TDataSet * aDataSet, int aMaxRows);
 void __fastcall LoadFromDataSetTree(TDataSet * aDataSet, const UnicodeString aIdField, const UnicodeString aParentIdField);
 void __fastcall LoadFromDataSource();
 void __fastcall ProcessAIQuery(const UnicodeString aQuery);

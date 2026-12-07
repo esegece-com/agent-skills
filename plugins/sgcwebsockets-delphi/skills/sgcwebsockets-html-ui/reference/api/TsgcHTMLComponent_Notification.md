@@ -69,6 +69,8 @@ Delphi
 
 ```pascal
 procedure AddNotification(const aTitle, aMessage: string; aColor: TsgcHTMLColor = hcPrimary; const aTimestamp: string = '');
+function AddNotification(const aId, aTitle, aMessage: string; aColor: TsgcHTMLColor = hcPrimary; const aTimestamp: string = ''): TsgcHTMLNotificationItem;
+function AddNotification(const aUserID, aId, aTitle, aMessage: string; const aCategory: string = ''; aColor: TsgcHTMLColor = hcPrimary; const aTimestamp: string = ''; const aURL: string = ''; const aIcon: string = ''): TsgcHTMLNotificationItem;
 function IsUserConnected(const aUserID: string): Boolean;
 procedure MarkAsRead(const aId: string);
 function GetUnreadCount: Integer;
@@ -85,6 +87,8 @@ C++Builder
 
 ```cpp
 void __fastcall AddNotification(const UnicodeString aTitle, const UnicodeString aMessage, TsgcHTMLColor aColor = hcPrimary, const UnicodeString aTimestamp = '');
+TsgcHTMLNotificationItem * __fastcall AddNotification(const UnicodeString aId, const UnicodeString aTitle, const UnicodeString aMessage, TsgcHTMLColor aColor = hcPrimary, const UnicodeString aTimestamp = '');
+TsgcHTMLNotificationItem * __fastcall AddNotification(const UnicodeString aUserID, const UnicodeString aId, const UnicodeString aTitle, const UnicodeString aMessage, const UnicodeString aCategory = '', TsgcHTMLColor aColor = hcPrimary, const UnicodeString aTimestamp = '', const UnicodeString aURL = '', const UnicodeString aIcon = '');
 bool __fastcall IsUserConnected(const UnicodeString aUserID);
 void __fastcall MarkAsRead(const UnicodeString aId);
 int __fastcall GetUnreadCount();

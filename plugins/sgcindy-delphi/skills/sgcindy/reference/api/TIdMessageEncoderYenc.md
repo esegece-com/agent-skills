@@ -25,6 +25,8 @@ Delphi
 
 ```pascal
 procedure Encode(ASrc: TStream; ADest: TStream);
+procedure Encode(const AFilename: string; ADest: TStream);
+procedure Encode(ASrc: TStream; ADest: TStrings);
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
 procedure DoWork(AWorkMode: TWorkMode; const ACount: Int64);
 procedure EndWork(AWorkMode: TWorkMode);
@@ -35,6 +37,8 @@ C++Builder
 
 ```cpp
 void __fastcall Encode(TStream * ASrc, TStream * ADest);
+void __fastcall Encode(const UnicodeString AFilename, TStream * ADest);
+void __fastcall Encode(TStream * ASrc, TStrings * ADest);
 void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
 void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
 void __fastcall EndWork(TWorkMode AWorkMode);

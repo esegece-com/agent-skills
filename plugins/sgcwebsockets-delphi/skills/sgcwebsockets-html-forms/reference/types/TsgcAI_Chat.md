@@ -43,7 +43,7 @@ function ChatAsync(const aMessage: string): IsgcFuture<string>;
 function ChatStream(const aMessage: string): string;
 function ChatWithSystem(const aSystem, aMessage: string): string;
 function ChatWithImage(const aMessage, aImageFileName: string): string;
-function ChatWithImageBase64(const aMessage, aImageBase64, aImageMediaType : string): string;
+function ChatWithImageBase64(const aMessage, aImageBase64, aImageMediaType: string): string;
 function ChatWithDocument(const aMessage, aFileName: string): string;
 function ChatWithDocumentBase64(const aMessage, aBase64, aMediaType: string): string;
 function ChatWithAttachments(const aMessage: string; const aAttachments: TsgcAIChatAttachments): string;

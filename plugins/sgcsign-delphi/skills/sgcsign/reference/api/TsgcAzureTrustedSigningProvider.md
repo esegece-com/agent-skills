@@ -38,9 +38,11 @@ Delphi
 procedure Connect;
 function SupportsSignDigest: Boolean;
 function GetIssuerCertificate: TBytes;
+function GetIssuerCertificate(const aCertDER: TBytes): TBytes;
 function GetCertificateChain: TsgcCertificateChain;
+function GetCertificateChain(const aCertDER: TBytes): TsgcCertificateChain;
 function SignDigest(const aDigest: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
-function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm) : TBytes;
+function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
 ```
 
 C++Builder
@@ -49,7 +51,9 @@ C++Builder
 void __fastcall Connect();
 bool __fastcall SupportsSignDigest();
 System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate(const System::DynamicArray<System::Byte> aCertDER);
 TsgcCertificateChain __fastcall GetCertificateChain();
+TsgcCertificateChain __fastcall GetCertificateChain(const System::DynamicArray<System::Byte> aCertDER);
 System::DynamicArray<System::Byte> __fastcall SignDigest(const System::DynamicArray<System::Byte> aDigest, TsgcHashAlgorithm aHashAlg);
 System::DynamicArray<System::Byte> __fastcall SignDataWithHash(const System::DynamicArray<System::Byte> aData, TsgcHashAlgorithm aHashAlg);
 ```

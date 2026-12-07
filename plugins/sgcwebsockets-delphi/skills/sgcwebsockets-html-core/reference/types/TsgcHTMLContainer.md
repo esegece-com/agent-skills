@@ -20,6 +20,7 @@ unit: sgcHTML_Nodes
 
 ```pascal
 function Add(aNode: TsgcHTMLNode): TsgcHTMLNode;
+function Add(aComponent: TsgcHTMLComponent): TsgcHTMLComponent;
 function AddRaw(const aHTML: string): TsgcHTMLRaw;
 function AddText(const aText: string): TsgcHTMLText;
 ```

@@ -15,10 +15,11 @@ unit: sgcHTML_Nodes
 
 ```pascal
 function Add(aNode: TsgcHTMLNode): TsgcHTMLNode;
+function Add(aComponent: TsgcHTMLComponent): TsgcHTMLComponent;
 function AddRaw(const aHTML: string): TsgcHTMLRaw;
 function AddText(const aText: string): TsgcHTMLText;
-function AddElement(const aTag, aText: string; const aCSSClass: string = '') : TsgcHTMLContainer;
-function AddScript(const aSrcOrCode: string; aIsSrc: Boolean = True) : TsgcHTMLScript;
+function AddElement(const aTag, aText: string; const aCSSClass: string = ''): TsgcHTMLContainer;
+function AddScript(const aSrcOrCode: string; aIsSrc: Boolean = True): TsgcHTMLScript;
 function AddStylesheet(const aHref: string): TsgcHTMLStylesheet;
 function AddMeta(const aName, aContent: string): TsgcHTMLMeta;
 procedure Clear;

@@ -24,6 +24,7 @@ unit: sgcWebTransport
 
 ```pascal
 procedure WriteData(const aData: TBytes);
+procedure WriteData(const aData: string);
 procedure ReceiveData(const aData: TBytes);
 procedure Close;
 ```

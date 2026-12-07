@@ -21,6 +21,7 @@ class function IsEndMarker(const ALine: string): Boolean;
 procedure RaiseReplyError;
 function ReplyExists: Boolean;
 procedure SetReply(const ACode: Integer; const AText: string);
+procedure SetReply(const ACode: string; const AText: string);
 procedure UpdateText;
 ```
 

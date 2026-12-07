@@ -56,6 +56,7 @@ Delphi
 procedure DoWarning(const aMessage: string);
 procedure SaveToFile(const aFileName: string);
 function IsMethodExcluded(const aMethod: TsgcOAPI_HTTP_Methods; const aEndpoint: string): Boolean;
+function IsMethodExcluded(const aVerb: string; const aEndpoint: string): Boolean;
 function GetVersion(aValue: string): string;
 function GetVersionFromFile(const aFileName: string): string;
 procedure Read(const aValue: string);
@@ -68,6 +69,7 @@ C++Builder
 void __fastcall DoWarning(const UnicodeString aMessage);
 void __fastcall SaveToFile(const UnicodeString aFileName);
 bool __fastcall IsMethodExcluded(const TsgcOAPI_HTTP_Methods aMethod, const UnicodeString aEndpoint);
+bool __fastcall IsMethodExcluded(const UnicodeString aVerb, const UnicodeString aEndpoint);
 UnicodeString __fastcall GetVersion(UnicodeString aValue);
 UnicodeString __fastcall GetVersionFromFile(const UnicodeString aFileName);
 void __fastcall Read(const UnicodeString aValue);

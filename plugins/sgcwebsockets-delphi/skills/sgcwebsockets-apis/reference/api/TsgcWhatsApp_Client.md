@@ -52,6 +52,7 @@ function SendMessageSticker(const aTo, aLink: string; aPhoneNumberId: string = '
 function SendMessageReaction(const aTo, aMessageId, aEmoji: string; aPhoneNumberId: string = ''): string;
 function DeleteMedia(const aObjectId: string): string;
 procedure DownloadMedia(const aObjectId: string; var aStream: TStream);
+function DownloadMedia(const aObjectId, aFileName: string): Boolean;
 function SendFileImage(const aTo, aFileName, aFileType: string; const aCaption: string = ''; aPhoneNumberId: string = ''): string;
 function SendFileDocument(const aTo, aFileName, aFileType: string; const aCaption: string = ''; aPhoneNumberId: string = ''): string;
 function SendFileAudio(const aTo, aFileName, aFileType: string; aPhoneNumberId: string = ''): string;
@@ -62,6 +63,7 @@ function SendMessageContact(const aTo, aName, aPhone: string; const aEmail: stri
 function SendMessageInteractiveList(const aTo, aHeader, aBody, aFooter, aButtonText: string; aRows: Array of Const; aPhoneNumberId: string = ''; const aOptions: TsgcWhatsApp_Message_Options = nil): string;
 function SendMessageInteractiveButtons(const aTo, aHeader, aBody, aFooter, aButtonText: string; aButtons: Array of Const; aPhoneNumberId: string = ''; const aOptions: TsgcWhatsApp_Message_Options = nil): string;
 function SendMessageTemplate(const aTo, aTemplate, aLanguageCode: string; aPhoneNumberId: string = ''; const aOptions: TsgcWhatsApp_Message_Options = nil): string;
+function SendMessageTemplate(const aTo: string; const aTemplate: TsgcWhatsApp_Send_Message_Template; aPhoneNumberId: string = ''): string;
 function MarkMessageRead(const aMessageId: string; aPhoneNumberId: string = ''): Boolean;
 ```
 
@@ -81,6 +83,7 @@ UnicodeString __fastcall SendMessageSticker(const UnicodeString aTo, const Unico
 UnicodeString __fastcall SendMessageReaction(const UnicodeString aTo, const UnicodeString aMessageId, const UnicodeString aEmoji, UnicodeString aPhoneNumberId = '');
 UnicodeString __fastcall DeleteMedia(const UnicodeString aObjectId);
 void __fastcall DownloadMedia(const UnicodeString aObjectId, TStream * &aStream);
+bool __fastcall DownloadMedia(const UnicodeString aObjectId, const UnicodeString aFileName);
 UnicodeString __fastcall SendFileImage(const UnicodeString aTo, const UnicodeString aFileName, const UnicodeString aFileType, const UnicodeString aCaption = '', UnicodeString aPhoneNumberId = '');
 UnicodeString __fastcall SendFileDocument(const UnicodeString aTo, const UnicodeString aFileName, const UnicodeString aFileType, const UnicodeString aCaption = '', UnicodeString aPhoneNumberId = '');
 UnicodeString __fastcall SendFileAudio(const UnicodeString aTo, const UnicodeString aFileName, const UnicodeString aFileType, UnicodeString aPhoneNumberId = '');
@@ -91,6 +94,7 @@ UnicodeString __fastcall SendMessageContact(const UnicodeString aTo, const Unico
 UnicodeString __fastcall SendMessageInteractiveList(const UnicodeString aTo, const UnicodeString aHeader, const UnicodeString aBody, const UnicodeString aFooter, const UnicodeString aButtonText, System::TVarRec *aRows, const NativeInt aRows_High, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
 UnicodeString __fastcall SendMessageInteractiveButtons(const UnicodeString aTo, const UnicodeString aHeader, const UnicodeString aBody, const UnicodeString aFooter, const UnicodeString aButtonText, System::TVarRec *aButtons, const NativeInt aButtons_High, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
 UnicodeString __fastcall SendMessageTemplate(const UnicodeString aTo, const UnicodeString aTemplate, const UnicodeString aLanguageCode, UnicodeString aPhoneNumberId = '', TsgcWhatsApp_Message_Options * const aOptions = nil);
+UnicodeString __fastcall SendMessageTemplate(const UnicodeString aTo, TsgcWhatsApp_Send_Message_Template * const aTemplate, UnicodeString aPhoneNumberId = '');
 bool __fastcall MarkMessageRead(const UnicodeString aMessageId, UnicodeString aPhoneNumberId = '');
 ```
 

@@ -50,7 +50,7 @@ function KeyExists(const aKey: string): Boolean;
 procedure GrantScope(const aKey, aScope: string);
 procedure RevokeScope(const aKey, aScope: string);
 function HasScope(const aKey, aScope: string): Boolean;
-function GetAuditLog(const aKey: string = ''; aMaxEntries: Integer = 100) : TsgcAPIKeyAuditEntries;
+function GetAuditLog(const aKey: string = ''; aMaxEntries: Integer = 100): TsgcAPIKeyAuditEntries;
 procedure ClearAuditLog(const aKey: string = '');
 procedure SaveToFile(const aFileName: string = '');
 procedure LoadFromFile(const aFileName: string = '');

@@ -16,6 +16,7 @@ unit: sgcOpenAPI_Parser_Client
 function FindName(const aName: string): TsgcOpenAPI_Primitive;
 function ExistsName(const aName: string): Boolean;
 procedure Read(const aObject: TJSONArray);
+procedure Read(const aObject: TJSONObject);
 procedure ClearItems;
 ```
 

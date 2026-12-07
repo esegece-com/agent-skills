@@ -18,7 +18,7 @@ Delphi
 ```pascal
 class function BuildStringToSign(const aInvoiceDate, aSystemEntryDate, aInvoiceNo, aGrossTotal, aPreviousHash: string): string;
 function SignInvoice(const aInvoiceDate, aSystemEntryDate, aInvoiceNo, aGrossTotal, aPreviousHash: string): string;
-class function GetPrintableCharacters(const aSignatureBase64 : string): string;
+class function GetPrintableCharacters(const aSignatureBase64: string): string;
 ```
 
 C++Builder

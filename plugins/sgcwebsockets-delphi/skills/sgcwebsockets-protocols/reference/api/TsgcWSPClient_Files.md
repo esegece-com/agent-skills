@@ -5,6 +5,12 @@ Edition: Professional
 
 Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+This is the Client Files Protocol Component.
+
+This is the Client Files Protocol Component. You need to drop this component in the form and select a TsgcWebSocketClient Component using Client Property.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -58,6 +64,9 @@ procedure WriteData(const aText: String);
 procedure Subscribe(const aChannel: String; const aGuid: String = '');
 procedure UnSubscribe(const aChannel: String; const aGuid: String = '');
 procedure SendFile(aFileName: String; aSize: Integer; aQoS: TwsQoS; aData: String; aFileId: String = '');
+procedure SendFile(aFileName: String);
+procedure SendFile(aFileName, aData: String; aFileId: String = '');
+procedure WriteData(aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
@@ -71,6 +80,9 @@ void __fastcall WriteData(const UnicodeString aText);
 void __fastcall Subscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
 void __fastcall UnSubscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
 void __fastcall SendFile(UnicodeString aFileName, int aSize, TwsQoS aQoS, UnicodeString aData, UnicodeString aFileId = '');
+void __fastcall SendFile(UnicodeString aFileName);
+void __fastcall SendFile(UnicodeString aFileName, UnicodeString aData, UnicodeString aFileId = '');
+void __fastcall WriteData(TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
 void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
@@ -83,4 +95,128 @@ void __fastcall QueueClear();
 | `Subscribe` | Subscribes this client to a channel so it receives file-protocol notifications published on it. |
 | `UnSubscribe` | Cancels a previous Subscribe so the client no longer receives messages from the channel. |
 | `SendFile` | Uploads a file to the server in fragmented chunks with configurable QoS. |
+
+## Method details
+
+### WriteData
+
+Sends a plain text message to the server over the Files subprotocol.
+
+```pascal
+procedure WriteData(const aText: String);
+procedure WriteData(aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
+```
+
+```cpp
+void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `const String` | Text payload to send inside a sgc message envelope. |
+
+**Remarks**
+
+Low-level send that wraps the text in a sgc message envelope (method=Message) and writes it on the underlying Client. Use SendFile for file uploads; WriteData is intended for auxiliary control messages that share the same transport.
+
+**Example**
+
+```pascal
+oProtocol.WriteData('ping');
+```
+
+### Subscribe
+
+Subscribes this client to a channel so it receives file-protocol notifications published on it.
+
+```pascal
+procedure Subscribe(const aChannel: String; const aGuid: String = '');
+```
+
+```cpp
+void __fastcall Subscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel the client joins. |
+| `aGuid` | `const String` | Optional target subprotocol Guid on the server; leave empty to use the default instance. |
+
+**Remarks**
+
+Issue Subscribe inside OnConnect so the server registers interest for this client. Once confirmed, OnSubscription fires and any file notification broadcast to the channel will be delivered.
+
+**Example**
+
+```pascal
+oProtocol.Subscribe('files.incoming');
+```
+
+### UnSubscribe
+
+Cancels a previous Subscribe so the client no longer receives messages from the channel.
+
+```pascal
+procedure UnSubscribe(const aChannel: String; const aGuid: String = '');
+```
+
+```cpp
+void __fastcall UnSubscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel the client leaves. |
+| `aGuid` | `const String` | Optional target subprotocol Guid on the server; leave empty to use the default instance. |
+
+**Remarks**
+
+Sends an unsubscribe request so the server stops forwarding messages for the specified channel. OnUnSubscription fires once the server processes the request.
+
+**Example**
+
+```pascal
+oProtocol.UnSubscribe('files.incoming');
+```
+
+### SendFile
+
+Uploads a file to the server in fragmented chunks with configurable QoS.
+
+```pascal
+procedure SendFile(aFileName: String; aSize: Integer; aQoS: TwsQoS; aData: String; aFileId: String = '');
+procedure SendFile(aFileName: String);
+procedure SendFile(aFileName, aData: String; aFileId: String = '');
+```
+
+```cpp
+void __fastcall SendFile(UnicodeString aFileName, int aSize, TwsQoS aQoS, UnicodeString aData, UnicodeString aFileId = '');
+void __fastcall SendFile(UnicodeString aFileName);
+void __fastcall SendFile(UnicodeString aFileName, UnicodeString aData, UnicodeString aFileId = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aFileName` | `String` | Full path to the local file that will be uploaded. |
+| `aSize` | `Integer` | Size in bytes of every fragment sent to the server. Pass 0 to send the file in a single chunk. |
+| `aQoS` | `TwsQoS` | Quality of service: qosLevel0 fire-and-forget, qosLevel1 acknowledged, qosLevel2 acknowledged with fragment-request and resume support. |
+| `aData` | `String` | Free-form custom payload forwarded to the server (for example a destination path, tag or auth token). |
+| `aFileId` | `String` | Optional file identifier; when empty a new Guid is assigned automatically. |
+
+**Remarks**
+
+Full-control overload. OnFileBeforeSent fires before the header leaves, OnFileSentFragmentRequest fires per fragment and OnFileSent fires when the server confirms reception. For qosLevel2 the transfer is queued so it can resume after a reconnection.
+
+Convenience overload that reuses the defaults declared in Files.BufferSize and Files.QoS.Level, leaving the custom data and file id empty.
+
+**Example**
+
+```pascal
+oProtocol.SendFile('C:\photos\beach.jpg', 32768, qosLevel2, 'album=holiday');
+```
+
+```pascal
+oProtocol.SendFile('C:\reports\report.pdf');
+```
 

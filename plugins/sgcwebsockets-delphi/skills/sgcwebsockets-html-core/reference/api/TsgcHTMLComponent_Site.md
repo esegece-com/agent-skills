@@ -76,7 +76,7 @@ Delphi
 procedure AddContent(const aHTML: string);
 procedure AddSection(const aTitle, aHTML: string; const aID: string = '');
 procedure ClearContent;
-function AddMenu(const aText, aHref: string; const aIcon: string = '') : TsgcHTMLSidebarItem;
+function AddMenu(const aText, aHref: string; const aIcon: string = ''): TsgcHTMLSidebarItem;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;
 function MaxComponentEventBody: Int64;

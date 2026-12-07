@@ -27,6 +27,9 @@ Delphi
 function SignXML(const aSourceXML: string): string;
 function SignXMLDetached(const aSourceXML: string; const aReferenceURI: string): string;
 function SignXMLEnveloping(const aSourceXML: string): string;
+function SignXML(const aSourceXML: WideString): WideString;
+function SignXMLDetached(const aSourceXML: WideString; const aReferenceURI: WideString): WideString;
+function SignXMLEnveloping(const aSourceXML: WideString): WideString;
 ```
 
 C++Builder
@@ -35,5 +38,8 @@ C++Builder
 UnicodeString __fastcall SignXML(const UnicodeString aSourceXML);
 UnicodeString __fastcall SignXMLDetached(const UnicodeString aSourceXML, const UnicodeString aReferenceURI);
 UnicodeString __fastcall SignXMLEnveloping(const UnicodeString aSourceXML);
+WideString __fastcall SignXML(const WideString aSourceXML);
+WideString __fastcall SignXMLDetached(const WideString aSourceXML, const WideString aReferenceURI);
+WideString __fastcall SignXMLEnveloping(const WideString aSourceXML);
 ```
 

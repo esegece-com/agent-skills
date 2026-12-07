@@ -47,7 +47,7 @@ function BuyInstantOrder(const aCurrencyPair: string; const aAmount: String; con
 function BuyMarketOrder(const aCurrencyPair: string; const aAmount: String; const aClientId: string = ''): string;
 function BuyLimitOrder(const aCurrencyPair, aAmount, aPrice: string; const aClientId: string = ''): string;
 function CancelAllOrders: string;
-function CancelAllOrdersForCurrencyPair(const aCurrencyPair : string): string;
+function CancelAllOrdersForCurrencyPair(const aCurrencyPair: string): string;
 function CancelOrder(const aOrderId: string): string;
 function GetTradingPairs: string;
 function GetAllOpenOrders: string;
@@ -59,7 +59,7 @@ function SellLimitOrder(const aCurrencyPair, aAmount, aPrice: string; const aCli
 function RippleIOUWithdrawal(const aAddress, aAmount: string): string;
 function WithdrawalRequests(const aId: string; aLimit: Integer = 1000; aOffset: Integer = 0; const aTimeDelta: Integer = 50000000): string;
 function CancelBankOrCryptoWithdrawal(const aId: string): string;
-function OpenBankWithdrawal(const aWithdrawal : TsgcHTTPBitstampWithdrawal): string;
+function OpenBankWithdrawal(const aWithdrawal: TsgcHTTPBitstampWithdrawal): string;
 function FiatWithdrawalStatus(const aId: string): string;
 function CryptoWithdrawal(const aCurrency, aAddress, aAmount, aDestinationTag: string; const aMemoId: string = ''): string;
 function GetUserTransactions(aLimit: Integer = 100; aOffset: Integer = 0; const aSort: string = 'desc'): string;
@@ -80,9 +80,11 @@ function GetWebSocketsToken: string;
 procedure Abort;
 function Get(const aURL: String; const aHeaders: TStrings = nil; aSSE: Boolean = False): String;
 function Post(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
+procedure Post(const aURL, aBody: String; const aResponseStream: TStream; const aHeaders: TStrings = nil);
 function Delete(const aURL: String; const aHeader: TStrings = nil; const aBody: string = ''): String;
 function Patch(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Put(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Query(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
+procedure Query(const aURL, aBody: String; const aResponseStream: TStream; const aHeaders: TStrings = nil);
 ```
 

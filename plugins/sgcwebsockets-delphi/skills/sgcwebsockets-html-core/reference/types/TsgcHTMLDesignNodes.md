@@ -13,8 +13,8 @@ unit: sgcHTMLDesign_Classes
 
 ```pascal
 function Add: TsgcHTMLDesignNode;
-function AddNode(aKind: TsgcHTMLDesignNodeKind; const aParentID: string) : TsgcHTMLDesignNode;
-function AddComponent(aComponent: TsgcHTMLComponent; const aParentID: string = ''; const aSlot: string = '') : TsgcHTMLDesignNode;
+function AddNode(aKind: TsgcHTMLDesignNodeKind; const aParentID: string): TsgcHTMLDesignNode;
+function AddComponent(aComponent: TsgcHTMLComponent; const aParentID: string = ''; const aSlot: string = ''): TsgcHTMLDesignNode;
 function FindByNodeID(const aNodeID: string): TsgcHTMLDesignNode;
 function FindByComponent(aComponent: TsgcHTMLComponent): TsgcHTMLDesignNode;
 function IndexOfNodeID(const aNodeID: string): Integer;

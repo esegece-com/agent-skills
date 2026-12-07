@@ -5,6 +5,21 @@ Edition: Enterprise
 
 Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+The E2EE client protocol component adds end-to-end encryption over a WebSocket connection, including encrypted direct messages and encrypted group messages.
+
+The E2EE client protocol component adds end-to-end encryption over a WebSocket connection, including encrypted direct messages and encrypted group messages. Drop the component on a form, assign a TsgcWebSocketClient to the **Client** property, and configure the E2EE options before connecting. The implementation lives in the unit **sgcWebSocket_Protocol_E2EE_Client**.
+
+### Configuration
+
+To use the component:
+
+- Set **Client** to a configured **TsgcWebSocketClient** instance.
+- Assign a unique user identifier using **E2EE_Options.UserId**.
+- Enable message acknowledgments with **E2EE_Options.Ack.RcvDirectMessage** and **E2EE_Options.Ack.RcvGroupMessage** when you want delivery state callbacks.
+- Set **Client.Active := True** to open the WebSocket connection.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -59,14 +74,19 @@ Delphi
 
 ```pascal
 function SendDirectMessage(const aTo, aText: string): string;
+function SendDirectMessage(const aTo: string; const aStream: TStream): string;
+function SendDirectMessage(const aTo: string; const aBytes: TBytes): string;
 function SendGroupMessage(const aGroup, aText: string): string;
-function CreateGroup(const aGroup: string; aTimeout: Integer = 10000) : TsgcE2EE_Group;
+function SendGroupMessage(const aGroup: string; const aStream: TStream): string;
+function SendGroupMessage(const aGroup: string; const aBytes: TBytes): string;
+function CreateGroup(const aGroup: string; aTimeout: Integer = 10000): TsgcE2EE_Group;
 function DeleteGroup(const aGroup: string; aTimeout: Integer = 10000): Boolean;
-function JoinGroup(const aGroup: string; aTimeout: Integer = 10000) : Boolean;
+function JoinGroup(const aGroup: string; aTimeout: Integer = 10000): Boolean;
 function LeaveGroup(const aGroup: string; aTimeout: Integer = 10000): Boolean;
 procedure Subscribe(const aChannel: String; const aGuid: String = '');
 procedure UnSubscribe(const aChannel: String; const aGuid: String = '');
 procedure WriteData(const aText: String);
+procedure WriteData(aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
@@ -77,7 +97,11 @@ C++Builder
 
 ```cpp
 UnicodeString __fastcall SendDirectMessage(const UnicodeString aTo, const UnicodeString aText);
+UnicodeString __fastcall SendDirectMessage(const UnicodeString aTo, TStream * const aStream);
+UnicodeString __fastcall SendDirectMessage(const UnicodeString aTo, const System::DynamicArray<System::Byte> aBytes);
 UnicodeString __fastcall SendGroupMessage(const UnicodeString aGroup, const UnicodeString aText);
+UnicodeString __fastcall SendGroupMessage(const UnicodeString aGroup, TStream * const aStream);
+UnicodeString __fastcall SendGroupMessage(const UnicodeString aGroup, const System::DynamicArray<System::Byte> aBytes);
 TsgcE2EE_Group * __fastcall CreateGroup(const UnicodeString aGroup, int aTimeout = 10000);
 bool __fastcall DeleteGroup(const UnicodeString aGroup, int aTimeout = 10000);
 bool __fastcall JoinGroup(const UnicodeString aGroup, int aTimeout = 10000);
@@ -85,6 +109,7 @@ bool __fastcall LeaveGroup(const UnicodeString aGroup, int aTimeout = 10000);
 void __fastcall Subscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
 void __fastcall UnSubscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
 void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
@@ -102,4 +127,311 @@ void __fastcall QueueClear();
 | `Subscribe` | Subscribes the client to a channel on the in-memory Broker. |
 | `UnSubscribe` | Unsubscribes the client from a channel on the in-memory Broker. |
 | `WriteData` | Sends raw text or a stream through the underlying WebSocket connection. |
+
+## Method details
+
+### SendDirectMessage
+
+Sends an encrypted direct message (text, stream or bytes) to a remote user.
+
+```pascal
+function SendDirectMessage(const aTo, aText: string): string;
+function SendDirectMessage(const aTo: string; const aStream: TStream): string;
+function SendDirectMessage(const aTo: string; const aBytes: TBytes): string;
+```
+
+```cpp
+UnicodeString __fastcall SendDirectMessage(const UnicodeString aTo, const UnicodeString aText);
+UnicodeString __fastcall SendDirectMessage(const UnicodeString aTo, TStream * const aStream);
+UnicodeString __fastcall SendDirectMessage(const UnicodeString aTo, const System::DynamicArray<System::Byte> aBytes);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aTo` | `const string` | UserId of the destination peer as registered on the server. |
+| `aText` | `const string` | Plain text payload. Content is encrypted on this client before being sent. |
+| `aStream` | `const TStream` | Stream containing the binary payload. The entire stream content is read and encrypted; position is not preserved. |
+
+**Returns:** Message identifier used to correlate the send with **OnE2EEMessageAck**. Empty when the message could not be queued (`string`).
+
+**Remarks**
+
+Encrypts `aText` with the session key agreed with `aTo` and sends it over the underlying WebSocket. The remote peer receives the decrypted payload through **OnE2EEMessageText**. If **E2EE_Options.Ack.RcvDirectMessage** is enabled on the recipient, this side receives **OnE2EEMessageAck** with the returned identifier.
+
+Same as the text overload, but sends binary content from a stream. The recipient receives the decrypted bytes through **OnE2EEMessageBinary**. Use this form when the payload is already available as a TStream (for example a file or a memory buffer).
+
+**Example**
+
+```pascal
+oE2EE.SendDirectMessage('CLIENT02', 'Hello direct');
+```
+
+```pascal
+oStream := TFileStream.Create('photo.jpg', fmOpenRead);
+try
+  oE2EE.SendDirectMessage('CLIENT02', oStream);
+finally
+  oStream.Free;
+end;
+```
+
+### SendGroupMessage
+
+Sends an encrypted message (text, stream or bytes) to all online members of a group.
+
+```pascal
+function SendGroupMessage(const aGroup, aText: string): string;
+function SendGroupMessage(const aGroup: string; const aStream: TStream): string;
+function SendGroupMessage(const aGroup: string; const aBytes: TBytes): string;
+```
+
+```cpp
+UnicodeString __fastcall SendGroupMessage(const UnicodeString aGroup, const UnicodeString aText);
+UnicodeString __fastcall SendGroupMessage(const UnicodeString aGroup, TStream * const aStream);
+UnicodeString __fastcall SendGroupMessage(const UnicodeString aGroup, const System::DynamicArray<System::Byte> aBytes);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGroup` | `const string` | Name of the destination group. The local user must already be a member. |
+| `aText` | `const string` | Plain text payload. Content is encrypted before being sent. |
+| `aStream` | `const TStream` | Stream containing the binary payload. The entire stream content is read and encrypted. |
+
+**Returns:** Message identifier used to correlate the send with **OnE2EEGroupMessageAck**. Empty when the message could not be queued (`string`).
+
+**Remarks**
+
+Encrypts `aText` with the group key and asks the server to relay the encrypted payload to every online member of `aGroup`. Each recipient receives the decrypted text through **OnE2EEGroupMessageText**. When acknowledgments are enabled, the sender receives **OnE2EEGroupMessageAck** per recipient.
+
+Same as the text overload, but the payload is taken from a TStream and delivered to members as binary data through **OnE2EEGroupMessageBinary**. Suitable for files or arbitrary binary buffers.
+
+**Example**
+
+```pascal
+oE2EE.SendGroupMessage('TEAM01', 'Build finished');
+```
+
+```pascal
+oStream := TFileStream.Create('report.pdf', fmOpenRead);
+try
+  oE2EE.SendGroupMessage('TEAM01', oStream);
+finally
+  oStream.Free;
+end;
+```
+
+### CreateGroup
+
+Creates a new encrypted group on the server.
+
+```pascal
+function CreateGroup(const aGroup: string; aTimeout: Integer = 10000): TsgcE2EE_Group;
+```
+
+```cpp
+TsgcE2EE_Group * __fastcall CreateGroup(const UnicodeString aGroup, int aTimeout = 10000);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGroup` | `const string` | Unique name of the group to create. Must not match an existing group. |
+| `aTimeout` | `Integer` | Maximum time in milliseconds to wait for the server acknowledgment (default 10000). |
+
+**Returns:** The created group descriptor, or nil when the server did not acknowledge the operation within the timeout (`TsgcE2EE_Group`).
+
+**Remarks**
+
+Asks the server to create a new encrypted group identified by `aGroup`. The caller becomes the owner of the group and is automatically considered a member, so there is no need to call **JoinGroup** immediately after a successful **CreateGroup**. The server confirms creation by firing **OnE2EEGroupCreated**.
+
+**Example**
+
+```pascal
+if Assigned(oE2EE.CreateGroup('TEAM01')) then
+  oE2EE.SendGroupMessage('TEAM01', 'hello team');
+```
+
+### DeleteGroup
+
+Deletes an existing encrypted group.
+
+```pascal
+function DeleteGroup(const aGroup: string; aTimeout: Integer = 10000): Boolean;
+```
+
+```cpp
+bool __fastcall DeleteGroup(const UnicodeString aGroup, int aTimeout = 10000);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGroup` | `const string` | Name of the group to delete. |
+| `aTimeout` | `Integer` | Maximum time in milliseconds to wait for the server acknowledgment (default 10000). |
+
+**Returns:** True when the server confirmed the deletion within the timeout, False otherwise (`Boolean`).
+
+**Remarks**
+
+Requests the server to remove the specified group. Only the group owner is allowed to delete it; other members should call **LeaveGroup** instead. After success the server fires **OnE2EEGroupDeleted** on every client that was part of the group.
+
+**Example**
+
+```pascal
+if oE2EE.DeleteGroup('TEAM01') then
+  ShowMessage('group removed');
+```
+
+### JoinGroup
+
+Joins an existing encrypted group to receive membership and key context.
+
+```pascal
+function JoinGroup(const aGroup: string; aTimeout: Integer = 10000): Boolean;
+```
+
+```cpp
+bool __fastcall JoinGroup(const UnicodeString aGroup, int aTimeout = 10000);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGroup` | `const string` | Name of the group the local user wants to join. |
+| `aTimeout` | `Integer` | Maximum time in milliseconds to wait for the server acknowledgment (default 10000). |
+
+**Returns:** True when the server accepted the join and delivered membership and key context within the timeout, False otherwise (`Boolean`).
+
+**Remarks**
+
+Joins an existing group. On success the client receives the current member list through **OnE2EEGroupJoin** and the group key material needed to encrypt and decrypt subsequent messages. If this component created the group, the join is implicit and calling **JoinGroup** again is not required.
+
+**Example**
+
+```pascal
+if oE2EE.JoinGroup('TEAM01') then
+  oE2EE.SendGroupMessage('TEAM01', 'hello');
+```
+
+### LeaveGroup
+
+Leaves a group the local user is currently a member of.
+
+```pascal
+function LeaveGroup(const aGroup: string; aTimeout: Integer = 10000): Boolean;
+```
+
+```cpp
+bool __fastcall LeaveGroup(const UnicodeString aGroup, int aTimeout = 10000);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGroup` | `const string` | Name of the group the local user wants to leave. |
+| `aTimeout` | `Integer` | Maximum time in milliseconds to wait for the server acknowledgment (default 10000). |
+
+**Returns:** True when the server confirmed the membership change within the timeout, False otherwise (`Boolean`).
+
+**Remarks**
+
+Removes the local user from the specified group. After a successful leave the client no longer receives group messages and the remaining members are notified through **OnE2EEGroupMemberLeave**, while the local side fires **OnE2EEGroupLeave**. The group itself is not deleted; use **DeleteGroup** for that.
+
+**Example**
+
+```pascal
+oE2EE.LeaveGroup('TEAM01');
+```
+
+### Subscribe
+
+Subscribes the client to a channel on the in-memory Broker.
+
+```pascal
+procedure Subscribe(const aChannel: String; const aGuid: String = '');
+```
+
+```cpp
+void __fastcall Subscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel to subscribe to. |
+| `aGuid` | `const String` | Optional subscription identifier. Leave empty to let the broker assign one. |
+
+**Remarks**
+
+Registers this client with the in-memory Broker for the given channel. This is an sgc PubSub feature and is orthogonal to E2EE direct and group messaging; use it only when a Broker is assigned and you want to receive Publish/Broadcast traffic over the same connection. Messages routed through the broker are not end-to-end encrypted by this subprotocol.
+
+**Example**
+
+```pascal
+oE2EE.Subscribe('channel_news');
+```
+
+### UnSubscribe
+
+Unsubscribes the client from a channel on the in-memory Broker.
+
+```pascal
+procedure UnSubscribe(const aChannel: String; const aGuid: String = '');
+```
+
+```cpp
+void __fastcall UnSubscribe(const UnicodeString aChannel, const UnicodeString aGuid = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aChannel` | `const String` | Name of the channel to unsubscribe from. |
+| `aGuid` | `const String` | Optional subscription identifier previously used with **Subscribe**. Leave empty to cancel the default subscription. |
+
+**Remarks**
+
+Cancels a previous **Subscribe** call on the in-memory Broker. Applies only to the sgc PubSub layer exposed through the Broker property; it has no effect on E2EE group membership (use **LeaveGroup** to stop receiving encrypted group messages).
+
+**Example**
+
+```pascal
+oE2EE.UnSubscribe('channel_news');
+```
+
+### WriteData
+
+Sends raw text or a stream through the underlying WebSocket connection.
+
+```pascal
+procedure WriteData(const aText: String);
+procedure WriteData(aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
+```
+
+```cpp
+void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `const String` | Raw text payload to write to the WebSocket. |
+| `aStream` | `TStream` | Stream whose contents are written to the WebSocket. |
+| `aSize` | `Integer` | Number of bytes to send. Use 0 to send the entire stream. |
+| `aStreaming` | `const TwsStreaming` | Framing mode used for the transfer (`stmNone` for a single binary frame). |
+
+**Remarks**
+
+Low-level escape hatch that writes `aText` verbatim through the underlying WebSocket connection. The payload is **not** encrypted by the E2EE layer and is not wrapped in the direct/group message envelope. Use this method only to extend the protocol or to interact with server-side custom frames; for normal messaging call **SendDirectMessage** or **SendGroupMessage**.
+
+Binary variant of **WriteData**. Sends the stream content as raw WebSocket frames without applying E2EE encryption or the direct/group envelope. Intended for custom extensions and interoperability with server-side handlers that consume raw frames; prefer the encrypted Send* methods for normal E2EE messaging.
+
+**Example**
+
+```pascal
+oE2EE.WriteData('custom-frame');
+```
+
+```pascal
+oStream := TFileStream.Create('blob.bin', fmOpenRead);
+try
+  oE2EE.WriteData(oStream);
+finally
+  oStream.Free;
+end;
+```
 

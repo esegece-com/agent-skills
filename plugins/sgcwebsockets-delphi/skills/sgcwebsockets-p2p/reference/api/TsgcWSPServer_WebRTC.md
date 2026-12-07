@@ -5,6 +5,16 @@ Edition: Professional
 
 Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+This is the Server Protocol WebRTC Component.
+
+This is the Server Protocol WebRTC Component. You need to drop this component in the form and select a TsgcWebSocketServer Component using Server Property.
+
+WebRTC Protocol requires STUN/TURN server, demos use public STUN/TURN servers for testing purposes. In order to put in a production system, a dedicated STUN/TURN server is required.
+
+**Registered users** can download compiled binaries of **Coturn server for Windows**. Read more about COTURN STUN/TURN.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -68,4 +78,70 @@ void __fastcall QueueClear();
 | --- | --- |
 | `Broadcast` | Sends a text payload to every peer subscribed to the signalling channel, optionally excluding or targeting specific connections. |
 | `WriteData` | Sends a text payload to a single connected peer identified by its connection GUID. |
+
+## Method details
+
+### Broadcast
+
+Sends a text payload to every peer subscribed to the signalling channel, optionally excluding or targeting specific connections.
+
+```pascal
+procedure Broadcast(aMessage: string; aChannel: string = ''; Exclude: String = ''; Include: String = '');
+```
+
+```cpp
+void __fastcall Broadcast(UnicodeString aMessage, UnicodeString aChannel = '', UnicodeString Exclude = '', UnicodeString Include = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aMessage` | `string` | Text payload delivered to the subscribers; usually a chat line, a room notice or application-specific metadata that sits alongside the SDP/ICE relay. |
+| `aChannel` | `string` | Channel (room) the broadcast is scoped to. When empty, the frame is sent to every connected peer regardless of their subscriptions. |
+| `Exclude` | `String` | GUID of a connection that must be skipped — typically the sender, so it does not echo its own message back. |
+| `Include` | `String` | GUID of a single target connection: when set, only that peer receives the frame, overriding the channel fan-out. |
+
+**Remarks**
+
+Wraps the text in the signalling envelope as a `sgc@broadcast` method on the requested channel and dispatches it through the base subscription server. Unlike the peer-to-peer `sgc@webrtc` relay that carries SDP offers/answers and ICE candidates, `Broadcast` is an application-level chat/control channel shared by every subscriber of a room. Call it from the server whenever you need to push a snapshot, moderation event or out-of-band notice to all peers that joined a specific signalling room.
+
+**Example**
+
+```pascal
+// push a room notice to every peer in channel "room-42"
+WebRTCSrv.Broadcast('{"type":"notice","text":"recording started"}',
+  'room-42');
+```
+
+### WriteData
+
+Sends a text payload to a single connected peer identified by its connection GUID.
+
+```pascal
+function WriteData(aGuid, aMessage: string): Boolean;
+```
+
+```cpp
+bool __fastcall WriteData(UnicodeString aGuid, UnicodeString aMessage);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGuid` | `string` | GUID of the target connection (the value of `TsgcWSConnection.Guid` captured in `OnConnect` or returned to the peer at handshake time). |
+| `aMessage` | `string` | Text payload to deliver; wrapped in the signalling envelope with an empty `Method` and `Channel` before being sent out. |
+
+**Returns:** `True` if a live connection with that GUID was found and the frame was queued for delivery; `False` when no such peer is connected. (`Boolean`)
+
+**Remarks**
+
+Low-level unicast primitive: targets a specific peer by GUID regardless of channel subscriptions, which makes it the right call for acknowledgments, server-initiated invitations or direct administrative messages. The payload is wrapped in a signalling envelope so the JavaScript shim can deliver it to the browser's application callback; it does not itself carry an SDP offer/answer or ICE candidate — those relays are triggered automatically by the peer-to-peer `sgc@webrtc` flow when clients negotiate.
+
+**Example**
+
+```pascal
+// greet the peer that just joined with a welcome payload
+procedure TForm1.WebRTCConnect(Connection: TsgcWSConnection);
+begin
+  WebRTCSrv.WriteData(Connection.Guid, '{"type":"welcome"}');
+end;
+```
 

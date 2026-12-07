@@ -64,22 +64,31 @@ unit: sgcHTTP2_Client
 ```pascal
 procedure ConnectAsync(const aURL: string);
 function Connect(const aURL: string): string;
+procedure Connect(Const aURL: string; const aResponseContent: TStream);
 procedure DeleteAsync(const aURL: string);
 function Delete(const aURL: string): string;
+procedure Delete(Const aURL: string; const aResponseContent: TStream);
 procedure OptionsAsync(const aURL: string);
 function Options(const aURL: string): string;
+procedure Options(Const aURL: string; const aResponseContent: TStream);
 procedure GetAsync(const aURL: string);
 function Get(const aURL: string): string;
+procedure Get(Const aURL: string; const aResponseContent: TStream);
 procedure PostAsync(const aURL: string; const aSource: TStream; aCorrelationId: Int64 = 0);
 function Post(const aURL: string; const aSource: TStream): string;
+procedure Post(const aURL: string; const aSource: TStream; const aResponseContent: TStream);
 procedure PutAsync(const aURL: string; const aSource: TStream);
 function Put(const aURL: string; const aSource: TStream): string;
+procedure Put(const aURL: string; const aSource: TStream; const aResponseContent: TStream);
 procedure PatchAsync(const aURL: string; const aSource: TStream);
 function Patch(const aURL: string; const aSource: TStream): string;
+procedure Patch(const aURL: string; const aSource: TStream; const aResponseContent: TStream);
 procedure QueryAsync(const aURL: string; const aSource: TStream);
 function Query(const aURL: string; const aSource: TStream): string;
+procedure Query(const aURL: string; const aSource: TStream; const aResponseContent: TStream);
 procedure TraceAsync(const aURL: string);
 function Trace(Const aURL: string): string;
+procedure Trace(Const aURL: string; const aResponseContent: TStream);
 procedure Head(const aURL: string);
 procedure Ping;
 procedure Close(aCode: Th2ErrorCodes = h2erNO_ERROR; const aDescription: String = '');
@@ -89,6 +98,8 @@ function PostFuture(const aURL: string; aData: TStream): IsgcFuture<string>;
 procedure AddCommand(const aCommand: TsgcTCPCommands);
 procedure AddBytes(const ABytes: TIdBytes);
 procedure BeforeDestruction;
+function Connect(const aTimeout: Integer = 10000): Boolean;
+function Disconnect(const aTimeout: Integer = 10000): Boolean;
 procedure QueueClear;
 ```
 

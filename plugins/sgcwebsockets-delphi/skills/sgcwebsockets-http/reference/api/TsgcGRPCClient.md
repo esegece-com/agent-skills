@@ -5,6 +5,52 @@ Edition: Enterprise
 
 Add `sgcHTTP` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+TsgcGRPCClient implements a gRPC client over HTTP/2 (using TsgcHTTP2Client as transport) and supports the four gRPC RPC patterns.
+
+TsgcGRPCClient implements a gRPC client that runs over HTTP/2. Follow the steps below to configure this component:
+
+**1.** Assign a **TsgcHTTP2Client** instance to the **Client** property; this component is used as the HTTP/2 transport. Set the Host, Port and TLS of the transport to point to the gRPC server.
+
+**2.** Handle the responses using the **OnGRPCResponse** event, then connect and call a unary method. example:
+
+```pascal
+    oHTTP2 := TsgcHTTP2Client.Create(nil);
+    oHTTP2.Host := 'grpc.example.com';
+    oHTTP2.Port := 443;
+    oHTTP2.TLS := True;
+
+    oGRPC := TsgcGRPCClient.Create(nil);
+    oGRPC.Client := oHTTP2;
+    oGRPC.OnGRPCResponse := OnGRPCResponseEvent;
+    oGRPC.CallAsync('helloworld.Greeter', 'SayHello', vRequestBytes);
+
+    procedure OnGRPCResponseEvent(Sender: TObject; const aResponse: TsgcGRPCResponse);
+    begin
+      if aResponse.StatusCode = grpcOK then
+        ShowMessage(aResponse.DataString);
+    end;
+```
+
+```cpp
+    TsgcHTTP2Client *oHTTP2 = new TsgcHTTP2Client();
+    oHTTP2->Host = "grpc.example.com";
+    oHTTP2->Port = 443;
+    oHTTP2->TLS = true;
+
+    TsgcGRPCClient *oGRPC = new TsgcGRPCClient();
+    oGRPC->Client = oHTTP2;
+    oGRPC->OnGRPCResponse = OnGRPCResponseEvent;
+    oGRPC->CallAsync("helloworld.Greeter", "SayHello", vRequestBytes);
+
+    void OnGRPCResponseEvent(TObject *Sender, const TsgcGRPCResponse *aResponse)
+    {
+      if (aResponse->StatusCode == grpcOK)
+        ShowMessage(aResponse->DataString);
+    }
+```
+
 ## Properties
 
 | Delphi | Type | C++Builder |

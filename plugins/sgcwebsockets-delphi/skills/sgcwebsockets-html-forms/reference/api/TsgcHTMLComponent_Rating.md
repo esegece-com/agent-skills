@@ -72,6 +72,7 @@ Delphi
 ```pascal
 function ProcessChange(aValue: Integer): string;
 class function Build(aValue: Integer; aMaxValue: Integer = 5; const aColor: string = '#ffc107'): string;
+class function Build(aValue: Integer; aMaxValue: Integer; aColor: TsgcHTMLColor): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;
 function MaxComponentEventBody: Int64;
@@ -83,6 +84,7 @@ C++Builder
 ```cpp
 UnicodeString __fastcall ProcessChange(int aValue);
 static UnicodeString __fastcall Build(int aValue, int aMaxValue = 5, const UnicodeString aColor = '#ffc107');
+static UnicodeString __fastcall Build(int aValue, int aMaxValue, TsgcHTMLColor aColor);
 bool __fastcall DispatchComponentEvent(const UnicodeString aEvent, TStrings * const aParams, UnicodeString &aResponse);
 bool __fastcall ServesComponentFiles();
 long long __fastcall MaxComponentEventBody();

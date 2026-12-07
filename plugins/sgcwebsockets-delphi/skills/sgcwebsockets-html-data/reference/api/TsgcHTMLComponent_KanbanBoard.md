@@ -76,7 +76,7 @@ Add `sgcHTML_Component_KanbanBoard` to your `uses` clause. Property and event ty
 Delphi
 
 ```pascal
-function AddColumn(const aTitle: string; aColor: TsgcHTMLColor = hcPrimary) : TsgcHTMLKanbanColumn;
+function AddColumn(const aTitle: string; aColor: TsgcHTMLColor = hcPrimary): TsgcHTMLKanbanColumn;
 procedure LoadFromDataSet(aDataSet: TDataSet; const aGroupField, aTitleField: string; const aDescField: string = ''; const aAssigneeField: string = '');
 function GetCardFragmentHTML(const aCardID: string): string;
 function GetCardInsertFragmentHTML(const aCardID: string; aIndex: Integer = -1): string;

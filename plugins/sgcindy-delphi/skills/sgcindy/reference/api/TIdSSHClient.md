@@ -46,11 +46,13 @@ Delphi
 
 ```pascal
 procedure Connect;
+procedure Connect(const aHost: string; aPort: Word);
 procedure Disconnect;
 function Active: Boolean;
 function OpenChannel(const aChannelType: string = 'session'): Cardinal;
 procedure CloseChannel(aChannelId: Cardinal);
 procedure SendChannelData(aChannelId: Cardinal; const aData: TIdBytes);
+procedure SendChannelData(aChannelId: Cardinal; const aData: string);
 procedure RequestPTY(aChannelId: Cardinal; const aTerminal: string = 'xterm'; aColumns: Cardinal = 80; aRows: Cardinal = 24; aPixelWidth: Cardinal = 0; aPixelHeight: Cardinal = 0);
 procedure RequestShell(aChannelId: Cardinal);
 procedure RequestExec(aChannelId: Cardinal; const aCommand: string);
@@ -60,7 +62,7 @@ procedure SendWindowChange(aChannelId: Cardinal; aColumns, aRows, aPixelWidth, a
 procedure SendSignal(aChannelId: Cardinal; const aSignal: string);
 procedure SendEOF(aChannelId: Cardinal);
 function Execute(const aCommand: string; aTimeout: Integer = 30000): string;
-function OpenDirectTCPIP(const aHost: string; aPort: Word; const aOriginatorIP: string = '127.0.0.1'; aOriginatorPort: Word = 0) : Cardinal;
+function OpenDirectTCPIP(const aHost: string; aPort: Word; const aOriginatorIP: string = '127.0.0.1'; aOriginatorPort: Word = 0): Cardinal;
 procedure RequestForwarding(const aBindAddress: string; aBindPort: Word);
 procedure CancelForwarding(const aBindAddress: string; aBindPort: Word);
 procedure Rekey;
@@ -71,11 +73,13 @@ C++Builder
 
 ```cpp
 void __fastcall Connect();
+void __fastcall Connect(const UnicodeString aHost, unsigned short aPort);
 void __fastcall Disconnect();
 bool __fastcall Active();
 unsigned int __fastcall OpenChannel(const UnicodeString aChannelType = 'session');
 void __fastcall CloseChannel(unsigned int aChannelId);
 void __fastcall SendChannelData(unsigned int aChannelId, const TIdBytes aData);
+void __fastcall SendChannelData(unsigned int aChannelId, const UnicodeString aData);
 void __fastcall RequestPTY(unsigned int aChannelId, const UnicodeString aTerminal = 'xterm', unsigned int aColumns = 80, unsigned int aRows = 24, unsigned int aPixelWidth = 0, unsigned int aPixelHeight = 0);
 void __fastcall RequestShell(unsigned int aChannelId);
 void __fastcall RequestExec(unsigned int aChannelId, const UnicodeString aCommand);

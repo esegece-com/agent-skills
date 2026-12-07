@@ -50,6 +50,7 @@ Delphi
 
 ```pascal
 procedure WriteData(const aText: String);
+procedure WriteData(const aStream: TStream);
 procedure Invoke(const aTarget: String; const aArguments: Array of Const; const aInvocationId: String = '');
 function InvokeAndWait(const aTarget: String; aArguments: Array of Const; aInvocationId: String; out Completion: TSignalRCore_Completion; const aTimeout: Integer = 10000): Boolean;
 procedure CancelInvocation(const aInvocationId: String);
@@ -69,6 +70,7 @@ C++Builder
 
 ```cpp
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(TStream * const aStream);
 void __fastcall Invoke(const UnicodeString aTarget, const System::TVarRec *aArguments, const NativeInt aArguments_High, const UnicodeString aInvocationId = '');
 bool __fastcall InvokeAndWait(const UnicodeString aTarget, System::TVarRec *aArguments, const NativeInt aArguments_High, UnicodeString aInvocationId, TSignalRCore_Completion &Completion, const int aTimeout = 10000);
 void __fastcall CancelInvocation(const UnicodeString aInvocationId);

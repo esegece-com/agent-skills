@@ -14,6 +14,7 @@ unit: sgcOpenAPI_Parser_Client
 
 ```pascal
 procedure Read(const aObject: TJSONArray);
+procedure Read(const aObject: TJSONObject);
 procedure ClearItems;
 ```
 

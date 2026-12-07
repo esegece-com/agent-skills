@@ -25,6 +25,6 @@ unit: sgcAI_Agent
 
 ```pascal
 procedure Assign(Source: TPersistent);
-function AddParam(const aName: string; aType: TsgcAIAgentToolParamType; const aDescription: string; aRequired: Boolean = True) : TsgcAIAgentToolParam;
+function AddParam(const aName: string; aType: TsgcAIAgentToolParamType; const aDescription: string; aRequired: Boolean = True): TsgcAIAgentToolParam;
 ```
 

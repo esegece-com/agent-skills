@@ -68,7 +68,7 @@ procedure Put(const aPath: string; const aSource: TStream; const aResponseConten
 procedure Patch(const aPath: string; const aSource: TStream; const aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
 procedure Trace(const aPath: string; aResponseContent: TStream = nil; const aRequest: TsgcHTTP2Request = nil);
 procedure Head(const aPath: string; const aRequest: TsgcHTTP2Request = nil);
-procedure DisconnectPeer(aCallOnDisconnectIfClosed : Boolean = False);
+procedure DisconnectPeer(aCallOnDisconnectIfClosed: Boolean = False);
 procedure AddTCPEndOfFrame(aByte: Byte);
 procedure ClearTCPEndOfFrame;
 procedure BeforeDestruction;

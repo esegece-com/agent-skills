@@ -136,6 +136,8 @@ unit: sgcHTML_Component_Grid
 procedure Clear;
 procedure AddRow(const aValues: array of string);
 procedure LoadFromDataSet(aDataSet: TDataSet);
+procedure LoadFromDataSet(aDataSet: TDataSet; const aFieldNames: array of string);
+procedure LoadFromDataSet(aDataSet: TDataSet; aMaxRows: Integer);
 procedure LoadFromDataSetTree(aDataSet: TDataSet; const aIdField, aParentIdField: string);
 procedure LoadFromDataSource;
 procedure ProcessAIQuery(const aQuery: string);

@@ -26,7 +26,7 @@ Delphi
 procedure Add(AFiber: TIdFiber);
 function HasFibers: Boolean;
 function ProcessInThisThread: Boolean;
-function WaitForFibers( ATimeout: Cardinal = Infinite ): Boolean;
+function WaitForFibers( ATimeout: Cardinal = Infinite): Boolean;
 procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 

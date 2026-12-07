@@ -20,7 +20,9 @@ unit: sgcHTTP_Google_Calendar
 procedure SortByOrder(aAscending: Boolean = True);
 procedure AddItem(const aItem: TsgcQueueItemBase);
 function DeleteItem(const aID: String): Boolean;
+function DeleteItem(const Index: Integer): Boolean;
 function GetItem(const aID: String): TsgcQueueItemBase;
+function GetItem(const Index: Integer): TsgcQueueItemBase;
 procedure Clear;
 procedure Add(Item: Pointer);
 procedure AddKey(Item: Pointer; const aKey: String);

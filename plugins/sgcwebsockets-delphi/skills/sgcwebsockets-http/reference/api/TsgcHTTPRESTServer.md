@@ -5,6 +5,34 @@ Edition: Professional
 
 Add `sgcHTTP_REST_Server` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+HTTP server component with CORS, the /metrics and /health endpoints and multi-tenancy — TsgcHTTPServer plus the extras a REST service usually needs.
+
+TsgcHTTPRESTServer is a TsgcHTTPServer with three extras: CORS, the /metrics and /health endpoints, and multi-tenancy. It descends directly from TsgcHTTPServer, so it inherits the whole HTTP server (Port, Bindings, Active, DocumentRoot, SSL, SSLOptions, Authentication, KeepAlive, HTTPCompression, sessions, HTTP/2, HTTP/3, thread pool, IOCP/EPOLL engines, firewall, rate limiter, OnCommandGet, OnCommandOther, OnBeforeCommand...) and adds exactly four properties on top of it. You find it in the **SGC REST** page of the component palette.
+
+TsgcHTTPServer stays a plain HTTP server and everything extra lives here. That split is deliberate: an application that only publishes an HTTP endpoint keeps the smaller component, and an application that publishes a REST API gets the extras without having to write them again. Because CORS, the statistics endpoints and multi-tenancy are additions and not changes, code written for TsgcHTTPServer keeps working unchanged when the component is swapped.
+
+Each extra is opt in and costs nothing until it is configured. CORS is disabled by default, **ServerStats** and **Tenancy** are unassigned by default, and the tenant resolution returns immediately when no component is attached or its Resolution is trNone, so an unused Tenancy costs a single pointer test per request. A server that started sending Access-Control-Allow-Origin: * after an upgrade would be a security regression, which is why none of the three is ever on unless you turn it on.
+
+Follow the steps below to configure this component:
+
+**1.** Drop a TsgcHTTPRESTServer component in the form
+
+**2.** Set Port (default is 80). If you are behind a firewall probably you will need to configure it.
+
+**3.** Handle OnCommandGet / OnCommandOther to answer requests, or set DocumentRoot to serve static files automatically.
+
+AResponseInfo.ContentType := 'application/json'; AResponseInfo.ContentText := '{"status":"ok"}';
+
+**CORSOptions:** set Enabled = true to answer cross-origin browser calls. The OPTIONS preflight is answered by the server with a 204 plus the CORS headers, so you never write an OPTIONS branch of your own. The headers are added once per request and only when the request was not already answered by an API (the OpenAPI engine adds its own), so they are never emitted twice.
+
+**ServerStats:** assign a TsgcHTTPServerStats component to publish /metrics and /health. Both endpoints are served after the Authentication gate, so they inherit whatever authentication the server enforces and are never public unless the server is.
+
+**Tenancy:** assign a TsgcHTTPServer_Tenancy component to resolve the tenant of every request from the host name, the path, a header or a JWT claim. Read the resolved value from the **Tenant** property inside OnBeforeCommand, OnCommandGet and OnCommandOther.
+
+**4.** Create a procedure and set property Active = true.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -128,11 +156,15 @@ procedure DisconnectAll;
 procedure AddBeforeStopHandler(const aHandler: TNotifyEvent);
 procedure RemoveBeforeStopHandler(const aHandler: TNotifyEvent);
 procedure Broadcast(const aMessage: string; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = '');
+procedure Broadcast(aStream: TStream; const aChannel: string = ''; const aProtocol: string = ''; const Exclude: String = ''; const Include: String = ''; const aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 function WriteData(const aGuid, aMessage: string): Boolean;
+function WriteData(const aGuid: String; aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone): Boolean;
 procedure Ping(const aText: string = '');
 procedure SetNotifyEvents(const Value: TwsNotifyEvent);
 procedure RegisterProtocol(aObject: TsgcWSProtocol);
+procedure RegisterProtocol(aProtocol: String);
 procedure UnRegisterProtocol(aObject: TsgcWSProtocol);
+procedure UnRegisterProtocol(aProtocol: String);
 procedure EnterCS;
 procedure LeaveCS;
 function AssignedCS: Boolean;
@@ -157,11 +189,15 @@ void __fastcall DisconnectAll();
 void __fastcall AddBeforeStopHandler(const TNotifyEvent aHandler);
 void __fastcall RemoveBeforeStopHandler(const TNotifyEvent aHandler);
 void __fastcall Broadcast(const UnicodeString aMessage, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '');
+void __fastcall Broadcast(TStream * aStream, const UnicodeString aChannel = '', const UnicodeString aProtocol = '', const UnicodeString Exclude = '', const UnicodeString Include = '', const int aSize = 0, const TwsStreaming aStreaming = stmNone);
 bool __fastcall WriteData(const UnicodeString aGuid, const UnicodeString aMessage);
+bool __fastcall WriteData(const UnicodeString aGuid, TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
 void __fastcall Ping(const UnicodeString aText = '');
 void __fastcall SetNotifyEvents(const TwsNotifyEvent Value);
 void __fastcall RegisterProtocol(TsgcWSProtocol * aObject);
+void __fastcall RegisterProtocol(UnicodeString aProtocol);
 void __fastcall UnRegisterProtocol(TsgcWSProtocol * aObject);
+void __fastcall UnRegisterProtocol(UnicodeString aProtocol);
 void __fastcall EnterCS();
 void __fastcall LeaveCS();
 bool __fastcall AssignedCS();

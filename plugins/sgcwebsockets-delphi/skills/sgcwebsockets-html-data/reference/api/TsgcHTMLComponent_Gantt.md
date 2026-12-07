@@ -69,7 +69,7 @@ Delphi
 
 ```pascal
 procedure AddTask(const aTitle: string; aStart, aEnd: TDateTime; aProgress: Integer = 0; aColor: TsgcHTMLColor = hcPrimary; const aAssignee: string = '');
-function AddTaskEx(const aId, aTitle: string; aStart, aEnd: TDateTime; const aDependsOn: string = ''; aProgress: Integer = 0; aColor: TsgcHTMLColor = hcPrimary; const aAssignee: string = '') : TsgcHTMLGanttTask;
+function AddTaskEx(const aId, aTitle: string; aStart, aEnd: TDateTime; const aDependsOn: string = ''; aProgress: Integer = 0; aColor: TsgcHTMLColor = hcPrimary; const aAssignee: string = ''): TsgcHTMLGanttTask;
 procedure LoadFromDataSet(aDataSet: TDataSet; const aIdField, aTaskField, aStartField, aEndField: string; const aProgressField: string = ''; const aAssigneeField: string = ''; const aDependsOnField: string = '');
 procedure ProcessTaskMoved(const aTaskId, aNewStart, aNewEnd: string);
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;

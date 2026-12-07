@@ -37,6 +37,8 @@ procedure Receive(var ABuffer: TIdBytes);
 procedure Send(var ABuffer: TIdBytes);
 procedure Connect(AConnection: TComponent);
 procedure Disconnect;
+procedure Receive(var VBuffer: TIdBytes);
+procedure Send(var VBuffer: TIdBytes);
 procedure RemoveFreeNotification(AComponent: TComponent);
 ```
 
@@ -47,6 +49,8 @@ void __fastcall Receive(TIdBytes &ABuffer);
 void __fastcall Send(TIdBytes &ABuffer);
 void __fastcall Connect(TComponent * AConnection);
 void __fastcall Disconnect();
+void __fastcall Receive(TIdBytes &VBuffer);
+void __fastcall Send(TIdBytes &VBuffer);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);
 ```
 

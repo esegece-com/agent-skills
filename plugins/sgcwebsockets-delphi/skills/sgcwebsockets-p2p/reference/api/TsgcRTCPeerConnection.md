@@ -5,6 +5,85 @@ Edition: Enterprise
 
 Add `sgcP2P` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+The TsgcRTCPeerConnection is a client component that allows you to connect peers using P2P through UDP.
+
+**[*Currently this component is in development]**
+
+The TsgcRTCPeerConnection is a client component that allows you to connect peers using P2P through UDP. The flow can be broken into 4 steps:
+
+- Signaling
+- Connecting
+- Securing
+- Communicating
+
+To implement those steps, the client makes use of the following protocols:
+
+- **WebSocket:** this protocol is used for signaling, the clients exchange the Session Description Protocol and the local, public and Relayed IP addresses.
+- **UDP:** this is the transport protocol, the client uses UDP to send/receive messages between peers.
+- **DTLS:** similar to TLS, is an encryption specification that secures the message between peers, avoiding third-parties to read/write messages.
+- **STUN:** protocol to obtain the public IP address.
+- **TURN:** protocol to relay IP addresses when peers are behind NATs.
+- **ICE:** protocol to find which IP Address and Ports are accessible between peers.
+
+### Signaling
+
+When the client starts it has no idea who it is going to communicate with or what it is going to communicate about. Signaling uses the SDP (Session Description Protocol) which contains details like:
+
+- IPs and Ports where the peer is reachable.
+- Fingerprint's Certificate used to secure the communication.
+- User and Password.
+- ...
+
+The Signaling makes use of the WebSocket protocol to exchange the data, it works through a subprotocol and it's implemented in the TsgcWSPServer_RTCPeerConnection component on server side.
+
+The TsgcRTCPeerConnection already creates internally a websocket client with TsgcWSPClient_RTCPeerConnection attached.
+
+To obtain the IPs and Ports, the client makes use of the STUN/TURN protocols to obtain this information. So a STUN/TURN server is required too.
+
+**Links:**
+
+- RTCPeerConnection WebSocket Server
+- RTCPeerConnection WebSocket Client
+- RTCPeerConnection STUN TURN
+- RTCPeerConnection Signaling
+
+### Connecting
+
+Once the 2 peers know the candidates and SDPs, the client uses another standard protocol called ICE.
+
+ICE (Interactive Connection Establishment) allows the establishment of a connection between 2 peers. The peers can be in the same network or behind a NAT... ICE is a solution to establishing a direct connection without a central server. If the connection cannot be P2P, ICE will use TURN to relay the data using a TURN server.
+
+Once ICE finds a valid candidate that can connect between the two peers, the next step is to encrypt the communication.
+
+**Links:**
+
+- RTCPeerConnection ICE
+
+### Securing
+
+After the peers have connected, the communication must be secure. This is done using DTLS, which is a cryptographic protocol used to secure communication over UDP.
+
+Once the DTLS handshake has been successfully processed, another protocol is used, SRTP (Secure Real-Time Transport Protocol), currently SRTP is not implemented.
+
+**Links:**
+
+- RTCPeerConnection DTLS
+
+### Communicating
+
+Once the 2 peers are using a secure protocol, the communication is done using 2 protocols:
+
+- **RTP:** Real Time Transport Protocol: used to exchange media encrypted with SRTP.
+- **SCTP:** Stream Control Transmission Protocol, used to send and receive DataChannel messages encrypted with dTLS.
+
+Currently these protocols are not implemented, but you can send/receive data using DTLS over UDP.
+
+**Links:**
+
+- RTCPeerConnection Data
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -62,6 +141,7 @@ Delphi
 procedure Clear;
 procedure GatherCandidates;
 procedure WriteData(const aText: string);
+procedure WriteData(const aBytes: TBytes);
 procedure CreateOffer;
 procedure CreateAnswer;
 procedure SetLocalDescription(const aType: string; const aSDP: string = '');
@@ -80,6 +160,7 @@ C++Builder
 void __fastcall Clear();
 void __fastcall GatherCandidates();
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(const System::DynamicArray<System::Byte> aBytes);
 void __fastcall CreateOffer();
 void __fastcall CreateAnswer();
 void __fastcall SetLocalDescription(const UnicodeString aType, const UnicodeString aSDP = '');
@@ -97,4 +178,104 @@ void __fastcall RemoveTrack(TsgcRTCTrack * aTrack);
 | `Clear` | Resets the peer-connection state and releases the active channel binding. |
 | `GatherCandidates` | Starts the ICE candidate gathering process. |
 | `WriteData` | Sends data to the remote peer through the negotiated candidate pair. |
+
+## Method details
+
+### Clear
+
+Resets the peer-connection state and releases the active channel binding.
+
+```pascal
+procedure Clear;
+```
+
+```cpp
+void __fastcall Clear();
+```
+
+**Remarks**
+
+Discards the currently nominated candidate pair, the DTLS candidate pair and any TURN channel binding that had been created for the session. Call it before restarting a negotiation, switching rooms, or when the remote peer has disconnected and you want to reuse the same component instance for a new session.
+
+Clear does not close the signalling WebSocket nor release the options; set Active to False on the WebSocket or free the component to tear down the underlying connections.
+
+**Example**
+
+```pascal
+// ... remote peer disconnected, reset state and try again
+oRTC.Clear;
+oRTC.GatherCandidates;
+```
+
+### GatherCandidates
+
+Starts the ICE candidate gathering process.
+
+```pascal
+procedure GatherCandidates;
+```
+
+```cpp
+void __fastcall GatherCandidates();
+```
+
+**Remarks**
+
+Entry point of the full WebRTC session. The method:
+
+- Connects the internal signalling WebSocket client to the server configured in RTCOptions.WebSocket (firing OnRTCWebSocketBeforeConnect and OnRTCWebSocketConnect).
+- Starts the ICE agent, which uses the configured STUN/TURN server to produce host, server-reflexive and relayed candidates. Each candidate is reported through OnRTCLocalCandidate and forwarded to the peer over the signalling channel.
+- Triggers SDP negotiation; the local description is raised through OnRTCLocalDescription.
+
+If the signalling WebSocket cannot be reached the method raises an exception; otherwise the handshake runs asynchronously until a candidate pair is nominated and OnRTCConnect is fired.
+
+**Example**
+
+```pascal
+oRTC.RTCOptions.WebSocket.Host := 'signal.server.com';
+oRTC.RTCOptions.WebSocket.Port := 443;
+oRTC.RTCOptions.WebSocket.TLS := True;
+oRTC.RTCOptions.ICE.Host := 'turn.server.com';
+oRTC.RTCOptions.ICE.Port := 3478;
+
+// ... start signalling + ICE gathering
+oRTC.GatherCandidates;
+```
+
+### WriteData
+
+Sends data to the remote peer through the negotiated candidate pair.
+
+```pascal
+procedure WriteData(const aText: string);
+procedure WriteData(const aBytes: TBytes);
+```
+
+```cpp
+void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(const System::DynamicArray<System::Byte> aBytes);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `const string` | UTF-8 payload to transmit to the remote peer. |
+
+**Remarks**
+
+Routes the supplied payload through the candidate pair that was nominated by ICE. The transport chosen depends on the remote candidate type:
+
+- **Host / Peer-Reflexive / Server-Reflexive** — the bytes are sent directly to the remote IP and port; if DTLS is enabled in RTCOptions.DTLS the payload is encrypted first.
+- **Relay** — the bytes are relayed through the TURN server, using the existing channel binding (SendChannelData) when available or an indication otherwise.
+
+Call WriteData only after OnRTCConnect has fired; writing before a candidate pair is nominated is silently ignored.
+
+**Example**
+
+```pascal
+procedure TForm1.oRTCConnect(Sender: TObject;
+  const aCandidatePair: TsgcICE_CandidatePair);
+begin
+  oRTC.WriteData('Hello peer!');
+end;
+```
 

@@ -5,6 +5,21 @@ Edition: Enterprise
 
 Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+The E2EE server protocol component routes encrypted direct and group messages between clients while keeping payloads opaque.
+
+The E2EE server protocol component routes encrypted direct and group messages between clients while keeping payloads opaque. Drop it on a form, assign a TsgcWebSocketHTTPServer (or other server component) to the **Server** property, and configure the E2EE options. The implementation lives in the unit **sgcWebSocket_Protocol_E2EE_Server**.
+
+### Configuration
+
+To use the component:
+
+- Set **Server** to a configured **TsgcWebSocketHTTPServer** instance.
+- Configure acknowledgment handling in **E2EE_Options.Ack**.
+- Choose how new public keys are handled with **E2EE_Options.PublicKeys.ReceiveNewPublicKey**.
+- Set **Server.Active := True** to begin listening.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |

@@ -5,6 +5,12 @@ Edition: Professional
 
 Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+This is the Server Presence Protocol Component.
+
+This is the Server Presence Protocol Component. You need to drop this component in the form and select a TsgcWebSocketServer Component using Server Property.
+
 ## Properties
 
 | Delphi | Type | C++Builder | Description |
@@ -78,4 +84,37 @@ void __fastcall QueueClear();
 | Methods | Description |
 | --- | --- |
 | `Broadcast` | Sends a message to all connected clients, or only to members of a given channel. |
+
+## Method details
+
+### Broadcast
+
+Sends a message to all connected clients, or only to members of a given channel.
+
+```pascal
+procedure Broadcast(const aText: string; const aChannel: string = '');
+```
+
+```cpp
+void __fastcall Broadcast(const UnicodeString aText, const UnicodeString aChannel = '');
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `const string` | The message text to broadcast. |
+| `aChannel` | `const string` | Optional channel name. When empty (the default) the message is delivered to every client connected to the Presence protocol; when set, only members subscribed to that channel receive it. |
+
+**Remarks**
+
+Broadcast lets the server push a text message without going through any client Publish call. With an empty channel name the message is relayed to every client using the Presence protocol; passing a channel name restricts delivery to the members currently subscribed to that channel.
+
+**Example**
+
+```pascal
+// send to every client connected to the Presence protocol
+oPresenceServer.Broadcast('Server maintenance in 5 minutes');
+
+// send only to members subscribed to the 'news' channel
+oPresenceServer.Broadcast('Breaking news', 'news');
+```
 

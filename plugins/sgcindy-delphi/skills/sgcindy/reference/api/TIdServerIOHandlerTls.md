@@ -27,7 +27,9 @@ Delphi
 function MakeFTPSvrPasv: TIdSSLIOHandlerSocketBase;
 function MakeFTPSvrPort: TIdSSLIOHandlerSocketBase;
 function MakeClientIOHandler(AYarn: TIdYarn) : TIdIOHandler;
+function MakeClientIOHandler: TIdSSLIOHandlerSocketBase;
 function Accept(ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TIdYarn): TIdIOHandler;
+function MakeClientIOHandler(ATheThread:TIdYarn ): TIdIOHandler;
 procedure Listen(ASocket: TIdSocketHandle);
 procedure StopListening;
 procedure SetServer(const aValue: TObject);
@@ -46,7 +48,9 @@ C++Builder
 TIdSSLIOHandlerSocketBase * __fastcall MakeFTPSvrPasv();
 TIdSSLIOHandlerSocketBase * __fastcall MakeFTPSvrPort();
 TIdIOHandler * __fastcall MakeClientIOHandler(TIdYarn * AYarn);
+TIdSSLIOHandlerSocketBase * __fastcall MakeClientIOHandler();
 TIdIOHandler * __fastcall Accept(TIdSocketHandle * ASocket, TIdThread * AListenerThread, TIdYarn * AYarn);
+TIdIOHandler * __fastcall MakeClientIOHandler(TIdYarn * ATheThread);
 void __fastcall Listen(TIdSocketHandle * ASocket);
 void __fastcall StopListening();
 void __fastcall SetServer(TObject * const aValue);

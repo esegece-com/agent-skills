@@ -13,7 +13,7 @@ unit: sgcAI_Chat
 ## Methods
 
 ```pascal
-function Add(const aName, aDescription, aInputSchema: string) : TsgcAIChatToolDefinition;
+function Add(const aName, aDescription, aInputSchema: string): TsgcAIChatToolDefinition;
 procedure Clear;
 function IndexOf(const aName: string): Integer;
 ```

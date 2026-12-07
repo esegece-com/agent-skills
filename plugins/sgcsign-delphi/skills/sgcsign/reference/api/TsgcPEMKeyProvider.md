@@ -35,28 +35,36 @@ Delphi
 
 ```pascal
 procedure LoadFromFile;
+procedure LoadFromFile(const aCertFile, aKeyFile: string; const aKeyPassword: string = '');
 procedure LoadCertificateOnly;
+procedure LoadCertificateOnly(const aCertFile: string);
 function SignDataPSS(const aData: TBytes): TBytes;
 function SupportsSignDigest: Boolean;
 procedure SaveToP12(const aFileName: string; const aPassword: string);
 function SaveToP12Bytes(const aPassword: string): TBytes;
 function GetIssuerCertificate: TBytes;
+function GetIssuerCertificate(const aCertDER: TBytes): TBytes;
 function GetCertificateChain: TsgcCertificateChain;
+function GetCertificateChain(const aCertDER: TBytes): TsgcCertificateChain;
 function SignDigest(const aDigest: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
-function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm) : TBytes;
+function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
 ```
 
 C++Builder
 
 ```cpp
 void __fastcall LoadFromFile();
+void __fastcall LoadFromFile(const UnicodeString aCertFile, const UnicodeString aKeyFile, const UnicodeString aKeyPassword = '');
 void __fastcall LoadCertificateOnly();
+void __fastcall LoadCertificateOnly(const UnicodeString aCertFile);
 System::DynamicArray<System::Byte> __fastcall SignDataPSS(const System::DynamicArray<System::Byte> aData);
 bool __fastcall SupportsSignDigest();
 void __fastcall SaveToP12(const UnicodeString aFileName, const UnicodeString aPassword);
 System::DynamicArray<System::Byte> __fastcall SaveToP12Bytes(const UnicodeString aPassword);
 System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate(const System::DynamicArray<System::Byte> aCertDER);
 TsgcCertificateChain __fastcall GetCertificateChain();
+TsgcCertificateChain __fastcall GetCertificateChain(const System::DynamicArray<System::Byte> aCertDER);
 System::DynamicArray<System::Byte> __fastcall SignDigest(const System::DynamicArray<System::Byte> aDigest, TsgcHashAlgorithm aHashAlg);
 System::DynamicArray<System::Byte> __fastcall SignDataWithHash(const System::DynamicArray<System::Byte> aData, TsgcHashAlgorithm aHashAlg);
 ```

@@ -33,6 +33,7 @@ function RecvFromUDP(AHandle: TIdSocketHandle; var ABuffer : TIdBytes; var VPeer
 procedure SendToUDP(AHandle: TIdSocketHandle; const AHost: string; const APort: TIdPort; const AIPVersion: TIdIPVersion; const ABuffer : TIdBytes);
 procedure Connect(AIOHandler: TIdIOHandler; const AHost: string; const APort: TIdPort; const AIPVersion: TIdIPVersion = ID_DEFAULT_IP_VERSION);
 procedure Bind(AIOHandler: TIdIOHandler; const AHost: string; const APort: TIdPort; const AIPVersion: TIdIPVersion = ID_DEFAULT_IP_VERSION);
+procedure Bind(AIOHandler: TIdIOHandler; const APort: TIdPort);
 function Listen(AIOHandler: TIdIOHandler; const ATimeOut: Integer): Boolean;
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
 procedure DoWork(AWorkMode: TWorkMode; const ACount: Int64);

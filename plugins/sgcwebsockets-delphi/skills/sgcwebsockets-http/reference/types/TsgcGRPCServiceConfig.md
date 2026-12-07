@@ -14,7 +14,7 @@ unit: sgcGRPC_ServiceConfig
 ```pascal
 procedure Clear;
 procedure LoadFromJSON(const aJSON: string);
-function FindMethodConfig(const aService, aMethod: string) : TsgcGRPCMethodConfig;
+function FindMethodConfig(const aService, aMethod: string): TsgcGRPCMethodConfig;
 function MethodConfigCount: Integer;
 function GetMethodConfig(aIndex: Integer): TsgcGRPCMethodConfig;
 ```

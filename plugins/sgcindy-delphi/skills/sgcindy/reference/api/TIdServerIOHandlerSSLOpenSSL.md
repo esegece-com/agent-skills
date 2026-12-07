@@ -38,9 +38,11 @@ function Accept(ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TId
 function MakeClientIOHandler: TIdSSLIOHandlerSocketBase;
 function MakeFTPSvrPort: TIdSSLIOHandlerSocketBase;
 function MakeFTPSvrPasv: TIdSSLIOHandlerSocketBase;
+function MakeClientIOHandler(ATheThread:TIdYarn ): TIdIOHandler;
 procedure Listen(ASocket: TIdSocketHandle);
 procedure StopListening;
 procedure SetServer(const aValue: TObject);
+function MakeClientIOHandler(AYarn: TIdYarn): TIdIOHandler;
 procedure SetScheduler(AScheduler: TIdScheduler);
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
 procedure DoWork(AWorkMode: TWorkMode; const ACount: Int64);
@@ -57,9 +59,11 @@ TIdIOHandler * __fastcall Accept(TIdSocketHandle * ASocket, TIdThread * AListene
 TIdSSLIOHandlerSocketBase * __fastcall MakeClientIOHandler();
 TIdSSLIOHandlerSocketBase * __fastcall MakeFTPSvrPort();
 TIdSSLIOHandlerSocketBase * __fastcall MakeFTPSvrPasv();
+TIdIOHandler * __fastcall MakeClientIOHandler(TIdYarn * ATheThread);
 void __fastcall Listen(TIdSocketHandle * ASocket);
 void __fastcall StopListening();
 void __fastcall SetServer(TObject * const aValue);
+TIdIOHandler * __fastcall MakeClientIOHandler(TIdYarn * AYarn);
 void __fastcall SetScheduler(TIdScheduler * AScheduler);
 void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
 void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);

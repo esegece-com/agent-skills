@@ -33,5 +33,7 @@ unit: sgcAMQP1_Session
 
 ```pascal
 procedure CloseLink(const aError: TsgcAMQP1RecordError);
+procedure CloseLink(const aError: string);
+procedure CloseLink;
 ```
 

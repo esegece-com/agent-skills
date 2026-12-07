@@ -35,8 +35,13 @@ unit: sgcWebSocket_API_CexPlus
 
 ```pascal
 function AddPair(const aName, aValue: String; aObjectAsString: Boolean = False): IsgcObjectJSON;
-function AddObject(const aName: string; const aValue: string = '') : IsgcObjectJSON;
-function AddArray(const aName: string; const aValue: string = '') : IsgcObjectJSON;
+function AddPair(const aName: String; const aValue: Integer): IsgcObjectJSON;
+function AddPair(const aName: String; const aValue: Int64): IsgcObjectJSON;
+function AddPair(const aName: String; const aValue: Double): IsgcObjectJSON;
+function AddPair(const aName: String; const aValue: Boolean): IsgcObjectJSON;
+function AddPair(const aName: String): IsgcObjectJSON;
+function AddObject(const aName: string; const aValue: string = ''): IsgcObjectJSON;
+function AddArray(const aName: string; const aValue: string = ''): IsgcObjectJSON;
 procedure Clear;
 procedure Read(aText: String);
 procedure SaveToFile(const aFilename: string);

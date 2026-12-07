@@ -46,6 +46,7 @@ Delphi
 
 ```pascal
 procedure WriteData(const aText: String);
+procedure WriteData(const aStream: TStream);
 procedure BeforeDestruction;
 procedure QueueClear;
 ```
@@ -54,6 +55,7 @@ C++Builder
 
 ```cpp
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(TStream * const aStream);
 void __fastcall BeforeDestruction();
 void __fastcall QueueClear();
 ```

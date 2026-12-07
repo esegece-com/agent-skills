@@ -22,6 +22,9 @@ function TryStartAuthenticate(const AHost, AProtocolName : String; var VInitialR
 function StartAuthenticate(const AChallenge, AHost, AProtocolName : String): String;
 function ContinueAuthenticate(const ALastResponse, AHost, AProtocolName : String): String;
 function IsReadyToStart: Boolean;
+function TryStartAuthenticate(const AHost: string; const APort: TIdPort; const AProtocolName : string; var VInitialResponse: string): Boolean;
+function StartAuthenticate(const AChallenge, AHost: string; const APort: TIdPort; const AProtocolName : string): string;
+function ContinueAuthenticate(const ALastResponse, AHost: string; const APort: TIdPort; const AProtocolName : string): string;
 procedure FinishAuthenticate;
 function IsAuthProtocolAvailable(AFeatStrings : TStrings) : Boolean;
 procedure RemoveFreeNotification(AComponent: TComponent);
@@ -35,6 +38,9 @@ bool __fastcall TryStartAuthenticate(const UnicodeString AHost, const UnicodeStr
 UnicodeString __fastcall StartAuthenticate(const UnicodeString AChallenge, const UnicodeString AHost, const UnicodeString AProtocolName);
 UnicodeString __fastcall ContinueAuthenticate(const UnicodeString ALastResponse, const UnicodeString AHost, const UnicodeString AProtocolName);
 bool __fastcall IsReadyToStart();
+bool __fastcall TryStartAuthenticate(const UnicodeString AHost, const TIdPort APort, const UnicodeString AProtocolName, UnicodeString &VInitialResponse);
+UnicodeString __fastcall StartAuthenticate(const UnicodeString AChallenge, const UnicodeString AHost, const TIdPort APort, const UnicodeString AProtocolName);
+UnicodeString __fastcall ContinueAuthenticate(const UnicodeString ALastResponse, const UnicodeString AHost, const TIdPort APort, const UnicodeString AProtocolName);
 void __fastcall FinishAuthenticate();
 bool __fastcall IsAuthProtocolAvailable(TStrings * AFeatStrings);
 void __fastcall RemoveFreeNotification(TComponent * AComponent);

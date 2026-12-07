@@ -66,7 +66,7 @@ Delphi
 ```pascal
 class function BuildCard(aLineCount: Integer = 3; aAnimation: TsgcHTMLPlaceholderAnimation = paGlow): string;
 class function BuildText(aLineCount: Integer = 3; aAnimation: TsgcHTMLPlaceholderAnimation = paGlow): string;
-class function BuildButton(aAnimation : TsgcHTMLPlaceholderAnimation = paGlow): string;
+class function BuildButton(aAnimation: TsgcHTMLPlaceholderAnimation = paGlow): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;
 function MaxComponentEventBody: Int64;

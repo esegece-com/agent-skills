@@ -17,7 +17,7 @@ function AddAction(const aSourceNodeID: string; aTrigger: TsgcHTMLDesignTrigger;
 procedure GetActionsFor(const aNodeID: string; aList: TList; aComponent: TComponent = nil);
 function HasActionsFor(const aNodeID: string; aComponent: TComponent = nil): Boolean;
 function FindBySource(const aNodeID: string): TsgcHTMLDesignAction;
-function FindBySourceComponent(aComponent: TComponent) : TsgcHTMLDesignAction;
+function FindBySourceComponent(aComponent: TComponent): TsgcHTMLDesignAction;
 procedure ClearComponent(aComponent: TComponent);
 ```
 

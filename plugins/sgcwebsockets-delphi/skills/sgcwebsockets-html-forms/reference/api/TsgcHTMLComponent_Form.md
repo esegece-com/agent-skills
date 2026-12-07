@@ -91,7 +91,7 @@ procedure Unlock;
 procedure ProcessSmartPaste(const aText: string);
 procedure LoadValuesFromJSON(const aJSON: string);
 procedure ClearAIFilled;
-function Validate(const aParams: TStrings; const aErrors: TStrings) : Boolean;
+function Validate(const aParams: TStrings; const aErrors: TStrings): Boolean;
 function GetValidationResponse(const aErrors: TStrings): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;

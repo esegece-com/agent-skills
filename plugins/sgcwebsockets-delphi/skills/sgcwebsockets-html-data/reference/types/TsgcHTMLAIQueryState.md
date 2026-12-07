@@ -18,7 +18,7 @@ procedure Clear;
 function IsEmpty: Boolean;
 procedure Assign(aSource: TsgcHTMLAIQueryState);
 function ToJSON: string;
-function FromJSON(const aJSON: string; aColumns: TsgcHTMLAIColumns) : Boolean;
+function FromJSON(const aJSON: string; aColumns: TsgcHTMLAIColumns): Boolean;
 function ChipText: string;
 ```
 

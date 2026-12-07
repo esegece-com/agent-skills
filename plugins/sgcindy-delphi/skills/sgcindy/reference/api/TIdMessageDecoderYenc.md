@@ -29,8 +29,9 @@ Delphi
 ```pascal
 function ReadBody(ADestStream: TStream; var AMsgEnd: Boolean): TIdMessageDecoder;
 procedure ReadHeader;
-function ReadLn(const ATerminator: string = LF; AByteEncoding: IIdTextEncoding = nil ; ADestEncoding: IIdTextEncoding = nil ): string;
-function ReadLnRFC(var VMsgEnd: Boolean; AByteEncoding: IIdTextEncoding = nil ; ADestEncoding: IIdTextEncoding = nil ): String;
+function ReadLn(const ATerminator: string = LF; AByteEncoding: IIdTextEncoding = nil; ADestEncoding: IIdTextEncoding = nil): string;
+function ReadLnRFC(var VMsgEnd: Boolean; AByteEncoding: IIdTextEncoding = nil; ADestEncoding: IIdTextEncoding = nil): String;
+function ReadLnRFC(var VMsgEnd: Boolean; const ALineTerminator: String; const ADelim: String = '.'; AByteEncoding: IIdTextEncoding = nil; ADestEncoding: IIdTextEncoding = nil): String;
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
 procedure DoWork(AWorkMode: TWorkMode; const ACount: Int64);
 procedure EndWork(AWorkMode: TWorkMode);
@@ -44,6 +45,7 @@ TIdMessageDecoder * __fastcall ReadBody(TStream * ADestStream, bool &AMsgEnd);
 void __fastcall ReadHeader();
 UnicodeString __fastcall ReadLn(const UnicodeString ATerminator = LF, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
 UnicodeString __fastcall ReadLnRFC(bool &VMsgEnd, _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
+UnicodeString __fastcall ReadLnRFC(bool &VMsgEnd, const UnicodeString ALineTerminator, const UnicodeString ADelim = '.', _di_IIdTextEncoding AByteEncoding = nil, _di_IIdTextEncoding ADestEncoding = nil);
 void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
 void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);
 void __fastcall EndWork(TWorkMode AWorkMode);

@@ -42,8 +42,10 @@ procedure StopWebhook;
 function GetHoppers: string;
 function CreateHopper(const aBody: string): string;
 function GetHopper(const aId: string): string;
+function GetHopper(const aId: string; var aHopper: TsgcHTTPCTHopper): Boolean;
 function DeleteHopper(const aId: string): string;
-function UpdateHopper(const aId: string; const aBody: string) : string;
+function UpdateHopper(const aId: string; const aBody: string): string;
+function UpdateHopper(const aId: string; const aHopper: TsgcHTTPCTHopper): string;
 function GetOpenOrders(const aId: string): string;
 function CreateNewOrder(const aId: string; const aOrder: TsgcHTTPCTHOrder): string;
 function PlaceMarketOrder(const aId: string; aOrderSide: TsgcHTTPCTHOrderSide; const aCoin: string; aAmount: Extended): string;
@@ -67,10 +69,12 @@ function GetSignalStats(const aSignalId: String; const aExchange: String = ''): 
 procedure Abort;
 function Get(const aURL: String; const aHeaders: TStrings = nil; aSSE: Boolean = False): String;
 function Post(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
+procedure Post(const aURL, aBody: String; const aResponseStream: TStream; const aHeaders: TStrings = nil);
 function Delete(const aURL: String; const aHeader: TStrings = nil; const aBody: string = ''): String;
 function Patch(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Put(const aURL, aBody: String; const aHeaders: TStrings = nil): String;
 function Query(const aURL, aBody: String; const aHeaders: TStrings = nil; const aMultipartFormData: TIdMultiPartFormDataStream = nil; aForceHTTP1: Boolean = False; aSSE: Boolean = False; const aResponseHeaders: TStrings = nil): String;
+procedure Query(const aURL, aBody: String; const aResponseStream: TStream; const aHeaders: TStrings = nil);
 ```
 
 C++Builder
@@ -81,8 +85,10 @@ void __fastcall StopWebhook();
 UnicodeString __fastcall GetHoppers();
 UnicodeString __fastcall CreateHopper(const UnicodeString aBody);
 UnicodeString __fastcall GetHopper(const UnicodeString aId);
+bool __fastcall GetHopper(const UnicodeString aId, TsgcHTTPCTHopper * &aHopper);
 UnicodeString __fastcall DeleteHopper(const UnicodeString aId);
 UnicodeString __fastcall UpdateHopper(const UnicodeString aId, const UnicodeString aBody);
+UnicodeString __fastcall UpdateHopper(const UnicodeString aId, TsgcHTTPCTHopper * const aHopper);
 UnicodeString __fastcall GetOpenOrders(const UnicodeString aId);
 UnicodeString __fastcall CreateNewOrder(const UnicodeString aId, TsgcHTTPCTHOrder * const aOrder);
 UnicodeString __fastcall PlaceMarketOrder(const UnicodeString aId, TsgcHTTPCTHOrderSide aOrderSide, const UnicodeString aCoin, long double aAmount);
@@ -106,9 +112,11 @@ UnicodeString __fastcall GetSignalStats(const UnicodeString aSignalId, const Uni
 void __fastcall Abort();
 UnicodeString __fastcall Get(const UnicodeString aURL, TStrings * const aHeaders = nil, bool aSSE = False);
 UnicodeString __fastcall Post(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil, TIdMultiPartFormDataStream * const aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, TStrings * const aResponseHeaders = nil);
+void __fastcall Post(const UnicodeString aURL, const UnicodeString aBody, TStream * const aResponseStream, TStrings * const aHeaders = nil);
 UnicodeString __fastcall Delete(const UnicodeString aURL, TStrings * const aHeader = nil, const UnicodeString aBody = '');
 UnicodeString __fastcall Patch(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil);
 UnicodeString __fastcall Put(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil);
 UnicodeString __fastcall Query(const UnicodeString aURL, const UnicodeString aBody, TStrings * const aHeaders = nil, TIdMultiPartFormDataStream * const aMultipartFormData = nil, bool aForceHTTP1 = False, bool aSSE = False, TStrings * const aResponseHeaders = nil);
+void __fastcall Query(const UnicodeString aURL, const UnicodeString aBody, TStream * const aResponseStream, TStrings * const aHeaders = nil);
 ```
 

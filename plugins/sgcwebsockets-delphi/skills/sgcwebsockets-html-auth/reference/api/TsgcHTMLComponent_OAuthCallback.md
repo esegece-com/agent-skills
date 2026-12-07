@@ -78,7 +78,7 @@ Delphi
 
 ```pascal
 class function BuildSuccess(const aProviderName, aUserName: string; const aRedirectURL: string = '/dashboard'; const aUserEmail: string = ''): string;
-class function BuildError(const aProviderName, aErrorMessage : string): string;
+class function BuildError(const aProviderName, aErrorMessage: string): string;
 class function BuildLoading(const aProviderName: string): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;

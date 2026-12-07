@@ -50,7 +50,7 @@ Add `IdTelnetServer` to your `uses` clause. Property and event types that link b
 Delphi
 
 ```pascal
-function DoAuthenticate(AContext: TIdContext; const AUsername, APassword: string) : boolean;
+function DoAuthenticate(AContext: TIdContext; const AUsername, APassword: string): boolean;
 procedure DoNegotiate(AContext: TIdContext);
 procedure StartListening;
 procedure StopListening;

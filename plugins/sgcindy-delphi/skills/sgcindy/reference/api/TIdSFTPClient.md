@@ -37,10 +37,13 @@ Delphi
 
 ```pascal
 procedure Connect;
+procedure Connect(const aHost: string; aPort: Word);
 procedure Disconnect;
 function Active: Boolean;
 procedure Get(const aRemotePath, aLocalPath: string);
+procedure Get(const aRemotePath: string; aStream: TStream);
 procedure Put(const aLocalPath, aRemotePath: string);
+procedure Put(aStream: TStream; const aRemotePath: string);
 procedure Delete(const aRemotePath: string);
 procedure Rename(const aOldPath, aNewPath: string);
 function ListDirectory(const aRemotePath: string): TIdSFTPDirectoryItems;
@@ -64,10 +67,13 @@ C++Builder
 
 ```cpp
 void __fastcall Connect();
+void __fastcall Connect(const UnicodeString aHost, unsigned short aPort);
 void __fastcall Disconnect();
 bool __fastcall Active();
 void __fastcall Get(const UnicodeString aRemotePath, const UnicodeString aLocalPath);
+void __fastcall Get(const UnicodeString aRemotePath, TStream * aStream);
 void __fastcall Put(const UnicodeString aLocalPath, const UnicodeString aRemotePath);
+void __fastcall Put(TStream * aStream, const UnicodeString aRemotePath);
 void __fastcall Delete(const UnicodeString aRemotePath);
 void __fastcall Rename(const UnicodeString aOldPath, const UnicodeString aNewPath);
 TIdSFTPDirectoryItems * __fastcall ListDirectory(const UnicodeString aRemotePath);

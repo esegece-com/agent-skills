@@ -26,6 +26,7 @@ Delphi
 ```pascal
 function ChallengeUser(var VIsSafe : Boolean; const AUserName : String) : String;
 function AuthenticateUser(const AUsername, APassword: String): Boolean;
+function AuthenticateUser(const AUsername, APassword: String; var VUserHandle: TIdUserHandle): TIdUserAccess;
 class function IsRegisteredUser(AUserAccess: TIdUserAccess): Boolean;
 procedure LogoffUser(AUserHandle: TIdUserHandle);
 procedure UserDisconnected(const AUser : String);
@@ -38,6 +39,7 @@ C++Builder
 ```cpp
 UnicodeString __fastcall ChallengeUser(bool &VIsSafe, const UnicodeString AUserName);
 bool __fastcall AuthenticateUser(const UnicodeString AUsername, const UnicodeString APassword);
+TIdUserAccess __fastcall AuthenticateUser(const UnicodeString AUsername, const UnicodeString APassword, TIdUserHandle &VUserHandle);
 static bool __fastcall IsRegisteredUser(TIdUserAccess AUserAccess);
 void __fastcall LogoffUser(TIdUserHandle AUserHandle);
 void __fastcall UserDisconnected(const UnicodeString AUser);

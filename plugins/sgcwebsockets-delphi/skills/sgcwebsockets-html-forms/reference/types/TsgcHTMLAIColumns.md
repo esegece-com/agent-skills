@@ -14,7 +14,7 @@ unit: sgcHTML_AI
 
 ```pascal
 procedure Clear;
-function Add(const aName: string; aDataType: TsgcHTMLAIDataType = aidtString; const aCaption: string = '') : TsgcHTMLAIColumn;
+function Add(const aName: string; aDataType: TsgcHTMLAIDataType = aidtString; const aCaption: string = ''): TsgcHTMLAIColumn;
 function IndexOf(const aName: string): Integer;
 function Find(const aName: string): TsgcHTMLAIColumn;
 function Fingerprint: string;

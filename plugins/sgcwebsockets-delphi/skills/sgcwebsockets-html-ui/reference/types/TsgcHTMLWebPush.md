@@ -34,6 +34,7 @@ unit: sgcHTML_WebPush
 ```pascal
 function ResolveUser(const aCookieHeader: string; const aHeaders: TStrings; const aBody: string; var aUserID: string): Boolean;
 class procedure GenerateVAPIDKeys(out aPublicKey, aPrivateKey: string);
+class procedure GenerateVAPIDKeys(aOpenSSLAPIVersion: TwsOpenSSLAPI; out aPublicKey, aPrivateKey: string);
 function Send(const aUserID, aTitle, aBody: string; const aURL: string = ''; const aIcon: string = ''; const aTag: string = ''; aTTL: Integer = 0; const aUrgency: string = ''): Integer;
 function HandleSubscribe(const aJSON, aUserID: string): Boolean;
 function HandleUnsubscribe(const aJSON, aUserID: string): Boolean;

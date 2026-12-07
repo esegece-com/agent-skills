@@ -37,11 +37,14 @@ function SupportsSignDigest: Boolean;
 procedure SelectCertificateBySubject(const aSubjectFilter: string);
 procedure SelectCertificateByThumbprint(const aThumbprint: string);
 function EnumerateCertificates: TStringList;
-function EnumerateCertificateList(aFilters: TsgcCertificateFilters = []) : TsgcX509CertificateList;
+function EnumerateCertificates(aDetails: TsgcCertificateDetails; aFilters: TsgcCertificateFilters = []): TStringList;
+function EnumerateCertificateList(aFilters: TsgcCertificateFilters = []): TsgcX509CertificateList;
 function GetIssuerCertificate: TBytes;
+function GetIssuerCertificate(const aCertDER: TBytes): TBytes;
 function GetCertificateChain: TsgcCertificateChain;
+function GetCertificateChain(const aCertDER: TBytes): TsgcCertificateChain;
 function SignDigest(const aDigest: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
-function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm) : TBytes;
+function SignDataWithHash(const aData: TBytes; aHashAlg: TsgcHashAlgorithm): TBytes;
 ```
 
 C++Builder
@@ -51,9 +54,12 @@ bool __fastcall SupportsSignDigest();
 void __fastcall SelectCertificateBySubject(const UnicodeString aSubjectFilter);
 void __fastcall SelectCertificateByThumbprint(const UnicodeString aThumbprint);
 TStringList * __fastcall EnumerateCertificates();
+TStringList * __fastcall EnumerateCertificates(TsgcCertificateDetails aDetails, TsgcCertificateFilters aFilters = []);
 TsgcX509CertificateList * __fastcall EnumerateCertificateList(TsgcCertificateFilters aFilters = []);
 System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate();
+System::DynamicArray<System::Byte> __fastcall GetIssuerCertificate(const System::DynamicArray<System::Byte> aCertDER);
 TsgcCertificateChain __fastcall GetCertificateChain();
+TsgcCertificateChain __fastcall GetCertificateChain(const System::DynamicArray<System::Byte> aCertDER);
 System::DynamicArray<System::Byte> __fastcall SignDigest(const System::DynamicArray<System::Byte> aDigest, TsgcHashAlgorithm aHashAlg);
 System::DynamicArray<System::Byte> __fastcall SignDataWithHash(const System::DynamicArray<System::Byte> aData, TsgcHashAlgorithm aHashAlg);
 ```

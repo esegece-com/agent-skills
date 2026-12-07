@@ -27,10 +27,14 @@ Delphi
 ```pascal
 function SignFile(const aInputPath, aOutputPath: string): Boolean;
 function SignStream(aInput, aOutput: TStream): Boolean;
+function SignStream(aInput, aOutput: TStream; aStyle: TsgcPowerShellBlockStyle): Boolean;
 function SignBytes(const aData: TBytes): TBytes;
+function SignBytes(const aData: TBytes; aStyle: TsgcPowerShellBlockStyle): TBytes;
 function TimestampBytes(const aData: TBytes; aForce: Boolean; out aCount: Integer): TBytes;
 function SignHash(const aHash: TBytes; aHashAlg: TsgcAuthenticodeHashAlgorithm): TBytes;
+function SignHash(const aHash: TBytes; aHashAlg: TsgcAuthenticodeHashAlgorithm; const aPageHashes: TBytes): TBytes;
 procedure AddCertificate(const aCertDER: TBytes);
+procedure AddCertificate(aCert: TsgcX509Certificate);
 procedure AddCertificateFromFile(const aFileName: string);
 procedure ClearCertificates;
 function MergeNestedSignature(const aOriginalPKCS7, aNewPKCS7: TBytes): TBytes;
@@ -44,10 +48,14 @@ C++Builder
 ```cpp
 bool __fastcall SignFile(const UnicodeString aInputPath, const UnicodeString aOutputPath);
 bool __fastcall SignStream(TStream * aInput, TStream * aOutput);
+bool __fastcall SignStream(TStream * aInput, TStream * aOutput, TsgcPowerShellBlockStyle aStyle);
 System::DynamicArray<System::Byte> __fastcall SignBytes(const System::DynamicArray<System::Byte> aData);
+System::DynamicArray<System::Byte> __fastcall SignBytes(const System::DynamicArray<System::Byte> aData, TsgcPowerShellBlockStyle aStyle);
 System::DynamicArray<System::Byte> __fastcall TimestampBytes(const System::DynamicArray<System::Byte> aData, bool aForce, int &aCount);
 System::DynamicArray<System::Byte> __fastcall SignHash(const System::DynamicArray<System::Byte> aHash, TsgcAuthenticodeHashAlgorithm aHashAlg);
+System::DynamicArray<System::Byte> __fastcall SignHash(const System::DynamicArray<System::Byte> aHash, TsgcAuthenticodeHashAlgorithm aHashAlg, const System::DynamicArray<System::Byte> aPageHashes);
 void __fastcall AddCertificate(const System::DynamicArray<System::Byte> aCertDER);
+void __fastcall AddCertificate(TsgcX509Certificate * aCert);
 void __fastcall AddCertificateFromFile(const UnicodeString aFileName);
 void __fastcall ClearCertificates();
 System::DynamicArray<System::Byte> __fastcall MergeNestedSignature(const System::DynamicArray<System::Byte> aOriginalPKCS7, const System::DynamicArray<System::Byte> aNewPKCS7);

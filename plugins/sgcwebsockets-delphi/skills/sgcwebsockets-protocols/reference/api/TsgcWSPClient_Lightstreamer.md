@@ -56,13 +56,14 @@ Add `sgcWebSocket_Protocols` to your `uses` clause. Property and event types tha
 Delphi
 
 ```pascal
-function CreateSession(const aOptions : TsgcLightstreamerMethodOptions_SessionOpen = nil) : TsgcLightstreamerSession;
-function Subscribe(const aName, aGroup, aSchema: string; const aMode: TsgcLightstreamerMode; const aOptions: TsgcLightstreamerMethodOptions_Subscribe = nil) : TsgcLightstreamerSubscription;
+function CreateSession(const aOptions: TsgcLightstreamerMethodOptions_SessionOpen = nil): TsgcLightstreamerSession;
+function Subscribe(const aName, aGroup, aSchema: string; const aMode: TsgcLightstreamerMode; const aOptions: TsgcLightstreamerMethodOptions_Subscribe = nil): TsgcLightstreamerSubscription;
 function Unsubscribe(const aName: string): Boolean;
 function SendMessage(const aSequence, aPayload: string): Boolean;
 procedure DestroySession;
 procedure Ping;
 procedure WriteData(const aText: String);
+procedure WriteData(aStream: TStream; aSize: Integer = 0; const aStreaming: TwsStreaming = stmNone);
 procedure BeforeDestruction;
 procedure EnterCS;
 procedure LeaveCS;
@@ -79,6 +80,7 @@ bool __fastcall SendMessage(const UnicodeString aSequence, const UnicodeString a
 void __fastcall DestroySession();
 void __fastcall Ping();
 void __fastcall WriteData(const UnicodeString aText);
+void __fastcall WriteData(TStream * aStream, int aSize = 0, const TwsStreaming aStreaming = stmNone);
 void __fastcall BeforeDestruction();
 void __fastcall EnterCS();
 void __fastcall LeaveCS();

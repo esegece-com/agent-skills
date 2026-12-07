@@ -24,11 +24,12 @@ Delphi
 
 ```pascal
 function MakeClientIOHandler(ATheThread:TIdYarn ): TIdIOHandler;
-function Accept( ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TIdYarn ): TIdIOHandler;
+function Accept( ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TIdYarn): TIdIOHandler;
 procedure Init;
 procedure Listen(ASocket: TIdSocketHandle);
 procedure StopListening;
 procedure SetServer(const aValue: TObject);
+function MakeClientIOHandler(AYarn: TIdYarn): TIdIOHandler;
 procedure Shutdown;
 procedure SetScheduler(AScheduler: TIdScheduler);
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
@@ -46,6 +47,7 @@ void __fastcall Init();
 void __fastcall Listen(TIdSocketHandle * ASocket);
 void __fastcall StopListening();
 void __fastcall SetServer(TObject * const aValue);
+TIdIOHandler * __fastcall MakeClientIOHandler(TIdYarn * AYarn);
 void __fastcall Shutdown();
 void __fastcall SetScheduler(TIdScheduler * AScheduler);
 void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);

@@ -34,7 +34,7 @@ unit: sgcWebSocket_Server_RateLimiter
 
 ```pascal
 function IsAllowed(const aKey: string; aCost: Integer = 1): Boolean;
-function Consume(const aKey: string; aCost: Integer = 1) : TsgcRateLimitResult;
+function Consume(const aKey: string; aCost: Integer = 1): TsgcRateLimitResult;
 procedure Reset(const aKey: string);
 procedure ResetAll;
 function GetRemaining(const aKey: string): Integer;

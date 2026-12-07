@@ -13,5 +13,6 @@ unit: sgcHTTP_Gateway
 
 ```pascal
 function Add: TsgcHTTPGatewayHandler;
+function Add(const aPath, aURL: string): TsgcHTTPGatewayHandler;
 ```
 

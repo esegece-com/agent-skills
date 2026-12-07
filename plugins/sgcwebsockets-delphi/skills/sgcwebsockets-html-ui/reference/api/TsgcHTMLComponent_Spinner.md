@@ -62,7 +62,8 @@ Add `sgcHTML_Component_Spinner` to your `uses` clause. Property and event types 
 Delphi
 
 ```pascal
-class function Build(aSpinnerType: TsgcHTMLSpinnerType = spBorder; const aColor: string = 'primary'; aSize: TsgcHTMLSpinnerSize = ssNormal) : string;
+class function Build(aSpinnerType: TsgcHTMLSpinnerType = spBorder; const aColor: string = 'primary'; aSize: TsgcHTMLSpinnerSize = ssNormal): string;
+class function Build(aSpinnerType: TsgcHTMLSpinnerType; aColor: TsgcHTMLColor; aSize: TsgcHTMLSpinnerSize = ssNormal): string;
 function DispatchComponentEvent(const aEvent: string; const aParams: TStrings; var aResponse: string): Boolean;
 function ServesComponentFiles: Boolean;
 function MaxComponentEventBody: Int64;
@@ -73,6 +74,7 @@ C++Builder
 
 ```cpp
 static UnicodeString __fastcall Build(TsgcHTMLSpinnerType aSpinnerType = spBorder, const UnicodeString aColor = 'primary', TsgcHTMLSpinnerSize aSize = ssNormal);
+static UnicodeString __fastcall Build(TsgcHTMLSpinnerType aSpinnerType, TsgcHTMLColor aColor, TsgcHTMLSpinnerSize aSize = ssNormal);
 bool __fastcall DispatchComponentEvent(const UnicodeString aEvent, TStrings * const aParams, UnicodeString &aResponse);
 bool __fastcall ServesComponentFiles();
 long long __fastcall MaxComponentEventBody();

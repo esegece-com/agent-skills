@@ -56,11 +56,11 @@ function LoadTreeJSON(const aJSON: string; aErrors: TStrings): Boolean;
 procedure Invalidate;
 procedure Clear;
 procedure ClearSampleData;
-function AddSection(const aCaption: string; const aParentID: string = '') : TsgcHTMLDesignNode;
+function AddSection(const aCaption: string; const aParentID: string = ''): TsgcHTMLDesignNode;
 function AddRow(const aParentID: string = ''): TsgcHTMLDesignNode;
-function AddColumn(aWidth: TsgcHTMLColWidth; const aParentID: string = '') : TsgcHTMLDesignNode;
-function AddHTML(const aHTML: string; const aParentID: string = '') : TsgcHTMLDesignNode;
-function AddComponent(aComponent: TsgcHTMLComponent; const aParentID: string = ''; const aSlot: string = '') : TsgcHTMLDesignNode;
+function AddColumn(aWidth: TsgcHTMLColWidth; const aParentID: string = ''): TsgcHTMLDesignNode;
+function AddHTML(const aHTML: string; const aParentID: string = ''): TsgcHTMLDesignNode;
+function AddComponent(aComponent: TsgcHTMLComponent; const aParentID: string = ''; const aSlot: string = ''): TsgcHTMLDesignNode;
 ```
 
 C++Builder

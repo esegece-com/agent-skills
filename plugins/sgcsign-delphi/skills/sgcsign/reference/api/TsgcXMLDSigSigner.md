@@ -20,11 +20,13 @@ Delphi
 
 ```pascal
 function SignXML(const aSourceXML: string): string;
+function SignXML(const aSourceXML: WideString): WideString;
 ```
 
 C++Builder
 
 ```cpp
 UnicodeString __fastcall SignXML(const UnicodeString aSourceXML);
+WideString __fastcall SignXML(const WideString aSourceXML);
 ```
 

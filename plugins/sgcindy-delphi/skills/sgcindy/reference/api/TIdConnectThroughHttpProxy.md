@@ -36,6 +36,7 @@ function RecvFromUDP(AHandle: TIdSocketHandle; var ABuffer : TIdBytes; var VPeer
 procedure SendToUDP(AHandle: TIdSocketHandle; const AHost: string; const APort: TIdPort; const AIPVersion: TIdIPVersion; const ABuffer : TIdBytes);
 procedure Connect(AIOHandler: TIdIOHandler; const AHost: string; const APort: TIdPort; const AIPVersion: TIdIPVersion = ID_DEFAULT_IP_VERSION);
 procedure Bind(AIOHandler: TIdIOHandler; const AHost: string; const APort: TIdPort; const AIPVersion: TIdIPVersion = ID_DEFAULT_IP_VERSION);
+procedure Bind(AIOHandler: TIdIOHandler; const APort: TIdPort);
 function Listen(AIOHandler: TIdIOHandler; const ATimeOut: Integer): Boolean;
 procedure BeginWork(AWorkMode: TWorkMode; const ASize: Int64 = 0);
 procedure DoWork(AWorkMode: TWorkMode; const ACount: Int64);
@@ -53,6 +54,7 @@ int __fastcall RecvFromUDP(TIdSocketHandle * AHandle, TIdBytes &ABuffer, Unicode
 void __fastcall SendToUDP(TIdSocketHandle * AHandle, const UnicodeString AHost, const TIdPort APort, const TIdIPVersion AIPVersion, const TIdBytes ABuffer);
 void __fastcall Connect(TIdIOHandler * AIOHandler, const UnicodeString AHost, const TIdPort APort, const TIdIPVersion AIPVersion = ID_DEFAULT_IP_VERSION);
 void __fastcall Bind(TIdIOHandler * AIOHandler, const UnicodeString AHost, const TIdPort APort, const TIdIPVersion AIPVersion = ID_DEFAULT_IP_VERSION);
+void __fastcall Bind(TIdIOHandler * AIOHandler, const TIdPort APort);
 bool __fastcall Listen(TIdIOHandler * AIOHandler, const int ATimeOut);
 void __fastcall BeginWork(TWorkMode AWorkMode, const long long ASize = 0);
 void __fastcall DoWork(TWorkMode AWorkMode, const long long ACount);

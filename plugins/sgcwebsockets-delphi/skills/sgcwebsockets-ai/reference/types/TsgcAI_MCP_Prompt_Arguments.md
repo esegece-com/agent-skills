@@ -18,11 +18,14 @@ unit: sgcAI_MCP_Classes
 
 ```pascal
 procedure AddArgument(aArgument: TsgcAI_MCP_Prompt_Argument);
+procedure AddArgument(const aName, aDescription: string; aRequired: Boolean);
 function RemoveArgument(const aName: string): Boolean;
 procedure SortByOrder(aAscending: Boolean = True);
 procedure AddItem(const aItem: TsgcQueueItemBase);
 function DeleteItem(const aID: String): Boolean;
+function DeleteItem(const Index: Integer): Boolean;
 function GetItem(const aID: String): TsgcQueueItemBase;
+function GetItem(const Index: Integer): TsgcQueueItemBase;
 procedure Clear;
 procedure Add(Item: Pointer);
 procedure AddKey(Item: Pointer; const aKey: String);

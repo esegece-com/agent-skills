@@ -20,7 +20,7 @@ unit: IdServerIOHandler
 ## Methods
 
 ```pascal
-function Accept( ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TIdYarn ): TIdIOHandler;
+function Accept( ASocket: TIdSocketHandle; AListenerThread: TIdThread; AYarn: TIdYarn): TIdIOHandler;
 procedure Listen(ASocket: TIdSocketHandle);
 procedure StopListening;
 procedure SetServer(const aValue: TObject);
