@@ -9,12 +9,12 @@ unit: sgcEditors_VCL
 | --- | --- |
 | `DroppedDown: Boolean` | `Boolean` |
 | `FormatSettings: TFormatSettings` | `TFormatSettings` |
-| `Model: TsgcEditorModel (read-only)` | `TsgcEditorModel` |
-| `InnerEdit: TsgcVCLEditorInnerEdit (read-only)` | `TsgcVCLEditorInnerEdit` |
-| `Popup: TsgcVCLEditorPopup (read-only)` | `TsgcVCLEditorPopup` |
-| `Theme: TsgcUITheme` | `TsgcUITheme` |
+| `Model: TsgcEditorModel (read-only)` | [TsgcEditorModel](./TsgcEditorModel.md) |
+| `InnerEdit: TsgcVCLEditorInnerEdit (read-only)` | [TsgcVCLEditorInnerEdit](./TsgcVCLEditorInnerEdit.md) |
+| `Popup: TsgcVCLEditorPopup (read-only)` | [TsgcVCLEditorPopup](./TsgcVCLEditorPopup.md) |
+| `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
 | `AccentColor: TsgcUIColor` | `TsgcUIColor` |
-| `TextStyle: TsgcUITextStyle` | `TsgcUITextStyle` |
+| `TextStyle: TsgcUITextStyle` | [TsgcUITextStyle](./TsgcUITextStyle.md) |
 | `ReadOnly: Boolean` | `Boolean` |
 | `Align` |  |
 | `Anchors: TAnchors` | `TAnchors` |
@@ -61,7 +61,9 @@ function ValidationCheck(out aMessage: string): Boolean;
 procedure ValidationSetState(const aMessage: string; aRequired: Boolean);
 function ValidationGetValue: string;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
 procedure ContentChanged;
 procedure OverlayChanged;
 function ClientToLogical(const aPoint: TPoint): TPoint;

@@ -13,7 +13,7 @@ unit: sgcPDF_Bookmarks
 ## Methods
 
 ```pascal
-function Add(const ATitle: TsgcPDFWideString; APageIndex: Integer) : TsgcPDFBookmarkItem;
+function Add(const ATitle: TsgcPDFWideString; APageIndex: Integer): TsgcPDFBookmarkItem;
 function GetItem(AIndex: Integer): TsgcPDFBookmarkItem;
 function Count: Integer;
 function TotalCount: Integer;

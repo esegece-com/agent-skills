@@ -1,122 +1,26 @@
 # TsgcChartSeries_Line - Example
 
-Extracted from `frmMain.pas` in the **Charts/Delphi/BinanceLive** demo: the interface `uses` clause, the `TsgcChartSeries_Line` instance declarations and the routines that use them.
+Extracted from `uHelloChart.pas` in the **Charts/Delphi/00.QuickStart/01.HelloChart** demo: the interface `uses` clause, the `TsgcChartSeries_Line` instance declarations and the routines that use them.
 
 API reference: [TsgcChartSeries_Line](../reference/api/TsgcChartSeries_Line.md)
-Source demo: `Charts/Delphi/BinanceLive` (file `frmMain.pas`)
+Source demo: `Charts/Delphi/00.QuickStart/01.HelloChart` (file `uHelloChart.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Classes,
-  Graphics, Controls, Forms, Dialogs,
-  StdCtrls, ExtCtrls,
-  // sgcWebSockets
-  sgcWebSocket_Classes, sgcWebSocket, sgcWebSocket_Types, sgcWebSocket_APIs,
-  sgcWebSocket_API_Binance, sgcHTTP_API_Binance,
-  // sgcCharts
-  sgcCharts_Types, sgcCharts_Axis, sgcCharts_Chart, sgcCharts_Series,
-  sgcCharts_VCL, sgcUICore_JSON, sgcCharts_DataSource, sgcCharts_Aggregator,
-  sgcCharts_Series_Financial, sgcChartsWS_DataSource_Binance;
+  Classes, Controls, Forms,
+  // sgc
+  sgcCharts_Chart, sgcCharts_Series, sgcCharts_VCL;
 
-    serTrades: TsgcChartSeries_Line;
+    serVisits: TsgcChartSeries_Line;
 
-procedure TFormMain.DoReadSelection;
-begin
-  // ... the data source lower-cases the stream name (btcusdt@kline_1m)
-  dsKLine.Symbol := cbSymbol.Text;
-  dsTrade.Symbol := cbSymbol.Text;
-  if cbInterval.ItemIndex = 1 then
-    dsKLine.Interval := bci5m
-  else
-    dsKLine.Interval := bci1m;
-  FAggregated := cbSource.ItemIndex = 1;
-  // ... with an Aggregator the trades build the candles (volume included)
-  if FAggregated then
-    dsTrade.Aggregator := Aggregator
-  else
-    dsTrade.Aggregator := nil;
-  if FAggregated then
-    serCandles.Title := cbSymbol.Text + ' 5s from trades'
-  else
-    serCandles.Title := cbSymbol.Text + ' ' + cbInterval.Text;
-  serTrades.Title := cbSymbol.Text + ' trades';
-end;
-
-procedure TFormMain.DoLoadHistory;
+procedure TfrmHelloChart.FormCreate(Sender: TObject);
 var
-  oRoot, oItem: TsgcUIJSONNode;
-  vInterval: TsgcHTTPBinanceChartIntervals;
-  vTime, vOpen, vHigh, vLow, vClose, vVolume: Double;
   i: Integer;
 begin
-  serCandles.Clear;
-  serTrades.Clear;
-  // ... the aggregator starts a new candle with the next trade
-  Aggregator.Reset;
-  // ... Binance has no 5 second klines: aggregated candles start empty
-  if FAggregated then
-    Exit;
-  if dsKLine.Interval = bci5m then
-    vInterval := bcih5m
-  else
-    vInterval := bcih1m;
-  // ... [[open time, "open", "high", "low", "close", "volume", ...], ...]
-  oRoot := sgcUIJSONParse(Binance.REST_API.GetKLines(UpperCase(dsKLine.Symbol),
-    vInterval, 0, 0, CS_HISTORY_CANDLES));
-  try
-    for i := 0 to oRoot.Count - 1 do
-    begin
-      oItem := oRoot[i];
-      if oItem.Count < 6 then
-        Continue;
-      if sgcChartStrToFloat(oItem[0].Value, vTime) and
-        sgcChartStrToFloat(oItem[1].Value, vOpen) and
-        sgcChartStrToFloat(oItem[2].Value, vHigh) and
-        sgcChartStrToFloat(oItem[3].Value, vLow) and
-        sgcChartStrToFloat(oItem[4].Value, vClose) and
-        sgcChartStrToFloat(oItem[5].Value, vVolume) then
-        // ... same X as the live kline, so the newest candle is updated in
-        // place when the stream sends it
-        serCandles.AddOHLC(sgcChartUnixToDateTime(vTime / 1000), vOpen, vHigh,
-          vLow, vClose, vVolume);
-    end;
-  finally
-    oRoot.Free;
-  end;
-end;
-
-procedure TFormMain.dsTradeTrade(Sender: TObject; aTime: TDateTime;
-  aPrice, aQty: Double);
-begin
-  // ... aggregated mode: dsTrade feeds the aggregator only, so the trades
-  // chart is fed here (aTime is the trade time, UTC)
-  if FAggregated then
-    serTrades.AddXY(aTime, aPrice);
-end;
-
-procedure TFormMain.tmrSnapshotTimer(Sender: TObject);
-begin
-  // ... first tick, the form is shown: load the history and connect
-  if FSnapshotStart = 0 then
-  begin
-    FSnapshotStart := GetTickCount;
-    DoConnect;
-    Exit;
-  end;
-  // ... save once some trades arrived (aggregated: some 5 second candles),
-  // or after 30 seconds (aggregated: 60 seconds) anyway
-  if (not FAggregated and (serTrades.Buffer.Count >= 100) and
-    (VCLChart.FrameCount >= 3)) or
-    (FAggregated and (serCandles.OHLCBuffer.Count >= 8) and
-    (VCLChart.FrameCount >= 3)) or
-    (not FAggregated and (GetTickCount - FSnapshotStart > 30000)) or
-    (GetTickCount - FSnapshotStart > 60000) then
-  begin
-    tmrSnapshot.Enabled := False;
-    VCLChart.SaveToPNG(FSnapshotFile);
-    VCLTrades.SaveToPNG(ChangeFileExt(FSnapshotFile, '') + '_trades.png');
-    Close;
-  end;
+  { one AddXY per point: X is the day (1 to 14), Y the visitors. The chart
+    repaints by itself, there is no Refresh to call. }
+  for i := Low(CS_VISITS) to High(CS_VISITS) do
+    serVisits.AddXY(i + 1, CS_VISITS[i]);
 end;
 
 ```

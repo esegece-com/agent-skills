@@ -48,7 +48,7 @@ Add `sgcUICore_Validation_FMX` to your `uses` clause. Property and event types t
 Delphi
 
 ```pascal
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

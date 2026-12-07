@@ -1,9 +1,9 @@
 # TsgcFMXStatusBar - Example
 
-Extracted from `frmMain.pas` in the **RichEdit/Delphi/EditorFMX** demo: the interface `uses` clause, the `TsgcFMXStatusBar` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **RichEdit/FMX/Editor** demo: the interface `uses` clause, the `TsgcFMXStatusBar` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXStatusBar](../reference/api/TsgcFMXStatusBar.md)
-Source demo: `RichEdit/Delphi/EditorFMX` (file `frmMain.pas`)
+Source demo: `RichEdit/FMX/Editor` (file `frmMain.pas`)
 
 ```pascal
 uses
@@ -16,7 +16,7 @@ uses
   // sgc
   sgcToolbar_FMX, sgcToolbar_Ribbon_Model, sgcToolbar_Ribbon_Controller,
   sgcToolbar_Ribbon_FMX, sgcRichEdit_Types, sgcRichEdit_Model,
-  sgcRichEdit_Formats, sgcRichEdit_Commands, sgcRichEdit_FMX;
+  sgcRichEdit_Formats, sgcRichEdit_Commands, sgcRichEdit_FMX, sgcUICore_Spell;
 
     StatusBar: TsgcFMXStatusBar;
 

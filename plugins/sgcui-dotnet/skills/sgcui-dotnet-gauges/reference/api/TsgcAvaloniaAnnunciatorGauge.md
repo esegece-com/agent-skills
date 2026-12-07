@@ -27,6 +27,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 
 | Field | Property type | Owner |
 | --- | --- | --- |
+| `SkinProperty` | `string` | `TsgcAvaloniaCustomGauge` |
 | `ValueProperty` | `double` | `TsgcAvaloniaCustomGauge` |
 
 ## Properties
@@ -48,6 +49,8 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `TsgcGaugeTileClickEvent OnTileClick { get; set; }` | [TsgcGaugeTileClickEvent](../types/TsgcGaugeTileClickEvent.md) |
 | `uint OverlayFrameCount { get; }` | `uint` |
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `TsgcGaugeAnnunciatorTiles Tiles { get; set; }` | [TsgcGaugeAnnunciatorTiles](../types/TsgcGaugeAnnunciatorTiles.md) |
 | `string Title { get; set; }` | `string` |

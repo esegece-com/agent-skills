@@ -36,7 +36,7 @@ procedure Arrange(aWidth: Double; aScale: Double);
 function ContentHeight(aScale: Double): Double;
 function HitTest(X, Y: Double): Integer;
 function CellFromPoint(X, Y, aWidth, aScale: Double): TsgcDashboardCell;
-function SnapMove(Index: Integer; dX, dY, aWidth, aScale: Double) : TsgcDashboardCell;
-function SnapResize(Index: Integer; dW, dH, aWidth, aScale: Double) : TsgcDashboardCell;
+function SnapMove(Index: Integer; dX, dY, aWidth, aScale: Double): TsgcDashboardCell;
+function SnapResize(Index: Integer; dW, dH, aWidth, aScale: Double): TsgcDashboardCell;
 ```
 

@@ -82,7 +82,7 @@ function LinkAt(aX, aY: Double): Integer;
 function LinkURL(aLinkId: Integer): TsgcRichString;
 procedure Tap(aX, aY: Double);
 procedure LongPress(aX, aY: Double);
-function SelectionHandleRect(aHandle: TsgcRichSelectionHandle) : TsgcRichRect;
+function SelectionHandleRect(aHandle: TsgcRichSelectionHandle): TsgcRichRect;
 procedure MoveSelectionHandle(aHandle: TsgcRichSelectionHandle; aX, aY: Double);
 procedure BeginComposition;
 procedure UpdateComposition(const aText: TsgcRichString; const aAttrs: TsgcRichCompositionAttrs; aCursor: Integer);

@@ -27,6 +27,8 @@ event types that link below are documented under `reference/types/`.
 | `TsgcGaugePointers Pointers { get; set; }` | [TsgcGaugePointers](../types/TsgcGaugePointers.md) |
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) |
 | `TsgcGaugeLEDShape Shape { get; set; }` | [TsgcGaugeLEDShape](../types/TsgcGaugeLEDShape.md) |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `string Title { get; set; }` | `string` |
 | `TsgcUITextStyle TitleFont { get; set; }` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) |

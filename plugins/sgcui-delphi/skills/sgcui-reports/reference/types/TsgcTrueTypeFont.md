@@ -40,11 +40,12 @@ function GetXHeight: Integer;
 function GetLineGap: Integer;
 function GetStemV: Integer;
 function GetWidths(const AUsedChars: array of Cardinal): TBytes;
-function GenerateToUnicodeCMap(const AUsedChars: array of Cardinal) : TsgcPDFAnsiString;
+function GenerateToUnicodeCMap(const AUsedChars: array of Cardinal): TsgcPDFAnsiString;
 function EncodeText(const AText: TsgcPDFWideString): TsgcPDFAnsiString;
 procedure WriteToWriter(AWriter: TObject);
-function ShapeText(const AText: TsgcPDFWideString; ABaseLevel: Integer = -1) : TsgcPDFShapedGlyphs;
-function EncodeShapedText(const AText: TsgcPDFWideString; AFontSize: Double) : TsgcPDFAnsiString;
-function EncodeGlyphRun(const AGlyphs: TsgcPDFShapedGlyphs; AFontSize: Double; AUnitsPerEm: Integer; const AActualText: TsgcPDFWideString; const ALang: TsgcPDFAnsiString) : TsgcPDFAnsiString;
+function ShapeText(const AText: TsgcPDFWideString; ABaseLevel: Integer = -1): TsgcPDFShapedGlyphs;
+function EncodeShapedText(const AText: TsgcPDFWideString; AFontSize: Double): TsgcPDFAnsiString;
+function EncodeShapedText(const AText: TsgcPDFWideString; AFontSize: Double; ABaseLevel: Integer; const ALang: TsgcPDFAnsiString; const ADx: array of Double): TsgcPDFAnsiString;
+function EncodeGlyphRun(const AGlyphs: TsgcPDFShapedGlyphs; AFontSize: Double; AUnitsPerEm: Integer; const AActualText: TsgcPDFWideString; const ALang: TsgcPDFAnsiString): TsgcPDFAnsiString;
 ```
 

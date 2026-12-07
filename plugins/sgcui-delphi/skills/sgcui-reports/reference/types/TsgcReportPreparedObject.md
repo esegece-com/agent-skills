@@ -49,13 +49,20 @@ unit: sgcReports_Layout
 | `RightToLeft: Boolean` | `Boolean` |
 | `Opacity: Integer` | `Integer` |
 | `Watermark: Boolean` | `Boolean` |
+| `Link: string` | `string` |
+| `Action: string` | `string` |
 | `Runs: TsgcReportTextRuns (read-only)` | [TsgcReportTextRuns](./TsgcReportTextRuns.md) |
 | `Painter: IInterface` | `IInterface` |
+| `Cell: TsgcReportPreparedCell` | [TsgcReportPreparedCell](./TsgcReportPreparedCell.md) |
+| `Checked: Boolean` | `Boolean` |
+| `CheckStyle: TsgcReportCheckStyle` | [TsgcReportCheckStyle](./TsgcReportCheckStyle.md) |
+| `CheckColor: TsgcReportColor` | `TsgcReportColor` |
 
 ## Methods
 
 ```pascal
 procedure SetImageData(aStream: TStream);
 function HasRuns: Boolean;
+function IsSVGImage: Boolean;
 ```
 

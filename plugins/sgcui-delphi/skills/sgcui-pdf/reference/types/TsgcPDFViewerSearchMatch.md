@@ -1,6 +1,6 @@
 # TsgcPDFViewerSearchMatch
 
 kind: record
-unit: sgcPDF_ViewerVCL
+unit: sgcPDF_ViewerFMX
 
 No public or published members.

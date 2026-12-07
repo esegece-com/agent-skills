@@ -13,5 +13,6 @@ unit: sgcPivotGrid_Fields
 
 ```pascal
 function Add: TsgcPivotCalculatedItem;
+function Add(const aName, aFormula: string): TsgcPivotCalculatedItem;
 ```
 

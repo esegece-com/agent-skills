@@ -24,7 +24,7 @@ procedure Assign(Source: TPersistent);
 procedure BeginUpdate;
 procedure EndUpdate;
 procedure Clear;
-function Add(const aName: TsgcRichString; aKind: TsgcRichStyleKind) : TsgcRichStyle;
+function Add(const aName: TsgcRichString; aKind: TsgcRichStyleKind): TsgcRichStyle;
 procedure Delete(aIndex: Integer);
 function IndexOf(const aName: TsgcRichString): Integer;
 function Find(const aName: TsgcRichString): TsgcRichStyle;
@@ -32,6 +32,6 @@ procedure Rename(aStyle: TsgcRichStyle; const aNewName: TsgcRichString);
 procedure AddBuiltIns;
 function ResolveParaFormat(const aStyle: TsgcRichString; aDirection: TsgcRichDirection = rdiLTR): TsgcRichParaFormat;
 function ResolveCharFormat(const aParaStyle: TsgcRichString; const aDirect: TsgcRichCharFormat): TsgcRichCharFormat;
-function ResolveTableBorders(const aStyle: TsgcRichString) : TsgcRichTableBorders;
+function ResolveTableBorders(const aStyle: TsgcRichString): TsgcRichTableBorders;
 ```
 

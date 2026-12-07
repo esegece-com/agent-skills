@@ -13,7 +13,7 @@ unit: sgcDashboard_Designer
 ## Methods
 
 ```pascal
-function Add(const aName, aCaption: string; aKind: TsgcDashboardDesignPropertyKind; const aValue: string) : TsgcDashboardDesignProperty;
+function Add(const aName, aCaption: string; aKind: TsgcDashboardDesignPropertyKind; const aValue: string): TsgcDashboardDesignProperty;
 function Find(const aName: string): TsgcDashboardDesignProperty;
 procedure Clear;
 ```

@@ -20,6 +20,6 @@ unit: sgcReportDesign_Outline
 ## Methods
 
 ```pascal
-function Add(aKind: TsgcReportDesignOutlineNodeKind; const aCaption, aName: string; aData: TObject; aImageIndex: Integer) : TsgcReportDesignOutlineNode;
+function Add(aKind: TsgcReportDesignOutlineNodeKind; const aCaption, aName: string; aData: TObject; aImageIndex: Integer): TsgcReportDesignOutlineNode;
 ```
 

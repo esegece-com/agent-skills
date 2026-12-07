@@ -1,110 +1,124 @@
 # TsgcAvaloniaDateTimePicker - Example
 
-From the shipped demo `Editors\GalleryAvalonia\Program.cs`, trimmed to the parts that touch
+From the shipped demo `Editors\DataFormAvalonia\SelfCheck.cs`, trimmed to the parts that touch
 `TsgcAvaloniaDateTimePicker`. Open the demo for the whole program.
 
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Globalization;
+using System.Data;
+using System.Diagnostics;
 using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Layout;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using esegece.sgcEditors;
 using esegece.sgcUICore;
 
-        private TsgcAvaloniaDateTimePicker dttStart;
-        private void DoCreateEditors()
+        private void DoRunTableTest()
         {
-            dtpDate = new TsgcAvaloniaDatePicker();
-            dtpDate.Date = CS_TODAY;
-            DoAddRow("Date", dtpDate, 28);
-            tmpTime = new TsgcAvaloniaTimePicker();
-            tmpTime.ListInterval = 15;
-            tmpTime.Time = new TimeSpan(9, 30, 0).TotalDays;
-            DoAddRow("Time", tmpTime, 28);
-            dttStart = new TsgcAvaloniaDateTimePicker();
-            dttStart.DateTime = CS_TODAY + new TimeSpan(18, 0, 0).TotalDays;
-            DoAddRow("Date and time", dttStart, 28);
-            spnQuantity = new TsgcAvaloniaSpinEdit();
-            spnQuantity.MinValue = 0;
-            spnQuantity.MaxValue = 100;
-            spnQuantity.Units = "pcs";
-            spnQuantity.Value = 3;
-            DoAddRow("Quantity", spnQuantity, 28);
-            rtgScore = new TsgcAvaloniaRating();
-            rtgScore.Value = 3;
-            DoAddRow("Score", rtgScore, 32);
-            sldPrice = new TsgcAvaloniaRangeSlider();
-            sldPrice.Min = 0;
-            sldPrice.Max = 1000;
-            sldPrice.Step = 10;
-            sldPrice.LargeStep = 100;
-            sldPrice.TickInterval = 50;
-            sldPrice.TickPlacement = TsgcEditorTickPlacement.etpBottomRight;
-            sldPrice.ShowValueTip = true;
-            // RangeMode is a Registered feature: the Community edition draws one thumb
-            sldPrice.RangeMode = true;
-            sldPrice.Value = 200;
-            sldPrice.EndValue = 700;
-            DoAddRow("Price range", sldPrice, 56);
-            tokTags = new TsgcAvaloniaTokenEdit();
-            tokTags.AddToken("Delphi");
-            tokTags.AddToken("Windows");
-            // the auto-complete list is a Registered feature: the Community edition never opens it
-            foreach (string vItem in new[] { "Android", "Delphi", "iOS", "Linux", "macOS", "Windows", ".NET" })
-                tokTags.AutoCompleteItems.Add(vItem);
-            DoAddRow("Tags", tokTags, 60);
+            tabPages.SelectedIndex = 1;
+            DoIdle();
+            TsgcAvaloniaDataForm oForm = dfTable;
+            DoCheck("the DataTable form has one field per column", oForm.Fields.Count == FCustomers.Columns.Count);
+            DoCheck("the editors follow the column kinds",
+                (oForm.EditorOf("Company") is TsgcAvaloniaButtonEdit) &&
+                (oForm.EditorOf("Phone") is TsgcAvaloniaMaskEdit) &&
+                (oForm.EditorOf("Country") is TsgcAvaloniaLookupEdit) &&
+                (oForm.EditorOf("Since") is TsgcAvaloniaDateTimePicker || oForm.EditorOf("Since") is TsgcAvaloniaDatePicker) &&
+                (oForm.EditorOf("CreditLimit") is TsgcAvaloniaCurrencyEdit) &&
+                (oForm.EditorOf("Rating") is TsgcAvaloniaRating) &&
+                (oForm.EditorOf("Active") is CheckBox) &&
+                (oForm.EditorOf("Notes") is TsgcAvaloniaMemo));
+            DoCheck("the auto increment key is read only", oForm.Fields.FindField("Id").ReadOnly);
+            DoCheck("the company is required (AllowDBNull false)", oForm.Fields.FindField("Company").Required);
+            DoCheck("the account fields are on a tab", oForm.FindItem("df_CreditLimit") != null &&
+                oForm.FindItem("df_CreditLimit").Parent != null &&
+                oForm.FindItem("df_CreditLimit").Parent.Parent != null &&
+                oForm.FindItem("df_CreditLimit").Parent.Parent.Kind == TsgcLayoutItemKind.elkTabs);
+            DoCheckText("the first record is loaded", DoValue(oForm, "Company"), "Contoso Ltd");
+            DoCheckText("the column caption is used", oForm.FindItem("df_CreditLimit").Caption, "Credit limit");
 
-            StackPanel pnlLeft = new StackPanel();
-            Grid.SetRowSpan(pnlLeft, grdEditors.RowDefinitions.Count);
-            calMonth = new TsgcAvaloniaMonthCalendar { Width = 260, Height = 240, ShowWeekNumbers = true };
-            calMonth.Date = CS_TODAY;
-            clrAccent = new TsgcAvaloniaColorPicker { Width = 260, Height = 300, Margin = new Thickness(0, 10, 0, 0) };
-            clrAccent.Parts = TsgcEditorColorParts.ecpSwatches | TsgcEditorColorParts.ecpHSV |
-                TsgcEditorColorParts.ecpAlpha | TsgcEditorColorParts.ecpHex;
-            clrAccent.SelectedColor = 0xFF3B82F6;
-            pnlLeft.Children.Add(calMonth);
-            pnlLeft.Children.Add(clrAccent);
-            grdEditors.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-            Grid.SetRowSpan(pnlLeft, grdEditors.RowDefinitions.Count);
-            grdEditors.Children.Add(pnlLeft);
-            FEditors.Add(calMonth);
-            FEditors.Add(clrAccent);
+            // the navigator
+            DoClick(oForm.NavigatorButton(TsgcDataFormAction.edaNext));
+            DoCheckText("Next moves to the second record", DoValue(oForm, "Company"), "Fabrikam Inc");
+            oForm.RunAction(TsgcDataFormAction.edaLast);
+            DoCheck("Last moves to the third record", oForm.Binder.Position == 2);
+            oForm.RunAction(TsgcDataFormAction.edaFirst);
+            DoCheck("First moves back", oForm.Binder.Position == 0);
 
-            calMonth.OnChange = s => DoLog("calendar OnChange: " + DoDate(calMonth.Date));
-            calMonth.OnSelect = s => DoLog("calendar OnSelect: " + DoDate(calMonth.Date));
-            calMonth.OnDisplayMonthChange = s => DoLog("calendar OnDisplayMonthChange: " +
-                DateTime.FromOADate(calMonth.DisplayMonth).ToString("MMMM yyyy", CultureInfo.InvariantCulture));
-            dtpDate.OnChange = s => DoLog("date OnChange: " + DoDate(dtpDate.Date));
-            dtpDate.OnDropDown = s => DoLog("date OnDropDown");
-            dtpDate.OnCloseUp = s => DoLog("date OnCloseUp");
-            tmpTime.OnChange = s => DoLog("time OnChange: " + DateTime.FromOADate(tmpTime.Time).ToString("HH:mm"));
-            tmpTime.OnDropDown = s => DoLog("time OnDropDown");
-            tmpTime.OnCloseUp = s => DoLog("time OnCloseUp");
-            dttStart.OnChange = s => DoLog("date time OnChange: " +
-                DateTime.FromOADate(dttStart.DateTime).ToString("yyyy-MM-dd HH:mm"));
-            spnQuantity.OnChange = s => DoLog("spin OnChange: " + spnQuantity.Value.ToString(CultureInfo.InvariantCulture));
-            rtgScore.OnChange = s => DoLog("rating OnChange: " + rtgScore.Value.ToString(CultureInfo.InvariantCulture));
-            sldPrice.OnChange = s => DoLog("slider OnChange: " + sldPrice.Value.ToString(CultureInfo.InvariantCulture) +
-                " to " + sldPrice.EndValue.ToString(CultureInfo.InvariantCulture));
-            sldPrice.OnChangeComplete = s => DoLog("slider OnChangeComplete");
-            sldPrice.OnFormatLabel = (object s, double aValue, ref string aText) =>
-                aText = "$" + aValue.ToString("0", CultureInfo.InvariantCulture);
-            tokTags.OnChange = s => DoLog("tokens OnChange: " + tokTags.Tokens.Count + " chips");
-            tokTags.OnTokenAdded = (s, aIndex, aText) => DoLog("OnTokenAdded: " + aText);
-            tokTags.OnTokenRemoved = (s, aIndex, aText) => DoLog("OnTokenRemoved: " + aText);
-            clrAccent.OnChange = s => DoLog("colour OnChange: " + clrAccent.SelectedColor.ToString("X8"));
-            clrAccent.OnSelect = s => DoLog("colour OnSelect");
+            // edit and post, cancel
+            ((TsgcAvaloniaButtonEdit)oForm.EditorOf("Contact")).Text = "Ann Lee Smith";
+            DoCheck("an editor change starts the edit", oForm.Binder.Editing);
+            DoCheck("while editing Post, Cancel and Smart Paste run, Next does not",
+                oForm.CanRunAction(TsgcDataFormAction.edaPost) && oForm.CanRunAction(TsgcDataFormAction.edaCancel) &&
+                oForm.CanRunAction(TsgcDataFormAction.edaSmartPaste) && !oForm.CanRunAction(TsgcDataFormAction.edaNext));
+            DoCheck("Post saves the edit", oForm.RunAction(TsgcDataFormAction.edaPost));
+            DoCheckText("the row has the new value", (string)FCustomers.Rows[0]["Contact"], "Ann Lee Smith");
 
-            DoCreateTextEditors();
+            // new record: the required company blocks Post
+            DoCheck("New appends a record", oForm.RunAction(TsgcDataFormAction.edaNew) && oForm.Binder.IsNew);
+            DoCheck("Post is blocked while the company is empty", !oForm.RunAction(TsgcDataFormAction.edaPost));
+            string vError = oForm.Validator.ErrorOf(oForm.EditorOf("Company")) ?? "";
+            DoCheck("the error names the company (\"" + vError + "\")", vError.Contains("Company"));
+            DoCheck("the summary is shown", oForm.FindItem("dfSummary").Visible);
+            ((TsgcAvaloniaButtonEdit)oForm.EditorOf("Company")).Text = "Wide World Importers";
+            // both bounds given: the currency editor itself keeps the value in the range
+            ((TsgcAvaloniaCurrencyEdit)oForm.EditorOf("CreditLimit")).Value = 99999m;
+            DoCheck("the credit limit editor keeps the range",
+                ((TsgcAvaloniaCurrencyEdit)oForm.EditorOf("CreditLimit")).Value <= 50000m);
+            ((TsgcAvaloniaCurrencyEdit)oForm.EditorOf("CreditLimit")).Value = 3000m;
+            DoCheck("a valid record posts", oForm.RunAction(TsgcDataFormAction.edaPost));
+            DoCheck("the table has four rows", FCustomers.Rows.Count == 4);
+            DoCheck("the summary hides again", !oForm.FindItem("dfSummary").Visible);
+            DataRow oRow = FCustomers.Rows[3];
+            DoCheck("the new row has its key and values", (oRow["Id"] is int) &&
+                ((string)oRow["Company"] == "Wide World Importers") && ((decimal)oRow["CreditLimit"] == 3000m));
+            DoCheck("Delete removes it", oForm.RunAction(TsgcDataFormAction.edaDelete) && (FCustomers.Rows.Count == 3));
+
+            // Smart Paste with no key: the rule based parser, through the panel
+            oForm.RunAction(TsgcDataFormAction.edaFirst);
+            DoCheck("no provider without a key", oForm.Provider == null);
+            DoClick(btnSample);
+            DoClick(btnPaste);
+            DoWaitPaste(oForm);
+            DoCheckText("rule based Smart Paste fills the company", DoValue(oForm, "Company"), "Northwind Traders");
+            DoCheckText("and the contact", DoValue(oForm, "Contact"), "Maria Anders");
+            DoCheckText("and the e-mail", DoValue(oForm, "Email"), "maria@northwind.example");
+            DoCheck("the filled fields are marked AIFilled", oForm.Fields.FindField("Company").AIFilled &&
+                oForm.Fields.FindField("Email").AIFilled && !oForm.Fields.FindField("Notes").AIFilled);
+            DoCheck("the filled items show the AI badge", oForm.FindItem("df_Company").Badge != "");
+            DoClick(btnUndo);
+            DoCheckText("Undo restores the record", DoValue(oForm, "Company"), "Contoso Ltd");
+            DoCheck("Undo clears the marks", !oForm.Fields.FindField("Company").AIFilled);
+
+            // Smart Paste with a provider (a canned answer in place of a model)
+            TsgcUIAIEventProvider oCanned = new TsgcUIAIEventProvider();
+            oCanned.OnRequest += (object s, TsgcUIAIRequest aRequest, ref string aAnswer) =>
+                aAnswer = "{\"Company\":\"Adventure Works\",\"Country\":\"Portugal\",\"CreditLimit\":\"4200\"}";
+            oForm.Provider = oCanned;
+            DoCheck("Smart Paste with a provider", oForm.SmartPaste("Adventure Works, Lisbon, credit 4200"));
+            DoCheckText("the provider fills the company", DoValue(oForm, "Company"), "Adventure Works");
+            DoCheck("and the credit limit", oForm.Fields.FindField("CreditLimit").AIFilled);
+            DoCheck("Post writes the pasted values", oForm.RunAction(TsgcDataFormAction.edaPost) &&
+                ((string)FCustomers.Rows[0]["Company"] == "Adventure Works") &&
+                ((string)FCustomers.Rows[0]["Country"] == "Portugal"));
+            DoCheck("Post clears the marks", !oForm.Fields.FindField("Company").AIFilled);
+            oForm.Provider = null;
+
+            // a typed key turns the provider on, it is never stored
+            edtKey.Text = "sk-test";
+            chkUseKey.IsChecked = true;
+            DoIdle();
+            DoCheck("a typed key with the check box sets the provider", oForm.Provider == FKeyProvider);
+            edtKey.Text = "";
+            DoIdle();
+            DoCheck("an empty key removes it", oForm.Provider == null);
+            chkUseKey.IsChecked = false;
         }
 ```

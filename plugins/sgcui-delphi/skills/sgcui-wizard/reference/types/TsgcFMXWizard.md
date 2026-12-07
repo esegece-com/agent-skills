@@ -7,6 +7,9 @@ unit: sgcWizard_FMX
 
 | Delphi | Type |
 | --- | --- |
+| `Transitioning: Boolean (read-only)` | `Boolean` |
+| `SummaryPage: TsgcFMXWizardSummaryPage (read-only)` | [TsgcFMXWizardSummaryPage](./TsgcFMXWizardSummaryPage.md) |
+| `ReturnToSummary: Boolean (read-only)` | `Boolean` |
 | `PageCount: Integer (read-only)` | `Integer` |
 | `Pages[Index: Integer]: TsgcFMXWizardPage (read-only)` | [TsgcFMXWizardPage](./TsgcFMXWizardPage.md) |
 | `ActivePage: TsgcFMXWizardPage` | [TsgcFMXWizardPage](./TsgcFMXWizardPage.md) |
@@ -23,6 +26,9 @@ unit: sgcWizard_FMX
 | `AccentColor: TsgcUIColor` | `TsgcUIColor` |
 | `AccessibleName: string` | `string` |
 | `AccessibleDescription: string` | `string` |
+| `Transition: TsgcWizardTransition` | [TsgcWizardTransition](./TsgcWizardTransition.md) |
+| `TransitionDuration: Integer` | `Integer` |
+| `ReduceMotion: TsgcWizardReduceMotion` | [TsgcWizardReduceMotion](./TsgcWizardReduceMotion.md) |
 | `Align` |  |
 | `Anchors: TAnchors` | `TAnchors` |
 | `CanFocus` |  |
@@ -42,6 +48,9 @@ unit: sgcWizard_FMX
 | `Width` |  |
 | `ParentShowHint: Boolean` | `Boolean` |
 | `ShowHint: Boolean` | `Boolean` |
+| `ShowSummary: Boolean` | `Boolean` |
+| `SummaryTitle: string` | `string` |
+| `SummaryCaption: string` | `string` |
 
 ## Events
 
@@ -51,6 +60,10 @@ unit: sgcWizard_FMX
 | `OnPageChanged: TNotifyEvent` | `TNotifyEvent` |
 | `OnFinish: TNotifyEvent` | `TNotifyEvent` |
 | `OnCancel: TNotifyEvent` | `TNotifyEvent` |
+| `OnTransitionStart: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) |
+| `OnTransitionEnd: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) |
+| `OnGetSummaryItems: TsgcWizardSummaryItemsEvent` | [TsgcWizardSummaryItemsEvent](./TsgcWizardSummaryItemsEvent.md) |
+| `OnSummaryEdit: TsgcWizardSummaryEditEvent` | [TsgcWizardSummaryEditEvent](./TsgcWizardSummaryEditEvent.md) |
 | `OnEnter: TNotifyEvent` | `TNotifyEvent` |
 | `OnExit: TNotifyEvent` | `TNotifyEvent` |
 | `OnKeyDown: TKeyEvent` | `TKeyEvent` |
@@ -60,6 +73,8 @@ unit: sgcWizard_FMX
 ## Methods
 
 ```pascal
+procedure FinishTransition;
+function SummaryEdit(aPage: TsgcFMXWizardPage): Boolean;
 function Next: Boolean;
 function Back: Boolean;
 function GoToPage(aIndex: Integer): Boolean;
@@ -69,7 +84,7 @@ function NextPageIndex(aIndex: Integer): Integer;
 function PrevPageIndex(aIndex: Integer): Integer;
 function IsLastPage: Boolean;
 function IndexOfPage(aPage: TsgcFMXWizardPage): Integer;
-function AddPage(const aCaption: string; aOwner: TComponent = nil) : TsgcFMXWizardPage;
+function AddPage(const aCaption: string; aOwner: TComponent = nil): TsgcFMXWizardPage;
 function GetAccRoot: TsgcUIAccElement;
 ```
 

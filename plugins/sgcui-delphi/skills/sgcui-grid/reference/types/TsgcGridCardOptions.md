@@ -17,6 +17,11 @@ unit: sgcGrid_Card
 | `CardSpacing: Integer` | `Integer` |
 | `ShowFieldCaptions: Boolean` | `Boolean` |
 | `FieldCaptionWidth: Integer` | `Integer` |
+| `Template: TsgcGridCardItems` | [TsgcGridCardItems](./TsgcGridCardItems.md) |
+| `TemplateWidth: Integer` | `Integer` |
+| `TemplateHeight: Integer` | `Integer` |
+| `Style: TsgcGridCardStyle` | [TsgcGridCardStyle](./TsgcGridCardStyle.md) |
+| `Detail: TsgcGridCardDetailOptions` | [TsgcGridCardDetailOptions](./TsgcGridCardDetailOptions.md) |
 
 ## Events
 

@@ -10,6 +10,7 @@ unit: sgcCharts_TreemapLayout
 | `Count: Integer (read-only)` | `Integer` |
 | `Nodes[aIndex: Integer]: TsgcChartTreemapNode (read-only)` | [TsgcChartTreemapNode](./TsgcChartTreemapNode.md) |
 | `Root: Integer (read-only)` | `Integer` |
+| `Hierarchy: TsgcChartHierarchy (read-only)` | [TsgcChartHierarchy](./TsgcChartHierarchy.md) |
 | `CrumbCount: Integer (read-only)` | `Integer` |
 | `Crumbs[aIndex: Integer]: Integer (read-only)` | `Integer` |
 | `BreadcrumbRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |

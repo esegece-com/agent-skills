@@ -16,6 +16,7 @@ assembly: esegece.sgcGrid
 | `TsgcGridSummaryCache FooterSummaries { get; }` | `TsgcGridSummaryCache` |
 | `TsgcGridImageList Images { get; set; }` | [TsgcGridImageList](TsgcGridImageList.md) |
 | `TsgcGridCustomDrawCellEvent OnCustomDrawCell { get; set; }` | [TsgcGridCustomDrawCellEvent](TsgcGridCustomDrawCellEvent.md) |
+| `TsgcGridCellErrorEvent OnGetCellError { get; set; }` | `TsgcGridCellErrorEvent` |
 | `TsgcGridCellFontEvent OnGetCellFont { get; set; }` | [TsgcGridCellFontEvent](TsgcGridCellFontEvent.md) |
 | `TsgcGridGetCellImageEvent OnGetCellImage { get; set; }` | [TsgcGridGetCellImageEvent](TsgcGridGetCellImageEvent.md) |
 | `TsgcGridCellStyleEvent OnGetCellStyle { get; set; }` | [TsgcGridCellStyleEvent](TsgcGridCellStyleEvent.md) |
@@ -34,6 +35,8 @@ assembly: esegece.sgcGrid
 | --- | --- |
 | `int BestFitWidth(TsgcGridData aData, TsgcGridLineView aLines, int aCol, int aSampleRows)` | `int` |
 | `string CellHintText(TsgcGridData aData, int aRow, int aCol, int aWidth, bool aTruncated)` | `string` |
+| `bool CellMergeRun(TsgcGridData aData, TsgcGridLineView aLines, int aLine, int aCol, out int aFirst, out int aLast)` | `bool` |
+| `int CellRowHeight()` | `int` |
 | `int ColumnLeft(TsgcGridColumns aColumns, TsgcGridRenderState aState, int aCol)` | `int` |
 | `int ColumnRight(TsgcGridColumns aColumns, TsgcGridRenderState aState, int aCol)` | `int` |
 | `int ColumnWidth(TsgcGridColumns aColumns, TsgcGridRenderState aState, int aCol)` | `int` |
@@ -60,6 +63,8 @@ assembly: esegece.sgcGrid
 | `void PaintColumnDropMarker(TsgcUICanvas aCanvas, double aX, double aTop, double aBottom, double aScale)` | `void` |
 | `void PaintDragChip(TsgcUICanvas aCanvas, string aCaption, double aX, double aY, double aScale)` | `void` |
 | `void PrepareCards(TsgcGridData aData, int aWidth)` | `void` |
+| `int PreviewHeight()` | `int` |
+| `bool PreviewShown()` | `bool` |
 | `void Render(TsgcGridData aData, TsgcGridRenderState aState, TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale, long aNow)` | `void` |
 | `void Render(TsgcGridData aData, TsgcGridLineView aLines, TsgcGridRenderState aState, TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale, long aNow)` | `void` |
 | `void SaveToSVG(TsgcGridData aData, TsgcGridRenderState aState, Stream aStream, int aWidth, int aHeight, double aScale)` | `void` |

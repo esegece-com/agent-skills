@@ -20,8 +20,11 @@ function AddFontFile(const aFileName: string): Integer;
 function AddFontFolder(const aFolder: string; aRecursive: Boolean = True): Integer;
 function AddFontStream(const aFamily: string; aStream: TStream): Integer;
 function Resolve(aFont: TsgcReportFont): TsgcReportFontFace;
-function ResolveForText(aFont: TsgcReportFont; const aText: string) : TsgcReportFontFace;
-function ResolveEmbeddable(aFont: TsgcReportFont) : TsgcReportFontFace;
+function Resolve(const aFamily: string; aBold, aItalic: Boolean): TsgcReportFontFace;
+function ResolveForText(aFont: TsgcReportFont; const aText: string): TsgcReportFontFace;
+function ResolveForText(const aFamily: string; aBold, aItalic: Boolean; const aText: string): TsgcReportFontFace;
+function ResolveEmbeddable(aFont: TsgcReportFont): TsgcReportFontFace;
+function ResolveEmbeddable(const aFamily: string; aBold, aItalic: Boolean): TsgcReportFontFace;
 function StandardFace(aFont: TsgcPDFStandardFont): TsgcReportFontFace;
 procedure GetFamilies(aList: TStrings);
 ```

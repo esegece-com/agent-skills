@@ -12,6 +12,7 @@ unit: sgcCharts_Series
 | `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](./TsgcChartBufferMode.md) |
 | `UpColor: TsgcUIColor` | `TsgcUIColor` |
 | `DownColor: TsgcUIColor` | `TsgcUIColor` |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` |
 | `DataSourceCount: Integer (read-only)` | `Integer` |
 | `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` |
 | `Index: Integer` | `Integer` |
@@ -29,7 +30,7 @@ unit: sgcCharts_Series
 ## Methods
 
 ```pascal
-function GetDataRange(var aXMin, aXMax, aYMin, aYMax: Double) : Boolean;
+function GetDataRange(var aXMin, aXMax, aYMin, aYMax: Double): Boolean;
 procedure AddOHLC(const aX, aOpen, aHigh, aLow, aClose: Double; const aVolume: Double = 0);
 procedure UpdateLastOHLC(const aX, aOpen, aHigh, aLow, aClose: Double; const aVolume: Double = 0);
 procedure Clear;
@@ -52,6 +53,6 @@ procedure AreaClick(const aHit: TsgcChartHitInfo);
 function LegendItemCount: Integer;
 procedure MeasureLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aFont: TsgcUIFontStyle; aScale: Double; out aWidth, aHeight: Double);
 procedure DrawLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aRect: TsgcUIRect; const aFont: TsgcUIFontStyle; aScale: Double);
-function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings) : Boolean;
+function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings): Boolean;
 ```
 

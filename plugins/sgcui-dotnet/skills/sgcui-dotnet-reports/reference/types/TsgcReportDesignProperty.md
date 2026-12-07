@@ -15,6 +15,7 @@ assembly: esegece.sgcReports
 | `TsgcReportDesignPropertyKind Kind { get; }` | `TsgcReportDesignPropertyKind` |
 | `string MeasureUnit { get; }` | `string` |
 | `bool Mixed { get; }` | `bool` |
+| `bool Overridden { get; }` | `bool` |
 | `string Path { get; }` | `string` |
 | `bool ReadOnly { get; }` | `bool` |
 | `bool Template { get; }` | `bool` |

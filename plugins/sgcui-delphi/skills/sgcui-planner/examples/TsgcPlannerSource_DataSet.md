@@ -33,6 +33,12 @@ begin
   DoCreateDataSets;
   DoMapFields;
   PlannerData.OnChange := DoDataChange;
+  // two way editing
+  PlannerSource.OnBeforeWriteBack := DoBeforeWriteBack;
+  PlannerSource.OnWriteBack := DoWriteBack;
+  PlannerSource.OnWriteBackError := DoWriteBackError;
+  // the grid row selects its card and its bar
+  PlannerSource.FollowCursor := True;
   // Active loads the three tables in one update
   PlannerSource.Active := True;
   Gantt.TreeWidth := 330;
@@ -75,6 +81,7 @@ begin
   PlannerSource.ResourceFields.IdField := 'PersonID';
   PlannerSource.ResourceFields.NameField := 'FullName';
   PlannerSource.ResourceFields.ColorField := 'Tint';
+  PlannerSource.ResourceFields.CapacityField := 'Load';
   PlannerSource.DependencyFields.FromField := 'FromTask';
   PlannerSource.DependencyFields.ToField := 'ToTask';
   PlannerSource.DependencyFields.KindField := 'LinkType';

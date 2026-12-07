@@ -14,6 +14,7 @@ unit: sgcGrid_CellFormat
 ```pascal
 function Add(const aFormat: TsgcGridCellFormat): Integer;
 function Count: Integer;
+function QuotePrefix(aId: Integer): Boolean;
 procedure Clear;
 ```
 

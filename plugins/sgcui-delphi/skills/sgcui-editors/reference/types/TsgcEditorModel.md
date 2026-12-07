@@ -44,6 +44,8 @@ function MouseLeave: Boolean;
 procedure Render(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure RenderOverlay(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 ```
 

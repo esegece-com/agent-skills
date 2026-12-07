@@ -18,6 +18,12 @@ Add `sgcEditors_FMX_Date` to your `uses` clause. Property and event types that l
 | `FirstDayOfWeek: TsgcEditorFirstDayOfWeek` | [TsgcEditorFirstDayOfWeek](../types/TsgcEditorFirstDayOfWeek.md) | `__property TsgcEditorFirstDayOfWeek FirstDayOfWeek;` |
 | `ShowWeekNumbers: Boolean` | `Boolean` | `__property bool ShowWeekNumbers;` |
 | `TextHint: string` | `string` | `__property UnicodeString TextHint;` |
+| `TwoDigitYearPivot: Integer` | `Integer` | `__property int TwoDigitYearPivot;` |
+| `AllowDayOnly: Boolean` | `Boolean` | `__property bool AllowDayOnly;` |
+| `ClampInvalidDay: Boolean` | `Boolean` | `__property bool ClampInvalidDay;` |
+| `DayStepKeys: Boolean` | `Boolean` | `__property bool DayStepKeys;` |
+| `ShowTodayButton: Boolean` | `Boolean` | `__property bool ShowTodayButton;` |
+| `ShowClearButton: Boolean` | `Boolean` | `__property bool ShowClearButton;` |
 | `PickerModel: TsgcDatePickerModel (read-only)` | [TsgcDatePickerModel](../types/TsgcDatePickerModel.md) | `__property TsgcDatePickerModel * PickerModel /* read-only */;` |
 | `DropDownCalendar: TsgcCalendarModel (read-only)` | [TsgcCalendarModel](../types/TsgcCalendarModel.md) | `__property TsgcCalendarModel * DropDownCalendar /* read-only */;` |
 | `DropDownTimeList: TsgcEditorListModel (read-only)` | [TsgcEditorListModel](../types/TsgcEditorListModel.md) | `__property TsgcEditorListModel * DropDownTimeList /* read-only */;` |
@@ -65,6 +71,7 @@ Add `sgcEditors_FMX_Date` to your `uses` clause. Property and event types that l
 | `OnCloseUp: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnCloseUp;` |
 | `OnParseError: TsgcDatePickerParseErrorEvent` | [TsgcDatePickerParseErrorEvent](../types/TsgcDatePickerParseErrorEvent.md) | `__property TsgcDatePickerParseErrorEvent OnParseError;` |
 | `OnIsDateDisabled: TsgcCalendarIsDateDisabledEvent` | [TsgcCalendarIsDateDisabledEvent](../types/TsgcCalendarIsDateDisabledEvent.md) | `__property TsgcCalendarIsDateDisabledEvent OnIsDateDisabled;` |
+| `OnShortcutKey: TsgcDatePickerShortcutKeyEvent` | [TsgcDatePickerShortcutKeyEvent](../types/TsgcDatePickerShortcutKeyEvent.md) | `__property TsgcDatePickerShortcutKeyEvent OnShortcutKey;` |
 | `OnChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnChange;` |
 | `OnClick: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnClick;` |
 | `OnEnter: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnEnter;` |
@@ -92,8 +99,10 @@ function ValidationCheck(out aMessage: string): Boolean;
 procedure ValidationSetState(const aMessage: string; aRequired: Boolean);
 function ValidationGetValue: string;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;
@@ -117,7 +126,9 @@ bool __fastcall ValidationCheck(UnicodeString &aMessage);
 void __fastcall ValidationSetState(const UnicodeString aMessage, bool aRequired);
 UnicodeString __fastcall ValidationGetValue();
 void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(const UnicodeString aFileName, double aScale = 1);
 static TsgcUIFMXPixelOrder __fastcall DetectPixelOrder(TBitmapData &aData);
 static void __fastcall CopyToBitmapData(TsgcUIRasterizer * aRasterizer, TBitmapData &aData);
 void __fastcall ContentChanged();

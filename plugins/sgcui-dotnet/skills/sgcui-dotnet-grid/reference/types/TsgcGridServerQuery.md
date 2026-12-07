@@ -7,6 +7,10 @@ assembly: esegece.sgcGrid
 
 | Property | Type |
 | --- | --- |
+| `TsgcUIFilter Condition { get; }` | [TsgcUIFilter](TsgcUIFilter.md) |
+| `string ConditionJSON { get; }` | `string` |
+| `DateTime ConditionToday { get; }` | `DateTime` |
+| `int ConditionWeekStart { get; }` | `int` |
 | `IReadOnlyList<TsgcGridDataType> DataTypes { get; }` | `IReadOnlyList<TsgcGridDataType>` |
 | `IReadOnlyList<string> Fields { get; }` | `IReadOnlyList<string>` |
 | `string FilterText { get; }` | `string` |

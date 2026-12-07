@@ -11,6 +11,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcPivotSource_Table](api/TsgcPivotSource_Table.md) | sgcPivotGrid_Source_Table |
 | [TsgcPivotGridAI](api/TsgcPivotGridAI.md) | sgcPivotGrid_AI |
 | [TsgcPivotChartTable](api/TsgcPivotChartTable.md) | sgcPivotGrid_ChartTable |
+| [TsgcPivotSource_SQL](api/TsgcPivotSource_SQL.md) | sgcPivotGrid_Source_SQL |
 | [TsgcVCLPivotGrid](api/TsgcVCLPivotGrid.md) | sgcPivotGrid_VCL |
 | [TsgcVCLPivotFieldList](api/TsgcVCLPivotFieldList.md) | sgcPivotGrid_FieldList_VCL |
 

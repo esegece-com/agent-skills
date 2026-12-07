@@ -4,6 +4,18 @@ unit: sgcPDF_ViewerVCL
 
 Add `sgcPDF_ViewerVCL` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+**TsgcPDFOutlineView** (unit sgcPDF_ViewerVCL) is a tree view that shows the bookmarks (outlines) of the document of a TsgcPDFViewerControl. Selecting a node scrolls the viewer to the bookmark destination.
+
+| Member | Description |
+| --- | --- |
+| Viewer: TsgcPDFViewerControl | The viewer to follow. The tree is rebuilt when the viewer loads another document. |
+| RebuildOutline | Reloads the tree from the document. |
+| NavigateToNode(ANode: TTreeNode) | Goes to the destination of a node. |
+
+It descends from TCustomTreeView and publishes the usual tree view properties (Items, Indent, ShowButtons, ShowLines, ShowRoot, HideSelection...) and the OnClick and OnChange events.
+
 ## Properties
 
 | Delphi | Type | C++Builder |

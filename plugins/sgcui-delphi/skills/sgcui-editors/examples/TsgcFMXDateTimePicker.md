@@ -1,9 +1,9 @@
 # TsgcFMXDateTimePicker - Example
 
-Extracted from `frmMain.pas` in the **Editors/Delphi/GalleryFMX** demo: the interface `uses` clause, the `TsgcFMXDateTimePicker` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Editors/FMX/Gallery** demo: the interface `uses` clause, the `TsgcFMXDateTimePicker` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXDateTimePicker](../reference/api/TsgcFMXDateTimePicker.md)
-Source demo: `Editors/Delphi/GalleryFMX` (file `frmMain.pas`)
+Source demo: `Editors/FMX/Gallery` (file `frmMain.pas`)
 
 ```pascal
 uses

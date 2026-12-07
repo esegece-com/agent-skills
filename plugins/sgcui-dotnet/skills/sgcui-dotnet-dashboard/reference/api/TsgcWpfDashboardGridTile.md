@@ -13,7 +13,7 @@ event types that link below are documented under `reference/types/`.
 Declare the namespace on the root element of the `.xaml` file, then the control:
 
 ```xml
-xmlns:sgc="clr-namespace:esegece.sgcDashboard;assembly=esegece.sgcDashboard.Grid.Wpf"
+xmlns:sgc="https://www.esegece.com/sgcui"
 
 <sgc:TsgcWpfDashboardGridTile x:Name="WpfDashboardGridTile1" />
 ```
@@ -46,7 +46,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | --- | --- |
 | `int Col { get; set; }` | `int` |
 | `int ColSpan { get; set; }` | `int` |
-| `IList<string> Columns { get; }` | `IList<string>` |
+| `TsgcDashboardStrings Columns { get; }` | [TsgcDashboardStrings](../types/TsgcDashboardStrings.md) |
 | `TsgcDashboardTileCell CompactCell { get; set; }` | [TsgcDashboardTileCell](../types/TsgcDashboardTileCell.md) |
 | `UIElement Content { get; set; }` | `UIElement` |
 | `bool ContentBlocked { get; }` | `bool` |

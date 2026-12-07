@@ -46,6 +46,7 @@ assembly: esegece.sgcMaps.WinForms
 | Method | Returns |
 | --- | --- |
 | `TsgcUIPageSource CreatePrintSource()` | [TsgcUIPageSource](TsgcUIPageSource.md) |
+| `void DrawTo(TsgcUICanvas aCanvas, double aLeft, double aTop, double aWidth, double aHeight)` | `void` |
 | `void ExportToPDF(string aFileName)` | `void` |
 | `void ExportToPDF(Stream aStream)` | `void` |
 | `void Print(bool aShowDialog)` | `void` |

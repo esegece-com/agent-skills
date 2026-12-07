@@ -1,9 +1,9 @@
 # TsgcFMXReportDesigner - Example
 
-Extracted from `frmMain.pas` in the **Reports/Delphi/ReportDesignerFMX** demo: the interface `uses` clause, the `TsgcFMXReportDesigner` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Reports/FMX/ReportDesigner** demo: the interface `uses` clause, the `TsgcFMXReportDesigner` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXReportDesigner](../reference/api/TsgcFMXReportDesigner.md)
-Source demo: `Reports/Delphi/ReportDesignerFMX` (file `frmMain.pas`)
+Source demo: `Reports/FMX/ReportDesigner` (file `frmMain.pas`)
 
 ```pascal
 uses
@@ -140,6 +140,6 @@ begin
   end;
 end;
 
-{ ... truncated, see the full demo at Reports/Delphi/ReportDesignerFMX/frmMain.pas }
+{ ... truncated, see the full demo at Reports/FMX/ReportDesigner/frmMain.pas }
 ```
 

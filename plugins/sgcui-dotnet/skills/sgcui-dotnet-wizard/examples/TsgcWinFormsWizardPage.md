@@ -15,5 +15,20 @@ using esegece.sgcWizard;
         private readonly TsgcWinFormsWizardPage pgWelcome;
         private readonly TsgcWinFormsWizardPage pgAccount;
         private readonly TsgcWinFormsWizardPage pgOptions;
-        private readonly TsgcWinFormsWizardPage pgSummary;
+        private void WizardSummaryEdit(object Sender, object aPage, ref bool aAllow)
+        {
+            // the Edit link of a group of the summary; aAllow false keeps the summary
+            FSummaryEdits++;
+            DoLog("Summary edit: " + ((TsgcWinFormsWizardPage)aPage).Caption);
+        }
+
+        private string DoSummaryValue(TsgcWinFormsWizardPage aPage, string aCaption)
+        {
+            TsgcWizardSummaryModel oModel = Wizard.SummaryPage.Summary.Model;
+            int i = oModel.IndexOfPage(aPage.PageIndex);
+            if (i < 0)
+                return null;
+            int j = oModel[i].Items.IndexOf(aCaption);
+            return j < 0 ? null : oModel[i].Items.Values[j];
+        }
 ```

@@ -10,6 +10,9 @@ unit: sgcDashboard_Data
 | `Filter: TsgcDashboardFilter (read-only)` | [TsgcDashboardFilter](./TsgcDashboardFilter.md) |
 | `Table: TComponent` | `TComponent` |
 | `Columns: TStrings` | `TStrings` |
+| `DataSet: TDataSet` | `TDataSet` |
+| `Live: Boolean` | `Boolean` |
+| `Throttle: Integer` | `Integer` |
 
 ## Methods
 

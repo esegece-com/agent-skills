@@ -1,9 +1,9 @@
 # TsgcPDFCommentsViewFMX - Example
 
-Extracted from `frmMainFMX.pas` in the **PDF/Delphi/PDFViewerFMX** demo: the interface `uses` clause, the `TsgcPDFCommentsViewFMX` instance declarations and the routines that use them.
+Extracted from `frmMainFMX.pas` in the **PDF/FMX/PDFViewer** demo: the interface `uses` clause, the `TsgcPDFCommentsViewFMX` instance declarations and the routines that use them.
 
 API reference: [TsgcPDFCommentsViewFMX](../reference/api/TsgcPDFCommentsViewFMX.md)
-Source demo: `PDF/Delphi/PDFViewerFMX` (file `frmMainFMX.pas`)
+Source demo: `PDF/FMX/PDFViewer` (file `frmMainFMX.pas`)
 
 ```pascal
 uses
@@ -11,6 +11,7 @@ uses
   System.IOUtils,
   FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,
   FMX.StdCtrls, FMX.Controls.Presentation, FMX.ListBox, FMX.Edit,
+  FMX.TabControl,
   sgcPDF_Types, sgcPDF_Annotations, sgcPDF_ViewerFMX, PDFSamplesFMX;
 
     FComments: TsgcPDFCommentsViewFMX;
@@ -37,6 +38,9 @@ begin
   cboTool.Items.CommaText := '"Select / move",Note,"Free text",Highlight,' +
     'Underline,Strike-out,Line,Arrow,Square,Circle,Ink,Stamp';
   cboTool.ItemIndex := 0;
+  // the items follow the order of TsgcPDFViewerFMXViewMode
+  cboViewMode.Items.CommaText := '"Single page",Continuous,"Two page"';
+  cboViewMode.ItemIndex := Ord(FViewer.ViewMode);
   // prepress inspection: cursor position and measurements in MeasureUnit;
   // the items follow the order of TsgcPDFPageBox and TsgcPDFMeasureUnit
   FViewer.OnPageMouseMove := DoPageMouseMove;
@@ -48,10 +52,24 @@ begin
   cboMeasureUnit.Items.CommaText := 'pt,mm,cm,in';
   cboMeasureUnit.ItemIndex := Ord(FViewer.MeasureUnit);
 
+  // the pages as thumbnails, rendered when they become visible; a click goes
+  // to the page and the current page of the viewer is selected
+  FThumbnails := TsgcPDFThumbnailViewFMX.Create(Self);
+  FThumbnails.Parent := tabThumbnails;
+  FThumbnails.Align := TAlignLayout.Client;
+  FThumbnails.Viewer := FViewer;
+
+  // the bookmarks (outline) of the document as a tree, rebuilt when another
+  // document is opened; a click goes to the bookmark destination
+  FOutline := TsgcPDFOutlineViewFMX.Create(Self);
+  FOutline.Parent := tabBookmarks;
+  FOutline.Align := TAlignLayout.Client;
+  FOutline.Viewer := FViewer;
+
   // the annotations as a comment list, grouped by page, with their replies;
   // a click selects the annotation in the viewer
   FComments := TsgcPDFCommentsViewFMX.Create(Self);
-  FComments.Parent := pnlComments;
+  FComments.Parent := tabComments;
   FComments.Align := TAlignLayout.Client;
   FComments.GroupByPage := True;
   FComments.ShowReplies := True;

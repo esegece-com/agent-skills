@@ -25,6 +25,8 @@ unit: sgcGauges_Model
 | `ValueFont: TsgcUITextStyle` | [TsgcUITextStyle](./TsgcUITextStyle.md) |
 | `BackgroundColor: TsgcUIColor` | `TsgcUIColor` |
 | `FaceColor: TsgcUIColor` | `TsgcUIColor` |
+| `Skin: string` | `string` |
+| `SkinData: TsgcGaugeSkin` | [TsgcGaugeSkin](./TsgcGaugeSkin.md) |
 | `Value: Double` | `Double` |
 
 ## Events
@@ -55,7 +57,9 @@ procedure Render(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double
 procedure RenderStatic(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure RenderDynamic(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double = 1; aNowMs: Double = -1);
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 function GetNamePath: string;
 ```
 

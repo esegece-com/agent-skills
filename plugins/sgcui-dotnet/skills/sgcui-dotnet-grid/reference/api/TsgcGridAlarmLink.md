@@ -1,0 +1,75 @@
+# TsgcGridAlarmLink
+
+namespace: esegece.sgcGrid
+assembly: esegece.sgcGrid
+host: none (model, shared by every host)
+delphi: TsgcGridAlarmLink (unit sgcGrid_AlarmLink)
+
+Add `using esegece.sgcGrid;` to the top of your file. Property and
+event types that link below are documented under `reference/types/`.
+
+## Overview
+
+**Classes:** TsgcGridAlarmLink and TsgcGridAlarmColors (unit sgcGrid_AlarmLink). In .NET: TsgcGridAlarmLink and TsgcGridAlarmColors in the namespace esegece.sgcGrid, see .NET Alarm List.
+
+A non-visual component that shows a TsgcGridAlarmModel in a grid. It writes one row per alarm, keyed by the Tag, into the data of Grid and colours the rows with format rules, so the VCL grid, the FMX grid, printing and the headless renderer show the same ISA-18.2 list. The link has no framework code. It is on the SGC Grid page of the component palette.
+
+The link is in every edition, Community included.
+
+### Columns and rows
+
+- The columns created by the link have the field names Time, Tag, Message, Priority, State, AckBy, AckTime and ShelveExpiry. Their captions are translated and change with the application language.
+- The rows are sorted by Priority, 1 on top, and inside each priority by Time, newest first. A click on a header still sorts.
+- Only the alarms that pass the filter of the model are shown. Changing the filter rebuilds the rows.
+- The State column shows the translated state text. The hidden StateCode column holds the ordinal of the state and Unack holds 1 for an unacknowledged alarm.
+- An update of a shown alarm changes only the alarm fields, other columns of the row are kept.
+
+### Colours
+
+The link inserts nine row rules at the start of FormatRules, so rules the application adds after them win. A normal alarm (KeepNormal True) has grey text and no priority colour. Priorities 1 to 4 colour the row background, shelved and suppressed alarms have their own background and a suppressed row is italic. Unacknowledged rows are bold and, while blinking, alternate with the UnackBlink colour. The text colour of a coloured row is chosen for contrast.
+
+A colour of Colors that is 0 is taken from the ISA-101 preset while it is active for the theme of the grid, else from these defaults:
+
+| Entry | Default colour |
+| --- | --- |
+| Priority1 | Red, $FFE00000 |
+| Priority2 | Orange, $FFFFB000 |
+| Priority3 | Yellow, $FFFFE000 |
+| Priority4 | Magenta, $FFB000B0 |
+| UnackBlink | White, $FFFFFFFF |
+| Shelved | Light grey, $FFD0D0D0 |
+| Suppressed | Grey, $FFC0C0C0 |
+| Normal | Grey text, $FF808080 |
+
+A change of theme, of the preset or of high contrast recolours the rules.
+
+### Blink and shelve expiry
+
+Tick is one half period: it calls Model.CheckExpiry, so expired shelves come back, then, while the model has unacknowledged alarms, toggles BlinkPhase and fires OnBlink. With BlinkInterval above 0 an internal thread calls Tick in the main thread (TThread.Queue from Delphi 2010, TThread.Synchronize before), so a console program calls CheckSynchronize. With BlinkInterval 0, call Tick from a timer of the application, or call Model.CheckExpiry if the rows must not blink. Blink False, ReduceMotion True or high contrast keep the rows steady, and the bold text still marks the unacknowledged alarms.
+
+## Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `bool Active { get; set; }` | `bool` | Starts showing the model. The link attaches at run time only, so a .dfm or .fmx never streams its columns, rows or rules. False removes its rules from the grid. Default False. |
+| `bool Blink { get; set; }` | `bool` | True (the default) blinks the unacknowledged rows. |
+| `int BlinkInterval { get; set; }` | `int` | Milliseconds per half period of the blink, 500 by default. 0 starts no internal ticker, and the application calls Tick. |
+| `bool BlinkPhase { get; }` | `bool` | True while the blink colour is shown. Public, read only. |
+| `TsgcGridAlarmColors Colors { get; set; }` | [TsgcGridAlarmColors](../types/TsgcGridAlarmColors.md) | Priority1 to Priority4, UnackBlink, Shelved, Suppressed and Normal. 0 (the default) is automatic, see Colours below. |
+| `TsgcGridAlarmColumns Columns { get; set; }` | [TsgcGridAlarmColumns](../types/TsgcGridAlarmColumns.md) | The visible alarm columns: gacTime, gacTag, gacMessage, gacPriority, gacState, gacAckBy, gacAckTime and gacShelveExpiry. The default leaves out gacAckTime and gacShelveExpiry, which stay in the column chooser. |
+| `bool CreateColumns { get; set; }` | `bool` | True (the default) replaces the columns of the grid with the eight alarm columns and two hidden helpers, StateCode and Unack. False keeps the columns of the application, and the link writes only the fields that exist. |
+| `object Grid { get; set; }` | `object` | The grid to fill: a TsgcVCLGrid, a TsgcFMXGrid or any component with grid data (IsgcGridDataHost or a Data property). The rules go into its published FormatRules. |
+| `TsgcGridAlarmModel Model { get; set; }` | `TsgcGridAlarmModel` | The alarms to show. |
+| `TsgcGridAlarmBlinkEvent OnBlink { get; set; }` | [TsgcGridAlarmBlinkEvent](../types/TsgcGridAlarmBlinkEvent.md) | Fires on every half period while there are unacknowledged alarms, for example to blink a lamp of the form with the rows. |
+| `bool ReduceMotion { get; set; }` | `bool` | True keeps the rows steady. Initialised from the Windows animation setting. Public. |
+| `bool RowColors { get; set; }` | `bool` | True (the default) adds the colour rules of the alarm list to the grid. |
+| `string TimeFormat { get; set; }` | `string` | The display format of the time columns. Empty uses yyyy-mm-dd hh:nn:ss. |
+
+## Methods
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `void Refresh()` | `void` | Rebuilds the rows, the column captions and the rules. |
+| `uint ResolveColor(TsgcGridAlarmColorEntry aEntry)` | `uint` | The colour used for an entry of TsgcGridAlarmColorEntry: Colors, else the ISA-101 preset, else the default. |
+| `void Tick()` | `void` | One half period of the blink, see above. |
+

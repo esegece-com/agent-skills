@@ -9,3 +9,9 @@ unit: sgcEditors_VCL_Memo
 | --- | --- |
 | `Host: TsgcVCLCustomMemo (read-only)` | [TsgcVCLCustomMemo](./TsgcVCLCustomMemo.md) |
 
+## Methods
+
+```pascal
+function AccField: TsgcVCLEditorFieldAccProvider;
+```
+

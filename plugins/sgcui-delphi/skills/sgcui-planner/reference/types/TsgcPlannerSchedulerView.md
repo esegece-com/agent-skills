@@ -150,6 +150,6 @@ function Dragging: Boolean;
 function BeginEdit(aItem: TsgcPlannerItem): Boolean;
 function EndEdit(aAccept: Boolean): Boolean;
 function IsEditing: Boolean;
-function GetEditRect(aItem: TsgcPlannerItem; out aRect: TsgcUIRect) : Boolean;
+function GetEditRect(aItem: TsgcPlannerItem; out aRect: TsgcUIRect): Boolean;
 ```
 

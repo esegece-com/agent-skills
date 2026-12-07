@@ -21,8 +21,15 @@ assembly: esegece.sgcPivotGrid
 | `string FieldName { get; set; }` | `string` |
 | `bool FilterExclude { get; set; }` | `bool` |
 | `TsgcPivotFilterValues FilterValues { get; set; }` | `TsgcPivotFilterValues` |
+| `bool GroupAutoEnd { get; set; }` | `bool` |
+| `bool GroupAutoStart { get; set; }` | `bool` |
+| `double GroupEnd { get; set; }` | `double` |
+| `double GroupInterval { get; set; }` | `double` |
+| `double GroupStart { get; set; }` | `double` |
+| `TsgcPivotFieldGroups Groups { get; set; }` | `TsgcPivotFieldGroups` |
 | `int Index { get; }` | `int` |
 | `TsgcPivotLabelFilter LabelFilter { get; set; }` | `TsgcPivotLabelFilter` |
+| `double Percentile { get; set; }` | `double` |
 | `TsgcPivotShowAs ShowAs { get; set; }` | `TsgcPivotShowAs` |
 | `TsgcPivotAxisKind ShowAsAxis { get; set; }` | [TsgcPivotAxisKind](TsgcPivotAxisKind.md) |
 | `string ShowAsBaseItem { get; set; }` | `string` |
@@ -31,6 +38,8 @@ assembly: esegece.sgcPivotGrid
 | `TsgcPivotSortOrder SortOrder { get; set; }` | `TsgcPivotSortOrder` |
 | `bool Subtotals { get; set; }` | `bool` |
 | `int TopN { get; set; }` | `int` |
+| `bool TopNBottom { get; set; }` | `bool` |
+| `TsgcPivotTopNMode TopNMode { get; set; }` | `TsgcPivotTopNMode` |
 | `bool TopNOthers { get; set; }` | `bool` |
 | `TsgcPivotValueFilter ValueFilter { get; set; }` | `TsgcPivotValueFilter` |
 

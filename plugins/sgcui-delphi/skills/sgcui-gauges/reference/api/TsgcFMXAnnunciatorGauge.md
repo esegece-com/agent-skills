@@ -47,6 +47,8 @@ Add `sgcGauges_FMX` to your `uses` clause. Property and event types that link be
 | `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |
 | `Gauge: TsgcCustomGauge (read-only)` | [TsgcCustomGauge](../types/TsgcCustomGauge.md) | `__property TsgcCustomGauge * Gauge /* read-only */;` |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
+| `Skin: string` | `string` | `__property UnicodeString Skin;` |
+| `SkinData: TsgcGaugeSkin` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) | `__property TsgcGaugeSkin * SkinData;` |
 | `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) | `__property TsgcUIPageSettings * PrintSettings;` |
 | `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
 | `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
@@ -83,12 +85,15 @@ procedure AcknowledgeAll;
 function TileAt(X, Y: Single): Integer;
 function GetGauge: TsgcCustomGauge;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
 function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+procedure ExportToPDF(aStream: TStream);
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;
@@ -105,11 +110,14 @@ void __fastcall AcknowledgeAll();
 int __fastcall TileAt(float X, float Y);
 TsgcCustomGauge * __fastcall GetGauge();
 void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(const UnicodeString aFileName, double aScale = 1);
 TsgcUIPageSource * __fastcall CreatePrintSource();
 void __fastcall Print(bool aShowDialog = True);
 bool __fastcall ShowPrintPreview();
 void __fastcall ExportToPDF(const UnicodeString aFileName);
+void __fastcall ExportToPDF(TStream * aStream);
 static TsgcUIFMXPixelOrder __fastcall DetectPixelOrder(TBitmapData &aData);
 static void __fastcall CopyToBitmapData(TsgcUIRasterizer * aRasterizer, TBitmapData &aData);
 void __fastcall ContentChanged();

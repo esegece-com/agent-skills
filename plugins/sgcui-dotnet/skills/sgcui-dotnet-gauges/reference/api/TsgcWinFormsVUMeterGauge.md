@@ -30,6 +30,8 @@ event types that link below are documented under `reference/types/`.
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) |
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](../types/TsgcGaugeScales.md) |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `TsgcGaugeThresholds Thresholds { get; set; }` | [TsgcGaugeThresholds](../types/TsgcGaugeThresholds.md) |
 | `string Title { get; set; }` | `string` |

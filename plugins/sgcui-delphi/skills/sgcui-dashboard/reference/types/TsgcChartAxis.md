@@ -15,6 +15,7 @@ unit: sgcCharts_Axis
 | `TickLabel[Index: Integer]: string (read-only)` | `string` |
 | `Step: Double (read-only)` | `Double` |
 | `DateTimeUnit: TsgcChartDateTimeUnit (read-only)` | [TsgcChartDateTimeUnit](./TsgcChartDateTimeUnit.md) |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` |
 | `Name: string` | `string` |
 | `Pane: string` | `string` |
 | `AxisType: TsgcChartAxisType` | [TsgcChartAxisType](./TsgcChartAxisType.md) |
@@ -52,6 +53,7 @@ function ValueToPixel(aValue, aStart, aLength: Double): Double;
 function PixelToValue(aPixel, aStart, aLength: Double): Double;
 function MeasureSize(aCanvas: TsgcUICanvas; aScale: Double = 1): Double;
 procedure Draw(aCanvas: TsgcUICanvas; const aAxisRect, aPlotRect: TsgcUIRect; aScale: Double = 1);
+procedure Draw(aCanvas: TsgcUICanvas; const aAxisRect, aPlotRect, aBounds: TsgcUIRect; aScale: Double = 1);
 procedure DrawGrid(aCanvas: TsgcUICanvas; const aPlotRect: TsgcUIRect; aScale: Double = 1);
 ```
 

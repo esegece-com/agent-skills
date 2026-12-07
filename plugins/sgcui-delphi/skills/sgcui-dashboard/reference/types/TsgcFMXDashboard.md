@@ -13,6 +13,7 @@ unit: sgcDashboard_FMX
 | `SelectedTile: TsgcFMXDashboardTile` | [TsgcFMXDashboardTile](./TsgcFMXDashboardTile.md) |
 | `ActiveBreakpoint: TsgcDashboardBreakpoint (read-only)` | [TsgcDashboardBreakpoint](./TsgcDashboardBreakpoint.md) |
 | `Layout: TsgcDashboardLayout (read-only)` | [TsgcDashboardLayout](./TsgcDashboardLayout.md) |
+| `HTMLOptions: TsgcDashboardHTMLOptions` | [TsgcDashboardHTMLOptions](./TsgcDashboardHTMLOptions.md) |
 | `AccessibleName: string` | `string` |
 | `AccessibleDescription: string` | `string` |
 | `CanFocus` |  |
@@ -61,6 +62,11 @@ function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
+function AsHTML(aOptions: TsgcDashboardHTMLOptions = nil): string;
+procedure SaveToHTML(const aFileName: string; aOptions: TsgcDashboardHTMLOptions = nil);
+procedure SaveToHTMLStream(aStream: TStream; aOptions: TsgcDashboardHTMLOptions = nil);
+procedure FillHTMLWriter(aWriter: TsgcDashboardHTMLWriter);
 function GetAccRoot: TsgcUIAccElement;
 ```
 

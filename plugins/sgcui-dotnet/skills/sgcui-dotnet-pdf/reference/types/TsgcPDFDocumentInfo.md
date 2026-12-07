@@ -14,3 +14,15 @@ assembly: esegece.sgcPDF
 | `string Subject { get; set; }` | `string` |
 | `string Title { get; set; }` | `string` |
 
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void ClearCustomProperties()` | `void` |
+| `int CustomPropertyCount()` | `int` |
+| `void DeleteCustomProperty(string AName)` | `void` |
+| `string GetCustomProperty(string AName)` | `string` |
+| `string GetCustomPropertyName(int AIndex)` | `string` |
+| `bool HasCustomProperty(string AName)` | `bool` |
+| `void SetCustomProperty(string AName, string AValue)` | `void` |
+

@@ -20,4 +20,8 @@ Enumeration.
 | `vkInsert` |
 | `vkA` |
 | `vkC` |
+| `vkDelete` |
+| `vkTab` |
+| `vkSpace` |
+| `vkReturn` |
 

@@ -13,7 +13,7 @@ unit: sgcPlanner_Data
 
 ```pascal
 function Add: TsgcPlannerStatus;
-function AddStatus(const aId, aCaption: string; aColor: TsgcUIColor = 0) : TsgcPlannerStatus;
+function AddStatus(const aId, aCaption: string; aColor: TsgcUIColor = 0): TsgcPlannerStatus;
 function Find(const aId: string): TsgcPlannerStatus;
 ```
 

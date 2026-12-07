@@ -6,6 +6,6 @@ unit: sgcPivotGrid_Format
 ## Values
 
 ```pascal
-(pvrValue, pvrColorScale)
+(pvrValue, pvrColorScale, pvrDataBar, pvrIconSet)
 ```
 

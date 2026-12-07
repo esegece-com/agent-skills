@@ -1,9 +1,9 @@
 # TsgcFMXRibbon - Example
 
-Extracted from `frmMain.pas` in the **RichEdit/Delphi/EditorFMX** demo: the interface `uses` clause, the `TsgcFMXRibbon` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **RichEdit/FMX/Editor** demo: the interface `uses` clause, the `TsgcFMXRibbon` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXRibbon](../reference/api/TsgcFMXRibbon.md)
-Source demo: `RichEdit/Delphi/EditorFMX` (file `frmMain.pas`)
+Source demo: `RichEdit/FMX/Editor` (file `frmMain.pas`)
 
 ```pascal
 uses
@@ -16,13 +16,14 @@ uses
   // sgc
   sgcToolbar_FMX, sgcToolbar_Ribbon_Model, sgcToolbar_Ribbon_Controller,
   sgcToolbar_Ribbon_FMX, sgcRichEdit_Types, sgcRichEdit_Model,
-  sgcRichEdit_Formats, sgcRichEdit_Commands, sgcRichEdit_FMX;
+  sgcRichEdit_Formats, sgcRichEdit_Commands, sgcRichEdit_FMX, sgcUICore_Spell;
 
     Ribbon: TsgcFMXRibbon;
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
   Ribbon.ActiveTab := 1;
+  DoLoadDictionaries;
   DoLoadSample;
   DoUpdateZoom;
   // hidden switch used by the build verification: /test [file.txt] (or
@@ -76,6 +77,8 @@ begin
     DoSetZoom(1)
   else if vName = 'TouchMode' then
     DoSetTouchMode(aItem.Down)
+  else if vName = 'Spelling' then
+    DoSetSpelling(aItem.Down)
   else if DoCommandOf(vName, vCommand) then
   begin
     if RichEdit.ExecuteCommand(vCommand) then
@@ -196,6 +199,15 @@ begin
         RichEdit.HandlesVisible and vItem.Down);
       Ribbon.Controller.ExecuteItem(vItem);
       DoCheck('Touch mode off', not RichEdit.TouchMode and not vItem.Down);
+      // spelling: the English sample dictionary of the dict folder
+      DoCheck('Spelling dictionary loaded', spcSpell.Dictionaries[0].Loaded);
+      DoCheck('Spelling check', spcSpell.CheckWord('receive') and
+        not spcSpell.CheckWord('recieve'));
+      vItem := DoItem('Spelling');
+      Ribbon.Controller.ExecuteItem(vItem);
+      DoCheck('Spelling on', RichEdit.ShowSpelling and vItem.Down);
+      Ribbon.Controller.ExecuteItem(vItem);
+      DoCheck('Spelling off', not RichEdit.ShowSpelling and not vItem.Down);
     except
       on E: Exception do
         DoCheck('unexpected ' + E.ClassName + ': ' + E.Message, False);

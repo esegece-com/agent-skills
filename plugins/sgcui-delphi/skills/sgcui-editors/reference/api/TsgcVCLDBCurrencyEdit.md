@@ -80,6 +80,9 @@ Delphi
 
 ```pascal
 procedure Clear;
+function NumericGetRange(out aMinValue, aMaxValue: string; out aDecimals: Integer): Boolean;
+function NumericGetValue(out aValue: Double): Boolean;
+function NumericSetValue(aValue: Double): Boolean;
 procedure SetBounds(aLeft, aTop, aWidth, aHeight: Integer);
 procedure GetChildren(Proc: TGetChildProc; Root: TComponent);
 function Focused: Boolean;
@@ -89,7 +92,9 @@ function ValidationCheck(out aMessage: string): Boolean;
 procedure ValidationSetState(const aMessage: string; aRequired: Boolean);
 function ValidationGetValue: string;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
 procedure ContentChanged;
 procedure OverlayChanged;
 function ClientToLogical(const aPoint: TPoint): TPoint;
@@ -101,6 +106,9 @@ C++Builder
 
 ```cpp
 void __fastcall Clear();
+bool __fastcall NumericGetRange(UnicodeString &aMinValue, UnicodeString &aMaxValue, int &aDecimals);
+bool __fastcall NumericGetValue(double &aValue);
+bool __fastcall NumericSetValue(double aValue);
 void __fastcall SetBounds(int aLeft, int aTop, int aWidth, int aHeight);
 void __fastcall GetChildren(TGetChildProc Proc, TComponent * Root);
 bool __fastcall Focused();
@@ -110,7 +118,9 @@ bool __fastcall ValidationCheck(UnicodeString &aMessage);
 void __fastcall ValidationSetState(const UnicodeString aMessage, bool aRequired);
 UnicodeString __fastcall ValidationGetValue();
 void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall ContentChanged();
 void __fastcall OverlayChanged();
 TPoint __fastcall ClientToLogical(const TPoint &aPoint);

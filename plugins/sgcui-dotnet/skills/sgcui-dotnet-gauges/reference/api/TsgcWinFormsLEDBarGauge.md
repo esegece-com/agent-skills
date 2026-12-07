@@ -28,6 +28,8 @@ event types that link below are documented under `reference/types/`.
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](../types/TsgcGaugeScales.md) |
 | `double SegmentGap { get; set; }` | `double` |
 | `int Segments { get; set; }` | `int` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `string Title { get; set; }` | `string` |
 | `TsgcUITextStyle TitleFont { get; set; }` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) |

@@ -22,6 +22,8 @@ assembly: esegece.sgcGauges
 | `TsgcGaugeRadialStyle RadialStyle { get; set; }` | [TsgcGaugeRadialStyle](TsgcGaugeRadialStyle.md) |
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](TsgcGaugeScales.md) |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](TsgcGaugeSkin.md) |
 | `double StartAngle { get; set; }` | `double` |
 | `int StaticStamp { get; }` | `int` |
 | `double SweepAngle { get; set; }` | `double` |

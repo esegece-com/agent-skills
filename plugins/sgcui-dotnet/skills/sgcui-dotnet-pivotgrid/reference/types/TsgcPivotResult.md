@@ -37,6 +37,7 @@ assembly: esegece.sgcPivotGrid
 | `int MeasureCount()` | `int` |
 | `string MeasureFormat(int aMeasure)` | `string` |
 | `bool MeasureRange(int aMeasure, out double aMin, out double aMax)` | `bool` |
+| `double[] MeasureValues(int aMeasure)` | `double[]` |
 | `int NodeCount(TsgcPivotAxisKind aAxis)` | `int` |
 | `string NodeLabel(TsgcPivotAxisKind aAxis, int aNode)` | `string` |
 | `int NodeLevel(TsgcPivotAxisKind aAxis, int aNode)` | `int` |

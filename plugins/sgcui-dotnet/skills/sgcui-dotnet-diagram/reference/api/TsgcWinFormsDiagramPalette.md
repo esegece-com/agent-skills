@@ -8,6 +8,25 @@ delphi: TsgcVCLDiagramPalette, TsgcFMXDiagramPalette (unit sgcDiagram_VCL)
 Add `using esegece.sgcDiagram;` to the top of your file. Property and
 event types that link below are documented under `reference/types/`.
 
+## Overview
+
+TsgcVCLDiagramPalette (unit sgcDiagram_VCL) shows the shapes the user can add to a TsgcVCLDiagramView, by click or by drag and drop.
+
+### Items
+
+| TsgcDiagramPaletteItem | Meaning |
+| --- | --- |
+| Category, Caption | The group header and the text under the icon. |
+| Shape, Width, Height, Text, Style, PathData | The node the item creates (PathData for dgsPath, in a 0..100 box). |
+| Fragment | A JSON fragment, as returned by Diagram.CopySelection. An item with a fragment drops the whole fragment. |
+| Payload | Read only. The JSON dropped by the item. |
+
+### Notes
+
+- A click on an item sets the Tool of the view to dgtShape and its ShapeTool to the shape of the item; a click or a drag on the view then creates the node, and Esc goes back to dgtSelect. A fragment item is only placed by drag and drop.
+- Dragging an item onto the view shows a preview and drops the node, or the fragment, at the pointer as one undo step. The payload never goes through the system clipboard.
+- Items.AddShape(aCategory, aCaption, aShape, aWidth, aHeight, aText) and Items.AddFragment(aCategory, aCaption, aFragment) add items in code. LoadDefaultItems restores the default items.
+
 ## Properties
 
 | Property | Type |

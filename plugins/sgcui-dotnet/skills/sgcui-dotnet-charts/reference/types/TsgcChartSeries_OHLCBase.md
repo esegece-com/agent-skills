@@ -16,6 +16,7 @@ assembly: esegece.sgcCharts
 | `uint Color { get; set; }` | `uint` |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](TsgcChartDecimation.md) |
 | `uint DownColor { get; set; }` | `uint` |
+| `CultureInfo FormatCulture { get; }` | `CultureInfo` |
 | `int Index { get; set; }` | `int` |
 | `TsgcChartLastValueMarker LastValueMarker { get; set; }` | [TsgcChartLastValueMarker](TsgcChartLastValueMarker.md) |
 | `string Name { get; set; }` | `string` |

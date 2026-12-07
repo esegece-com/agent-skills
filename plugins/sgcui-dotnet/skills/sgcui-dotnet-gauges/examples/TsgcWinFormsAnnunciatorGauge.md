@@ -69,5 +69,6 @@ using esegece.sgcUICore;
             gAlarms.OnTileClick = DoAlarmsTileClick;
 #endif
             gRadial.OnThreshold = DoRadialThreshold;
+            DoAddInput();
         }
 ```

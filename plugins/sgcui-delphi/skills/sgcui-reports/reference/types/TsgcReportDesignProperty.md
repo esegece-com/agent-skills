@@ -19,4 +19,5 @@ unit: sgcReportDesign_Inspector
 | `Template: Boolean (read-only)` | `Boolean` |
 | `Error: string (read-only)` | `string` |
 | `ErrorPosition: Integer (read-only)` | `Integer` |
+| `Overridden: Boolean (read-only)` | `Boolean` |
 

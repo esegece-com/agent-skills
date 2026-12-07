@@ -18,6 +18,7 @@ assembly: esegece.sgcGauges.sgcWebSockets
 | `int PointerIndex { get; set; }` | `int` |
 | `TsgcGaugeFeedSource Source { get; }` | [TsgcGaugeFeedSource](TsgcGaugeFeedSource.md) |
 | `string Topic { get; set; }` | `string` |
+| `List<string> ValueMap { get; set; }` | `List<string>` |
 | `string ValuePath { get; set; }` | `string` |
 
 ## Methods

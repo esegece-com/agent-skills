@@ -85,6 +85,7 @@ unit: sgcNavigation_FMX
 ```pascal
 procedure InitiateAction;
 function ItemAtPos(X, Y: Single): Integer;
+function ItemAtPos(X, Y: Single; out aPart: TsgcNavigationPart): Integer;
 function ItemRect(aIndex: Integer): TRectF;
 procedure ScrollIntoView(aIndex: Integer);
 function CommandCount: Integer;
@@ -94,7 +95,7 @@ function ExecuteCommand(aIndex: Integer): Boolean;
 procedure UpdateCommands;
 procedure RegisterChanges(aLink: TsgcFMXNavigationBarChangeLink);
 procedure UnRegisterChanges(aLink: TsgcFMXNavigationBarChangeLink);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

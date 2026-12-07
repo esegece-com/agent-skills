@@ -10,6 +10,7 @@ assembly: esegece.sgcCharts
 | `int Capacity { get; set; }` | `int` |
 | `int Count { get; }` | `int` |
 | `int ExtraCount { get; }` | `int` |
+| `bool Gaps { get; }` | `bool` |
 | `TsgcChartBufferMode Mode { get; set; }` | [TsgcChartBufferMode](TsgcChartBufferMode.md) |
 | `bool Monotonic { get; }` | `bool` |
 

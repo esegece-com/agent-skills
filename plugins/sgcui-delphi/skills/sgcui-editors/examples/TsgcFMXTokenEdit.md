@@ -1,183 +1,197 @@
 # TsgcFMXTokenEdit - Example
 
-Extracted from `frmMain.pas` in the **Editors/Delphi/GalleryFMX** demo: the interface `uses` clause, the `TsgcFMXTokenEdit` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Editors/FMX/BookingForm** demo: the interface `uses` clause, the `TsgcFMXTokenEdit` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXTokenEdit](../reference/api/TsgcFMXTokenEdit.md)
-Source demo: `Editors/Delphi/GalleryFMX` (file `frmMain.pas`)
+Source demo: `Editors/FMX/BookingForm` (file `frmMain.pas`)
 
 ```pascal
 uses
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math,
-  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.StdCtrls,
-  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Memo,
-{$IFDEF DXE8}
-  FMX.ScrollBox,
-{$ENDIF}
-{$IFDEF DXE7}
-  FMX.Controls.Presentation,
-{$ENDIF}
-  FMX.Edit, FMX.DateTimeCtrls,
+  System.Types, System.Variants, FMX.Types, FMX.Dialogs,
+  FMX.Controls.Presentation, FMX.ListBox, FMX.DateTimeCtrls, FMX.Edit,
+  FMX.Layouts, FMX.Memo, FMX.ScrollBox, FMX.Memo.Types, FMX.Objects,
+  System.UITypes, System.SysUtils, System.Classes, FMX.Graphics,
+  FMX.Controls, FMX.Forms, FMX.StdCtrls, System.Math,
+{$IFDEF MSWINDOWS}Winapi.Windows, {$ENDIF}
+{$IFDEF MSWINDOWS}Winapi.Messages, {$ENDIF}
   // sgc
-  sgcUICore_Theme, sgcUICore_AI, sgcUICore_AI_SmartPaste,
-  sgcUICore_SmartPaste_FMX, sgcEditors_Types, sgcEditors_FMX,
+  sgcUICore_Canvas, sgcUICore_Theme, sgcEditors_Types, sgcEditors_FMX,
   sgcEditors_FMX_Date, sgcEditors_FMX_Value, sgcEditors_FMX_Color,
-  sgcEditors_FMX_Token, sgcEditors_Button, sgcEditors_FMX_Button,
-  sgcEditors_FMX_Mask, sgcEditors_FMX_Lookup, sgcEditors_FMX_Memo,
-  sgcEditors_CheckGroup, sgcEditors_FMX_CheckGroup, sgcEditors_RadioGroup,
-  sgcEditors_FMX_RadioGroup, sgcUICore_Font;
+  sgcEditors_FMX_Token, sgcUICore_AI, sgcUICore_AI_SmartPaste,
+  sgcUICore_SmartPaste_FMX, sgcEditors_FMX_Mask, sgcEditors_FMX_Lookup,
+  sgcEditors_FMX_Memo, sgcUICore_Validation_FMX;
 
-    tokTags: TsgcFMXTokenEdit;
     tokRequests: TsgcFMXTokenEdit;
 
-function TFormMain.DoValueText(aEditor: TsgcFMXCustomEditor): string;
+function TFormMain.DoRequestsText: string;
+var
+  i: Integer;
 begin
-  if aEditor is TsgcFMXMonthCalendar then
-    Result := DateToStr(TsgcFMXMonthCalendar(aEditor).Date)
-  else if aEditor is TsgcFMXCustomDatePicker then
+  Result := '';
+  for i := 0 to tokRequests.Tokens.Count - 1 do
   begin
-    if TsgcFMXCustomDatePicker(aEditor).IsEmpty then
-      Result := '(empty)'
-    else if aEditor is TsgcFMXTimePicker then
-      Result := TimeToStr(TsgcFMXTimePicker(aEditor).Time)
-    else if aEditor is TsgcFMXDateTimePicker then
-      Result := DateTimeToStr(TsgcFMXDateTimePicker(aEditor).DateTime)
-    else
-      Result := DateToStr(TsgcFMXDatePicker(aEditor).Date);
-  end
-  else if aEditor is TsgcFMXRangeSlider then
-    Result := FormatFloat('0.##', TsgcFMXRangeSlider(aEditor).Value) + ' .. ' +
-      FormatFloat('0.##', TsgcFMXRangeSlider(aEditor).EndValue)
-  else if aEditor is TsgcFMXRating then
-    Result := FormatFloat('0.##', TsgcFMXRating(aEditor).Value)
-  else if aEditor is TsgcFMXSpinEdit then
-  begin
-    if TsgcFMXSpinEdit(aEditor).IsEmpty then
-      Result := '(empty)'
-    else
-      Result := FormatFloat('0.##', TsgcFMXSpinEdit(aEditor).Value);
-  end
-  else if aEditor is TsgcFMXColorPicker then
-    Result := '#' + IntToHex(TsgcFMXColorPicker(aEditor).SelectedColor and
-      $FFFFFF, 6)
-  else if aEditor is TsgcFMXTokenEdit then
-    Result := TsgcFMXTokenEdit(aEditor).Tokens.CommaText
-  else if aEditor is TsgcFMXCurrencyEdit then
-    Result := FormatFloat('0.00', TsgcFMXCurrencyEdit(aEditor).Value)
-  else if aEditor is TsgcFMXLookupEdit then
-    Result := TsgcFMXLookupEdit(aEditor).KeyValue + ' ' +
-      TsgcFMXLookupEdit(aEditor).Text
-  else if aEditor is TsgcFMXMaskEdit then
-    Result := TsgcFMXMaskEdit(aEditor).EditText
-  else if aEditor is TsgcFMXButtonEdit then
-    Result := TsgcFMXButtonEdit(aEditor).Text
-  else if aEditor is TsgcFMXMemo then
-    Result := Format('%d characters', [Length(TsgcFMXMemo(aEditor).Text)])
-  else if aEditor is TsgcFMXCheckGroup then
-    Result := TsgcFMXCheckGroup(aEditor).Value
-  else if aEditor is TsgcFMXRadioGroup then
-    Result := TsgcFMXRadioGroup(aEditor).Value
-  else
-    Result := '';
+    if Result <> '' then
+      Result := Result + ', ';
+    Result := Result + tokRequests.Tokens[i];
+  end;
+  if Result = '' then
+    Result := 'none';
 end;
 
-procedure TFormMain.tokTagsTokenAdded(Sender: TObject; aIndex: Integer;
+procedure TFormMain.tokRequestsTokenChange(Sender: TObject; aIndex: Integer;
   const aText: string);
 begin
-  DoLog('tokTags.OnTokenAdded: ' + aText);
-end;
-
-procedure TFormMain.tokTagsTokenRemoved(Sender: TObject; aIndex: Integer;
-  const aText: string);
-begin
-  DoLog('tokTags.OnTokenRemoved: ' + aText);
+  DoUpdateSummary;
 end;
 
 procedure TFormMain.DoRunChecks;
 var
-  i, vLines: Integer;
-  vAll: Boolean;
-  vFile: string;
+  vCount: Integer;
+  vColor: TsgcUIColor;
 begin
-  DoCheck('the gallery holds the seventeen editors and the three of the ' +
-    'Smart Paste form', EditorCount = 20);
-  // theme switch
-  cbTheme.ItemIndex := CS_THEME_DARK;
-  cbThemeChange(nil);
-  DoPump(20);
-  vAll := True;
-  for i := 0 to EditorCount - 1 do
-    if EditorAt(i).Theme <> utDark then
-      vAll := False;
-  DoCheck('the dark theme reaches every editor', vAll);
-  DoCheck('the dark theme colours the window',
-    rctRoot.Fill.Color = TAlphaColor(sgcUIThemeColors(utDark).Background));
-  cbTheme.ItemIndex := CS_THEME_LIGHT;
-  cbThemeChange(nil);
-  DoPump(20);
-  DoCheck('the light theme is back', calMonth.Theme = utLight);
-  // keyboard edits, written to the event log
-  vLines := memLog.Lines.Count;
-  DoKey(sldPrice, vkRight);
-  DoCheck('Right moves the low thumb of the range slider one step',
-    SameValue(sldPrice.Value, 110) and SameValue(sldPrice.EndValue, 350));
-  DoKey(rtgScore, vkRight);
-  DoCheck('Right adds a star to the rating', SameValue(rtgScore.Value, 4));
-  DoKey(spnQuantity, vkUp);
-  DoCheck('Up adds one to the spin edit', SameValue(spnQuantity.Value, 4));
-  DoCheck('the three edits are in the event log', memLog.Lines.Count >=
-    vLines + 3);
-  // read only
-  chkReadOnly.IsChecked := True;
-  vAll := True;
-  for i := 0 to EditorCount - 1 do
-    if not EditorAt(i).ReadOnly then
-      vAll := False;
-  DoCheck('the read-only switch reaches every editor', vAll);
-  vLines := memLog.Lines.Count;
-  DoKey(sldPrice, vkRight);
-  DoKey(rtgScore, vkRight);
-  DoKey(spnQuantity, vkUp);
-  DoCheck('read only: the slider keeps its value',
-    SameValue(sldPrice.Value, 110));
-  DoCheck('read only: the rating keeps its value',
-    SameValue(rtgScore.Value, 4));
-  DoCheck('read only: the spin edit keeps its value',
-    SameValue(spnQuantity.Value, 4));
-  DoCheck('read only: no change is logged', memLog.Lines.Count = vLines);
-  chkReadOnly.IsChecked := False;
-  DoCheck('the read-only switch is off again', not spnQuantity.ReadOnly and
-    not calMonth.ReadOnly);
-  // a tap on a day of the calendar
-  calMonth.GoToDate(EncodeDate(2026, 10, 1));
-  vLines := memLog.Lines.Count;
-  DoClickDate(EncodeDate(2026, 10, 21));
-  DoCheck('a tap selects the day', Trunc(calMonth.Date) = Trunc(EncodeDate(2026,
-    10, 21)));
-  DoCheck('the selection is logged', memLog.Lines.Count > vLines);
-  // token edit
-  DoCheck('AddToken adds a chip', tokTags.AddToken('Android') and
-    (tokTags.Tokens.IndexOf('Android') >= 0));
-  DoCheck('the new chip is logged', Pos('OnTokenAdded: Android',
-    memLog.Lines.Text) > 0);
-  // colour picker
-  clrAccent.SelectedColor := $FF1BAF7A;
-  DoCheck('the colour picker keeps the selected colour',
-    clrAccent.SelectedColor = $FF1BAF7A);
-  // drop-down of the date picker
-  dtpDate.DropDown;
+  DoCheck('the form holds the eleven editors', EditorCount = 11);
+  DoCheck('the summary shows the fixed stay of 4 nights',
+    Pos('Nights: 4', memSummary.Text) > 0);
+  // the stay by mouse: the check-in day, then the check-out day
+  calStay.GoToDate(EncodeDate(2026, 10, 1));
   DoPump(60);
-  DoCheck('DropDown opens the calendar of the date picker',
-    dtpDate.DroppedDown);
-  dtpDate.CloseUp(False);
+  DoCheck('the calendar shows 20 October 2026',
+    DoClickDate(EncodeDate(2026, 10, 20)));
+  DoClickDate(EncodeDate(2026, 10, 23));
+  DoCheck('two clicks select the stay from 2026-10-20 to 2026-10-23',
+    (Trunc(calStay.RangeStart) = Trunc(EncodeDate(2026, 10, 20))) and
+    (Trunc(calStay.RangeEnd) = Trunc(EncodeDate(2026, 10, 23))));
+  DoCheck('the summary follows the stay: 3 nights',
+    Pos('Nights: 3', memSummary.Text) > 0);
+  DoCheck('a day before today cannot be the check-in',
+    not calStay.IsDateEnabled(EncodeDate(2026, 9, 30)));
+  // the time pickers: Up steps the hour under the caret
+  DoFocus(tmpCheckIn);
+  tmpCheckIn.InnerEdit.SelStart := 0;
+  DoKey(vkUp);
+  DoCheck('Up on the hour moves the check-in to 16:00',
+    DoSameTime(tmpCheckIn.Time, EncodeTime(16, 0, 0, 0)));
+  DoCheck('the summary shows the new check-in time',
+    Pos('at ' + FormatDateTime('hh:nn', EncodeTime(16, 0, 0, 0)),
+    memSummary.Text) > 0);
+  DoFocus(tmpCheckOut);
+  tmpCheckOut.InnerEdit.Text := FormatDateTime('hh:nn',
+    EncodeTime(13, 30, 0, 0));
+  DoKey(vkReturn);
+  DoCheck('a check-out after 12:00 is not accepted', Frac(tmpCheckOut.Time) <=
+    EncodeTime(12, 0, 0, 0) + 1 / 86400);
+  // the guests
+  DoFocus(spnGuests);
+  DoKey(vkUp);
+  DoCheck('Up adds a guest', SameValue(spnGuests.Value, 3));
+  DoCheck('the summary shows 3 guests', Pos('Guests: 3', memSummary.Text) > 0);
+  spnGuests.Value := 8;
+  DoKey(vkUp);
+  DoCheck('the guests stop at 8', SameValue(spnGuests.Value, 8));
+  spnGuests.Value := 2;
+  // the requests: auto-complete, then a delimiter
+  DoFocus(tokRequests);
+  vCount := tokRequests.Tokens.Count;
+  DoType('Par');
+  DoCheck('typing opens the auto-complete list', tokRequests.DroppedDown);
+  DoKey(vkDown);
+  DoKey(vkReturn);
+  DoCheck('Down and Enter pick Parking from the list',
+    (tokRequests.Tokens.Count = vCount + 1) and
+    (tokRequests.Tokens.IndexOf('Parking') >= 0));
+  DoCheck('the list closes after the pick', not tokRequests.DroppedDown);
+  DoType('Sea view,');
+  DoCheck('a comma turns the typed text into a chip',
+    tokRequests.Tokens.IndexOf('Sea view') >= 0);
+  DoCheck('a request is added once', not tokRequests.AddToken('Breakfast'));
+  DoCheck('the summary lists the requests', Pos('Breakfast, Parking, Sea view',
+    memSummary.Text) > 0);
+  // the hotel class
+  DoFocus(rtgClass);
+  DoKey(vkRight);
+  DoCheck('Right adds a star to the hotel class', SameValue(rtgClass.Value, 5));
+  DoCheck('the summary shows 5 stars', Pos('5 stars', memSummary.Text) > 0);
+  // the label colour: the arrows move over the swatches, Enter picks
+  vColor := clrLabel.SelectedColor;
+  DoFocus(clrLabel);
+  DoKey(vkRight);
+  DoKey(vkReturn);
+  DoCheck('Right and Enter pick another swatch', clrLabel.SelectedColor
+    <> vColor);
+  DoCheck('the stripe takes the label colour',
+    shpLabel.Fill.Color = clrLabel.SelectedColor);
+  DoCheck('the summary shows the label colour', Pos('Label: ' + DoHexText,
+    memSummary.Text) > 0);
+  // the validator: Book refuses invalid guest fields, focuses the first
+  // one and lists every error in the summary
+  edtGuestName.Text := '';
+  edtEmail.Text := 'laura@';
+  mskPhone.Clear;
+  lkpCountry.KeyValue := '';
+  vCount := memBookings.Lines.Count;
+  btnBook.OnClick(btnBook);
   DoPump(60);
-  DoCheck('CloseUp closes it', not dtpDate.DroppedDown);
-  // export
-  vFile := ChangeFileExt(FTestFile, '') + '_calendar.png';
-  calMonth.SaveToPNG(vFile);
-  DoCheck('SaveToPNG writes a PNG file', DoIsPNG(vFile));
-  System.SysUtils.DeleteFile(vFile);
+  DoCheck('Book refuses a form with invalid fields',
+    (memBookings.Lines.Count = vCount) and not Validator.IsValid);
+  DoCheck('four fields are invalid', Validator.ErrorCount = 4);
+  DoCheck('the guest name is required',
+    Pos('required', Validator.ErrorOf(edtGuestName)) > 0);
+  DoCheck('the e-mail rule flags the address',
+    Validator.ErrorOf(edtEmail) <> '');
+  DoCheck('the phone and the country are required',
+    (Validator.ErrorOf(mskPhone) <> '') and
+    (Validator.ErrorOf(lkpCountry) <> ''));
+  DoCheck('the first invalid field has the focus',
+    ActiveControl = edtGuestName);
+  DoCheck('the summary lists the errors', vsmErrors.Visible and
+    (Validator.Errors.Count = 4));
+  DoCheck('the status counts the errors', Pos('4 fields need attention',
+    lblStatus.Text) = 1);
+  curDeposit.Value := 20;
+  DoCheck('a deposit under 50 is out of range',
+    not Validator.ValidateControl(curDeposit));
+  curDeposit.Value := 250;
+  DoCheck('a deposit of 250 is in range',
+    Validator.ValidateControl(curDeposit));
+  edtGuestName.Text := 'R2D2';
+  DoCheck('digits break the pattern of the name',
+    not Validator.ValidateControl(edtGuestName));
+  edtGuestName.Text := 'Al';
+  DoCheck('a name of two letters is too short',
+    not Validator.ValidateControl(edtGuestName));
+  DoFocus(mskPhone);
+  DoType('55512');
+  DoCheck('an incomplete phone number is invalid',
+    (not Validator.ValidateControl(mskPhone)) and
+    (Pos('incomplete', Validator.ErrorOf(mskPhone)) > 0));
+  edtGuestName.Text := 'Ana Lopez';
+  edtEmail.Text := 'ana.lopez@example.com';
+  mskPhone.Text := '(555) 123-4567';
+  lkpCountry.KeyValue := 'ES';
+  DoCheck('the guest fields are valid now', Validator.Validate and
+    (Validator.ErrorCount = 0));
+  DoCheck('the summary hides itself without errors', not vsmErrors.Visible);
+  DoCheck('the summary shows the contact', Pos('Contact: (555) 123-4567, Spain',
+    memSummary.Text) > 0);
+  // book
+  vCount := memBookings.Lines.Count;
+  btnBook.OnClick(btnBook);
+  DoCheck('Book adds the booking', memBookings.Lines.Count = vCount + 1);
+  DoCheck('the booking holds the stay and the guests',
+    (memBookings.Lines.Count > 0) and
+    (Pos('2026-10-20 to 2026-10-23, 3 nights, 2 guests',
+    memBookings.Lines[memBookings.Lines.Count - 1]) > 0));
+  DoCheck('the status confirms the booking', Pos('Booked', lblStatus.Text) = 1);
+  // a stay without a night is refused
+  calStay.RangeStart := EncodeDate(2026, 10, 20);
+  calStay.RangeEnd := EncodeDate(2026, 10, 20);
+  btnBook.OnClick(btnBook);
+  DoCheck('a stay without a night is refused',
+    (memBookings.Lines.Count = vCount + 1) and
+    (Pos('at least one night', lblStatus.Text) > 0));
+  DoRunSmartPasteChecks;
 end;
 
-{ ... truncated, see the full demo at Editors/Delphi/GalleryFMX/frmMain.pas }
+{ ... truncated, see the full demo at Editors/FMX/BookingForm/frmMain.pas }
 ```
 

@@ -8,6 +8,7 @@ unit: sgcGrid_Render
 | Delphi | Type |
 | --- | --- |
 | `CardLayout: TsgcGridCardLayout (read-only)` | `TsgcGridCardLayout` |
+| `SwipeActions: TsgcGridCardSwipeActions` | `TsgcGridCardSwipeActions` |
 | `Bands: TsgcGridBands` | `TsgcGridBands` |
 | `Images: TsgcGridImageList` | `TsgcGridImageList` |
 | `Options: TsgcGridRenderOptions` | `TsgcGridRenderOptions` |
@@ -24,8 +25,11 @@ unit: sgcGrid_Render
 | --- | --- |
 | `OnGetCellStyle: TsgcGridCellStyleEvent` | `TsgcGridCellStyleEvent` |
 | `OnGetCellFont: TsgcGridCellFontEvent` | `TsgcGridCellFontEvent` |
+| `OnGetCellError: TsgcGridCellErrorEvent` | `TsgcGridCellErrorEvent` |
 | `OnGetDetailCellStyle: TsgcGridDetailCellStyleEvent` | `TsgcGridDetailCellStyleEvent` |
 | `OnGetDetailCellFont: TsgcGridDetailCellFontEvent` | `TsgcGridDetailCellFontEvent` |
+| `OnGetCardStyle: TsgcGridCardStyleEvent` | `TsgcGridCardStyleEvent` |
+| `OnGetCardItem: TsgcGridGetCardItemEvent` | `TsgcGridGetCardItemEvent` |
 | `OnGetCellImage: TsgcGridGetCellImageEvent` | `TsgcGridGetCellImageEvent` |
 | `OnGetRowIndicator: TsgcGridGetRowIndicatorEvent` | `TsgcGridGetRowIndicatorEvent` |
 | `OnGetTagStyle: TsgcGridGetTagStyleEvent` | `TsgcGridGetTagStyleEvent` |
@@ -44,18 +48,32 @@ function VisibleRowRange(aRowCount, aHeight: Integer; aScale, aScrollY: Double; 
 function HitTest(aData: TsgcGridData; const aState: TsgcGridRenderState; aX, aY: Double): TsgcGridHitInfo;
 procedure Render(aData: TsgcGridData; const aState: TsgcGridRenderState; aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double; aNow: Int64);
 procedure SaveToPNG(aData: TsgcGridData; const aState: TsgcGridRenderState; aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(aData: TsgcGridData; const aState: TsgcGridRenderState; const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aData: TsgcGridData; const aState: TsgcGridRenderState; aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(aData: TsgcGridData; const aState: TsgcGridRenderState; const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure Render(aData: TsgcGridData; aLines: TsgcGridLineView; const aState: TsgcGridRenderState; aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double; aNow: Int64);
+function HitTest(aData: TsgcGridData; aLines: TsgcGridLineView; const aState: TsgcGridRenderState; aX, aY: Double; aHeight: Double = 0): TsgcGridHitInfo;
+procedure SaveToPNG(aData: TsgcGridData; aLines: TsgcGridLineView; const aState: TsgcGridRenderState; aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(aData: TsgcGridData; aLines: TsgcGridLineView; const aState: TsgcGridRenderState; const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(aData: TsgcGridData; aLines: TsgcGridLineView; const aState: TsgcGridRenderState; aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(aData: TsgcGridData; aLines: TsgcGridLineView; const aState: TsgcGridRenderState; const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 function VisibleLineRange(aLineCount, aHeight: Integer; aScale, aScrollY: Double; out aFirst, aLast: Integer): Boolean;
 function GutterWidth(aLines: TsgcGridLineView): Integer;
 function FrozenWidth(aColumns: TsgcGridColumns; aLines: TsgcGridLineView; const aState: TsgcGridRenderState): Integer;
+function ContentWidth(aColumns: TsgcGridColumns; aLines: TsgcGridLineView; const aState: TsgcGridRenderState): Integer;
 function GroupPanelDropIndex(aLines: TsgcGridLineView; const aState: TsgcGridRenderState; aX: Double): Integer;
 procedure PaintDragChip(aCanvas: TsgcUICanvas; const aCaption: string; aX, aY, aScale: Double);
 function GroupText(aLines: TsgcGridLineView; aGroup: Integer): string;
 function GroupChipBounds(aLines: TsgcGridLineView; aIndex: Integer; out aLeft, aTop, aRight, aBottom: Integer): Boolean;
 function SheetTabBounds(const aState: TsgcGridRenderState; aWidth: Double; aIndex: Integer; out aLeft, aRight: Double): Boolean;
 procedure PrepareCards(aData: TsgcGridData; aWidth: Integer);
+procedure PrepareCards(aData: TsgcGridData; aLines: TsgcGridLineView; aWidth: Integer);
 function HeaderBlockHeight: Integer;
 function EffectiveRowHeight: Integer;
+function CellRowHeight: Integer;
+function PreviewShown: Boolean;
+function PreviewHeight: Integer;
+function CellMergeRun(aData: TsgcGridData; aLines: TsgcGridLineView; aLine, aCol: Integer; out aFirst, aLast: Integer): Boolean;
 function EffectiveHeaderHeight: Integer;
 function TopAreaHeight: Integer;
 procedure FindBoxBounds(aViewWidth: Double; out aLeft, aTop, aRight, aBottom: Double);

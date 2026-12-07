@@ -28,8 +28,11 @@ using esegece.sgcUICore;
             cbTheme.Items.AddRange(new object[] { "Light", "Dark" });
             cbTheme.SelectedIndex = 0;
             cbTheme.SelectedIndexChanged += (s, e) => DoThemeChange();
+            btnPublish = new Button { Text = "Publish to web...", Left = 190, Top = 7, Width = 130 };
+            btnPublish.Click += (s, e) => DoPublish();
             pnlTop.Controls.Add(lblTheme);
             pnlTop.Controls.Add(cbTheme);
+            pnlTop.Controls.Add(btnPublish);
 
             Dashboard = new TsgcWinFormsDashboard();
             Dashboard.Dock = DockStyle.Fill;

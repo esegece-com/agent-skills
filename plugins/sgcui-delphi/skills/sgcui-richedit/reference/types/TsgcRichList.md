@@ -16,6 +16,6 @@ unit: sgcRichEdit_Styles
 procedure Assign(Source: TPersistent);
 procedure InitBullets;
 procedure InitNumbers;
-function MarkerText(aLevel: Integer; const aCounters: array of Integer) : TsgcRichString;
+function MarkerText(aLevel: Integer; const aCounters: array of Integer): TsgcRichString;
 ```
 

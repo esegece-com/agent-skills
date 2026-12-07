@@ -28,6 +28,7 @@ using esegece.sgcUICore;
             TsgcWpfDashboardGaugeTile.Register();
             TsgcWpfDashboardGridTile.Register();
             TsgcWpfDashboardPivotTile.Register();
+            TsgcWpfDashboardMapTile.Register();
 
             DoCreateSales();
             DoCreateTiles();

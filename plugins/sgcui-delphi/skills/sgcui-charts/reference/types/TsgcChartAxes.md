@@ -8,6 +8,7 @@ unit: sgcCharts_Axis
 | Delphi | Type |
 | --- | --- |
 | `Items[Index: Integer]: TsgcChartAxis` | [TsgcChartAxis](./TsgcChartAxis.md) |
+| `FormatSettings: TFormatSettings` | `TFormatSettings` |
 
 ## Events
 

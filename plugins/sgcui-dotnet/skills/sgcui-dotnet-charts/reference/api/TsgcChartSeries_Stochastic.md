@@ -20,6 +20,7 @@ event types that link below are documented under `reference/types/`.
 | `uint DColor { get; set; }` | `uint` |
 | `int DPeriod { get; set; }` | `int` |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) |
+| `CultureInfo FormatCulture { get; }` | `CultureInfo` |
 | `bool GuideLines { get; set; }` | `bool` |
 | `int Index { get; set; }` | `int` |
 | `int KPeriod { get; set; }` | `int` |

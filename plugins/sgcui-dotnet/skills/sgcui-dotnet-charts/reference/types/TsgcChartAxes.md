@@ -8,6 +8,7 @@ assembly: esegece.sgcCharts
 | Property | Type |
 | --- | --- |
 | `int Count { get; }` | `int` |
+| `CultureInfo FormatCulture { get; set; }` | `CultureInfo` |
 | `TsgcChartAxis this[int Index] { get; set; }` | [TsgcChartAxis](TsgcChartAxis.md) |
 | `TsgcChartNotifyEvent OnChange { get; set; }` | [TsgcChartNotifyEvent](TsgcChartNotifyEvent.md) |
 | `object Owner { get; }` | `object` |

@@ -79,16 +79,17 @@ using esegece.sgcUICore;
         }
 
         public static bool SelfTest(string aDemo, double aSeconds, int aPainted, int aCharts,
-            TsgcChartSeries_Pie aPie, TsgcChartSeries_Treemap aTree, TsgcChartSeries_Heatmap aSpectrum,
-            out string aReport)
+            TsgcChartSeries_Pie aPie, TsgcChartSeries_Treemap aTree, TsgcChartSeries_Sunburst aSunburst,
+            TsgcChartSeries_Heatmap aSpectrum, out string aReport)
         {
             string vSlice = ExplodedSlice(aPie);
             int vLines = aSpectrum.Data.LineCount;
-            bool vResult = (aPainted == aCharts) && (vSlice != "") && (aTree.DrillPath != "") && (vLines > 0);
+            bool vResult = (aPainted == aCharts) && (vSlice != "") && (aTree.DrillPath != "") &&
+                (aSunburst.DrillPath != "") && (vLines > 0);
             aReport = string.Format(CultureInfo.InvariantCulture,
                 "{0}: {1:0.0} s, {2} of {3} charts painted, pie slice \"{4}\" exploded, treemap drilled to \"{5}\", " +
-                "{6} spectrum lines: {7}", aDemo, aSeconds, aPainted, aCharts, vSlice, aTree.DrillPath, vLines,
-                vResult ? "PASS" : "FAIL");
+                "sunburst drilled to \"{6}\", {7} spectrum lines: {8}", aDemo, aSeconds, aPainted, aCharts, vSlice,
+                aTree.DrillPath, aSunburst.DrillPath, vLines, vResult ? "PASS" : "FAIL");
             return vResult;
         }
 ```

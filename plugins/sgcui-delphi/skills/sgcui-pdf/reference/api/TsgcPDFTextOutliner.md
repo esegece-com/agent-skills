@@ -20,6 +20,7 @@ Delphi
 
 ```pascal
 procedure Apply(ADocument: TsgcPDFDocument);
+procedure Apply(const AInputFile, AOutputFile: string);
 procedure ApplyToStream(AInput, AOutput: TStream);
 function ApplyToBytes(const AData: TBytes): TBytes;
 function GetLog: TStringList;
@@ -29,6 +30,7 @@ C++Builder
 
 ```cpp
 void __fastcall Apply(TsgcPDFDocument * ADocument);
+void __fastcall Apply(const UnicodeString AInputFile, const UnicodeString AOutputFile);
 void __fastcall ApplyToStream(TStream * AInput, TStream * AOutput);
 System::DynamicArray<System::Byte> __fastcall ApplyToBytes(const System::DynamicArray<System::Byte> AData);
 TStringList * __fastcall GetLog();

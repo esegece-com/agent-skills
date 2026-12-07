@@ -104,6 +104,15 @@ using static esegece.sgcRichEdit.sgcRichEdit_Commands;
             mnuWidthWindow.ToggleType = MenuItemToggleType.CheckBox;
             mnuWidthPage.ToggleType = MenuItemToggleType.CheckBox;
             mnuDark.ToggleType = MenuItemToggleType.CheckBox;
+            mnuView.Items.Add(new Separator());
+            MenuItem mnuSpelling = null;
+            mnuSpelling = DoMenu(mnuView, "_Spelling", "", () =>
+            {
+                mnuSpelling.IsChecked = !mnuSpelling.IsChecked;
+                FEditor.ShowSpelling = mnuSpelling.IsChecked;
+            });
+            mnuSpelling.ToggleType = MenuItemToggleType.CheckBox;
+            DoLoadSpellChecker();
             oMenu.Items.Add(mnuFile);
             oMenu.Items.Add(mnuHome);
             oMenu.Items.Add(mnuInsert);
@@ -150,14 +159,6 @@ using static esegece.sgcRichEdit.sgcRichEdit_Commands;
             cboSpacing = DoCombo(pnlHome, TRichEditDemo.LineSpacingText, 76, "Line spacing");
             cboSpacing.SelectionChanged += (s, e) => DoLineSpacing();
             DoSeparator(pnlHome);
-            cboStyle = DoCombo(pnlHome, TRichEditDemo.Styles, 120, "Paragraph style");
-            cboStyle.SelectionChanged += (s, e) =>
-            {
-                if (!FUpdating && (cboStyle.SelectedIndex >= 0))
-                    DoExecute(recStyle, TRichEditDemo.TextParam((string)cboStyle.SelectedItem));
-            };
-
-            // ---------------------------------------------------------------- Insert row
-            WrapPanel pnlInsert = DoB
+            cboStyle = DoCombo(pnlHome, TRichEd
 // ... trimmed
 ```

@@ -12,6 +12,7 @@ assembly: esegece.sgcGrid
 | `int Band { get; set; }` | `int` |
 | `string Caption { get; set; }` | `string` |
 | `TsgcGridCellKind CellKind { get; set; }` | [TsgcGridCellKind](TsgcGridCellKind.md) |
+| `bool CellMerging { get; set; }` | `bool` |
 | `TsgcGridColumns Collection { get; }` | [TsgcGridColumns](TsgcGridColumns.md) |
 | `TsgcGridDataType DataType { get; set; }` | [TsgcGridDataType](TsgcGridDataType.md) |
 | `string DisplayFormat { get; set; }` | `string` |
@@ -47,6 +48,7 @@ assembly: esegece.sgcGrid
 | `TsgcGridSortOrder SortOrder { get; set; }` | [TsgcGridSortOrder](TsgcGridSortOrder.md) |
 | `uint SparklineColor { get; set; }` | `uint` |
 | `TsgcGridSparklineKind SparklineKind { get; set; }` | [TsgcGridSparklineKind](TsgcGridSparklineKind.md) |
+| `bool SpellCheck { get; set; }` | `bool` |
 | `string SummaryFormat { get; set; }` | `string` |
 | `TsgcGridSummaryType SummaryType { get; set; }` | [TsgcGridSummaryType](TsgcGridSummaryType.md) |
 | `int Tag { get; set; }` | `int` |
@@ -54,6 +56,7 @@ assembly: esegece.sgcGrid
 | `int TagMaxVisible { get; set; }` | `int` |
 | `string TagSeparator { get; set; }` | `string` |
 | `string TrueValue { get; set; }` | `string` |
+| `TsgcGridColumnValidation Validation { get; set; }` | [TsgcGridColumnValidation](TsgcGridColumnValidation.md) |
 | `bool Visible { get; set; }` | `bool` |
 | `int Width { get; set; }` | `int` |
 | `bool WordWrap { get; set; }` | `bool` |

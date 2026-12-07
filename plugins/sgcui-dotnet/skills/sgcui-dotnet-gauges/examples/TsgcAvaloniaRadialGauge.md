@@ -112,6 +112,7 @@ using esegece.sgcWizard;
 
             // planner: scheduler, Gantt and Kanban as sub tabs
             TabControl oPlanner = new TabControl();
+            AutomationProperties.SetName(oPlanner, "Planner views");
             FPages[5].Content = oPlanner;
             TsgcAvaloniaScheduler oScheduler = DoNamed(new TsgcAvaloniaScheduler(), "Appointments");
             oScheduler.Options.DayStartHour = 8;
@@ -170,7 +171,6 @@ using esegece.sgcWizard;
             // toolbar and status bar
             DockPanel oToolPage = new DockPanel { LastChildFill = false };
             FPages[9].Content = oToolPage;
-            TsgcAvaloniaToolbar oToolbar = DoNamed(new TsgcAvaloniaToolbar { Height = 40 }, "Main");
-            
+            TsgcAvaloniaToolbar oToolbar = D
 // ... trimmed
 ```

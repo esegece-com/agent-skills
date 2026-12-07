@@ -18,6 +18,7 @@ unit: sgcDiagram_Render
 | `Blits: Integer (read-only)` | `Integer` |
 | `Rebuilds: Integer (read-only)` | `Integer` |
 | `Repaints: Integer (read-only)` | `Integer` |
+| `FrameRestores: Integer (read-only)` | `Integer` |
 
 ## Methods
 
@@ -29,6 +30,9 @@ procedure Render(aCanvas: TsgcUICanvas; const aViewport: TsgcDiagramViewport);
 procedure BeginDrag(aItems: TList);
 procedure EndDrag;
 procedure PaintDragLayer(aCanvas: TsgcUICanvas; const aViewport: TsgcDiagramViewport);
+procedure RenderFrame(aCanvas: TsgcUICanvas; const aViewport: TsgcDiagramViewport);
+procedure KeepFrameRect(aLeft, aTop, aRight, aBottom: Integer);
+procedure ResetFrame;
 procedure ResetStatistics;
 ```
 

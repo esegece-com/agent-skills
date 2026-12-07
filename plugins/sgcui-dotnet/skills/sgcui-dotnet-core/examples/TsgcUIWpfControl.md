@@ -1,76 +1,116 @@
 # TsgcUIWpfControl - Example
 
-From the shipped demo `Suite\Accessibility\Wpf\AccWindow.cs`, trimmed to the parts that touch
+From the shipped demo `Editors\DataFormWpf\TFRMDataForm.xaml.cs`, trimmed to the parts that touch
 `TsgcUIWpfControl`. Open the demo for the whole program.
 
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Globalization;
+using System.Data;
+using System.IO;
 using System.Threading;
 using System.Windows;
-using System.Windows.Automation;
-using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using esegece.sgcCharts;
-using esegece.sgcDashboard;
-using esegece.sgcDiagram;
 using esegece.sgcEditors;
-using esegece.sgcGauges;
-using esegece.sgcGrid;
-using esegece.sgcNavigation;
-using esegece.sgcPivotGrid;
-using esegece.sgcPlanner;
-using esegece.sgcToolbar;
 using esegece.sgcUICore;
-using esegece.sgcWizard;
+using DataFormDemo;
 
-        private void DoTestHost(Control aControl)
+        private void DoDraw(TsgcUICanvas_Raster aCanvas, FrameworkElement aElement)
         {
-            string vHost = DoCaption(aControl);
-            DoShowHost(aControl);
-            DoPump(120);
-            TsgcUIAccElement oRoot = FTester.TestTree(vHost, (IsgcUIAccessible)aControl, AutomationProperties.GetName(aControl));
-            if (oRoot == null)
+            if ((aElement == null) || !IsShown(aElement) || (aElement.ActualWidth <= 0) || (aElement.ActualHeight <= 0))
                 return;
-            // the WPF automation peer (what UI Automation reads) serves the same root
-            AutomationPeer oPeer = UIElementAutomationPeer.CreatePeerForElement(aControl);
-            FTester.Check(vHost + ": automation peer", oPeer != null);
-            if (oPeer != null)
+            Rect vRect = DoRectOf(aElement);
+            TsgcWpfLayoutControl oLayout = aElement as TsgcWpfLayoutControl;
+            if (oLayout != null)
             {
-                FTester.Check(vHost + ": peer name is the root name", oPeer.GetName() == oRoot.Name);
-                List<AutomationPeer> vChildren = oPeer.GetChildren();
-                int vCount = vChildren == null ? 0 : vChildren.Count;
-                FTester.Check(vHost + ": peer children (" + vCount + ") cover the root children (" + oRoot.ChildCount + ")",
-                    vCount >= oRoot.ChildCount);
-            }
-            // keyboard: a tab stop takes the focus, the root reports it and the listener
-            // receives the focus event (skipped when the session gives no keyboard focus)
-            if (!aControl.IsTabStop || !aControl.Focusable || !aControl.IsVisible || !(aControl is TsgcUIWpfControl))
-                return;
-            int vFocus = FFocusEvents;
-            FTabs.Focus();
-            DoPump(40);
-            aControl.Focus();
-            DoPump(80);
-            bool vInner = !aControl.IsKeyboardFocused && aControl.IsKeyboardFocusWithin;
-            if (!aControl.IsKeyboardFocused && !vInner)
-            {
-                FTester.Skip(vHost + ": keyboard focus", "this session gives the window no keyboard focus");
+                using (TsgcUICanvas_Raster oSub = new TsgcUICanvas_Raster((int)Math.Round(vRect.Width),
+                    (int)Math.Round(vRect.Height)))
+                {
+                    oLayout.RenderTo(oSub, 1);
+                    aCanvas.DrawImage(oSub.GetBuffer(), (int)Math.Round(vRect.X), (int)Math.Round(vRect.Y));
+                }
+                // the children of a scrolled layout stay inside its bounds
+                aCanvas.PushClip((int)Math.Round(vRect.Left), (int)Math.Round(vRect.Top), (int)Math.Round(vRect.Right),
+                    (int)Math.Round(vRect.Bottom));
+                int vChildren = VisualTreeHelper.GetChildrenCount(aElement);
+                for (int i = 0; i < vChildren; i++)
+                    DoDraw(aCanvas, VisualTreeHelper.GetChild(aElement, i) as FrameworkElement);
+                aCanvas.PopClip();
                 return;
             }
-            oRoot = ((IsgcUIAccessible)aControl).GetAccRoot();
-            if (vInner)
-                FTester.Check(vHost + ": the inner edit has the focus, the root is not focusable",
-                    oRoot != null && (oRoot.States & TsgcUIAccStates.uasFocusable) == 0);
             else
             {
-                FTester.Check(vHost + ": takes the keyboard focus", true);
-                FTester.Check(vHost + ": root reports the focus", oRoot != null && (oRoot.States & TsgcUIAccStates.uasFocused) != 0);
-                FTester.Check(vHost + ": focus event raised", FFocusEvents > vFocus);
+                TsgcUIWpfControl oControl = aElement as TsgcUIWpfControl;
+                if (oControl != null)
+                {
+                    using (TsgcUICanvas_Raster oSub = new TsgcUICanvas_Raster((int)Math.Round(vRect.Width),
+                        (int)Math.Round(vRect.Height)))
+                    {
+                        oSub.Clear(0);
+                        oControl.RenderPrint(oSub, (int)Math.Round(vRect.Width), (int)Math.Round(vRect.Height), 1);
+                        aCanvas.DrawImage(oSub.GetBuffer(), (int)Math.Round(vRect.X), (int)Math.Round(vRect.Y));
+                    }
+                    return;
+                }
+                if (aElement is System.Windows.Controls.Primitives.ScrollBar)
+                {
+                    // the track and its thumb
+                    DoDrawFrame(aCanvas, aElement, "", false);
+                    System.Windows.Controls.Primitives.Track oTrack =
+                        ((System.Windows.Controls.Primitives.ScrollBar)aElement).Track;
+                    if ((oTrack != null) && (oTrack.Thumb != null) && (oTrack.Thumb.ActualHeight > 0))
+                    {
+                        Rect vThumb = DoRectOf(oTrack.Thumb);
+                        aCanvas.BeginPath();
+                        aCanvas.RoundRect(vThumb.Left + 3, vThumb.Top + 1, vThumb.Right - 3, vThumb.Bottom - 1, 3, 3);
+                        aCanvas.FillPath(0xFF8A8A8Au);
+                    }
+                    return;
+                }
+                if (aElement is TextBlock)
+                {
+                    DoDrawText(aCanvas, vRect, ((TextBlock)aElement).Text, false);
+                    return;
+                }
+                if (aElement is Button)
+                {
+                    DoDrawFrame(aCanvas, aElement, Convert.ToString(((Button)aElement).Content), false);
+                    return;
+                }
+                if (aElement is CheckBox)
+                {
+                    DoDrawText(aCanvas, vRect, (((CheckBox)aElement).IsChecked == true ? "[x] " : "[ ] ") +
+                        Convert.ToString(((CheckBox)aElement).Content), false);
+                    return;
+                }
+                if (aElement is TextBox)
+                {
+                    DoDrawFrame(aCanvas, aElement, ((TextBox)aElement).Text, false);
+                    return;
+                }
+                if (aElement is PasswordBox)
+                {
+                    DoDrawFrame(aCanvas, aElement, "", false);
+                    return;
+                }
+                if (aElement is ComboBox)
+                {
+                    DoDrawFrame(aCanvas, aElement, Convert.ToString(((ComboBox)aElement).SelectedItem) + "  v", false);
+                    return;
+                }
+                if (aElement is ListBox)
+                {
+                    List<string> oLines = new List<string>();
+                    foreach (object oItem in ((ListBox)aElement).Items)
+                        oLines.Add(Convert.ToString(oItem));
+                    DoDrawFrame(aCanvas, aElement, string.Join(", ", oLines), false);
+                    return;
+                }
             }
+            int vCount = VisualTreeHelper.GetChildrenCount(aElement);
+            for (int i = 0; i < vCount; i++)
+                DoDraw(aCanvas, VisualTreeHelper.GetChild(aElement, i) as FrameworkElement);
         }
 ```

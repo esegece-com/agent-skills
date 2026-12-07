@@ -13,4 +13,5 @@ Enumeration.
 | `cdmSplitter` |
 | `cdmDrawCreate` |
 | `cdmDrawMove` |
+| `cdmRange` |
 

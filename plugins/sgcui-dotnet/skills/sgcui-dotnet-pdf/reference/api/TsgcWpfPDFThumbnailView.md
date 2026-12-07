@@ -3,6 +3,7 @@
 namespace: esegece.sgcPDF
 assembly: esegece.sgcPDF.Wpf
 host: Wpf
+delphi: TsgcPDFThumbnailViewFMX (unit sgcPDF_ViewerFMX)
 
 Add `using esegece.sgcPDF;` to the top of your file. Property and
 event types that link below are documented under `reference/types/`.

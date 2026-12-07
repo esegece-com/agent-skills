@@ -23,6 +23,7 @@ Add `sgcEditors_VCL_DB` to your `uses` clause. Property and event types that lin
 | `AutoHeight: Boolean` | `Boolean` | `__property bool AutoHeight;` |
 | `MinLines: Integer` | `Integer` | `__property int MinLines;` |
 | `MaxLines: Integer` | `Integer` | `__property int MaxLines;` |
+| `SpellChecker: TsgcUISpellChecker` | [TsgcUISpellChecker](../types/TsgcUISpellChecker.md) | `__property TsgcUISpellChecker * SpellChecker;` |
 | `MemoModel: TsgcMemoModel (read-only)` | [TsgcMemoModel](../types/TsgcMemoModel.md) | `__property TsgcMemoModel * MemoModel /* read-only */;` |
 | `InnerMemo: TsgcVCLEditorInnerMemo (read-only)` | [TsgcVCLEditorInnerMemo](../types/TsgcVCLEditorInnerMemo.md) | `__property TsgcVCLEditorInnerMemo * InnerMemo /* read-only */;` |
 | `DroppedDown: Boolean` | `Boolean` | `__property bool DroppedDown;` |
@@ -81,7 +82,9 @@ function ValidationCheck(out aMessage: string): Boolean;
 procedure ValidationSetState(const aMessage: string; aRequired: Boolean);
 function ValidationGetValue: string;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
 procedure ContentChanged;
 procedure OverlayChanged;
 function ClientToLogical(const aPoint: TPoint): TPoint;
@@ -101,7 +104,9 @@ bool __fastcall ValidationCheck(UnicodeString &aMessage);
 void __fastcall ValidationSetState(const UnicodeString aMessage, bool aRequired);
 UnicodeString __fastcall ValidationGetValue();
 void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall ContentChanged();
 void __fastcall OverlayChanged();
 TPoint __fastcall ClientToLogical(const TPoint &aPoint);

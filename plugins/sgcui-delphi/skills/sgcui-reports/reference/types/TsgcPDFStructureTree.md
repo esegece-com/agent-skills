@@ -19,7 +19,8 @@ unit: sgcPDF_Tagged
 ```pascal
 procedure Clear;
 function BeginElement(AType: TsgcPDFStructType; const ATitle: TsgcPDFWideString = ''): TsgcPDFStructElement;
-function BeginCustomElement(const ATypeName: TsgcPDFAnsiString; APage: TsgcPDFPageTagging = nil; const ATitle: TsgcPDFWideString = '') : TsgcPDFStructElement;
+function BeginElement(AType: TsgcPDFStructType; APage: TsgcPDFPageTagging; const ATitle: TsgcPDFWideString = ''): TsgcPDFStructElement;
+function BeginCustomElement(const ATypeName: TsgcPDFAnsiString; APage: TsgcPDFPageTagging = nil; const ATitle: TsgcPDFWideString = ''): TsgcPDFStructElement;
 procedure EndElement;
 procedure AddRole(const ACustomType: TsgcPDFAnsiString; AStandardType: TsgcPDFStructType);
 procedure Validate;

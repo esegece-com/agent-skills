@@ -10,19 +10,35 @@ assembly: esegece.sgcPivotGrid
 | `bool AsyncCalculation { get; set; }` | `bool` |
 | `bool AutoRecalculate { get; set; }` | `bool` |
 | `string BlankCaption { get; set; }` | `string` |
+| `bool BlankRowAfterItem { get; set; }` | `bool` |
 | `TsgcPivotCalculatedFields CalculatedFields { get; set; }` | `TsgcPivotCalculatedFields` |
 | `bool Calculating { get; }` | `bool` |
+| `CancellationToken CalculationToken { get; }` | `CancellationToken` |
+| `TsgcPivotColumnCaptions ColumnCaptions { get; set; }` | `TsgcPivotColumnCaptions` |
 | `bool ColumnGrandTotals { get; set; }` | `bool` |
 | `string EmptyText { get; set; }` | `string` |
 | `TsgcPivotFields Fields { get; set; }` | [TsgcPivotFields](TsgcPivotFields.md) |
 | `string GrandTotalCaption { get; set; }` | `string` |
 | `int MaxCells { get; set; }` | `int` |
+| `int MaxThreads { get; set; }` | `int` |
 | `TsgcPivotCalculateErrorEvent OnCalculateError { get; set; }` | `TsgcPivotCalculateErrorEvent` |
 | `TsgcUINotifyEvent OnCalculated { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `TsgcPivotCustomAggregateEvent OnCustomAggregate { get; set; }` | `TsgcPivotCustomAggregateEvent` |
 | `TsgcPivotFilterRowEvent OnFilterRow { get; set; }` | `TsgcPivotFilterRowEvent` |
 | `TsgcUINotifyEvent OnLayoutChange { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `TsgcUINotifyEvent OnLoadData { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `TsgcPivotMemberStoreEvent OnMemberStore { get; set; }` | `TsgcPivotMemberStoreEvent` |
+| `TsgcUINotifyEvent OnPrefilterChange { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `TsgcUINotifyEvent OnPrepareData { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `TsgcPivotSourceDrillDownEvent OnSourceDrillDown { get; set; }` | `TsgcPivotSourceDrillDownEvent` |
 | `string OthersCaption { get; set; }` | `string` |
 | `object Owner { get; }` | `object` |
+| `bool ParallelCalculation { get; set; }` | `bool` |
+| `int ParallelThreshold { get; set; }` | `int` |
+| `bool PreAggregated { get; }` | `bool` |
+| `TsgcUIFilter Prefilter { get; set; }` | `TsgcUIFilter` |
+| `bool PrefilterEnabled { get; set; }` | `bool` |
+| `bool RepeatItemLabels { get; set; }` | `bool` |
 | `TsgcPivotResult Result { get; }` | `TsgcPivotResult` |
 | `TsgcPivotResultTable ResultTable { get; }` | `TsgcPivotResultTable` |
 | `bool RowGrandTotals { get; set; }` | `bool` |
@@ -40,15 +56,19 @@ assembly: esegece.sgcPivotGrid
 | `void Assign(object Source)` | `void` |
 | `void BeginLoad(bool aClear)` | `void` |
 | `void BeginUpdate()` | `void` |
+| `double CalculatedValue(int aIndex, int aRow)` | `double` |
 | `void CancelCalculation()` | `void` |
 | `int ChartTableCount()` | `int` |
 | `TsgcPivotChartTable ChartTables(int aIndex)` | `TsgcPivotChartTable` |
+| `void CheckCancelled()` | `void` |
 | `void ClearData()` | `void` |
 | `void ClearLayout()` | `void` |
 | `void CollapseAll(TsgcPivotAxisKind aAxis)` | `void` |
 | `void CollapseLevel(TsgcPivotAxisKind aAxis, int aLevel)` | `void` |
+| `string ColumnCaptionOf(string aColumnName)` | `string` |
 | `int DefineColumn(string aName)` | `int` |
 | `int DefineColumn(string aName, TsgcPivotDataType aType)` | `int` |
+| `int DefineColumn(string aName, TsgcPivotDataType aType, string aCaption)` | `int` |
 | `void Dispose()` | `void` |
 | `TsgcPivotSourceView DrillDown(int aRowItem, int aDataCol)` | `TsgcPivotSourceView` |
 | `void EndLoad()` | `void` |
@@ -57,12 +77,17 @@ assembly: esegece.sgcPivotGrid
 | `void ExpandLevel(TsgcPivotAxisKind aAxis, int aLevel)` | `void` |
 | `void GetExpandState(TsgcPivotAxisKind aAxis, IList<string> aState)` | `void` |
 | `void GetMemberLabels(TsgcPivotField aField, IList<string> aList)` | `void` |
+| `void GetPrefilterFields(TsgcUIFilterFields aFields)` | `void` |
 | `int GetSourceRows(int aRowItem, int aDataCol, out int[] aRows)` | `int` |
 | `void LoadFromTable(IsgcUITable aTable)` | `void` |
 | `void LoadLayoutFromFile(string aFileName)` | `void` |
 | `void LoadLayoutFromString(string aJSON)` | `void` |
 | `void Lock()` | `void` |
+| `string MemberLabelOf(TsgcPivotField aField, int aRow)` | `string` |
 | `void MoveField(TsgcPivotField aField, TsgcPivotArea aArea, int aIndex)` | `void` |
+| `bool PrefilterActive()` | `bool` |
+| `bool PrefilterRows(out int[] aRows)` | `bool` |
+| `string PrefilterText()` | `string` |
 | `void Recalculate()` | `void` |
 | `Task<bool> RecalculateAsync()` | `Task<bool>` |
 | `Task<bool> RecalculateAsync(CancellationToken aToken)` | `Task<bool>` |
@@ -76,9 +101,12 @@ assembly: esegece.sgcPivotGrid
 | `void SaveToJSON(Stream aStream)` | `void` |
 | `void SaveToJSON(string aFileName)` | `void` |
 | `void SaveToXLSX(Stream aStream, string aSheetName)` | `void` |
+| `void SaveToXLSX(Stream aStream, string aSheetName, bool aPivotTable)` | `void` |
 | `void SaveToXLSX(string aFileName, string aSheetName)` | `void` |
+| `void SaveToXLSX(string aFileName, string aSheetName, bool aPivotTable)` | `void` |
 | `void SetExpandState(TsgcPivotAxisKind aAxis, IList<string> aState)` | `void` |
 | `void SetExpanded(TsgcPivotAxisKind aAxis, int aItem, bool aValue)` | `void` |
+| `string SourceColumnCaption(int aIndex)` | `string` |
 | `int SourceColumnCount()` | `int` |
 | `string SourceColumnName(int aIndex)` | `string` |
 | `int SourceRowCount()` | `int` |

@@ -13,7 +13,7 @@ event types that link below are documented under `reference/types/`.
 Declare the namespace on the root element of the `.xaml` file, then the control:
 
 ```xml
-xmlns:sgc="clr-namespace:esegece.sgcDashboard;assembly=esegece.sgcDashboard.Charts.Wpf"
+xmlns:sgc="https://www.esegece.com/sgcui"
 
 <sgc:TsgcWpfDashboardChartTile x:Name="WpfDashboardChartTile1" />
 ```
@@ -70,7 +70,7 @@ Dependency properties, the targets of bindings, styles and animations:
 | `bool ShowHeader { get; set; }` | `bool` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `string Title { get; set; }` | `string` |
-| `IList<string> ValueColumns { get; }` | `IList<string>` |
+| `TsgcDashboardStrings ValueColumns { get; }` | [TsgcDashboardStrings](../types/TsgcDashboardStrings.md) |
 | `TsgcDashboardDataView View { get; }` | [TsgcDashboardDataView](../types/TsgcDashboardDataView.md) |
 
 ## Methods

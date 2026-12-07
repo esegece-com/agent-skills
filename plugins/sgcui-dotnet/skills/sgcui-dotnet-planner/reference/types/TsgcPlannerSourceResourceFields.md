@@ -7,6 +7,7 @@ assembly: esegece.sgcPlanner
 
 | Property | Type |
 | --- | --- |
+| `string CapacityField { get; set; }` | `string` |
 | `string ColorField { get; set; }` | `string` |
 | `int Count { get; }` | `int` |
 | `string IdField { get; set; }` | `string` |

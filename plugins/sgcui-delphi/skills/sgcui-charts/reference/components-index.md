@@ -10,6 +10,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcChart](api/TsgcChart.md) | sgcCharts_Chart |
 | [TsgcChartRenderer](api/TsgcChartRenderer.md) | sgcCharts_Renderer |
 | [TsgcVCLChart](api/TsgcVCLChart.md) | sgcCharts_VCL |
+| [TsgcVCLSparkline](api/TsgcVCLSparkline.md) | sgcCharts_Sparkline_VCL |
 | [TsgcChartSeries_Line](api/TsgcChartSeries_Line.md) | sgcCharts_Series |
 | [TsgcChartSeries_FastLine](api/TsgcChartSeries_FastLine.md) | sgcCharts_Series |
 | [TsgcChartSeries_Area](api/TsgcChartSeries_Area.md) | sgcCharts_Series |
@@ -22,11 +23,15 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcChartSeries_Radar](api/TsgcChartSeries_Radar.md) | sgcCharts_Series_Radar |
 | [TsgcChartSeries_Heatmap](api/TsgcChartSeries_Heatmap.md) | sgcCharts_Series_Heatmap |
 | [TsgcChartSeries_Treemap](api/TsgcChartSeries_Treemap.md) | sgcCharts_Series_Treemap |
+| [TsgcChartSeries_Sunburst](api/TsgcChartSeries_Sunburst.md) | sgcCharts_Series_Sunburst |
 | [TsgcChartSeries_Funnel](api/TsgcChartSeries_Funnel.md) | sgcCharts_Series_Funnel |
+| [TsgcChartSeries_Bullet](api/TsgcChartSeries_Bullet.md) | sgcCharts_Series_Bullet |
+| [TsgcChartSeries_Sankey](api/TsgcChartSeries_Sankey.md) | sgcCharts_Series_Sankey |
 | [TsgcChartSeries_Bubble](api/TsgcChartSeries_Bubble.md) | sgcCharts_Series_Business |
 | [TsgcChartSeries_BoxPlot](api/TsgcChartSeries_BoxPlot.md) | sgcCharts_Series_Business |
 | [TsgcChartSeries_Waterfall](api/TsgcChartSeries_Waterfall.md) | sgcCharts_Series_Business |
 | [TsgcChartSeries_RangeArea](api/TsgcChartSeries_RangeArea.md) | sgcCharts_Series_Business |
+| [TsgcChartSeries_Tornado](api/TsgcChartSeries_Tornado.md) | sgcCharts_Series_Tornado |
 | [TsgcChartDataSource_Manual](api/TsgcChartDataSource_Manual.md) | sgcCharts_DataSource |
 | [TsgcChartDataSource_DataSet](api/TsgcChartDataSource_DataSet.md) | sgcCharts_DataSource_DataSet |
 | [TsgcChartDataSource_JSON](api/TsgcChartDataSource_JSON.md) | sgcCharts_DataSource_JSON |
@@ -50,6 +55,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | Component | unit |
 | --- | --- |
 | [TsgcFMXChart](api/TsgcFMXChart.md) | sgcCharts_FMX |
+| [TsgcFMXSparkline](api/TsgcFMXSparkline.md) | sgcCharts_Sparkline_FMX |
 
 ## sgcChartsWS_Reg
 

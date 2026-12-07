@@ -25,7 +25,7 @@ function ButtonCount: Integer;
 function Buttons(aIndex: Integer): TsgcWizardButton;
 function ButtonRect(aIndex: Integer): TRectF;
 function ButtonAt(X, Y: Single): Integer;
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

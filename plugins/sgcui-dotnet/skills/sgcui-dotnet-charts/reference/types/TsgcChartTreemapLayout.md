@@ -12,6 +12,7 @@ assembly: esegece.sgcCharts
 | `int CrumbCount { get; }` | `int` |
 | `int DrawnCount { get; }` | `int` |
 | `string DrillPath { get; set; }` | `string` |
+| `TsgcChartHierarchy Hierarchy { get; }` | [TsgcChartHierarchy](TsgcChartHierarchy.md) |
 | `int MaxDepth { get; set; }` | `int` |
 | `double MinLabelWidth { get; set; }` | `double` |
 | `char PathDelimiter { get; set; }` | `char` |

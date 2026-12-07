@@ -28,6 +28,8 @@ event types that link below are documented under `reference/types/`.
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](../types/TsgcGaugeScales.md) |
 | `uint SecondHandColor { get; set; }` | `uint` |
 | `bool ShowSeconds { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `bool SmoothSeconds { get; set; }` | `bool` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `DateTime Time { get; set; }` | `DateTime` |

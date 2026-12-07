@@ -11,6 +11,7 @@ unit: sgcPlanner_Data
 | `Name: string` | `string` |
 | `Color: TsgcUIColor` | `TsgcUIColor` |
 | `Initials: string` | `string` |
+| `Capacity: Double` | `Double` |
 
 ## Methods
 

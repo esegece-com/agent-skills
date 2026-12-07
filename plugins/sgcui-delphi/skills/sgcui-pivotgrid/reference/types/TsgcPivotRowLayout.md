@@ -6,6 +6,6 @@ unit: sgcPivotGrid_Types
 ## Values
 
 ```pascal
-(pvlCompact, pvlTabular)
+(pvlCompact, pvlTabular, pvlOutline)
 ```
 

@@ -16,6 +16,11 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcReportCSVExport](api/TsgcReportCSVExport.md) | sgcReports_Export_CSV |
 | [TsgcReportXLSXExport](api/TsgcReportXLSXExport.md) | sgcReports_Export_XLSX |
 | [TsgcReportImageExport](api/TsgcReportImageExport.md) | sgcReports_Export_Image |
+| [TsgcReportODSExport](api/TsgcReportODSExport.md) | sgcReports_Export_ODS |
+| [TsgcReportSVGExport](api/TsgcReportSVGExport.md) | sgcReports_Export_SVG |
+| [TsgcReportTextExport](api/TsgcReportTextExport.md) | sgcReports_Export_Text |
+| [TsgcReportODTExport](api/TsgcReportODTExport.md) | sgcReports_Export_ODT |
+| [TsgcReportRTFExport](api/TsgcReportRTFExport.md) | sgcReports_Export_RTF |
 | [TsgcReportPreviewVCL](api/TsgcReportPreviewVCL.md) | sgcReports_Preview_VCL |
 | [TsgcVCLReportDesigner](api/TsgcVCLReportDesigner.md) | sgcReports_Designer_VCL |
 

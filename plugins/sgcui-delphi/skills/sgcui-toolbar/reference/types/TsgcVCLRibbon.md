@@ -14,6 +14,7 @@ unit: sgcToolbar_Ribbon_VCL
 | `Editor: TsgcVCLRibbonEdit (read-only)` | [TsgcVCLRibbonEdit](./TsgcVCLRibbonEdit.md) |
 | `Editing: Boolean (read-only)` | `Boolean` |
 | `FormHook: TsgcVCLRibbonFormHook (read-only)` | [TsgcVCLRibbonFormHook](./TsgcVCLRibbonFormHook.md) |
+| `QATHost: TControl` | `TControl` |
 | `Tabs: TsgcRibbonTabs` | [TsgcRibbonTabs](./TsgcRibbonTabs.md) |
 | `ActiveTab: Integer` | `Integer` |
 | `Minimized: Boolean` | `Boolean` |

@@ -1,30 +1,25 @@
 # TsgcFMXSmartPaste - Example
 
-Extracted from `frmMain.pas` in the **Editors/Delphi/GalleryFMX** demo: the interface `uses` clause, the `TsgcFMXSmartPaste` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Editors/FMX/BookingForm** demo: the interface `uses` clause, the `TsgcFMXSmartPaste` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXSmartPaste](../reference/api/TsgcFMXSmartPaste.md)
-Source demo: `Editors/Delphi/GalleryFMX` (file `frmMain.pas`)
+Source demo: `Editors/FMX/BookingForm` (file `frmMain.pas`)
 
 ```pascal
 uses
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math,
-  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.StdCtrls,
-  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Memo,
-{$IFDEF DXE8}
-  FMX.ScrollBox,
-{$ENDIF}
-{$IFDEF DXE7}
-  FMX.Controls.Presentation,
-{$ENDIF}
-  FMX.Edit, FMX.DateTimeCtrls,
+  System.Types, System.Variants, FMX.Types, FMX.Dialogs,
+  FMX.Controls.Presentation, FMX.ListBox, FMX.DateTimeCtrls, FMX.Edit,
+  FMX.Layouts, FMX.Memo, FMX.ScrollBox, FMX.Memo.Types, FMX.Objects,
+  System.UITypes, System.SysUtils, System.Classes, FMX.Graphics,
+  FMX.Controls, FMX.Forms, FMX.StdCtrls, System.Math,
+{$IFDEF MSWINDOWS}Winapi.Windows, {$ENDIF}
+{$IFDEF MSWINDOWS}Winapi.Messages, {$ENDIF}
   // sgc
-  sgcUICore_Theme, sgcUICore_AI, sgcUICore_AI_SmartPaste,
-  sgcUICore_SmartPaste_FMX, sgcEditors_Types, sgcEditors_FMX,
+  sgcUICore_Canvas, sgcUICore_Theme, sgcEditors_Types, sgcEditors_FMX,
   sgcEditors_FMX_Date, sgcEditors_FMX_Value, sgcEditors_FMX_Color,
-  sgcEditors_FMX_Token, sgcEditors_Button, sgcEditors_FMX_Button,
-  sgcEditors_FMX_Mask, sgcEditors_FMX_Lookup, sgcEditors_FMX_Memo,
-  sgcEditors_CheckGroup, sgcEditors_FMX_CheckGroup, sgcEditors_RadioGroup,
-  sgcEditors_FMX_RadioGroup, sgcUICore_Font;
+  sgcEditors_FMX_Token, sgcUICore_AI, sgcUICore_AI_SmartPaste,
+  sgcUICore_SmartPaste_FMX, sgcEditors_FMX_Mask, sgcEditors_FMX_Lookup,
+  sgcEditors_FMX_Memo, sgcUICore_Validation_FMX;
 
     SmartPaste: TsgcFMXSmartPaste;
 
@@ -33,6 +28,8 @@ begin
   // the canned provider stands for any LLM call (your own OnRequest, or
   // TsgcUIAIChatProvider of the sgcWebSockets bridge); without a provider
   // the rule parser reads "Name: value" lines
+  if SmartPaste = nil then
+    Exit;
   if chkAIProvider.IsChecked then
     SmartPaste.Provider := CannedProvider
   else
@@ -61,16 +58,16 @@ begin
     Exit;
   end;
   SmartPaste.Undo;
+  DoStayFromPickers;
   lblPasteStatus.Text := 'Undo: the values before the last Smart Paste ' +
     'are back';
 end;
 
 procedure TFormMain.SmartPasteFilled(Sender: TObject);
 begin
+  DoStayFromPickers;
   lblPasteStatus.Text := Format('Smart Paste filled %d fields. Undo puts ' +
     'the previous values back', [SmartPaste.LastValues.Count]);
-  DoLog(Format('SmartPaste.OnFilled: %d fields',
-    [SmartPaste.LastValues.Count]));
 end;
 
 procedure TFormMain.SmartPasteError(Sender: TObject; const aError: string);
@@ -79,6 +76,15 @@ begin
     ' ', [rfReplaceAll]);
 end;
 
-{ ... truncated, see the full demo at Editors/Delphi/GalleryFMX/frmMain.pas }
+procedure TFormMain.DoWaitIdle;
+var
+  vEnd: Cardinal;
+begin
+  vEnd := TThread.GetTickCount + 10000;
+  while SmartPaste.Busy and (TThread.GetTickCount < vEnd) do
+    DoPump(20);
+end;
+
+{ ... truncated, see the full demo at Editors/FMX/BookingForm/frmMain.pas }
 ```
 

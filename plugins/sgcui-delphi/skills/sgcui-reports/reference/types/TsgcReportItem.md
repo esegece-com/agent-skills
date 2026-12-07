@@ -19,6 +19,11 @@ unit: sgcReports_Model
 | `CanGrow: Boolean` | `Boolean` |
 | `CanShrink: Boolean` | `Boolean` |
 | `AltText: string` | `string` |
+| `Bookmark: string` | `string` |
+| `Hyperlink: string` | `string` |
+| `Anchor: string` | `string` |
+| `SortExpression: string` | `string` |
+| `Highlights: TsgcReportHighlights` | [TsgcReportHighlights](./TsgcReportHighlights.md) |
 | `TagRole: TsgcReportTagRole` | [TsgcReportTagRole](./TsgcReportTagRole.md) |
 | `Text: TsgcReportTextOptions` | [TsgcReportTextOptions](./TsgcReportTextOptions.md) |
 | `Image: TsgcReportImageOptions` | [TsgcReportImageOptions](./TsgcReportImageOptions.md) |
@@ -29,6 +34,10 @@ unit: sgcReports_Model
 | `RichText: TsgcReportRichTextOptions` | [TsgcReportRichTextOptions](./TsgcReportRichTextOptions.md) |
 | `Crosstab: TsgcReportCrosstabOptions` | [TsgcReportCrosstabOptions](./TsgcReportCrosstabOptions.md) |
 | `Custom: TsgcReportCustomOptions` | [TsgcReportCustomOptions](./TsgcReportCustomOptions.md) |
+| `Table: TsgcReportTableOptions` | [TsgcReportTableOptions](./TsgcReportTableOptions.md) |
+| `CheckBox: TsgcReportCheckBoxOptions` | [TsgcReportCheckBoxOptions](./TsgcReportCheckBoxOptions.md) |
+| `BeforePrintScript: string` | `string` |
+| `AfterPrintScript: string` | `string` |
 
 ## Methods
 

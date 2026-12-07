@@ -85,6 +85,8 @@ function IsUpdating: Boolean;
 function IsInvalid: Boolean;
 function MeasureText(const aText: string; const aFont: TsgcUIFontStyle): Double;
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 ```
 

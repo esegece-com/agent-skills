@@ -18,6 +18,8 @@ assembly: esegece.sgcGrid
 | --- | --- |
 | `TsgcGridFormatRule Add()` | `TsgcGridFormatRule` |
 | `TsgcGridFormatRule Add(string aFieldName, TsgcGridFormatOperator aOperator, string aValue, uint aBackColor, uint aForeColor, bool aBold)` | `TsgcGridFormatRule` |
+| `TsgcGridFormatRule AddColorScale(string aFieldName, uint aMinColor, uint aMaxColor, uint aMidColor)` | `TsgcGridFormatRule` |
+| `TsgcGridFormatRule AddDataBar(string aFieldName, uint aBarColor)` | `TsgcGridFormatRule` |
 | `TsgcGridFormatRule AddIconSet(string aFieldName, TsgcGridIconSet aSet, string aHigh, string aLow)` | `TsgcGridFormatRule` |
 | `bool ApplyToCell(int aCol, ref uint aBack, ref uint aFore, ref bool aBold)` | `bool` |
 | `bool ApplyToCell(int aCol, ref TsgcGridRuleStyle aStyle)` | `bool` |

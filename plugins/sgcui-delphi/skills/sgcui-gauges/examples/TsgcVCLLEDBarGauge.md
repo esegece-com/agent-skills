@@ -1,23 +1,17 @@
 # TsgcVCLLEDBarGauge - Example
 
-Extracted from `frmMain.pas` in the **Gauges/Delphi/DashboardGauges** demo: the interface `uses` clause, the `TsgcVCLLEDBarGauge` instance declarations and the routines that use them.
+Extracted from `uGaugeSkins.pas` in the **Gauges/Delphi/00.QuickStart/04.GaugeSkins** demo: the interface `uses` clause, the `TsgcVCLLEDBarGauge` instance declarations and the routines that use them.
 
 API reference: [TsgcVCLLEDBarGauge](../reference/api/TsgcVCLLEDBarGauge.md)
-Source demo: `Gauges/Delphi/DashboardGauges` (file `frmMain.pas`)
+Source demo: `Gauges/Delphi/00.QuickStart/04.GaugeSkins` (file `uGaugeSkins.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, StdCtrls,
-  ExtCtrls, Math,
-{$IF CompilerVersion >= 20}
-  pngimage,
-{$IFEND}
+  SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls,
   // sgc
-  sgcUICore_Theme, sgcUICore_Theme_VCL, sgcGauges_Types, sgcGauges_Model,
-  sgcGauges_VCL, sgcDashboard_VCL;
+  sgcUICore_Theme, sgcUICore_Theme_VCL, sgcGauges_Skin, sgcGauges_VCL;
 
-    gNetwork: TsgcVCLLEDBarGauge;
+    gLevel: TsgcVCLLEDBarGauge;
 
-{ ... truncated, see the full demo at Gauges/Delphi/DashboardGauges/frmMain.pas }
 ```
 

@@ -33,6 +33,7 @@ unit: sgcUICore_Font
 
 ```pascal
 procedure LoadFromFile(const aFileName: string);
+procedure LoadFromFile(const aFileName, aVariations: string);
 procedure LoadFromStream(aStream: TStream);
 procedure LoadDefault(aBold: Boolean = False);
 procedure LoadPlatformDefault(aBold: Boolean = False);

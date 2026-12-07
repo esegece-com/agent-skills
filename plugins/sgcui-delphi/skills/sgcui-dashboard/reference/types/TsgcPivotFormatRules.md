@@ -20,5 +20,7 @@ unit: sgcPivotGrid_Format
 ```pascal
 function Add: TsgcPivotFormatRule;
 function Evaluate(aMeasure: Integer; aValue: Double; aKind: TsgcPivotItemKind; aMin, aMax: Double; var aBack, aFore: TsgcUIColor; var aBold: Boolean): Boolean;
+function Evaluate(aMeasure: Integer; aValue: Double; aKind: TsgcPivotItemKind; aMin, aMax: Double; var aBack, aFore: TsgcUIColor; var aBold: Boolean; var aBar, aIcon: TsgcPivotFormatRule): Boolean;
+function HasGraphics: Boolean;
 ```
 

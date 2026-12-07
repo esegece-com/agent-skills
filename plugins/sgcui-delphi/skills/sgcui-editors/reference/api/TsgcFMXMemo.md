@@ -20,6 +20,7 @@ Add `sgcEditors_FMX_Memo` to your `uses` clause. Property and event types that l
 | `AutoHeight: Boolean` | `Boolean` | `__property bool AutoHeight;` |
 | `MinLines: Integer` | `Integer` | `__property int MinLines;` |
 | `MaxLines: Integer` | `Integer` | `__property int MaxLines;` |
+| `SpellChecker: TsgcUISpellChecker` | [TsgcUISpellChecker](../types/TsgcUISpellChecker.md) | `__property TsgcUISpellChecker * SpellChecker;` |
 | `MemoModel: TsgcMemoModel (read-only)` | [TsgcMemoModel](../types/TsgcMemoModel.md) | `__property TsgcMemoModel * MemoModel /* read-only */;` |
 | `InnerMemo: TsgcFMXEditorInnerMemo (read-only)` | [TsgcFMXEditorInnerMemo](../types/TsgcFMXEditorInnerMemo.md) | `__property TsgcFMXEditorInnerMemo * InnerMemo /* read-only */;` |
 | `DroppedDown: Boolean` | `Boolean` | `__property bool DroppedDown;` |
@@ -87,8 +88,10 @@ function ValidationCheck(out aMessage: string): Boolean;
 procedure ValidationSetState(const aMessage: string; aRequired: Boolean);
 function ValidationGetValue: string;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;
@@ -111,7 +114,9 @@ bool __fastcall ValidationCheck(UnicodeString &aMessage);
 void __fastcall ValidationSetState(const UnicodeString aMessage, bool aRequired);
 UnicodeString __fastcall ValidationGetValue();
 void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(const UnicodeString aFileName, double aScale = 1);
 static TsgcUIFMXPixelOrder __fastcall DetectPixelOrder(TBitmapData &aData);
 static void __fastcall CopyToBitmapData(TsgcUIRasterizer * aRasterizer, TBitmapData &aData);
 void __fastcall ContentChanged();

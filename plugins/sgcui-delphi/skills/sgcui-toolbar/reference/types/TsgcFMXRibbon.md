@@ -10,6 +10,7 @@ unit: sgcToolbar_Ribbon_FMX
 | `QATMenu: TPopupMenu (read-only)` | `TPopupMenu` |
 | `Model: TsgcRibbonModel (read-only)` | [TsgcRibbonModel](./TsgcRibbonModel.md) |
 | `Controller: TsgcRibbonController (read-only)` | [TsgcRibbonController](./TsgcRibbonController.md) |
+| `QATHost: TControl` | `TControl` |
 | `Popup: TsgcFMXRibbonPopup (read-only)` | [TsgcFMXRibbonPopup](./TsgcFMXRibbonPopup.md) |
 | `SubPopup: TsgcFMXRibbonPopup (read-only)` | [TsgcFMXRibbonPopup](./TsgcFMXRibbonPopup.md) |
 | `InPlaceEdit: TEdit (read-only)` | `TEdit` |
@@ -95,7 +96,8 @@ procedure SaveLayoutToFile(const aFileName: string);
 procedure LoadLayoutFromFile(const aFileName: string);
 procedure SaveLayoutToStream(aStream: TStream);
 procedure LoadLayoutFromStream(aStream: TStream);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+procedure EndEdit(aCommit: Boolean);
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

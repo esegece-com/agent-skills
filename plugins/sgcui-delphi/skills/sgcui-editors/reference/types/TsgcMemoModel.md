@@ -59,6 +59,8 @@ function MouseUp(aButton: TsgcEditorMouseButton; aShift: TShiftState; aX, aY: Do
 function MouseWheel(aShift: TShiftState; aWheelDelta: Integer; aX, aY: Double): Boolean;
 function MouseLeave: Boolean;
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 ```
 

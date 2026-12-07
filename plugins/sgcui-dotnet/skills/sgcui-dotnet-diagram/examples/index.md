@@ -5,7 +5,7 @@ Every demo below ships with the product. The path is relative to the
 
 - `TsgcAvaloniaDiagramPalette` -> `Diagram\FlowchartAvalonia\Program.cs`
 - `TsgcAvaloniaDiagramView` -> `Diagram\FlowchartAvalonia\Program.cs`
-- `TsgcDiagramStatusBinding` -> `Diagram\NetworkStatus\Program.cs`
+- `TsgcDiagramStatusBinding` -> `Suite\HMI\Shared\THMIModel.cs`
 - `TsgcWinFormsDiagramMinimap` -> `Diagram\DiagramStudio\Program.cs`
 - `TsgcWinFormsDiagramPalette` -> `Diagram\FlowchartEditor\Program.cs`
 - `TsgcWpfDiagramMinimap` -> `Diagram\BPMNEditor\Program.cs`

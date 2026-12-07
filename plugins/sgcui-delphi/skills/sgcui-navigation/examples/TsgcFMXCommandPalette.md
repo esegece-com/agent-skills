@@ -1,9 +1,9 @@
 # TsgcFMXCommandPalette - Example
 
-Extracted from `frmMain.pas` in the **Navigation/Delphi/DockingShellFMX** demo: the interface `uses` clause, the `TsgcFMXCommandPalette` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Navigation/FMX/DockingShell** demo: the interface `uses` clause, the `TsgcFMXCommandPalette` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXCommandPalette](../reference/api/TsgcFMXCommandPalette.md)
-Source demo: `Navigation/Delphi/DockingShellFMX` (file `frmMain.pas`)
+Source demo: `Navigation/FMX/DockingShell` (file `frmMain.pas`)
 
 ```pascal
 uses
@@ -65,6 +65,6 @@ begin
     end;
 end;
 
-{ ... truncated, see the full demo at Navigation/Delphi/DockingShellFMX/frmMain.pas }
+{ ... truncated, see the full demo at Navigation/FMX/DockingShell/frmMain.pas }
 ```
 

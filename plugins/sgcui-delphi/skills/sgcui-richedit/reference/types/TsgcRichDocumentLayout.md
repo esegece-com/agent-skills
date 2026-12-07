@@ -24,7 +24,7 @@ function VisibleRange(aTop, aHeight: Double; out aFirst, aLast: Integer): Boolea
 function IdleLayout(aMilliseconds: Integer; var aScrollY: Double): Boolean;
 function Height: Double;
 function ParagraphLayoutOf(aParagraph: TsgcRichParagraph; out aX, aY: Double): TsgcRichParagraphLayout;
-function TableLayoutOf(aTable: TsgcRichTable; out aX, aY: Double) : TsgcRichTableLayout;
+function TableLayoutOf(aTable: TsgcRichTable; out aX, aY: Double): TsgcRichTableLayout;
 function BlockRect(aBlock: TsgcRichBlock): TsgcRichRect;
 function CellRect(aTable: TsgcRichTable; aRow, aCol: Integer): TsgcRichRect;
 function PosToCaretRect(const aPos: TsgcRichPos): TsgcRichRect;

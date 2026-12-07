@@ -11,6 +11,7 @@ unit: sgcDashboard_VCL
 | `FilterBar: TsgcVCLDashboardFilterBar (read-only)` | [TsgcVCLDashboardFilterBar](./TsgcVCLDashboardFilterBar.md) |
 | `ActiveBreakpoint: TsgcDashboardBreakpoint (read-only)` | [TsgcDashboardBreakpoint](./TsgcDashboardBreakpoint.md) |
 | `Layout: TsgcDashboardLayout (read-only)` | [TsgcDashboardLayout](./TsgcDashboardLayout.md) |
+| `HTMLOptions: TsgcDashboardHTMLOptions` | [TsgcDashboardHTMLOptions](./TsgcDashboardHTMLOptions.md) |
 | `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](./TsgcUIPageSettings.md) |
 | `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
 | `Columns: Integer` | `Integer` |
@@ -79,5 +80,10 @@ function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
+function AsHTML(aOptions: TsgcDashboardHTMLOptions = nil): string;
+procedure SaveToHTML(const aFileName: string; aOptions: TsgcDashboardHTMLOptions = nil);
+procedure SaveToHTMLStream(aStream: TStream; aOptions: TsgcDashboardHTMLOptions = nil);
+procedure FillHTMLWriter(aWriter: TsgcDashboardHTMLWriter);
 ```
 

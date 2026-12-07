@@ -25,8 +25,11 @@ procedure EndUpdate;
 procedure Clear;
 procedure SetSize(aLines, aCells: Integer);
 procedure AppendLine(const aValues: array of Double);
+procedure AppendLine(const aKey: Double; const aValues: array of Double);
 procedure SetLineLabels(const aLabels: array of string);
+procedure SetLineLabels(aLabels: TStrings);
 procedure SetCellLabels(const aLabels: array of string);
+procedure SetCellLabels(aLabels: TStrings);
 function GetSnapshot(var aSnap: TsgcChartHeatmapSnapshot): Boolean;
 ```
 

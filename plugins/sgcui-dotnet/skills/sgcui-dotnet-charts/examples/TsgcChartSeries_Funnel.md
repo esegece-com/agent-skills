@@ -1,29 +1,98 @@
 # TsgcChartSeries_Funnel - Example
 
-From the shipped demo `Charts\SeriesGallery\TGalleryCharts.cs`, trimmed to the parts that touch
+From the shipped demo `Charts\SeriesHeadless\Program.cs`, trimmed to the parts that touch
 `TsgcChartSeries_Funnel`. Open the demo for the whole program.
 
 ```csharp
 using System;
 using System.Globalization;
+using System.IO;
 using esegece.sgcCharts;
-using esegece.sgcUICore;
 
-        public static TsgcChart CreateFunnel(bool aDark, out TsgcChartSeries_Funnel aFunnel)
+        private static int Main(string[] args)
         {
-            TsgcChart vResult = NewChart(aDark, "Sales funnel", "Six stages from the first visit to the won deal");
-            vResult.Legend.Position = TsgcChartLegendPosition.clpRight;
-            aFunnel = new TsgcChartSeries_Funnel();
-            aFunnel.Title = "Deals";
-            aFunnel.Chart = vResult;
-            for (int i = 0; i < CS_STAGES.Length; i++)
-                aFunnel.AddItem(CS_STAGES[i], CS_STAGE_VALUES[i]);
-            return vResult;
-        }
+            string vFolder = Directory.GetCurrentDirectory();
+            bool vDark = false;
+            int vWidth = 900;
+            int vHeight = 600;
+            double vScale = 1;
+            for (int i = 0; i < args.Length; i++)
+            {
+                string vArg = args[i].ToLowerInvariant();
+                if (vArg == "-dark")
+                    vDark = true;
+                else if ((vArg == "-width") && (i < args.Length - 1))
+                    vWidth = int.Parse(args[++i], CultureInfo.InvariantCulture);
+                else if ((vArg == "-height") && (i < args.Length - 1))
+                    vHeight = int.Parse(args[++i], CultureInfo.InvariantCulture);
+                else if ((vArg == "-scale") && (i < args.Length - 1))
+                    vScale = double.Parse(args[++i], CultureInfo.InvariantCulture);
+                else
+                    vFolder = args[i];
+            }
+            Directory.CreateDirectory(vFolder);
 
-        public static void MoveFunnel(TsgcChartSeries_Funnel aFunnel, int aTick)
-        {
-            for (int i = 0; i < CS_STAGES.Length; i++)
-                aFunnel.SetValueAt(i, Math.Round(CS_STAGE_VALUES[i] * (1 + 0.06 * Math.Sin(aTick * 0.4 + i * 1.7))));
+            Console.WriteLine("sgcCharts " + TsgcChartsConst.CS_SGC_CHARTS_VERSION + " (" +
+                TsgcChartsConst.CS_SGC_CHARTS_EDITION + "), series rendered headless");
+
+            TsgcChartSeries_Pie oPie;
+            TsgcChart oChart = TGalleryCharts.CreatePie(vDark, false, out oPie);
+            ((TsgcChartPieSlice)oPie.Slices[0]).Exploded = true;
+            DoRender(oChart, vFolder, "pie", vWidth, vHeight, vScale);
+
+            DoRender(TGalleryCharts.CreatePie(vDark, true, out oPie), vFolder, "donut", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Radar[] vProducts;
+            DoRender(TGalleryCharts.CreateRadar(vDark, out vProducts), vFolder, "radar", vWidth, vHeight, vScale);
+
+            // ten seconds of spectrum, the capacity of the series
+            TsgcChartSeries_Heatmap oSpectrum;
+            oChart = TGalleryCharts.CreateSpectrogram(vDark, out oSpectrum);
+            oSpectrum.BeginUpdate();
+            try
+            {
+                for (int i = 0; i < TGalleryCharts.CS_SPECTRUM_CAPACITY; i++)
+                    TGalleryCharts.AppendSpectrum(oSpectrum, i);
+            }
+            finally
+            {
+                oSpectrum.EndUpdate();
+            }
+            oChart.Axes[0].Automatic = false;
+            oChart.Axes[0].Minimum = 0;
+            oChart.Axes[0].Maximum = (double)TGalleryCharts.CS_SPECTRUM_CAPACITY /
+                TGalleryCharts.CS_SPECTRUM_LINES_PER_SECOND;
+            DoRender(oChart, vFolder, "spectrogram", vWidth, vHeight, vScale);
+
+            DoRender(TGalleryCharts.CreateMatrix(vDark), vFolder, "matrix", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Treemap oTree;
+            oChart = TGalleryCharts.CreateTreemap(vDark, out oTree);
+            oTree.DrillPath = "Europe";
+            DoRender(oChart, vFolder, "treemap", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Funnel oFunnel;
+            DoRender(TGalleryCharts.CreateFunnel(vDark, out oFunnel), vFolder, "funnel", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Bullet oBullet;
+            DoRender(TGalleryCharts.CreateBullet(vDark, out oBullet), vFolder, "bullet", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Sankey oSankey;
+            DoRender(TGalleryCharts.CreateSankey(vDark, out oSankey), vFolder, "sankey", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Sunburst oSunburst;
+            oChart = TGalleryCharts.CreateSunburst(vDark, out oSunburst);
+            oSunburst.DrillPath = "Europe";
+            DoRender(oChart, vFolder, "sunburst", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Tornado oTornado;
+            DoRender(TGalleryCharts.CreateTornado(vDark, out oTornado), vFolder, "tornado", vWidth, vHeight, vScale);
+
+            // ten minutes of trend, the window over the last minute
+            TsgcChartSeries_Line oTrend;
+            oChart = TGalleryCharts.CreateRangeSelector(vDark, out oTrend);
+            TGalleryCharts.ShowLastMinute(oChart, TGalleryCharts.CS_TREND_HISTORY);
+            DoRender(oChart, vFolder, "rangeselector", vWidth, vHeight, vScale);
+            return 0;
         }
 ```

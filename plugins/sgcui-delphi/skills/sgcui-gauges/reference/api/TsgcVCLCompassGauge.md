@@ -40,6 +40,8 @@ Add `sgcGauges_VCL` to your `uses` clause. Property and event types that link be
 | `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
 | `Gauge: TsgcCustomGauge (read-only)` | [TsgcCustomGauge](../types/TsgcCustomGauge.md) | `__property TsgcCustomGauge * Gauge /* read-only */;` |
 | `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
+| `Skin: string` | `string` | `__property UnicodeString Skin;` |
+| `SkinData: TsgcGaugeSkin` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) | `__property TsgcGaugeSkin * SkinData;` |
 | `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) | `__property TsgcUIPageSettings * PrintSettings;` |
 | `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
 | `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
@@ -75,11 +77,14 @@ Delphi
 ```pascal
 function GetGauge: TsgcCustomGauge;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
 function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
 procedure ContentChanged;
 procedure OverlayChanged;
 function ClientToLogical(const aPoint: TPoint): TPoint;
@@ -92,11 +97,14 @@ C++Builder
 ```cpp
 TsgcCustomGauge * __fastcall GetGauge();
 void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(const UnicodeString aFileName, double aScale = 1);
 TsgcUIPageSource * __fastcall CreatePrintSource();
 void __fastcall Print(bool aShowDialog = True);
 bool __fastcall ShowPrintPreview();
 void __fastcall ExportToPDF(const UnicodeString aFileName);
+void __fastcall ExportToPDF(TStream * aStream);
 void __fastcall ContentChanged();
 void __fastcall OverlayChanged();
 TPoint __fastcall ClientToLogical(const TPoint &aPoint);

@@ -10,6 +10,7 @@ assembly: esegece.sgcPivotGrid
 | `int Count { get; }` | `int` |
 | `TsgcPivotField this[int Index] { get; set; }` | [TsgcPivotField](TsgcPivotField.md) |
 | `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `TsgcPivotColumnCaptionFunc OnColumnCaption { get; set; }` | [TsgcPivotColumnCaptionFunc](TsgcPivotColumnCaptionFunc.md) |
 | `object Owner { get; }` | `object` |
 | `int UpdateCount { get; }` | `int` |
 

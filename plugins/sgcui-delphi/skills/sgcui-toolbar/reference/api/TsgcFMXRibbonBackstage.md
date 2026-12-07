@@ -4,6 +4,50 @@ unit: sgcToolbar_Ribbon_FMX
 
 Add `sgcToolbar_Ribbon_FMX` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+**Unit:** sgcToolbar_Ribbon_FMX
+
+**TsgcFMXRibbonBackstage** is the backstage of a TsgcFMXRibbon: a control on the form, hidden until **ShowBackstage**, with a strip of commands at the left and one **TsgcFMXRibbonBackstagePage** at a time on the right. Put it on the form, assign it to the **Backstage** property of the ribbon and add pages to it, like the items of a TTabControl. See Backstage.
+
+The backstage is form-level only: it must be a child of the form, because it covers the whole form.
+
+### TsgcFMXRibbonBackstage
+
+| Member | Type | Description |
+| --- | --- | --- |
+| ActivePage | TsgcFMXRibbonBackstagePage | The page shown (published). |
+| ActivePageIndex | Integer | Index of the page shown (public). |
+| Pages[Index], PageCount | TsgcFMXRibbonBackstagePage, Integer | The pages (public, read-only). |
+| Color | TAlphaColor | Background of the page area. Default White. |
+| Visible | Boolean | Default False. |
+| Ribbon, Nav | TsgcFMXRibbon, TsgcFMXRibbonBackstageNav | The ribbon that uses it and the left strip (public, read-only). |
+| ExecuteCommand(aIndex) | method | Runs command aIndex of the ribbon BackstageCommands: an rbkPage command selects Pages[PageIndex], an rbkCommand fires OnBackstageCommand and closes the backstage. |
+| HandleKey(var Key, var KeyChar, Shift): Boolean | method | The keys of the open backstage: Esc hides the KeyTips, then the backstage; F10 toggles the KeyTips; letters and digits, with Alt or while the KeyTips are shown, run the command of their KeyTip. |
+
+### TsgcFMXRibbonBackstagePage
+
+A TControl that holds the controls of an rbkPage command. **PageIndex** is its position in the backstage; Align is Client by default, and Margins and Padding are published.
+
+### Example
+
+```pascal
+procedure TMainForm.FormCreate(Sender: TObject);
+var
+  oCommand: TsgcRibbonBackstageCommand;
+begin
+  Ribbon.Backstage := RibbonBackstage1;   // with the page PageInfo
+  oCommand := Ribbon.BackstageCommands.Add;
+  oCommand.Caption := 'Info';
+  oCommand.Kind := rbkPage;
+  oCommand.PageIndex := 0;
+  oCommand := Ribbon.BackstageCommands.Add;
+  oCommand.Name := 'Exit';
+  oCommand.Caption := 'Exit';
+  Ribbon.OnBackstageCommand := RibbonBackstageCommand;
+end;
+```
+
 ## Properties
 
 | Delphi | Type | C++Builder |

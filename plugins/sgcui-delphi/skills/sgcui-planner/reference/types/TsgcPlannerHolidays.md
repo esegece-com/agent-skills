@@ -13,6 +13,6 @@ unit: sgcPlanner_Calendar
 
 ```pascal
 function Add: TsgcPlannerHoliday;
-function AddHoliday(const aDate: TDateTime; const aName: string) : TsgcPlannerHoliday;
+function AddHoliday(const aDate: TDateTime; const aName: string): TsgcPlannerHoliday;
 ```
 

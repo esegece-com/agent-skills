@@ -22,7 +22,7 @@ unit: sgcReports_Designer_FMX
 procedure DragOver(const Data: TDragObject; const Point: TPointF; var Operation: TDragOperation);
 procedure DragDrop(const Data: TDragObject; const Point: TPointF);
 procedure DragLeave;
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

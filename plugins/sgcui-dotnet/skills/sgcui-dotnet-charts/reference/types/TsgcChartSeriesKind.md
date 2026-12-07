@@ -23,4 +23,8 @@ Enumeration.
 | `cskBoxPlot` |
 | `cskWaterfall` |
 | `cskRangeArea` |
+| `cskBullet` |
+| `cskSankey` |
+| `cskSunburst` |
+| `cskTornado` |
 

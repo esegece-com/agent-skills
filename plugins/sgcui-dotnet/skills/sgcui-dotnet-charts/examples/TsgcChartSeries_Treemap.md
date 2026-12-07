@@ -1,69 +1,98 @@
 # TsgcChartSeries_Treemap - Example
 
-From the shipped demo `Charts\SeriesGallery\TGalleryCharts.cs`, trimmed to the parts that touch
+From the shipped demo `Charts\SeriesHeadless\Program.cs`, trimmed to the parts that touch
 `TsgcChartSeries_Treemap`. Open the demo for the whole program.
 
 ```csharp
 using System;
 using System.Globalization;
+using System.IO;
 using esegece.sgcCharts;
-using esegece.sgcUICore;
 
-        public static TsgcChart CreateTreemap(bool aDark, out TsgcChartSeries_Treemap aTree)
+        private static int Main(string[] args)
         {
-            TsgcChart vResult = NewChart(aDark, "Sales by continent, country and city",
-                "Click a tile to drill down, click the breadcrumb to go back up");
-            vResult.Legend.Visible = false;
-            aTree = new TsgcChartSeries_Treemap();
-            aTree.Title = "Sales";
-            aTree.Chart = vResult;
-            aTree.DrillOnClick = true;
-            aTree.BeginUpdate();
+            string vFolder = Directory.GetCurrentDirectory();
+            bool vDark = false;
+            int vWidth = 900;
+            int vHeight = 600;
+            double vScale = 1;
+            for (int i = 0; i < args.Length; i++)
+            {
+                string vArg = args[i].ToLowerInvariant();
+                if (vArg == "-dark")
+                    vDark = true;
+                else if ((vArg == "-width") && (i < args.Length - 1))
+                    vWidth = int.Parse(args[++i], CultureInfo.InvariantCulture);
+                else if ((vArg == "-height") && (i < args.Length - 1))
+                    vHeight = int.Parse(args[++i], CultureInfo.InvariantCulture);
+                else if ((vArg == "-scale") && (i < args.Length - 1))
+                    vScale = double.Parse(args[++i], CultureInfo.InvariantCulture);
+                else
+                    vFolder = args[i];
+            }
+            Directory.CreateDirectory(vFolder);
+
+            Console.WriteLine("sgcCharts " + TsgcChartsConst.CS_SGC_CHARTS_VERSION + " (" +
+                TsgcChartsConst.CS_SGC_CHARTS_EDITION + "), series rendered headless");
+
+            TsgcChartSeries_Pie oPie;
+            TsgcChart oChart = TGalleryCharts.CreatePie(vDark, false, out oPie);
+            ((TsgcChartPieSlice)oPie.Slices[0]).Exploded = true;
+            DoRender(oChart, vFolder, "pie", vWidth, vHeight, vScale);
+
+            DoRender(TGalleryCharts.CreatePie(vDark, true, out oPie), vFolder, "donut", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Radar[] vProducts;
+            DoRender(TGalleryCharts.CreateRadar(vDark, out vProducts), vFolder, "radar", vWidth, vHeight, vScale);
+
+            // ten seconds of spectrum, the capacity of the series
+            TsgcChartSeries_Heatmap oSpectrum;
+            oChart = TGalleryCharts.CreateSpectrogram(vDark, out oSpectrum);
+            oSpectrum.BeginUpdate();
             try
             {
-                aTree.AddItem("Europe/Spain/Madrid", 120);
-                aTree.AddItem("Europe/Spain/Barcelona", 95);
-                aTree.AddItem("Europe/Spain/Valencia", 40);
-                aTree.AddItem("Europe/France/Paris", 140);
-                aTree.AddItem("Europe/France/Lyon", 55);
-                aTree.AddItem("Europe/France/Marseille", 35);
-                aTree.AddItem("Europe/Germany/Berlin", 110);
-                aTree.AddItem("Europe/Germany/Munich", 80);
-                aTree.AddItem("Europe/Germany/Hamburg", 60);
-                aTree.AddItem("Europe/Italy/Rome", 70);
-                aTree.AddItem("Europe/Italy/Milan", 85);
-                aTree.AddItem("America/USA/New York", 210);
-                aTree.AddItem("America/USA/Chicago", 90);
-                aTree.AddItem("America/USA/Austin", 45);
-                aTree.AddItem("America/Canada/Toronto", 75);
-                aTree.AddItem("America/Canada/Vancouver", 50);
-                aTree.AddItem("America/Brazil/Sao Paulo", 65);
-                aTree.AddItem("America/Brazil/Rio", 40);
-                aTree.AddItem("Asia/Japan/Tokyo", 160);
-                aTree.AddItem("Asia/Japan/Osaka", 70);
-                aTree.AddItem("Asia/China/Shanghai", 130);
-                aTree.AddItem("Asia/China/Beijing", 115);
-                aTree.AddItem("Asia/India/Mumbai", 60);
-                aTree.AddItem("Asia/India/Delhi", 55);
+                for (int i = 0; i < TGalleryCharts.CS_SPECTRUM_CAPACITY; i++)
+                    TGalleryCharts.AppendSpectrum(oSpectrum, i);
             }
             finally
             {
-                aTree.EndUpdate();
+                oSpectrum.EndUpdate();
             }
-            return vResult;
-        }
+            oChart.Axes[0].Automatic = false;
+            oChart.Axes[0].Minimum = 0;
+            oChart.Axes[0].Maximum = (double)TGalleryCharts.CS_SPECTRUM_CAPACITY /
+                TGalleryCharts.CS_SPECTRUM_LINES_PER_SECOND;
+            DoRender(oChart, vFolder, "spectrogram", vWidth, vHeight, vScale);
 
-        public static bool SelfTest(string aDemo, double aSeconds, int aPainted, int aCharts,
-            TsgcChartSeries_Pie aPie, TsgcChartSeries_Treemap aTree, TsgcChartSeries_Heatmap aSpectrum,
-            out string aReport)
-        {
-            string vSlice = ExplodedSlice(aPie);
-            int vLines = aSpectrum.Data.LineCount;
-            bool vResult = (aPainted == aCharts) && (vSlice != "") && (aTree.DrillPath != "") && (vLines > 0);
-            aReport = string.Format(CultureInfo.InvariantCulture,
-                "{0}: {1:0.0} s, {2} of {3} charts painted, pie slice \"{4}\" exploded, treemap drilled to \"{5}\", " +
-                "{6} spectrum lines: {7}", aDemo, aSeconds, aPainted, aCharts, vSlice, aTree.DrillPath, vLines,
-                vResult ? "PASS" : "FAIL");
-            return vResult;
+            DoRender(TGalleryCharts.CreateMatrix(vDark), vFolder, "matrix", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Treemap oTree;
+            oChart = TGalleryCharts.CreateTreemap(vDark, out oTree);
+            oTree.DrillPath = "Europe";
+            DoRender(oChart, vFolder, "treemap", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Funnel oFunnel;
+            DoRender(TGalleryCharts.CreateFunnel(vDark, out oFunnel), vFolder, "funnel", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Bullet oBullet;
+            DoRender(TGalleryCharts.CreateBullet(vDark, out oBullet), vFolder, "bullet", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Sankey oSankey;
+            DoRender(TGalleryCharts.CreateSankey(vDark, out oSankey), vFolder, "sankey", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Sunburst oSunburst;
+            oChart = TGalleryCharts.CreateSunburst(vDark, out oSunburst);
+            oSunburst.DrillPath = "Europe";
+            DoRender(oChart, vFolder, "sunburst", vWidth, vHeight, vScale);
+
+            TsgcChartSeries_Tornado oTornado;
+            DoRender(TGalleryCharts.CreateTornado(vDark, out oTornado), vFolder, "tornado", vWidth, vHeight, vScale);
+
+            // ten minutes of trend, the window over the last minute
+            TsgcChartSeries_Line oTrend;
+            oChart = TGalleryCharts.CreateRangeSelector(vDark, out oTrend);
+            TGalleryCharts.ShowLastMinute(oChart, TGalleryCharts.CS_TREND_HISTORY);
+            DoRender(oChart, vFolder, "rangeselector", vWidth, vHeight, vScale);
+            return 0;
         }
 ```

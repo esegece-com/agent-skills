@@ -7,6 +7,7 @@ unit: sgcCharts_Chart
 
 | Delphi | Type |
 | --- | --- |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` |
 | `DataSourceCount: Integer (read-only)` | `Integer` |
 | `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` |
 | `Index: Integer` | `Integer` |
@@ -44,6 +45,6 @@ procedure AreaClick(const aHit: TsgcChartHitInfo);
 function LegendItemCount: Integer;
 procedure MeasureLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aFont: TsgcUIFontStyle; aScale: Double; out aWidth, aHeight: Double);
 procedure DrawLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aRect: TsgcUIRect; const aFont: TsgcUIFontStyle; aScale: Double);
-function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings) : Boolean;
+function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings): Boolean;
 ```
 

@@ -20,6 +20,7 @@ assembly: esegece.sgcGrid
 | Method | Returns |
 | --- | --- |
 | `void ClearGrouping()` | `void` |
+| `void ClearPins()` | `void` |
 | `void CollapseAll()` | `void` |
 | `int Count()` | `int` |
 | `bool DetailExpandable(int aRow)` | `bool` |
@@ -30,6 +31,7 @@ assembly: esegece.sgcGrid
 | `bool Expandable(int aLine)` | `bool` |
 | `bool Expanded(int aLine)` | `bool` |
 | `TsgcGridFlatLines FlattenAll()` | `TsgcGridFlatLines` |
+| `void GetPinnedKeys(TsgcGridPinPosition aPosition, IList<string> aKeys)` | `void` |
 | `int Group(int aLine)` | `int` |
 | `void GroupBy(string[] aFieldNames)` | `void` |
 | `int GroupCount()` | `int` |
@@ -42,12 +44,19 @@ assembly: esegece.sgcGrid
 | `int Level(int aLine)` | `int` |
 | `int LineOfRow(int aRow)` | `int` |
 | `bool NodeExpanded(int aRow)` | `bool` |
+| `TsgcGridPinPosition PinOf(string aKey)` | [TsgcGridPinPosition](TsgcGridPinPosition.md) |
+| `void PinRow(string aKey, TsgcGridPinPosition aPosition)` | `void` |
+| `int PinnedBottomCount()` | `int` |
+| `int PinnedTopCount()` | `int` |
+| `bool PinsApplied()` | `bool` |
 | `int Row(int aLine)` | `int` |
 | `void SetDetailExpanded(int aRow, bool aExpanded)` | `void` |
 | `void SetGroupExpanded(int aGroup, bool aExpanded)` | `void` |
 | `void SetNodeExpanded(int aRow, bool aExpanded)` | `void` |
+| `void SetPinnedKeys(TsgcGridPinPosition aPosition, IEnumerable<string> aKeys)` | `void` |
 | `bool ToggleDetail(int aLine)` | `bool` |
 | `bool ToggleLine(int aLine)` | `bool` |
 | `bool TreeMode()` | `bool` |
+| `void UnpinRow(string aKey)` | `void` |
 | `void Update()` | `void` |
 

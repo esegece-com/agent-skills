@@ -28,6 +28,8 @@ event types that link below are documented under `reference/types/`.
 | `TsgcGaugeRadialStyle RadialStyle { get; set; }` | [TsgcGaugeRadialStyle](../types/TsgcGaugeRadialStyle.md) |
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](../types/TsgcGaugeScales.md) |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `double StartAngle { get; set; }` | `double` |
 | `double SweepAngle { get; set; }` | `double` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |

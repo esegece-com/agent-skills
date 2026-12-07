@@ -14,6 +14,7 @@ unit: sgcPivotGrid_Fields
 | Delphi | Type |
 | --- | --- |
 | `OnChange: TNotifyEvent` | `TNotifyEvent` |
+| `OnColumnCaption: TsgcPivotColumnCaptionFunc` | `TsgcPivotColumnCaptionFunc` |
 
 ## Methods
 

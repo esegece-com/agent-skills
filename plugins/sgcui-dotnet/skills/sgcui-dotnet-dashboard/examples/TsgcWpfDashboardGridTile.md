@@ -27,6 +27,7 @@ using esegece.sgcUICore;
             TsgcWpfDashboardGaugeTile.Register();
             TsgcWpfDashboardGridTile.Register();
             TsgcWpfDashboardPivotTile.Register();
+            TsgcWpfDashboardMapTile.Register();
 
             DoCreateSales();
             DoCreateTiles();
@@ -130,6 +131,14 @@ using esegece.sgcUICore;
                 oPivot.RowField = "Region";
                 oPivot.ColumnField = "Product";
                 oPivot.ValueField = "Revenue";
+            }
+            else if (oTile is TsgcWpfDashboardMapTile)
+            {
+                TsgcWpfDashboardMapTile oMap = (TsgcWpfDashboardMapTile)oTile;
+                oTile.Title = "Sales by country";
+                oMap.LatitudeColumn = "Lat";
+                oMap.LongitudeColumn = "Lon";
+                oMap.LabelColumn = "Country";
             }
             DoUpdateStatus();
         }

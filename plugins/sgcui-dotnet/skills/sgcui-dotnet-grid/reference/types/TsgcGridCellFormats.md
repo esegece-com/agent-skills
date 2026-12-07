@@ -16,4 +16,5 @@ assembly: esegece.sgcGrid
 | `int Add(TsgcGridCellFormat aFormat)` | `int` |
 | `void Clear()` | `void` |
 | `int Count()` | `int` |
+| `bool QuotePrefix(int aId)` | `bool` |
 

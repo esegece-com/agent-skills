@@ -22,6 +22,8 @@ assembly: esegece.sgcGauges
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](TsgcGaugeScales.md) |
 | `bool ShowPercent { get; set; }` | `bool` |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](TsgcGaugeSkin.md) |
 | `int StaticStamp { get; }` | `int` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |
 | `double Thickness { get; set; }` | `double` |

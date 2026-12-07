@@ -13,7 +13,7 @@ event types that link below are documented under `reference/types/`.
 Declare the namespace on the root element of the `.xaml` file, then the control:
 
 ```xml
-xmlns:sgc="clr-namespace:esegece.sgcDashboard;assembly=esegece.sgcDashboard.PivotGrid.Wpf"
+xmlns:sgc="https://www.esegece.com/sgcui"
 
 <sgc:TsgcWpfDashboardPivotTile x:Name="WpfDashboardPivotTile1" />
 ```

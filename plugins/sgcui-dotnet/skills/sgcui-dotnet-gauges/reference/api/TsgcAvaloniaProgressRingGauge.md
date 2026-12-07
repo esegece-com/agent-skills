@@ -27,6 +27,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 
 | Field | Property type | Owner |
 | --- | --- | --- |
+| `SkinProperty` | `string` | `TsgcAvaloniaCustomGauge` |
 | `ValueProperty` | `double` | `TsgcAvaloniaProgressRingGauge` |
 
 ## Properties
@@ -47,6 +48,8 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](../types/TsgcGaugeScales.md) |
 | `bool ShowPercent { get; set; }` | `bool` |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `double Thickness { get; set; }` | `double` |
 | `TsgcGaugeThresholds Thresholds { get; set; }` | [TsgcGaugeThresholds](../types/TsgcGaugeThresholds.md) |

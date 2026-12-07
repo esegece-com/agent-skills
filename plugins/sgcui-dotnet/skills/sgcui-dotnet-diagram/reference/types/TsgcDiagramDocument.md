@@ -39,6 +39,7 @@ assembly: esegece.sgcDiagram
 
 | Method | Returns |
 | --- | --- |
+| `void AddChangeListener(TsgcDiagramChangeEvent aListener)` | `void` |
 | `TsgcDiagramConnector AddConnector(TsgcDiagramNode aSource, TsgcDiagramNode aTarget, string aSourcePort, string aTargetPort)` | [TsgcDiagramConnector](TsgcDiagramConnector.md) |
 | `TsgcDiagramNode AddNode(TsgcDiagramShape aShape, double aX, double aY, double aWidth, double aHeight, string aText)` | [TsgcDiagramNode](TsgcDiagramNode.md) |
 | `void Assign(object Source)` | `void` |
@@ -73,6 +74,7 @@ assembly: esegece.sgcDiagram
 | `TsgcDiagramNode PoolOf(TsgcDiagramNode aLane)` | [TsgcDiagramNode](TsgcDiagramNode.md) |
 | `void Redo()` | `void` |
 | `string RedoCaption()` | `string` |
+| `void RemoveChangeListener(TsgcDiagramChangeEvent aListener)` | `void` |
 | `TsgcDiagramResolvedStyle ResolveConnectorStyle(TsgcDiagramConnector aConnector)` | [TsgcDiagramResolvedStyle](TsgcDiagramResolvedStyle.md) |
 | `TsgcDiagramResolvedStyle ResolveNodeStyle(TsgcDiagramNode aNode)` | [TsgcDiagramResolvedStyle](TsgcDiagramResolvedStyle.md) |
 | `void RestackLanes(TsgcDiagramNode aPool, List<TsgcDiagramNode> aLanes, TsgcDiagramNode aResized)` | `void` |

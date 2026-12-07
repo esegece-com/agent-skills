@@ -36,6 +36,7 @@ event types that link below are documented under `reference/types/`.
 | `TsgcEditorMemoScrollBars ScrollBars { get; set; }` | [TsgcEditorMemoScrollBars](../types/TsgcEditorMemoScrollBars.md) |
 | `bool ShowCounter { get; set; }` | `bool` |
 | `TsgcUISmartPasteFieldType SmartPasteFieldType { get; }` | [TsgcUISmartPasteFieldType](../types/TsgcUISmartPasteFieldType.md) |
+| `TsgcUISpellChecker SpellChecker { get; set; }` | [TsgcUISpellChecker](../types/TsgcUISpellChecker.md) |
 | `string Text { get; set; }` | `string` |
 | `string TextHint { get; set; }` | `string` |
 | `TsgcUITextStyle TextStyle { get; set; }` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) |

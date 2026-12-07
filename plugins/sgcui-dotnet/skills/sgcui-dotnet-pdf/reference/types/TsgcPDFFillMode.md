@@ -1,0 +1,12 @@
+# TsgcPDFFillMode
+
+namespace: esegece.sgcPDF
+assembly: esegece.sgcPDF
+
+Enumeration.
+
+| Value |
+| --- |
+| `pfmAlternate` |
+| `pfmWinding` |
+

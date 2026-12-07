@@ -1,0 +1,146 @@
+# TsgcAvaloniaCodeEdit
+
+namespace: esegece.sgcRichEdit
+assembly: esegece.sgcRichEdit.Avalonia
+host: Avalonia
+delphi: TsgcVCLCodeEdit, TsgcFMXCodeEdit (unit sgcRichEdit_Code_VCL)
+
+Add `using esegece.sgcRichEdit;` to the top of your file. Property and
+event types that link below are documented under `reference/types/`.
+
+## Overview
+
+**Namespace:** esegece.sgcRichEdit. **Package:** esegece.sgcRichEdit.Avalonia (Avalonia 12 on .NET 8, 9 and 10).
+
+The Avalonia code editor. It derives from TsgcUIAvaloniaControl, implements IsgcUICommandSource and IDisposable, and has the members of TsgcWinFormsCodeEdit, with the differences below. See Code Editor.
+
+### Differences
+
+- The commands are in `CommandSource` (Commands on the other .NET controls).
+- There is no default context menu, as in TsgcAvaloniaRichEdit: handle `OnContextMenu` to show one.
+- IME: the text input method client of Avalonia (TsgcCodeEditTextInputClient), which covers the IMEs of Windows, the marked text of macOS, IBus and Fcitx on Linux.
+- Accessibility: see the Avalonia row of Accessibility.
+
+### Example
+
+```csharp
+using esegece.sgcRichEdit;
+
+// MainWindow.axaml
+// <Window xmlns:sgc="clr-namespace:esegece.sgcRichEdit;assembly=esegece.sgcRichEdit.Avalonia" ...>
+//   <sgc:TsgcAvaloniaCodeEdit x:Name="codeEdit" Language="Markdown" />
+
+codeEdit.LoadFromFile("README.md");
+codeEdit.OnModifiedChange = Sender => Title = codeEdit.Modified ? "README.md *" : "README.md";
+codeEdit.OnContextMenu = (object Sender, Point aPoint, ref bool aHandled) =>
+{
+  aHandled = true;
+  ShowMyMenu(aPoint);
+};
+```
+
+## XAML
+
+Declare the namespace on the root element of the `.axaml` file, then the control:
+
+```xml
+xmlns:sgc="https://www.esegece.com/sgcui"
+
+<sgc:TsgcAvaloniaCodeEdit x:Name="AvaloniaCodeEdit1" />
+```
+
+Properties listed below can be set as XAML attributes when their type has a
+text form (numbers, strings, booleans, enums); the others are set in code.
+
+## Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `bool CaretBlinkOn { get; }` | `bool` | |
+| `TsgcCodePos CaretPos { get; set; }` | [TsgcCodePos](../types/TsgcCodePos.md) | The caret, 0 based Line and Col. |
+| `TsgcCodeColors Colors { get; }` | [TsgcCodeColors](../types/TsgcCodeColors.md) | Token styles (`Colors[TsgcCodeTokenKind.cxtKeyword]`) and view colours. A theme change loads them again. |
+| `TsgcCodeEditCommandSource CommandSource { get; }` | [TsgcCodeEditCommandSource](../types/TsgcCodeEditCommandSource.md) | The commands for menus, ribbons and the command palette. |
+| `TsgcCodeEditController Controller { get; }` | [TsgcCodeEditController](../types/TsgcCodeEditController.md) | The editing engine. |
+| `TsgcCodeEncoding Encoding { get; set; }` | [TsgcCodeEncoding](../types/TsgcCodeEncoding.md) | The encoding of the save, default cxeUTF8; a load sets it to the encoding it detected. |
+| `TsgcAvaloniaCodeFindBar FindBar { get; }` | `TsgcAvaloniaCodeFindBar` | The find bar. |
+| `string FontName { get; set; }` | `string` | The font, default Consolas, 10 points. |
+| `double FontSize { get; set; }` | `double` | |
+| `uint FrameCount { get; }` | `uint` | |
+| `bool HighlightCurrentLine { get; set; }` | `bool` | |
+| `TsgcCodeIndentMode IndentMode { get; set; }` | [TsgcCodeIndentMode](../types/TsgcCodeIndentMode.md) | cxiNone, cxiKeep or cxiSmart (default). |
+| `bool InsertSpaces { get; set; }` | `bool` | |
+| `string Language { get; set; }` | `string` | The registered highlighter: JSON, SQL, Pascal, CSharp (or C#), JavaScript, XML, Markdown or your own. Empty (default) is plain text. |
+| `int LineCount { get; }` | `int` | |
+| `TsgcCodeLineEnding LineEnding { get; set; }` | [TsgcCodeLineEnding](../types/TsgcCodeLineEnding.md) | The line break written by Text and the save; a load sets it to the first line break of the file. |
+| `IList<string> Lines { get; set; }` | `IList<string>` | A view of the lines over the buffer. |
+| `bool MatchBrackets { get; set; }` | `bool` | |
+| `int MaxFPS { get; set; }` | `int` | |
+| `bool Modified { get; }` | `bool` | The text changed since the last load or save; the number of lines. Read only. |
+| `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
+| `TsgcAvaloniaCodeContextMenuEvent OnContextMenu { get; set; }` | [TsgcAvaloniaCodeContextMenuEvent](../types/TsgcAvaloniaCodeContextMenuEvent.md) | |
+| `TsgcCodeTokenStyleEvent OnGetTokenStyle { get; set; }` | [TsgcCodeTokenStyleEvent](../types/TsgcCodeTokenStyleEvent.md) | (object Sender, int aLine, TsgcCodeToken aToken, ref TsgcCodeStyle aStyle). Changes the style of a token before it is painted. |
+| `TsgcUINotifyEvent OnModifiedChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
+| `TsgcUINotifyEvent OnSelectionChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) | |
+| `uint OverlayFrameCount { get; }` | `uint` | |
+| `bool Overwrite { get; set; }` | `bool` | Overwrite mode. |
+| `bool ReadOnly { get; set; }` | `bool` | The user can select, copy, find and fold but not edit. Default false. |
+| `bool ScrollBarVisibleH { get; }` | `bool` | |
+| `bool ScrollBarVisibleV { get; }` | `bool` | |
+| `int SelLength { get; set; }` | `int` | |
+| `int SelStart { get; set; }` | `int` | |
+| `string SelText { get; set; }` | `string` | The selection; SelStart and SelLength are flat offsets where a line break counts as one character. |
+| `bool ShowFolding { get; set; }` | `bool` | |
+| `bool ShowLineNumbers { get; set; }` | `bool` | Gutter, fold column, current line fill and bracket matching. Default true. |
+| `bool ShowWhitespace { get; set; }` | `bool` | Dots for spaces and arrows for tabs. Default false. |
+| `int TabSize { get; set; }` | `int` | The tab stops (1 to 16, default 4) and whether Tab inserts spaces (default true). |
+| `string Text { get; set; }` | `string` | The whole text. Setting it is not undoable and clears the undo history. |
+| `TsgcCodeEditTextInputClient TextInputClient { get; }` | [TsgcCodeEditTextInputClient](../types/TsgcCodeEditTextInputClient.md) | |
+| `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) | The sgcUI theme; it selects the token palette and the colours of the view. Default utDefault. |
+| `int UndoLimit { get; set; }` | `int` | The number of undo steps. Default 1000. |
+| `TsgcCodeView View { get; }` | [TsgcCodeView](../types/TsgcCodeView.md) | Metrics, layout, painting and hit testing. |
+| `bool WantTabs { get; set; }` | `bool` | Tab and Shift+Tab indent and outdent; false leaves Tab to the window. Default true. |
+| `double Zoom { get; set; }` | `double` | The zoom factor, from 0.5 to 4. Default 1. |
+
+## Methods
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `void BeginUpdate()` | `void` | |
+| `bool CanRedo()` | `bool` | |
+| `bool CanUndo()` | `bool` | |
+| `void Clear()` | `void` | |
+| `Point ClientToLogical(Point aPoint)` | `Point` | |
+| `int ClientWidthPixels()` | `int` | |
+| `void ContentChanged()` | `void` | |
+| `void CopyToClipboard()` | `void` | |
+| `void CutToClipboard()` | `void` | |
+| `void Dispose()` | `void` | |
+| `void EndUpdate()` | `void` | |
+| `bool ExecuteCommand(TsgcCodeCommand aCommand)` | `bool` | |
+| `bool Find(string aText, TsgcCodeFindOptions aOptions)` | `bool` | |
+| `bool FindNext()` | `bool` | |
+| `bool FindPrevious()` | `bool` | |
+| `void FoldAll()` | `void` | |
+| `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) | |
+| `void GoToLine(int aLine)` | `void` | |
+| `void HideFindBar()` | `void` | |
+| `bool HitTest(Point point)` | `bool` | |
+| `void InsertText(string aText)` | `void` | |
+| `void LoadFromFile(string aFileName)` | `void` | |
+| `void LoadFromStream(Stream aStream)` | `void` | |
+| `Rect LogicalToClient(Rect aRect)` | `Rect` | |
+| `void OverlayChanged()` | `void` | |
+| `void PasteFromClipboard()` | `void` | |
+| `void Redo()` | `void` | |
+| `void Render(DrawingContext context)` | `void` | |
+| `void RenderPNG(Stream aStream, int aWidth, int aHeight, double aScale)` | `void` | |
+| `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` | |
+| `int ReplaceAll(string aText, string aReplace, TsgcCodeFindOptions aOptions)` | `int` | |
+| `void SaveToFile(string aFileName)` | `void` | |
+| `void SaveToStream(Stream aStream)` | `void` | |
+| `void ScrollCaretIntoView()` | `void` | |
+| `void SelectAll()` | `void` | |
+| `void ShowFindBar(TsgcCodeFindBarMode aMode)` | `void` | |
+| `void Undo()` | `void` | |
+| `void UnfoldAll()` | `void` | |
+

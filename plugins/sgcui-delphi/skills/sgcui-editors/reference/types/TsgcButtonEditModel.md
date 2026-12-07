@@ -60,6 +60,8 @@ function MeasureText(const aText: string; const aFont: TsgcUIFontStyle): Double;
 function KeyPress(var aKey: Char): Boolean;
 function MouseWheel(aShift: TShiftState; aWheelDelta: Integer; aX, aY: Double): Boolean;
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 ```
 

@@ -7,6 +7,8 @@ unit: sgcPDF_ViewerFMX
 
 | Delphi | Type |
 | --- | --- |
+| `SelectedText: TsgcPDFWideString (read-only)` | `TsgcPDFWideString` |
+| `HasSelection: Boolean (read-only)` | `Boolean` |
 | `SelectedAnnotation: TsgcPDFAnnotation` | [TsgcPDFAnnotation](./TsgcPDFAnnotation.md) |
 | `PageCount: Integer (read-only)` | `Integer` |
 | `ScrollX: Single (read-only)` | `Single` |
@@ -17,6 +19,8 @@ unit: sgcPDF_ViewerFMX
 | `MeasureStart: TsgcPDFMeasurePoint (read-only)` | [TsgcPDFMeasurePoint](./TsgcPDFMeasurePoint.md) |
 | `MeasureEnd: TsgcPDFMeasurePoint (read-only)` | [TsgcPDFMeasurePoint](./TsgcPDFMeasurePoint.md) |
 | `MeasurePageIndex: Integer (read-only)` | `Integer` |
+| `SearchResults: Integer (read-only)` | `Integer` |
+| `SearchIndex: Integer (read-only)` | `Integer` |
 | `RendererClass: TsgcPDFRendererFMXClass` | [TsgcPDFRendererFMXClass](./TsgcPDFRendererFMXClass.md) |
 | `Align` |  |
 | `Anchors: TAnchors` | `TAnchors` |
@@ -36,6 +40,7 @@ unit: sgcPDF_ViewerFMX
 | `PageIndex: Integer` | `Integer` |
 | `Zoom: Single` | `Single` |
 | `ZoomMode: TsgcPDFViewerFMXZoomMode` | [TsgcPDFViewerFMXZoomMode](./TsgcPDFViewerFMXZoomMode.md) |
+| `ViewMode: TsgcPDFViewerFMXViewMode` | [TsgcPDFViewerFMXViewMode](./TsgcPDFViewerFMXViewMode.md) |
 | `ViewRotation: TsgcPDFViewerFMXRotation` | [TsgcPDFViewerFMXRotation](./TsgcPDFViewerFMXRotation.md) |
 | `PageGap: Single` | `Single` |
 | `BackgroundColor: TAlphaColor` | `TAlphaColor` |
@@ -53,6 +58,10 @@ unit: sgcPDF_ViewerFMX
 | `MeasureUnit: TsgcPDFMeasureUnit` | [TsgcPDFMeasureUnit](./TsgcPDFMeasureUnit.md) |
 | `MeasureMode: Boolean` | `Boolean` |
 | `SelectionMode: TsgcPDFViewerSelectionMode` | [TsgcPDFViewerSelectionMode](./TsgcPDFViewerSelectionMode.md) |
+| `SearchColor: TAlphaColor` | `TAlphaColor` |
+| `SearchCurrentColor: TAlphaColor` | `TAlphaColor` |
+| `SelectionColor: TAlphaColor` | `TAlphaColor` |
+| `TextSelection: Boolean` | `Boolean` |
 | `ShowPageBoxHints: Boolean` | `Boolean` |
 | `CacheSize: Integer` | `Integer` |
 | `AnnotationEditing: Boolean` | `Boolean` |
@@ -75,6 +84,7 @@ unit: sgcPDF_ViewerFMX
 | `OnMouseMove: TMouseMoveEvent` | `TMouseMoveEvent` |
 | `OnMouseUp: TMouseEvent` | `TMouseEvent` |
 | `OnMarqueeZoom: TsgcPDFViewerMarqueeZoomEvent` | [TsgcPDFViewerMarqueeZoomEvent](./TsgcPDFViewerMarqueeZoomEvent.md) |
+| `OnSearchProgress: TsgcPDFViewerSearchProgressEvent` | [TsgcPDFViewerSearchProgressEvent](./TsgcPDFViewerSearchProgressEvent.md) |
 | `OnPageMouseDown: TsgcPDFViewerPageMouseDownEvent` | [TsgcPDFViewerPageMouseDownEvent](./TsgcPDFViewerPageMouseDownEvent.md) |
 | `OnPageMouseMove: TsgcPDFViewerPageMouseMoveEvent` | [TsgcPDFViewerPageMouseMoveEvent](./TsgcPDFViewerPageMouseMoveEvent.md) |
 | `OnPaintPage: TsgcPDFViewerPaintPageEvent` | [TsgcPDFViewerPaintPageEvent](./TsgcPDFViewerPaintPageEvent.md) |
@@ -114,8 +124,11 @@ procedure RefreshLayout;
 procedure RotateLeft;
 procedure RotateRight;
 procedure GetLayers(AList: TStrings);
+procedure GetLayers(AList: TStrings; var ANumbers: TsgcPDFIntegerArray);
 procedure SetLayerVisible(const AName: string; AVisible: Boolean);
+procedure SetLayerVisible(AObjectNumber: Integer; AVisible: Boolean);
 function LayerVisible(const AName: string): Boolean;
+function LayerVisible(AObjectNumber: Integer): Boolean;
 procedure SetScrollPosition(AX, AY: Single);
 function GetPageRect(APageIndex: Integer): TRectF;
 function DeviceToPage(X, Y: Single; out APageIndex: Integer; out APDFX, APDFY: Double): Boolean;
@@ -133,5 +146,15 @@ procedure ShowAnnotationPopup(AAnnotation: TsgcPDFAnnotation);
 procedure CloseAnnotationPopup;
 procedure GotoAnnotation(AAnnotation: TsgcPDFAnnotation);
 procedure AnnotationsChanged;
+function FindText(const AText: TsgcPDFWideString; ACaseSensitive: Boolean = False; AWholeWord: Boolean = False; ABackward: Boolean = False): Boolean;
+function FindNext: Boolean;
+function FindPrevious: Boolean;
+procedure ClearSearch;
+function GetSearchMatch(AIndex: Integer): TsgcPDFViewerSearchMatch;
+procedure SelectText(APageIndex, AFirstChar, ACharCount: Integer);
+procedure SelectPage(APageIndex: Integer);
+procedure SelectAll;
+procedure ClearSelection;
+procedure CopyToClipboard;
 ```
 

@@ -88,6 +88,9 @@ Dependency properties, the targets of bindings, styles and animations:
 | `int LogicalHeight()` | `int` |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` |
 | `int LogicalWidth()` | `int` |
+| `bool NumericGetRange(out string aMinValue, out string aMaxValue, out int aDecimals)` | `bool` |
+| `bool NumericGetValue(out double aValue)` | `bool` |
+| `bool NumericSetValue(double aValue)` | `bool` |
 | `void OverlayChanged()` | `void` |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` |
 | `void SaveToPNG(Stream aStream, double aScale)` | `void` |

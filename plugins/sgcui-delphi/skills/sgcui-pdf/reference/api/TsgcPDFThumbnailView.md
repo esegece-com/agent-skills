@@ -4,6 +4,20 @@ unit: sgcPDF_ViewerVCL
 
 Add `sgcPDF_ViewerVCL` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+**TsgcPDFThumbnailView** (unit sgcPDF_ViewerVCL) shows a scrollable column of page thumbnails for a TsgcPDFViewerControl. Click a thumbnail to go to that page. The current page is highlighted, and thumbnails are rendered on demand and cached.
+
+| Member | Description |
+| --- | --- |
+| Viewer: TsgcPDFViewerControl | The viewer whose document is shown. The thumbnails follow its document and current page. |
+| ThumbnailWidth: Integer | Width of a thumbnail in pixels. Default 120. |
+| ItemCount | Number of thumbnails (pages). |
+| GetItemRect(AIndex): TRect, ItemAtPos(X, Y): Integer | Layout of the thumbnails in client coordinates. |
+| RenderVisibleThumbnails, CachedThumbnailCount | Rendering and cache control. |
+
+The usual VCL properties (Align, Color, Font, PopupMenu...) and OnClick, OnMouseDown and OnResize are published. See the example in TsgcPDFViewerControl.
+
 ## Properties
 
 | Delphi | Type | C++Builder |

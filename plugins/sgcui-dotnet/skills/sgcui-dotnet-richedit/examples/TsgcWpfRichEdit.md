@@ -95,6 +95,14 @@ using static esegece.sgcRichEdit.sgcRichEdit_Commands;
                 mnuDark.IsChecked = !mnuDark.IsChecked;
                 FEditor.Theme = mnuDark.IsChecked ? TsgcUITheme.utDark : TsgcUITheme.utLight;
             });
+            mnuView.Items.Add(new Separator());
+            MenuItem mnuSpelling = null;
+            mnuSpelling = DoMenu(mnuView, "_Spelling", "", () =>
+            {
+                mnuSpelling.IsChecked = !mnuSpelling.IsChecked;
+                FEditor.ShowSpelling = mnuSpelling.IsChecked;
+            });
+            DoLoadSpellChecker();
             oMenu.Items.Add(mnuFile);
             oMenu.Items.Add(mnuHome);
             oMenu.Items.Add(mnuInsert);
@@ -151,15 +159,6 @@ using static esegece.sgcRichEdit.sgcRichEdit_Commands;
             cboSpacing = new ComboBox { Width = 56, ToolTip = "Line spacing", ItemsSource = TRichEditDemo.LineSpacingText };
             cboSpacing.SelectionChanged += (s, e) => DoLineSpacing();
             cboStyle = new ComboBox { Width = 110, ToolTip = "Paragraph style", ItemsSource = TRichEditDemo.Styles };
-            cboStyle.SelectionChanged += (s, e) =>
-            {
-                if (!FUpdating && (cboStyle.SelectedIndex >= 0))
-                    DoExecute(recStyle, TRichEditDemo.TextParam((string)cboStyle.SelectedItem));
-            };
-            tbHome.Items.Add(cboSpacing);
-            tbHome.Items.Add(new Separator());
-            tbHome.Items.Add(cboStyle);
-
-            // --
+            cboStyle.SelectionChanged += (s, e
 // ... trimmed
 ```

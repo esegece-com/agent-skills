@@ -1,9 +1,9 @@
 # TsgcFMXDBRichEdit - Example
 
-Extracted from `frmMain.pas` in the **RichEdit/Delphi/DataAwareFMX** demo: the interface `uses` clause, the `TsgcFMXDBRichEdit` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **RichEdit/FMX/DataAware** demo: the interface `uses` clause, the `TsgcFMXDBRichEdit` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXDBRichEdit](../reference/api/TsgcFMXDBRichEdit.md)
-Source demo: `RichEdit/Delphi/DataAwareFMX` (file `frmMain.pas`)
+Source demo: `RichEdit/FMX/DataAware` (file `frmMain.pas`)
 
 ```pascal
 uses
@@ -16,7 +16,9 @@ uses
 {$IFDEF DXE7}
   FMX.Controls.Presentation,
 {$ENDIF}
-  Data.DB, Datasnap.DBClient, {$IFDEF MSWINDOWS}MidasLib, {$ENDIF}
+  Data.DB, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   // sgc
   sgcRichEdit_Types, sgcRichEdit_Model, sgcRichEdit_Formats,
   sgcRichEdit_Commands, sgcRichEdit_FMX, sgcRichEdit_FMX_DB;

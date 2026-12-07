@@ -11,6 +11,7 @@ assembly: esegece.sgcGrid.Wpf
 | `int ActiveSheet { get; set; }` | `int` |
 | `bool AllowDelete { get; set; }` | `bool` |
 | `bool AllowInsert { get; set; }` | `bool` |
+| `bool AllowRowMove { get; set; }` | `bool` |
 | `bool AlternateRows { get; set; }` | `bool` |
 | `bool AutoFitColumns { get; set; }` | `bool` |
 | `bool AutoGenerateColumns { get; set; }` | `bool` |
@@ -45,6 +46,7 @@ assembly: esegece.sgcGrid.Wpf
 | `TsgcGridFormatRules FormatRules { get; }` | [TsgcGridFormatRules](TsgcGridFormatRules.md) |
 | `uint FrameCount { get; }` | `uint` |
 | `int FrozenColumns { get; set; }` | `int` |
+| `int FrozenRows { get; set; }` | `int` |
 | `bool GridLinesH { get; set; }` | `bool` |
 | `bool GridLinesV { get; set; }` | `bool` |
 | `int GroupIndent { get; set; }` | `int` |
@@ -77,6 +79,10 @@ assembly: esegece.sgcGrid.Wpf
 | `TsgcGridGetRowIndicatorEvent OnGetRowIndicator { get; set; }` | [TsgcGridGetRowIndicatorEvent](TsgcGridGetRowIndicatorEvent.md) |
 | `TsgcGridGetTagStyleEvent OnGetTagStyle { get; set; }` | [TsgcGridGetTagStyleEvent](TsgcGridGetTagStyleEvent.md) |
 | `uint OverlayFrameCount { get; }` | `uint` |
+| `string PreviewColumn { get; set; }` | `string` |
+| `bool PreviewExport { get; set; }` | `bool` |
+| `int PreviewIndent { get; set; }` | `int` |
+| `int PreviewLines { get; set; }` | `int` |
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](TsgcUIPageSettings.md) |
 | `bool ReadOnly { get; set; }` | `bool` |
 | `TsgcGridRenderer Renderer { get; }` | [TsgcGridRenderer](TsgcGridRenderer.md) |
@@ -101,8 +107,11 @@ assembly: esegece.sgcGrid.Wpf
 | `bool ShowFindPanel { get; set; }` | `bool` |
 | `bool ShowFooter { get; set; }` | `bool` |
 | `bool ShowGroupPanel { get; set; }` | `bool` |
+| `bool ShowPreview { get; set; }` | `bool` |
 | `bool ShowSheetTabs { get; set; }` | `bool` |
 | `bool ShowTruncatedHints { get; set; }` | `bool` |
+| `bool ShowValidationErrors { get; set; }` | `bool` |
+| `TsgcUISpellChecker SpellChecker { get; set; }` | [TsgcUISpellChecker](TsgcUISpellChecker.md) |
 | `TsgcGridSummaryScope SummaryScope { get; set; }` | [TsgcGridSummaryScope](TsgcGridSummaryScope.md) |
 | `bool TailMode { get; set; }` | `bool` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |
@@ -117,6 +126,7 @@ assembly: esegece.sgcGrid.Wpf
 | Event | Handler |
 | --- | --- |
 | `OnAfterFill` | [TsgcGridRangeEvent](TsgcGridRangeEvent.md) |
+| `OnAfterPaint` | `EventHandler` |
 | `OnAfterPaste` | [TsgcGridRangeEvent](TsgcGridRangeEvent.md) |
 | `OnBeforeDelete` | [TsgcGridBeforeDeleteEvent](TsgcGridBeforeDeleteEvent.md) |
 | `OnBeforeEdit` | [TsgcGridBeforeEditEvent](TsgcGridBeforeEditEvent.md) |
@@ -132,6 +142,7 @@ assembly: esegece.sgcGrid.Wpf
 | `OnDetailExpandChange` | [TsgcGridRowExpandEvent](TsgcGridRowExpandEvent.md) |
 | `OnEditError` | [TsgcGridEditErrorEvent](TsgcGridEditErrorEvent.md) |
 | `OnEdited` | [TsgcGridEditedEvent](TsgcGridEditedEvent.md) |
+| `OnEditorChange` | `EventHandler` |
 | `OnFilterChange` | [TsgcGridColumnEvent](TsgcGridColumnEvent.md) |
 | `OnGetCellHint` | [TsgcGridCellHintEvent](TsgcGridCellHintEvent.md) |
 | `OnGetDetailData` | [TsgcGridGetDetailDataEvent](TsgcGridGetDetailDataEvent.md) |
@@ -145,6 +156,9 @@ assembly: esegece.sgcGrid.Wpf
 | `OnLinkClick` | [TsgcGridLinkClickEvent](TsgcGridLinkClickEvent.md) |
 | `OnLoadLayout` | [TsgcGridLoadLayoutEvent](TsgcGridLoadLayoutEvent.md) |
 | `OnRenderError` | [TsgcGridRenderErrorEvent](TsgcGridRenderErrorEvent.md) |
+| `OnRowMoved` | [TsgcGridRowMovedEvent](TsgcGridRowMovedEvent.md) |
+| `OnRowMoving` | [TsgcGridRowMovingEvent](TsgcGridRowMovingEvent.md) |
+| `OnRowPinned` | [TsgcGridRowPinnedEvent](TsgcGridRowPinnedEvent.md) |
 | `OnSaveLayout` | [TsgcGridSaveLayoutEvent](TsgcGridSaveLayoutEvent.md) |
 | `OnSelectionChange` | `EventHandler` |
 | `OnSetEditorValue` | [TsgcWpfGridEditorValueEvent](TsgcWpfGridEditorValueEvent.md) |
@@ -164,6 +178,7 @@ assembly: esegece.sgcGrid.Wpf
 | `void BeginInit()` | `void` |
 | `void BestFitColumn(int aCol)` | `void` |
 | `void BestFitColumns()` | `void` |
+| `bool CanMoveRows()` | `bool` |
 | `bool CanRedo()` | `bool` |
 | `bool CanUndo()` | `bool` |
 | `void CancelEdit()` | `void` |
@@ -171,9 +186,11 @@ assembly: esegece.sgcGrid.Wpf
 | `void ClearColumnFilter(int aCol)` | `void` |
 | `void ClearColumnFilters()` | `void` |
 | `void ClearGrouping()` | `void` |
+| `void ClearPinnedRows()` | `void` |
 | `void ClearSelection()` | `void` |
 | `bool ClearSelectionFormat()` | `bool` |
 | `void ClearUndo()` | `void` |
+| `void ClearValidationErrors()` | `void` |
 | `Point ClientToLogical(Point aPoint)` | `Point` |
 | `int ColAt(double X, double Y)` | `int` |
 | `void CollapseAll()` | `void` |
@@ -201,6 +218,7 @@ assembly: esegece.sgcGrid.Wpf
 | `string FooterSummaryText(int aCol)` | `string` |
 | `bool FormatSelection(TsgcGridCellFormat aFormat, TsgcGridCellFormatParts aParts)` | `bool` |
 | `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](TsgcUIAccElement.md) |
+| `void GetPinnedRows(TsgcGridPinPosition aPosition, IList<string> aKeys)` | `void` |
 | `void GetSelectedKeys(IList<string> aKeys)` | `void` |
 | `void GroupBy(string[] aFieldNames)` | `void` |
 | `int GroupCount()` | `int` |
@@ -214,21 +232,33 @@ assembly: esegece.sgcGrid.Wpf
 | `bool LoadLayoutFromStream(Stream aStream)` | `bool` |
 | `bool LoadLayoutFromString(string aText)` | `bool` |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` |
+| `bool MoveRow(int aFromRow, int aToRow)` | `bool` |
+| `bool MoveRows(IList<string> aKeys, int aBefore)` | `bool` |
 | `bool MoveSheet(int aFrom, int aTo)` | `bool` |
 | `void OverlayChanged()` | `void` |
 | `bool PasteFromClipboard()` | `bool` |
 | `bool PasteText(string aText)` | `bool` |
+| `void PinRow(string aKey, TsgcGridPinPosition aPosition)` | `void` |
 | `void Print(bool aShowDialog)` | `void` |
 | `bool Redo()` | `bool` |
 | `bool RenameSheet(int aIndex, string aName)` | `bool` |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` |
 | `void ResetLayout()` | `void` |
 | `int RowAt(double X, double Y)` | `int` |
+| `TsgcGridPinPosition RowPinPosition(int aRow)` | [TsgcGridPinPosition](TsgcGridPinPosition.md) |
 | `bool RowSelected(int aRow)` | `bool` |
 | `void SaveLayoutNow()` | `void` |
 | `void SaveLayoutToFile(string aFileName)` | `void` |
 | `void SaveLayoutToStream(Stream aStream)` | `void` |
 | `string SaveLayoutToString()` | `string` |
+| `void SaveToCSV(Stream aStream, TsgcGridIOExportOptions aOptions, char aDelimiter, bool aInvariant)` | `void` |
+| `void SaveToCSV(string aFileName, TsgcGridIOExportOptions aOptions, char aDelimiter, bool aInvariant)` | `void` |
+| `void SaveToDOCX(Stream aStream, string aTitle, TsgcGridExportOptions aOptions)` | `void` |
+| `void SaveToDOCX(string aFileName, string aTitle, TsgcGridExportOptions aOptions)` | `void` |
+| `void SaveToHTML(Stream aStream, string aTitle, TsgcGridExportOptions aOptions)` | `void` |
+| `void SaveToHTML(string aFileName, string aTitle, TsgcGridExportOptions aOptions)` | `void` |
+| `void SaveToJSON(Stream aStream, TsgcGridIOExportOptions aOptions)` | `void` |
+| `void SaveToJSON(string aFileName, TsgcGridIOExportOptions aOptions)` | `void` |
 | `void SaveToPNG(string aFileName, int aWidth, int aHeight)` | `void` |
 | `void SaveToSVG(string aFileName, int aWidth, int aHeight)` | `void` |
 | `void SaveToXLSX(Stream aStream, string aSheetName)` | `void` |
@@ -247,4 +277,6 @@ assembly: esegece.sgcGrid.Wpf
 | `bool StartEdit(int aRow, int aCol)` | `bool` |
 | `bool ToggleSelectionFontStyle(TsgcGridFontStyle aStyle)` | `bool` |
 | `bool Undo()` | `bool` |
+| `void UnpinRow(string aKey)` | `void` |
+| `string ValidationError(int aRow, int aCol)` | `string` |
 

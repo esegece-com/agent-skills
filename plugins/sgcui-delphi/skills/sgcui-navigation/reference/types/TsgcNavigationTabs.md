@@ -13,7 +13,7 @@ unit: sgcNavigation_Tabs
 
 ```pascal
 function Add: TsgcNavigationTab;
-function AddTab(const aCaption: string; const aGlyph: string = '') : TsgcNavigationTab;
+function AddTab(const aCaption: string; const aGlyph: string = ''): TsgcNavigationTab;
 function IndexOfName(const aName: string): Integer;
 ```
 

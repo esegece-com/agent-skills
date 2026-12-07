@@ -7,114 +7,320 @@ delphi unit: sgcWebSocket
 Add `using esegece.sgcWebSockets;` to the top of your file. Property and
 event types that link below are documented under `reference/types/`.
 
+## Overview
+
+TsgcWebSocketServer implements Server WebSocket Component and can handle multiple threaded client connections.
+
+TsgcWebSocketServer implements Server WebSocket Component and can handle multiple threaded client connections. Follow the steps below to configure this component:
+
+**1.** Drop a TsgcWebSocketServer component onto the form
+
+**2.** Set Port (default is 80). If you are behind a firewall probably you will need to configure it.
+
+**3.** Set Specifications allowed, by default, all specifications are allowed.
+
+**RFC6455:** is standard and recommended WebSocket specification.
+
+**Hixie76:** it's a draft and it's only recommended to establish Hixie76 connections if you want to provide support to old browsers like Safari 4.2
+
+```csharp
+    void OnTCPConnectEvent(SgcWSConnection aConnection, ref bool Accept)
+    {
+        aConnection.Transport = trpTcp;
+        Accept = true;
+    }
+```
+
+**5.** Create a procedure and set property Active = True.
+
 ## Properties
 
-| Property | Type |
-| --- | --- |
-| `TsgcWSAPIKeyManager APIKeyManager { get; set; }` | `TsgcWSAPIKeyManager` |
-| `bool Active { get; set; }` | `bool` |
-| `TsgcWSAuthenticationServer_Options Authentication { get; set; }` | [TsgcWSAuthenticationServer_Options](../types/TsgcWSAuthenticationServer_Options.md) |
-| `TsgcWSBindings Bindings { get; set; }` | [TsgcWSBindings](../types/TsgcWSBindings.md) |
-| `IsgcWSLoadBalancerClient ClientLoadBalancer { get; set; }` | [IsgcWSLoadBalancerClient](../types/IsgcWSLoadBalancerClient.md) |
-| `int Count { get; }` | `int` |
-| `TsgcWSExtensions Extensions { get; set; }` | [TsgcWSExtensions](../types/TsgcWSExtensions.md) |
-| `TsgcWSFallBack_Options FallBack { get; set; }` | [TsgcWSFallBack_Options](../types/TsgcWSFallBack_Options.md) |
-| `TsgcWSFirewall Firewall { get; set; }` | [TsgcWSFirewall](../types/TsgcWSFirewall.md) |
-| `TsgcWSServerGroups Groups { get; set; }` | [TsgcWSServerGroups](../types/TsgcWSServerGroups.md) |
-| `TsgcWSHTTP2Server_Options HTTP2Options { get; set; }` | [TsgcWSHTTP2Server_Options](../types/TsgcWSHTTP2Server_Options.md) |
-| `TsgcWSHTTP3Server_Options HTTP3Options { get; set; }` | [TsgcWSHTTP3Server_Options](../types/TsgcWSHTTP3Server_Options.md) |
-| `TsgcHTTPUploadFilesServer HTTPUploadFiles { get; set; }` | [TsgcHTTPUploadFilesServer](../types/TsgcHTTPUploadFilesServer.md) |
-| `TsgcWSHeartBeat_Options HeartBeat { get; set; }` | [TsgcWSHeartBeat_Options](../types/TsgcWSHeartBeat_Options.md) |
-| `TsgcWSIOHandler_Options IOHandlerOptions { get; set; }` | [TsgcWSIOHandler_Options](../types/TsgcWSIOHandler_Options.md) |
-| `TsgcWSConnectionServer this[int aIndex] { get; }` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) |
-| `string LastError { get; }` | `string` |
-| `TsgcWSLoadBalancerServer_Options LoadBalancer { get; set; }` | [TsgcWSLoadBalancerServer_Options](../types/TsgcWSLoadBalancerServer_Options.md) |
-| `TsgcWSLogFile LogFile { get; set; }` | [TsgcWSLogFile](../types/TsgcWSLogFile.md) |
-| `int MaxConnections { get; set; }` | `int` |
-| `long MaxMessageSize { get; set; }` | `long` |
-| `long MaxReadBufferSize { get; set; }` | `long` |
-| `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) |
-| `TsgcWSOptimization_Options Optimizations { get; set; }` | [TsgcWSOptimization_Options](../types/TsgcWSOptimization_Options.md) |
-| `TsgcWSOptionsServer Options { get; set; }` | [TsgcWSOptionsServer](../types/TsgcWSOptionsServer.md) |
-| `int Port { get; set; }` | `int` |
-| `bool QueueMessages { get; set; }` | `bool` |
-| `TsgcWSQueueServer_Options QueueOptions { get; set; }` | [TsgcWSQueueServer_Options](../types/TsgcWSQueueServer_Options.md) |
-| `TsgcWSRateLimiter RateLimiter { get; set; }` | `TsgcWSRateLimiter` |
-| `int ReadEmptySource { get; set; }` | `int` |
-| `int ReadStartSSL { get; set; }` | `int` |
-| `bool SSL { get; set; }` | `bool` |
-| `TsgcWSSSL_Options SSLOptions { get; set; }` | [TsgcWSSSL_Options](../types/TsgcWSSSL_Options.md) |
-| `TsgcWSSecurity_Options SecurityOptions { get; set; }` | [TsgcWSSecurity_Options](../types/TsgcWSSecurity_Options.md) |
-| `TsgcWSSpecifications Specifications { get; set; }` | [TsgcWSSpecifications](../types/TsgcWSSpecifications.md) |
-| `TsgcTCPKeepAlive TCPKeepAlive { get; set; }` | [TsgcTCPKeepAlive](../types/TsgcTCPKeepAlive.md) |
-| `bool ThreadPool { get; set; }` | `bool` |
-| `TsgcWSThreadPool_Options ThreadPoolOptions { get; set; }` | [TsgcWSThreadPool_Options](../types/TsgcWSThreadPool_Options.md) |
-| `TsgcWSThrottle Throttle { get; set; }` | [TsgcWSThrottle](../types/TsgcWSThrottle.md) |
-| `bool UseNagle { get; set; }` | `bool` |
-| `string Version { get; }` | `string` |
-| `TsgcWSWatchDogServer_Options WatchDog { get; set; }` | [TsgcWSWatchDogServer_Options](../types/TsgcWSWatchDogServer_Options.md) |
+| Property | Type | Description |
+| --- | --- | --- |
+| `TsgcWSAPIKeyManager APIKeyManager { get; set; }` | `TsgcWSAPIKeyManager` | Optional API-key manager component used to validate incoming API keys before accepting a connection. |
+| `bool Active { get; set; }` | `bool` | Starts or stops the server, opening the listening sockets on the configured bindings. |
+| `TsgcWSAuthenticationServer_Options Authentication { get; set; }` | [TsgcWSAuthenticationServer_Options](../types/TsgcWSAuthenticationServer_Options.md) | Enables and configures user/password authentication for incoming WebSocket and HTTP connections. |
+| `TsgcWSBindings Bindings { get; set; }` | [TsgcWSBindings](../types/TsgcWSBindings.md) | Collection of IP/Port pairs the server listens on; use it to bind several endpoints simultaneously. |
+| `IsgcWSLoadBalancerClient ClientLoadBalancer { get; set; }` | [IsgcWSLoadBalancerClient](../types/IsgcWSLoadBalancerClient.md) | |
+| `int Count { get; }` | `int` | |
+| `TsgcWSExtensions Extensions { get; set; }` | [TsgcWSExtensions](../types/TsgcWSExtensions.md) | Configures WebSocket protocol extensions such as per-message deflate compression. |
+| `TsgcWSFallBack_Options FallBack { get; set; }` | [TsgcWSFallBack_Options](../types/TsgcWSFallBack_Options.md) | Provides alternative transports for browsers that do not support native WebSockets. |
+| `TsgcWSFirewall Firewall { get; set; }` | [TsgcWSFirewall](../types/TsgcWSFirewall.md) | Assigns a firewall component that filters incoming connections by IP, region or custom rules. |
+| `TsgcWSServerGroups Groups { get; set; }` | [TsgcWSServerGroups](../types/TsgcWSServerGroups.md) | |
+| `TsgcWSHTTP2Server_Options HTTP2Options { get; set; }` | [TsgcWSHTTP2Server_Options](../types/TsgcWSHTTP2Server_Options.md) | Enables and tunes the HTTP/2 protocol handler used to serve HTTPS requests. |
+| `TsgcWSHTTP3Server_Options HTTP3Options { get; set; }` | [TsgcWSHTTP3Server_Options](../types/TsgcWSHTTP3Server_Options.md) | |
+| `TsgcHTTPUploadFilesServer HTTPUploadFiles { get; set; }` | [TsgcHTTPUploadFilesServer](../types/TsgcHTTPUploadFilesServer.md) | |
+| `TsgcWSHeartBeat_Options HeartBeat { get; set; }` | [TsgcWSHeartBeat_Options](../types/TsgcWSHeartBeat_Options.md) | Sends periodic ping frames to keep idle client connections alive and detect dead peers. |
+| `TsgcWSIOHandler_Options IOHandlerOptions { get; set; }` | [TsgcWSIOHandler_Options](../types/TsgcWSIOHandler_Options.md) | Selects the I/O strategy used to service connections: thread-per-connection, IOCP or EPOLL. |
+| `TsgcWSConnectionServer this[int aIndex] { get; }` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) | |
+| `string LastError { get; }` | `string` | Read-only string with the description of the most recent error raised by the server. |
+| `TsgcWSLoadBalancerServer_Options LoadBalancer { get; set; }` | [TsgcWSLoadBalancerServer_Options](../types/TsgcWSLoadBalancerServer_Options.md) | Configures the built-in client used to register this server with a Load Balancer Server instance. |
+| `TsgcWSLogFile LogFile { get; set; }` | [TsgcWSLogFile](../types/TsgcWSLogFile.md) | Writes every incoming and outgoing socket message to a log file for debugging and auditing. |
+| `int MaxConnections { get; set; }` | `int` | Maximum number of concurrent client connections accepted by the server. |
+| `long MaxMessageSize { get; set; }` | `long` | Maximum size in bytes of an inbound WebSocket message; protects the server from memory-exhaustion attacks. |
+| `long MaxReadBufferSize { get; set; }` | `long` | |
+| `TwsNotifyEvent NotifyEvents { get; set; }` | [TwsNotifyEvent](../types/TwsNotifyEvent.md) | Controls how threaded WebSocket events are synchronized with the main VCL thread. |
+| `TsgcWSOptimization_Options Optimizations { get; set; }` | [TsgcWSOptimization_Options](../types/TsgcWSOptimization_Options.md) | |
+| `TsgcWSOptionsServer Options { get; set; }` | [TsgcWSOptionsServer](../types/TsgcWSOptionsServer.md) | Bundles miscellaneous server behaviour flags: fragment handling, timeouts, HTTP test pages and UTF-8 validation. |
+| `int Port { get; set; }` | `int` | TCP port on which the server accepts incoming WebSocket and HTTP connections. |
+| `bool QueueMessages { get; set; }` | `bool` | |
+| `TsgcWSQueueServer_Options QueueOptions { get; set; }` | [TsgcWSQueueServer_Options](../types/TsgcWSQueueServer_Options.md) | Serialises outbound messages through an internal per-connection queue to prevent contention between threads. |
+| `TsgcWSRateLimiter RateLimiter { get; set; }` | `TsgcWSRateLimiter` | Assigns a rate-limiter component that caps request and message rates per client or per IP. |
+| `int ReadEmptySource { get; set; }` | `int` | |
+| `int ReadStartSSL { get; set; }` | `int` | |
+| `bool SSL { get; set; }` | `bool` | Enables TLS/SSL on the server so that clients can connect using `wss://` or `https://`. |
+| `TsgcWSSSL_Options SSLOptions { get; set; }` | [TsgcWSSSL_Options](../types/TsgcWSSSL_Options.md) | Holds certificate paths, TLS version selection and OpenSSL tuning for the TLS listener. |
+| `TsgcWSSecurity_Options SecurityOptions { get; set; }` | [TsgcWSSecurity_Options](../types/TsgcWSSecurity_Options.md) | Defines handshake admission rules: allowed origins and RFC 6455 handshake validation. |
+| `TsgcWSSpecifications Specifications { get; set; }` | [TsgcWSSpecifications](../types/TsgcWSSpecifications.md) | Enables or disables the WebSocket protocol specifications the server will accept. |
+| `TsgcTCPKeepAlive TCPKeepAlive { get; set; }` | [TsgcTCPKeepAlive](../types/TsgcTCPKeepAlive.md) | |
+| `bool ThreadPool { get; set; }` | `bool` | Enables a thread pool that recycles worker threads instead of destroying them when connections close. |
+| `TsgcWSThreadPool_Options ThreadPoolOptions { get; set; }` | [TsgcWSThreadPool_Options](../types/TsgcWSThreadPool_Options.md) | Configures the size and upper bound of the reusable thread pool used when ThreadPool is enabled. |
+| `TsgcWSThrottle Throttle { get; set; }` | [TsgcWSThrottle](../types/TsgcWSThrottle.md) | Caps the bandwidth (bits per second) that the server reads from or writes to each connection. |
+| `bool UseNagle { get; set; }` | `bool` | |
+| `string Version { get; }` | `string` | Read-only string with the sgcWebSockets library version embedded in the binary. |
+| `TsgcWSWatchDogServer_Options WatchDog { get; set; }` | [TsgcWSWatchDogServer_Options](../types/TsgcWSWatchDogServer_Options.md) | Automatically restarts the server after an unexpected shutdown or listener failure. |
 
 ## Events
 
-| Event | Handler |
-| --- | --- |
-| `OnAuthentication` | [TsgcWSAuthenticationEvent](../types/TsgcWSAuthenticationEvent.md) |
-| `OnBeforeHeartBeat` | [TsgcWSOnBeforeHeartBeatEvent](../types/TsgcWSOnBeforeHeartBeatEvent.md) |
-| `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) |
-| `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
-| `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) |
-| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) |
-| `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) |
-| `OnHTTPUploadAfterSaveFile` | [TsgcWSHTTPUploadAfterSaveFileEvent](../types/TsgcWSHTTPUploadAfterSaveFileEvent.md) |
-| `OnHTTPUploadBeforeCreatePostStream` | [TsgcWSHTTPBeforeCreatePostStream](../types/TsgcWSHTTPBeforeCreatePostStream.md) |
-| `OnHTTPUploadBeforeSaveFile` | [TsgcWSHTTPUploadBeforeSaveFileEvent](../types/TsgcWSHTTPUploadBeforeSaveFileEvent.md) |
-| `OnHTTPUploadReadInput` | [TsgcWSHTTPUploadReadInputEvent](../types/TsgcWSHTTPUploadReadInputEvent.md) |
-| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) |
-| `OnLoadBalancerConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) |
-| `OnLoadBalancerDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) |
-| `OnLoadBalancerError` | [TsgcWSLoadBalancerErrorEvent](../types/TsgcWSLoadBalancerErrorEvent.md) |
-| `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) |
-| `OnNegotiateAuthentication` | [TsgcWSNegotiateAuthenticationEvent](../types/TsgcWSNegotiateAuthenticationEvent.md) |
-| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) |
-| `OnSSLALPNSelect` | [TsgcWSOnSSLALPNSelect](../types/TsgcWSOnSSLALPNSelect.md) |
-| `OnSSLAfterCreateHandler` | [TsgcWSOnSSLAfterCreateHandler](../types/TsgcWSOnSSLAfterCreateHandler.md) |
-| `OnSSLGetHandler` | [TsgcWSOnSSLGetHandler](../types/TsgcWSOnSSLGetHandler.md) |
-| `OnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) |
-| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) |
-| `OnShutdown` | `EventHandler` |
-| `OnStartup` | `EventHandler` |
-| `OnTCPConnect` | [TsgcWSOnTCPConnect](../types/TsgcWSOnTCPConnect.md) |
-| `OnUnknownAuthentication` | [TsgcWSUnknownAuthenticationEvent](../types/TsgcWSUnknownAuthenticationEvent.md) |
-| `OnUnknownProtocol` | [TsgcWSUnknownProtocolEvent](../types/TsgcWSUnknownProtocolEvent.md) |
+| Event | Handler | Description |
+| --- | --- | --- |
+| `OnAuthentication` | [TsgcWSAuthenticationEvent](../types/TsgcWSAuthenticationEvent.md) | Fires when authentication is enabled so the application can check user and password and accept or reject the connection. |
+| `OnBeforeHeartBeat` | [TsgcWSOnBeforeHeartBeatEvent](../types/TsgcWSOnBeforeHeartBeatEvent.md) | Fires before each HeartBeat ping so the application can implement a custom keep-alive. |
+| `OnBinary` | [TsgcWSBinaryEvent](../types/TsgcWSBinaryEvent.md) | Fires every time a client sends a binary message and it is received by the server. |
+| `OnConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | Fires every time a WebSocket connection is established with a client. |
+| `OnDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | Fires every time a WebSocket connection with a client is dropped. |
+| `OnError` | [TsgcWSErrorEvent](../types/esegece.sgcWebSockets.TsgcWSErrorEvent.md) | Fires whenever a WebSocket protocol error occurs, such as a mal-formed handshake. |
+| `OnException` | [TsgcExceptionEvent](../types/TsgcExceptionEvent.md) | Fires whenever an unhandled exception is raised while processing a client connection. |
+| `OnFragmented` | [TsgcWSFragmentedEvent](../types/TsgcWSFragmentedEvent.md) | Fires when a fragment of a message is received (only when Options.FragmentedMessages is frgAll or frgOnlyFragmented). |
+| `OnHTTPUploadAfterSaveFile` | [TsgcWSHTTPUploadAfterSaveFileEvent](../types/TsgcWSHTTPUploadAfterSaveFileEvent.md) | |
+| `OnHTTPUploadBeforeCreatePostStream` | [TsgcWSHTTPBeforeCreatePostStream](../types/TsgcWSHTTPBeforeCreatePostStream.md) | |
+| `OnHTTPUploadBeforeSaveFile` | [TsgcWSHTTPUploadBeforeSaveFileEvent](../types/TsgcWSHTTPUploadBeforeSaveFileEvent.md) | |
+| `OnHTTPUploadReadInput` | [TsgcWSHTTPUploadReadInputEvent](../types/TsgcWSHTTPUploadReadInputEvent.md) | |
+| `OnHandshake` | [TsgcWSHandshakeEvent](../types/TsgcWSHandshakeEvent.md) | Fires after the handshake is evaluated on the server side and before the response is sent. |
+| `OnLoadBalancerConnect` | [TsgcWSConnectEvent](../types/TsgcWSConnectEvent.md) | Fires when the server connects to the Load Balancer Server. |
+| `OnLoadBalancerDisconnect` | [TsgcWSDisconnectEvent](../types/TsgcWSDisconnectEvent.md) | Fires when the server disconnects from the Load Balancer Server. |
+| `OnLoadBalancerError` | [TsgcWSLoadBalancerErrorEvent](../types/TsgcWSLoadBalancerErrorEvent.md) | Fires when an error occurs communicating with the Load Balancer Server. |
+| `OnMessage` | [TsgcWSMessageEvent](../types/TsgcWSMessageEvent.md) | Fires every time a client sends a text message and it is received by the server. |
+| `OnNegotiateAuthentication` | [TsgcWSNegotiateAuthenticationEvent](../types/TsgcWSNegotiateAuthenticationEvent.md) | Fires when a Kerberos or NTLM (Negotiate) exchange completes so the application can accept or reject the authenticated principal. |
+| `OnQueueDrained` | [TsgcWSQueueDrainedEvent](../types/TsgcWSQueueDrainedEvent.md) | Fires when the outbound queue of a client connection goes from holding messages to being empty. |
+| `OnSSLALPNSelect` | [TsgcWSOnSSLALPNSelect](../types/TsgcWSOnSSLALPNSelect.md) | Fires during an ALPN-enabled handshake so the application can pick which protocol to negotiate. |
+| `OnSSLAfterCreateHandler` | [TsgcWSOnSSLAfterCreateHandler](../types/TsgcWSOnSSLAfterCreateHandler.md) | Fires after the SSL handler has been created so its properties can be customized. |
+| `OnSSLGetHandler` | [TsgcWSOnSSLGetHandler](../types/TsgcWSOnSSLGetHandler.md) | Fires before the SSL handler is created so a custom server-side handler instance can be supplied. |
+| `OnSSLVerifyPeer` | [TsgcOnSSLVerifyPeer](../types/TsgcOnSSLVerifyPeer.md) | Fires when VerifyCertificate is enabled and the client presents a certificate to be accepted or rejected. |
+| `OnSendBufferFull` | [TsgcWSSendBufferFullEvent](../types/TsgcWSSendBufferFullEvent.md) | Fires when the outbound queue of a client connection has reached QueueOptions.MaxQueueSize, before the overflow policy is applied. |
+| `OnShutdown` | `EventHandler` | Fires after the server has stopped and no more connections are accepted. |
+| `OnStartup` | `EventHandler` | Fires after the server has started and is ready to accept connections. |
+| `OnTCPConnect` | [TsgcWSOnTCPConnect](../types/TsgcWSOnTCPConnect.md) | Fires after a client connects at TCP level and before the WebSocket handshake, so the connection can be accepted or rejected. |
+| `OnUnknownAuthentication` | [TsgcWSUnknownAuthenticationEvent](../types/TsgcWSUnknownAuthenticationEvent.md) | Fires when authentication is enabled and the authentication method is not recognized by the server. |
+| `OnUnknownProtocol` | [TsgcWSUnknownProtocolEvent](../types/TsgcWSUnknownProtocolEvent.md) | Fires when the first message does not match a known protocol so the connection can be accepted or rejected. |
 
 ## Methods
 
-| Method | Returns |
-| --- | --- |
-| `bool AssignedCS()` | `bool` |
-| `void Broadcast(string aMessage, string aChannel, string aProtocol, string Exclude, string Include)` | `void` |
-| `void Broadcast(Stream aStream, string aChannel, string aProtocol, string Exclude, string Include, int aSize, TwsStreaming aStreaming)` | `void` |
-| `TsgcWSConnectionServer Connections(int aIndex)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) |
-| `TsgcWSConnectionServer ConnectionsByGUID(string aGuid)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) |
-| `void DisconnectAll()` | `void` |
-| `void Dispose()` | `void` |
-| `void EnterCS()` | `void` |
-| `void LeaveCS()` | `void` |
-| `IReadOnlyList<TsgcWSConnectionServer> LockList()` | `IReadOnlyList<TsgcWSConnectionServer>` |
-| `void OnServerAuthenticationEvent(TsgcWSConnection Connection, string aUser, string aPassword, ref bool aAuthenticated)` | `void` |
-| `void Ping(string aText)` | `void` |
-| `void QueueClear()` | `void` |
-| `void ReStart()` | `void` |
-| `void RegisterProtocol(TsgcWSProtocol aObject)` | `void` |
-| `void RegisterProtocol(string aProtocol)` | `void` |
-| `void ReloadCertificates()` | `void` |
-| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` |
-| `void Start()` | `void` |
-| `void Stop()` | `void` |
-| `void UnLockList()` | `void` |
-| `void UnRegisterProtocol(TsgcWSProtocol aObject)` | `void` |
-| `void UnRegisterProtocol(string aProtocol)` | `void` |
-| `bool WriteData(string aGuid, string aMessage)` | `bool` |
-| `bool WriteData(string aGuid, Stream aStream, int aSize, TwsStreaming aStreaming)` | `bool` |
+| Method | Returns | Description |
+| --- | --- | --- |
+| `bool AssignedCS()` | `bool` | |
+| `void Broadcast(string aMessage, string aChannel, string aProtocol, string Exclude, string Include)` | `void` | Sends the same message to all connected clients, optionally filtered by channel, protocol, or connection GUID list. |
+| `void Broadcast(Stream aStream, string aChannel, string aProtocol, string Exclude, string Include, int aSize, TwsStreaming aStreaming)` | `void` | Sends the same message to all connected clients, optionally filtered by channel, protocol, or connection GUID list. |
+| `TsgcWSConnectionServer Connections(int aIndex)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) | |
+| `TsgcWSConnectionServer ConnectionsByGUID(string aGuid)` | [TsgcWSConnectionServer](../types/TsgcWSConnectionServer.md) | |
+| `void DisconnectAll()` | `void` | Disconnects every active client connection while keeping the server listening for new connections. |
+| `void Dispose()` | `void` | |
+| `void EnterCS()` | `void` | |
+| `void LeaveCS()` | `void` | |
+| `IReadOnlyList<TsgcWSConnectionServer> LockList()` | `IReadOnlyList<TsgcWSConnectionServer>` | |
+| `void OnServerAuthenticationEvent(TsgcWSConnection Connection, string aUser, string aPassword, ref bool aAuthenticated)` | `void` | |
+| `void Ping(string aText)` | `void` | Sends a WebSocket ping frame to every connected client. |
+| `void QueueClear()` | `void` | |
+| `void ReStart()` | `void` | Stops and then restarts the server from a secondary thread, useful after changing bindings or ports at runtime. |
+| `void RegisterProtocol(TsgcWSProtocol aObject)` | `void` | |
+| `void RegisterProtocol(string aProtocol)` | `void` | |
+| `void ReloadCertificates()` | `void` | Installs a renewed TLS certificate without stopping the server; new TLS handshakes use it and open connections keep the old one until they close. |
+| `void SetNotifyEvents(TwsNotifyEvent Value)` | `void` | |
+| `void Start()` | `void` | Starts the server from a secondary thread so the calling thread is not blocked while bindings are opened. |
+| `void Stop()` | `void` | Stops the server from a secondary thread so the calling thread is not blocked while connections are closed. |
+| `void UnLockList()` | `void` | |
+| `void UnRegisterProtocol(TsgcWSProtocol aObject)` | `void` | |
+| `void UnRegisterProtocol(string aProtocol)` | `void` | |
+| `bool WriteData(string aGuid, string aMessage)` | `bool` | Sends a message to a single client identified by its connection GUID. |
+| `bool WriteData(string aGuid, Stream aStream, int aSize, TwsStreaming aStreaming)` | `bool` | Sends a message to a single client identified by its connection GUID. |
+
+## Method details
+
+### Broadcast
+
+Sends the same message to all connected clients, optionally filtered by channel, protocol, or connection GUID list.
+
+```csharp
+void Broadcast(string aMessage, string aChannel, string aProtocol, string Exclude, string Include);
+void Broadcast(Stream aStream, string aChannel, string aProtocol, string Exclude, string Include, int aSize, TwsStreaming aStreaming);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aMessage` | `string` | Text payload delivered to each matching client as a WebSocket text frame. |
+| `aChannel` | `string` | When non-empty, the message is sent only to clients subscribed to the given channel. |
+| `aProtocol` | `string` | When non-empty, the message is sent only to clients using the given WebSocket sub-protocol. |
+| `Exclude` | `string` | Comma-separated list of connection GUIDs that must be skipped by this broadcast. |
+| `Include` | `string` | Comma-separated list of connection GUIDs restricting the broadcast to that subset; ignored when empty. |
+| `aStream` | `Stream` | Source stream whose contents are delivered to each matching client as a WebSocket binary frame. The caller remains the owner of the stream. |
+| `aSize` | `int` | Optional fragment size in bytes; when greater than zero each client receives the stream split into fragments of this size. Use 0 (the default) to send the whole stream as a single frame. |
+| `aStreaming` | `TwsStreaming` | Streaming mode for fragmented transmission (`stmNone`, `stmStart`, `stmContinue`, `stmFinish`). Defaults to `stmNone`, which sends a complete standalone message. |
+
+**Remarks**
+
+This overload sends a text frame to every active connection that matches the supplied filters. Filters are combined with AND semantics: a connection receives the message only when it satisfies every non-empty filter, and is never reached when its GUID appears in `Exclude`. When LoadBalancer is enabled the call is forwarded across the cluster so remote nodes also deliver the message to their local clients. The call runs on the caller's thread and returns once the frames are handed to each socket; per-connection write errors are reported through OnException without aborting the broadcast.
+
+This overload broadcasts the stream contents as a binary frame to every connection that passes the channel, protocol, Include and Exclude filters. The stream is read from its current position; the server does not take ownership, so the caller must keep the stream alive until Broadcast returns. When LoadBalancer is enabled the binary payload is forwarded to other nodes so they can re-deliver it to their local clients. Use `aSize` together with `aStreaming` to stream very large payloads as multiple WebSocket fragments instead of one oversized frame.
+
+### DisconnectAll
+
+Disconnects every active client connection while keeping the server listening for new connections.
+
+```csharp
+void DisconnectAll();
+```
+
+**Remarks**
+
+DisconnectAll walks the internal connection list under a lock and calls `DisconnectPeer` on each active client, dropping the sockets at the TCP level without sending a WebSocket Close frame. The server keeps listening for new incoming connections; this method does not stop or unbind the server. OnDisconnect fires once for each client that is closed. The method is invoked automatically when the server stops, but you can call it at any time to forcibly clear the session table (for example after a configuration change or when draining a pool for restart).
+
+**Example**
+
+```csharp
+oServer.DisconnectAll();
+```
+
+### Ping
+
+Sends a WebSocket ping frame to every connected client.
+
+```csharp
+void Ping(string aText);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aText` | `string` | Optional payload to carry inside the ping frame; pass an empty string to send a ping with no payload. |
+
+**Remarks**
+
+Ping iterates the active connection list and sends a WebSocket ping frame to each client, returning once the frames are handed to the underlying sockets. It is a convenient way to keep idle connections alive or to probe liveness manually in addition to the automatic HeartBeat mechanism. When the HeartBeat timeout is configured, the server closes any connection that does not answer within the window; without a timeout the call is fire-and-forget and any pong replies are delivered asynchronously through the standard connection events. Exceptions raised while writing are routed to OnException.
+
+**Example**
+
+```csharp
+oServer.Ping("keepalive");
+```
+
+### ReStart
+
+Stops and then restarts the server from a secondary thread, useful after changing bindings or ports at runtime.
+
+```csharp
+void ReStart();
+```
+
+**Remarks**
+
+ReStart chains a Stop followed by a Start inside an internal worker thread, so the caller is not blocked while connections are closed and bindings reopened. It is the recommended way to apply configuration changes that require the server to re-bind its sockets at runtime. The OnShutdown event fires once the old listener stops, and OnStartup fires again once the new listener is accepting connections. When changing Port or Bindings, call `Bindings.Clear` after stopping so the old bindings are not reused.
+
+**Example**
+
+```csharp
+oServer.Port = 8080;
+oServer.ReStart();
+```
+
+### ReloadCertificates
+
+Installs a renewed TLS certificate without stopping the server; new TLS handshakes use it and open connections keep the old one until they close.
+
+```csharp
+void ReloadCertificates();
+```
+
+**Remarks**
+
+Call ReloadCertificates after a certificate renewal (for example an ACME or Let's Encrypt renewal) to install the new certificate without a restart. New TLS handshakes use the new certificate, and connections that are already open keep working with the old one until they close. Overwrite the certificate and key files in place, or assign new values to SSLOptions.CertFile, KeyFile, RootCertFile and Password, and then call ReloadCertificates. It can be called from any thread while the server is active. If the server is not active, or SSL is disabled, the call does nothing. The new certificate and private key are loaded and checked before anything changes (the key must match the certificate). If the check fails an exception is raised and the server keeps serving the previous certificate. Only the certificate is reloaded: the other SSLOptions (cipher list, TLS versions and so on) and the changes made in OnSSLAfterCreateHandler keep their running values, so changing those still needs a restart. The supported TLS back ends are OpenSSL (thread per connection, IOCP on Windows and EPOLL on Linux), SChannel and the sgc native TLS (thread and IOCP/EPOLL). A custom TLS provider plugged into the IOCP/EPOLL engines reloads through its DoCreateTLSContext. With stock Indy (not the sgc Indy fork) the classic OpenSSL handler cannot reload, and ReloadCertificates raises a "not supported" exception. With the native TLS, TLS session tickets issued before the reload are not resumed after it, so clients simply do a full handshake. See Secure Connections.
+
+**Example**
+
+```csharp
+void RenewCertificate()
+{
+  try
+  {
+    oServer.SSLOptions.CertFile = @"C:\certs\renewed\fullchain.pem";
+    oServer.SSLOptions.KeyFile = @"C:\certs\renewed\privkey.pem";
+    oServer.ReloadCertificates();
+  }
+  catch (Exception E)
+  {
+    Console.WriteLine("Certificate reload failed: " + E.Message);
+  }
+}
+```
+
+### Start
+
+Starts the server from a secondary thread so the calling thread is not blocked while bindings are opened.
+
+```csharp
+void Start();
+```
+
+**Remarks**
+
+Start spawns an internal worker thread that sets Active := True, so the caller (typically the main UI thread) returns immediately instead of freezing while the server binds to its configured ports. The server is not guaranteed to be listening when Start returns; subscribe to OnStartup to be notified once the server is accepting connections. Set Port and any Bindings before calling Start. Use the Active property directly if you prefer a synchronous start that runs on the calling thread.
+
+**Example**
+
+```csharp
+oServer = new TsgcWebSocketServer();
+oServer.Port = 80;
+oServer.Start();
+```
+
+### Stop
+
+Stops the server from a secondary thread so the calling thread is not blocked while connections are closed.
+
+```csharp
+void Stop();
+```
+
+**Remarks**
+
+Stop spawns an internal worker thread that sets Active := False, so the caller returns immediately instead of blocking while every active connection is torn down. The server closes its listening sockets and calls DisconnectAll internally to drop open connections. Subscribe to OnShutdown to be notified once the server has fully stopped and no further connections are accepted. Use the Active property directly if you prefer a synchronous shutdown that runs on the calling thread.
+
+**Example**
+
+```csharp
+oServer.Stop();
+```
+
+### WriteData
+
+Sends a message to a single client identified by its connection GUID.
+
+```csharp
+bool WriteData(string aGuid, string aMessage);
+bool WriteData(string aGuid, Stream aStream, int aSize, TwsStreaming aStreaming);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `aGuid` | `string` | Identifier of the target connection as assigned by the server when the client handshake completed. |
+| `aMessage` | `string` | Text payload to deliver to that client as a WebSocket text frame. |
+| `aStream` | `Stream` | Source stream whose contents are sent to the client as a WebSocket binary frame. The caller remains the owner of the stream. |
+| `aSize` | `int` | Optional fragment size in bytes; when greater than zero the stream is split into multiple fragments of this size. Use 0 (the default) to send the whole stream as a single frame. |
+| `aStreaming` | `TwsStreaming` | Streaming mode for fragmented transmission (`stmNone`, `stmStart`, `stmContinue`, `stmFinish`). Defaults to `stmNone`, which sends a complete standalone message. |
+
+**Returns:** `True` when a connection with the given GUID was located and the frame was handed to its socket; `False` when no matching active connection exists. `True` when a connection with the given GUID was located and the stream was handed to its socket; `False` when no matching active connection exists. (`bool`)
+
+**Remarks**
+
+This overload looks up the connection whose GUID matches `aGuid` and sends the text message to that single client. The GUID is the value exposed by `TsgcWSConnection.Guid`, typically captured in OnConnect and stored by the application. When QueueOptions.Text is set to a value other than `qmNone` the frame is queued and dispatched from the connection thread rather than the caller's thread (not supported when `IOHandlerOptions.IOHandlerType = iohIOCP`). Use Broadcast to reach every active client in one call.
+
+This overload targets a single client with a binary payload read from the supplied stream. The stream is consumed from its current position and the server does not take ownership, so the caller must keep it alive until WriteData returns (or, when queuing, until the send is complete). When QueueOptions.Binary is set to a value other than `qmNone` the frame is queued and dispatched from the connection thread rather than the caller's thread (not supported when `IOHandlerOptions.IOHandlerType = iohIOCP`). Use `aSize` together with `aStreaming` when sending very large payloads that should be fragmented across multiple WebSocket frames.
 

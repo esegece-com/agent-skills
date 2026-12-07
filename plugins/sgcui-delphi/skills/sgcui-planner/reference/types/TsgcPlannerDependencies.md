@@ -13,6 +13,6 @@ unit: sgcPlanner_Data
 
 ```pascal
 function Add: TsgcPlannerDependency;
-function AddDependency(const aFromId, aToId: string; aKind: TsgcPlannerDependencyKind = pdkFS; aLag: Integer = 0) : TsgcPlannerDependency;
+function AddDependency(const aFromId, aToId: string; aKind: TsgcPlannerDependencyKind = pdkFS; aLag: Integer = 0): TsgcPlannerDependency;
 ```
 

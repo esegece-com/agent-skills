@@ -24,6 +24,7 @@ unit: sgcEditors_Lookup
 | `DropDownRows: Integer` | `Integer` |
 | `DropDownWidth: Integer` | `Integer` |
 | `ShowHeader: Boolean` | `Boolean` |
+| `PickOnly: Boolean` | `Boolean` |
 | `AllButtons[aIndex: Integer]: TsgcEditorButton (read-only)` | [TsgcEditorButton](./TsgcEditorButton.md) |
 | `HotButton: Integer` | `Integer` |
 | `PressedButton: Integer (read-only)` | `Integer` |
@@ -62,6 +63,8 @@ function FindKey(const aKey: string): Integer;
 function FindDisplay(const aText: string): Integer;
 function ApplyFilter(const aText: string): Boolean;
 function Commit(const aText: string): Boolean;
+function PickChar(aChar: Char): Boolean;
+function PickClear: Boolean;
 function KeyDown(var aKey: Word; aShift: TShiftState): Boolean;
 procedure SetViewSize(aWidth, aHeight: Double);
 function ButtonCount: Integer;
@@ -83,6 +86,8 @@ function MeasureText(const aText: string; const aFont: TsgcUIFontStyle): Double;
 function KeyPress(var aKey: Char): Boolean;
 function MouseWheel(aShift: TShiftState; aWheelDelta: Integer; aX, aY: Double): Boolean;
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 ```
 

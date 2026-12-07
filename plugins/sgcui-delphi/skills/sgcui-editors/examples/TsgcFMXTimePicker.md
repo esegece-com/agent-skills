@@ -1,90 +1,58 @@
 # TsgcFMXTimePicker - Example
 
-Extracted from `frmMain.pas` in the **Editors/Delphi/GalleryFMX** demo: the interface `uses` clause, the `TsgcFMXTimePicker` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Editors/FMX/BookingForm** demo: the interface `uses` clause, the `TsgcFMXTimePicker` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXTimePicker](../reference/api/TsgcFMXTimePicker.md)
-Source demo: `Editors/Delphi/GalleryFMX` (file `frmMain.pas`)
+Source demo: `Editors/FMX/BookingForm` (file `frmMain.pas`)
 
 ```pascal
 uses
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math,
-  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.StdCtrls,
-  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Memo,
-{$IFDEF DXE8}
-  FMX.ScrollBox,
-{$ENDIF}
-{$IFDEF DXE7}
-  FMX.Controls.Presentation,
-{$ENDIF}
-  FMX.Edit, FMX.DateTimeCtrls,
+  System.Types, System.Variants, FMX.Types, FMX.Dialogs,
+  FMX.Controls.Presentation, FMX.ListBox, FMX.DateTimeCtrls, FMX.Edit,
+  FMX.Layouts, FMX.Memo, FMX.ScrollBox, FMX.Memo.Types, FMX.Objects,
+  System.UITypes, System.SysUtils, System.Classes, FMX.Graphics,
+  FMX.Controls, FMX.Forms, FMX.StdCtrls, System.Math,
+{$IFDEF MSWINDOWS}Winapi.Windows, {$ENDIF}
+{$IFDEF MSWINDOWS}Winapi.Messages, {$ENDIF}
   // sgc
-  sgcUICore_Theme, sgcUICore_AI, sgcUICore_AI_SmartPaste,
-  sgcUICore_SmartPaste_FMX, sgcEditors_Types, sgcEditors_FMX,
+  sgcUICore_Canvas, sgcUICore_Theme, sgcEditors_Types, sgcEditors_FMX,
   sgcEditors_FMX_Date, sgcEditors_FMX_Value, sgcEditors_FMX_Color,
-  sgcEditors_FMX_Token, sgcEditors_Button, sgcEditors_FMX_Button,
-  sgcEditors_FMX_Mask, sgcEditors_FMX_Lookup, sgcEditors_FMX_Memo,
-  sgcEditors_CheckGroup, sgcEditors_FMX_CheckGroup, sgcEditors_RadioGroup,
-  sgcEditors_FMX_RadioGroup, sgcUICore_Font;
+  sgcEditors_FMX_Token, sgcUICore_AI, sgcUICore_AI_SmartPaste,
+  sgcUICore_SmartPaste_FMX, sgcEditors_FMX_Mask, sgcEditors_FMX_Lookup,
+  sgcEditors_FMX_Memo, sgcUICore_Validation_FMX;
 
-    tmpTime: TsgcFMXTimePicker;
     tmpCheckIn: TsgcFMXTimePicker;
+    tmpCheckOut: TsgcFMXTimePicker;
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
-  cbTheme.Items.Add('Light');
-  cbTheme.Items.Add('Dark');
-  // fixed values, so every run shows the same gallery
-  calMonth.GoToDate(EncodeDate(2026, 10, 14));
-  calMonth.Date := EncodeDate(2026, 10, 14);
-  dtpDate.Date := EncodeDate(2026, 10, 14);
-  tmpTime.Time := EncodeTime(9, 30, 0, 0);
-  dtpDateTime.DateTime := EncodeDate(2026, 10, 14) + EncodeTime(14, 0, 0, 0);
-  clrAccent.SelectedColor := $FF2A78D6;
-  curPrice.Value := 1250.5;
-  lkpCity.KeyValue := 'MAD';
-  // the check group shows its Value in the format picked in the combo box
-  cbValueFormat.Items.Add('cgvfStates');
-  cbValueFormat.Items.Add('cgvfIndices');
-  cbValueFormat.Items.Add('cgvfCaptions');
-  cbValueFormat.Items.Add('cgvfValues');
-  cbValueFormat.Items.Add('cgvfInteger');
-  cbValueFormat.ItemIndex := Ord(chkStatus.ValueFormat);
-  chkStatus.Height := Max(chkStatus.Height,
-    chkStatus.CheckGroupModel.PreferredHeight);
-  DoShowCheckValue;
-  // a colour swatch on every status item (ARGB, 0 = no swatch)
-  chkStatus.Items[0].Color := $FF2A78D6;
-  chkStatus.Items[1].Color := $FFF0A30A;
-  chkStatus.Items[2].Color := $FF8E5CD9;
-  chkStatus.Items[3].Color := $FFD64545;
-  chkStatus.Items[4].Color := $FF2E9E5B;
-  chkStatus.Items[5].Color := $FF8A8F98;
-  // the radio group shows the picked size under it
-  rdgSize.Height := Max(rdgSize.Height,
-    rdgSize.RadioGroupModel.PreferredHeight);
-  DoShowRadioValue;
-  // the Font combo box sets the default font of every sgcUI control
-  cbFont.Items.Add('Default');
-  cbFont.Items.Add('Segoe UI Variable Text');
-  cbFont.Items.Add('Segoe UI Variable Display');
-  cbFont.Items.Add('Arial');
-  cbFont.ItemIndex := 0;
-  // the booking form of the Smart Paste section
-  cboRoom.Items.Add('Single');
-  cboRoom.Items.Add('Double');
-  cboRoom.Items.Add('Twin');
-  cboRoom.Items.Add('Suite');
-  cboRoom.ItemIndex := 1;
-  dteArrival.Date := EncodeDate(2026, 10, 14);
+  // fixed values, so every run shows the same booking; "today" is
+  // 2026-10-01, so a day before it cannot be the check-in
+  calStay.MinDate := EncodeDate(2026, 10, 1);
+  calStay.CalendarModel.Today := EncodeDate(2026, 10, 1);
+  calStay.GoToDate(EncodeDate(2026, 10, 1));
+  calStay.RangeStart := EncodeDate(2026, 10, 14);
+  calStay.RangeEnd := EncodeDate(2026, 10, 18);
+  // the hotel opens the rooms from 14:00 and wants them back by 12:00
+  tmpCheckIn.MinTime := EncodeTime(14, 0, 0, 0);
+  tmpCheckIn.MaxTime := EncodeTime(22, 0, 0, 0);
   tmpCheckIn.Time := EncodeTime(15, 0, 0, 0);
+  tmpCheckOut.MinTime := EncodeTime(7, 0, 0, 0);
+  tmpCheckOut.MaxTime := EncodeTime(12, 0, 0, 0);
+  tmpCheckOut.Time := EncodeTime(11, 0, 0, 0);
+  clrLabel.SelectedColor := $FF2A78D6;
+  cboRoom.ItemIndex := 1;
+  curDeposit.Value := 100;
+  DoPickersFromStay;
+  memPaste.Text := CS_SAMPLE_MAIL;
+  chkAIProvider.IsChecked := True;
+  FReady := True;
   DoSelectProvider;
-  cbTheme.ItemIndex := CS_THEME_LIGHT;
-  DoApplyTheme(utLight);
-  memLog.Lines.Clear;
-  DoLog('Ready: ' + IntToStr(EditorCount) + ' editors');
-  // hidden switches used by the build verification (Windows):
+  DoUpdateSummary;
+  lblStatus.Text := 'Check the summary, then click Book';
+  // hidden switches used by the build verification:
   // /snapshot <file.png> saves the window to a PNG file and exits;
-  // /test [file.txt] (or --test, -test) drives the editors, writes one
+  // /test [file.txt] (or --test, -test) fills the form, writes one
   // PASS / FAIL line per check to the file and exits with the failure count
   if (ParamCount >= 2) and SameText(ParamStr(1), '/snapshot') then
   begin
@@ -97,62 +65,77 @@ begin
     if ParamCount >= 2 then
       FTestFile := ParamStr(2)
     else
-      FTestFile := ExtractFilePath(ParamStr(0)) + 'galleryfmx_test.txt';
+      FTestFile := ExtractFilePath(ParamStr(0)) + 'bookingform_test.txt';
     tmrTest.Enabled := True;
   end;
 end;
 
-function TFormMain.DoValueText(aEditor: TsgcFMXCustomEditor): string;
+function TFormMain.DoTimeText(aPicker: TsgcFMXTimePicker): string;
 begin
-  if aEditor is TsgcFMXMonthCalendar then
-    Result := DateToStr(TsgcFMXMonthCalendar(aEditor).Date)
-  else if aEditor is TsgcFMXCustomDatePicker then
-  begin
-    if TsgcFMXCustomDatePicker(aEditor).IsEmpty then
-      Result := '(empty)'
-    else if aEditor is TsgcFMXTimePicker then
-      Result := TimeToStr(TsgcFMXTimePicker(aEditor).Time)
-    else if aEditor is TsgcFMXDateTimePicker then
-      Result := DateTimeToStr(TsgcFMXDateTimePicker(aEditor).DateTime)
-    else
-      Result := DateToStr(TsgcFMXDatePicker(aEditor).Date);
-  end
-  else if aEditor is TsgcFMXRangeSlider then
-    Result := FormatFloat('0.##', TsgcFMXRangeSlider(aEditor).Value) + ' .. ' +
-      FormatFloat('0.##', TsgcFMXRangeSlider(aEditor).EndValue)
-  else if aEditor is TsgcFMXRating then
-    Result := FormatFloat('0.##', TsgcFMXRating(aEditor).Value)
-  else if aEditor is TsgcFMXSpinEdit then
-  begin
-    if TsgcFMXSpinEdit(aEditor).IsEmpty then
-      Result := '(empty)'
-    else
-      Result := FormatFloat('0.##', TsgcFMXSpinEdit(aEditor).Value);
-  end
-  else if aEditor is TsgcFMXColorPicker then
-    Result := '#' + IntToHex(TsgcFMXColorPicker(aEditor).SelectedColor and
-      $FFFFFF, 6)
-  else if aEditor is TsgcFMXTokenEdit then
-    Result := TsgcFMXTokenEdit(aEditor).Tokens.CommaText
-  else if aEditor is TsgcFMXCurrencyEdit then
-    Result := FormatFloat('0.00', TsgcFMXCurrencyEdit(aEditor).Value)
-  else if aEditor is TsgcFMXLookupEdit then
-    Result := TsgcFMXLookupEdit(aEditor).KeyValue + ' ' +
-      TsgcFMXLookupEdit(aEditor).Text
-  else if aEditor is TsgcFMXMaskEdit then
-    Result := TsgcFMXMaskEdit(aEditor).EditText
-  else if aEditor is TsgcFMXButtonEdit then
-    Result := TsgcFMXButtonEdit(aEditor).Text
-  else if aEditor is TsgcFMXMemo then
-    Result := Format('%d characters', [Length(TsgcFMXMemo(aEditor).Text)])
-  else if aEditor is TsgcFMXCheckGroup then
-    Result := TsgcFMXCheckGroup(aEditor).Value
-  else if aEditor is TsgcFMXRadioGroup then
-    Result := TsgcFMXRadioGroup(aEditor).Value
+  if aPicker.IsEmpty then
+    Result := '(no time)'
   else
-    Result := '';
+    Result := FormatDateTime('hh:nn', aPicker.Time);
 end;
 
-{ ... truncated, see the full demo at Editors/Delphi/GalleryFMX/frmMain.pas }
+function TFormMain.DoValidate: string;
+begin
+  Result := '';
+  if (calStay.RangeStart <= 0) or (calStay.RangeEnd < calStay.RangeStart) then
+    Result := 'Choose the check-in and the check-out day'
+  else if DoNights < 1 then
+    Result := 'A stay needs at least one night'
+  else if tmpCheckIn.IsEmpty or tmpCheckOut.IsEmpty then
+    Result := 'Choose the check-in and the check-out time'
+  else if spnGuests.IsEmpty then
+    Result := 'Enter the number of guests';
+end;
+
+procedure TFormMain.DoUpdateSummary;
+var
+  vNights: Integer;
+  vGuest: string;
+begin
+  if not FReady then
+    Exit;
+  vNights := DoNights;
+  memSummary.Lines.BeginUpdate;
+  try
+    memSummary.Lines.Clear;
+    if vNights > 0 then
+    begin
+      memSummary.Lines.Add('Check-in: ' + DoDateText(calStay.RangeStart) +
+        ' at ' + DoTimeText(tmpCheckIn));
+      memSummary.Lines.Add('Check-out: ' + DoDateText(calStay.RangeEnd) + ' at '
+        + DoTimeText(tmpCheckOut));
+      memSummary.Lines.Add('Nights: ' + IntToStr(vNights));
+    end
+    else
+      memSummary.Lines.Add('Stay: click the check-out day');
+    if spnGuests.IsEmpty then
+      memSummary.Lines.Add('Guests: none')
+    else
+      memSummary.Lines.Add('Guests: ' + FormatFloat('0', spnGuests.Value));
+    vGuest := edtGuestName.Text;
+    if vGuest = '' then
+      vGuest := '(no name)';
+    vGuest := vGuest + ', ' + cboRoom.Items[cboRoom.ItemIndex];
+    if chkNonSmoking.IsChecked then
+      vGuest := vGuest + ', non-smoking';
+    memSummary.Lines.Add('Guest: ' + vGuest);
+    memSummary.Lines.Add('Hotel class: ' + FormatFloat('0', rtgClass.Value) +
+      ' stars or more');
+    memSummary.Lines.Add('Requests: ' + DoRequestsText);
+    memSummary.Lines.Add('Label: ' + DoHexText);
+    memSummary.Lines.Add('Contact: ' + mskPhone.Text + ', ' + lkpCountry.Text);
+    memSummary.Lines.Add('Deposit: ' + FormatFloat('0.00', curDeposit.Value));
+  finally
+    memSummary.Lines.EndUpdate;
+  end;
+  // the stripe above the summary shows the label colour
+  shpLabel.Fill.Color := clrLabel.SelectedColor;
+end;
+
+{ ... truncated, see the full demo at Editors/FMX/BookingForm/frmMain.pas }
 ```
 

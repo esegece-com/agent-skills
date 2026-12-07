@@ -60,6 +60,26 @@ using esegece.sgcUICore;
             oAmount.DisplayFormat = "#,##0.00";
             tileOrders = DoAddTile("Order lines", 0, 5, 12, 3, gridOrders);
             DoLoadOrders();
+            // the map tile of the sgcMaps bridge: one marker per server of dsServers
+            dsServers = new TsgcDashboardDataSource();
+            dsServers.Columns.Add("Server");
+            dsServers.Columns.Add("Lat");
+            dsServers.Columns.Add("Lon");
+            dsServers.AppendRow("web-01", 40.42, -3.70);
+            dsServers.AppendRow("web-02", 52.37, 4.90);
+            dsServers.AppendRow("db-01", 50.11, 8.68);
+            dsServers.AppendRow("cache-01", 39.04, -77.49);
+            dsServers.AppendRow("queue-01", 1.35, 103.82);
+            dsServers.AppendRow("backup", -33.87, 151.21);
+            Dashboard.DataSources["Servers"] = dsServers;
+            tileMap = new TsgcAvaloniaDashboardMapTile();
+            tileMap.Title = "Server locations";
+            tileMap.SetCell(sgcDashboard_Layout.sgcDashboardCell(0, 8, 12, 3));
+            Dashboard.Tiles.Add(tileMap);
+            tileMap.LatitudeColumn = "Lat";
+            tileMap.LongitudeColumn = "Lon";
+            tileMap.LabelColumn = "Server";
+            tileMap.DataSource = dsServers;
 
             // the AI query bar: DashboardAI routes the question to a tile, GridAI
             // answers the grid questions; neither has a Provider, so the rule based

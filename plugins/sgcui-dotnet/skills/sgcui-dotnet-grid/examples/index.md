@@ -8,9 +8,13 @@ Every demo below ships with the product. The path is relative to the
 - `TsgcAvaloniaGridFilterPopup` -> `Grid\FilterAndFindAvalonia\Program.cs`
 - `TsgcGridAI` -> `Dashboard\BasicWpf\MainWindow.xaml.cs`
 - `TsgcGridAIQuery` -> `Grid\AskYourGrid\Program.cs`
+- `TsgcGridAlarmLink` -> `Suite\HMI\Avalonia\THMIWindow.axaml.cs`
+- `TsgcGridAlarmModel` -> `Suite\HMI\Shared\THMIModel.cs`
 - `TsgcGridDataStore` -> `Grid\TreeAndDetail\Program.cs`
 - `TsgcGridFeedSource_MQTT` -> `Suite\Factory\FacBridge.cs`
 - `TsgcGridFeedSource_WebSocket` -> `Suite\Fleet\FltBridge.cs`
+- `TsgcGridLogLink` -> `Suite\Realtime\Wpf\TRealtimeWindow.xaml.cs`
+- `TsgcGridLogModel` -> `Suite\Realtime\Shared\TRealtimeModel.cs`
 - `TsgcGridServerProvider_AdoNet` -> `Grid\ServerModeAndCardsAvalonia\ServerModeAndCards_Sources.cs`
 - `TsgcGridServerProvider_Callback` -> `Grid\ServerModeAndCardsAvalonia\ServerModeAndCards_Sources.cs`
 - `TsgcGridSource_DataSet` -> `Grid\DataSetGrid\Program.cs`

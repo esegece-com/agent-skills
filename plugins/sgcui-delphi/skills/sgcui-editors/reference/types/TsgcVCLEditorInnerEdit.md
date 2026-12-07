@@ -9,3 +9,9 @@ unit: sgcEditors_VCL
 | --- | --- |
 | `Editor: TsgcVCLCustomEditor (read-only)` | [TsgcVCLCustomEditor](./TsgcVCLCustomEditor.md) |
 
+## Methods
+
+```pascal
+function AccField: TsgcVCLEditorFieldAccProvider;
+```
+

@@ -26,6 +26,12 @@ unit: sgcNavigation_Tabs
 | `LayoutWidth: Integer (read-only)` | `Integer` |
 | `LayoutHeight: Integer (read-only)` | `Integer` |
 | `LayoutScale: Double (read-only)` | `Double` |
+| `StripLength: Integer (read-only)` | `Integer` |
+| `StripThickness: Integer (read-only)` | `Integer` |
+| `LayoutPosition: TsgcNavigationTabPosition (read-only)` | [TsgcNavigationTabPosition](./TsgcNavigationTabPosition.md) |
+| `LayoutStacked: Boolean (read-only)` | `Boolean` |
+| `LayoutReversed: Boolean (read-only)` | `Boolean` |
+| `RowCount: Integer (read-only)` | `Integer` |
 | `Tabs: TsgcNavigationTabs` | [TsgcNavigationTabs](./TsgcNavigationTabs.md) |
 | `ActiveIndex: Integer` | `Integer` |
 | `TabMinWidth: Integer` | `Integer` |
@@ -36,6 +42,11 @@ unit: sgcNavigation_Tabs
 | `CloseButtons: TsgcNavigationTabCloseButtons` | [TsgcNavigationTabCloseButtons](./TsgcNavigationTabCloseButtons.md) |
 | `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
 | `AccentColor: TsgcUIColor` | `TsgcUIColor` |
+| `ActiveTabFont: TsgcUITextStyle` | [TsgcUITextStyle](./TsgcUITextStyle.md) |
+| `TabPosition: TsgcNavigationTabPosition` | [TsgcNavigationTabPosition](./TsgcNavigationTabPosition.md) |
+| `TabTextOrientation: TsgcNavigationTabTextOrientation` | [TsgcNavigationTabTextOrientation](./TsgcNavigationTabTextOrientation.md) |
+| `TabHeight: Integer` | `Integer` |
+| `MultiLine: Boolean` | `Boolean` |
 
 ## Events
 
@@ -43,6 +54,7 @@ unit: sgcNavigation_Tabs
 | --- | --- |
 | `OnChange: TNotifyEvent` | `TNotifyEvent` |
 | `OnTabChange: TNotifyEvent` | `TNotifyEvent` |
+| `OnTabChanging: TsgcNavigationTabChangingEvent` | [TsgcNavigationTabChangingEvent](./TsgcNavigationTabChangingEvent.md) |
 | `OnTabClose: TsgcNavigationTabCloseEvent` | [TsgcNavigationTabCloseEvent](./TsgcNavigationTabCloseEvent.md) |
 | `OnTabMoved: TsgcNavigationTabMovedEvent` | [TsgcNavigationTabMovedEvent](./TsgcNavigationTabMovedEvent.md) |
 | `OnNewTab: TNotifyEvent` | `TNotifyEvent` |
@@ -55,6 +67,9 @@ procedure Assign(Source: TPersistent);
 function GetNamePath: string;
 procedure Layout(aWidth, aHeight: Integer; aScale: Double = 1; aCanvas: TsgcUICanvas = nil);
 function HitTest(aX, aY: Double): TsgcNavigationTabHit;
+function StripToClientRect(const aRect: TsgcUIRect): TsgcUIRect;
+function ClientToStripRect(const aRect: TsgcUIRect): TsgcUIRect;
+procedure ClientToStripPoint(var aX, aY: Double);
 function PinnedCount: Integer;
 function VisibleCount: Integer;
 function ActiveTab: TsgcNavigationTab;
@@ -71,10 +86,14 @@ function EnsureVisible(aIndex: Integer): Boolean;
 function ScrollBy(aSteps: Integer): Boolean;
 function MaxScrollOffset: Double;
 function InsertionX: Double;
+function InsertionRect: TsgcUIRect;
+function RowRect(aRow: Integer): TsgcUIRect;
+function RequiredThickness(aLength: Integer; aScale: Double = 1; aCanvas: TsgcUICanvas = nil): Integer;
 procedure SetHot(aIndex: Integer; aKind: TsgcNavigationTabHitKind);
 procedure SetPressed(aIndex: Integer; aKind: TsgcNavigationTabHitKind);
 procedure SetDrag(aDragIndex, aInsertIndex: Integer);
 function GetAccent: TsgcUIColor;
+function GetTabFont(aIndex: Integer; aScale: Double = 1): TsgcUIFontStyle;
 function SaveLayout: string;
 function LoadLayout(const aJSON: string): Boolean;
 ```

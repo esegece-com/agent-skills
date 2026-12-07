@@ -4,6 +4,81 @@ unit: sgcNavigation_Dock_FMX
 
 Add `sgcNavigation_Dock_FMX` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+**Unit:** sgcNavigation_Dock_FMX
+
+**TsgcFMXDockManager** is the FireMonkey docking manager, from Delphi XE6 on (SGC_NAVIGATION_FMX). It has the same panels, properties, methods and events as TsgcVCLDockManager over the same TsgcDockManagerModel, and the same pixels from the same renderer. The docking manager is part of the Registered edition (SGC_NAVIGATION_ADVANCED). See Docking for the overview.
+
+### Content
+
+The Control of a TsgcDockPanel is a FireMonkey TControl. After every layout it gets the site, the flyout or its float window as Parent, the content rectangle of its group in logical units (mirrored in right to left) and Visible True only when it is the active panel of its group. Hidden panels keep the site as Parent with Visible False. The Align of a content control is set to None. The dock manager never frees a Control.
+
+The flyout and the drop guides are internal controls above the content, so no extra window is needed. Native presented controls, such as TWebBrowser or natively styled edits, stay above the flyout and the guides.
+
+### Platforms
+
+| Platform | Behaviour |
+| --- | --- |
+| Windows, macOS | Everything, with floats in borderless windows that draw their own caption and border. |
+| Linux (FMXLinux) | Everything but floats: AllowFloating defaults to False there. |
+| iOS, Android | AllowFloating is always False. There is no hover, so a tap opens an auto hide flyout. A long press on a caption, a tab or an auto hide tab shows the panel menu, and a drag shows the drop guides only. |
+
+See Floating windows for the limits of every host.
+
+**Properties**
+
+Panels, Images (FMX TCustomImageList, Delphi XE8 or later), SplitterSize (5), MinPanelSize (48), AutoHideDelay (400 ms), AllowFloating (True, always False on iOS and Android), ShowDocumentArea (True), DocumentTabSizing, DocumentCloseButtons, DocumentShowNewButton, DocumentShowListButton, Theme and AccentColor, as described in TsgcVCLDockManager. **Model** and **Controller** are public.
+
+The usual FireMonkey members are also published: **Align** (default Client), Anchors, CanFocus (default True), ClipChildren, ClipParent, Cursor, Enabled, Locked, Height, HitTest, Padding, Opacity, Margins, PopupMenu, Position, Size (10.1 or later), TabOrder, TabStop (10.1 or later), Visible, Width, ParentShowHint and ShowHint (10.1 or later), and the click, enter, exit, key, mouse, paint and resize events.
+
+**Events**
+
+OnPanelClose, OnPanelDock, OnPanelStateChange, OnActivePanelChange, OnActiveDocumentChange, OnRestorePanel and OnNewDocument, as described in TsgcVCLDockManager.
+
+### Keys and focus
+
+The dock manager chains the OnKeyDown and OnFocusChanged events of its owner form, as the command palette does. The chain is inert when another handler is chained after it, and a form whose OnKeyDown is assigned later calls HandleFormKey first. The plain strip keys are sent only while the site has the focus. The focused panel is read from the Focused control of the form on every key, mouse and focus change event. See Keyboard and focus.
+
+### Example
+
+```pascal
+uses
+  System.Classes, System.SysUtils, System.IOUtils, System.UITypes,
+  FMX.Forms, FMX.Memo,
+  sgcNavigation_Dock, sgcNavigation_Dock_FMX;
+
+procedure TfrmMain.CreateDocking;
+var
+  oPanel: TsgcDockPanel;
+begin
+  FDock := TsgcFMXDockManager.Create(Self);
+  FDock.Parent := Self;
+
+  oPanel := FDock.Panels.Add;
+  oPanel.Name := 'Explorer';
+  oPanel.Caption := 'Explorer';
+  oPanel.Control := layExplorer;
+
+  oPanel := FDock.Panels.Add;
+  oPanel.Name := 'main.pas';
+  oPanel.Caption := 'main.pas';
+  oPanel.Kind := dpkDocument;
+  oPanel.Control := memMain;
+
+  if TFile.Exists(FLayoutFile) then
+    FDock.LoadLayoutFromFile(FLayoutFile);
+end;
+
+procedure TfrmMain.FormKeyDown(Sender: TObject; var Key: Word;
+  var KeyChar: Char; Shift: TShiftState);
+begin
+  // OnKeyDown assigned after the dock manager: the dock keys first
+  if FDock.HandleFormKey(Key, KeyChar, Shift) then
+    Exit;
+end;
+```
+
 ## Properties
 
 | Delphi | Type | C++Builder |
@@ -101,7 +176,7 @@ function GetCommand(aIndex: Integer; var aInfo: TsgcUICommandInfo): Boolean;
 function GetCommandImage(aIndex: Integer; out aImage: TsgcUIImage): Boolean;
 function ExecuteCommand(aIndex: Integer): Boolean;
 procedure UpdateCommands;
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;
@@ -137,5 +212,49 @@ void __fastcall OverlayChanged();
 TBiDiMode __fastcall ResolvedBiDiMode();
 TPointF __fastcall LogicalPoint(float X, float Y);
 TsgcUIAccElement * __fastcall GetAccRoot();
+```
+
+| Methods | Description |
+| --- | --- |
+| `HandleFormKey` | The dock keys for a form whose OnKeyDown is assigned after the dock manager: call it first in that handler. True when the key was used. |
+| `SaveLayout` | The layout as JSON text, see Layout persistence. |
+| `LoadLayout` | Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement. |
+
+## Method details
+
+### HandleFormKey
+
+The dock keys for a form whose OnKeyDown is assigned after the dock manager: call it first in that handler. True when the key was used.
+
+```pascal
+function HandleFormKey(var Key: Word; var KeyChar: System.WideChar; Shift: TShiftState): Boolean;
+```
+
+```cpp
+bool __fastcall HandleFormKey(unsigned short &Key, System.WideChar &KeyChar, TShiftState Shift);
+```
+
+### SaveLayout
+
+The layout as JSON text, see Layout persistence.
+
+```pascal
+function SaveLayout: string;
+```
+
+```cpp
+UnicodeString __fastcall SaveLayout();
+```
+
+### LoadLayout
+
+Applies a saved layout. False, and nothing changes, when the text is not a layout. Floats outside the desktop are moved onto it. Without floating (AllowFloating False, iOS, Android) the panels of the saved floats keep their initial placement.
+
+```pascal
+function LoadLayout(const aJSON: string): Boolean;
+```
+
+```cpp
+bool __fastcall LoadLayout(const UnicodeString aJSON);
 ```
 

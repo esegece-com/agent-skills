@@ -21,6 +21,7 @@ event types that link below are documented under `reference/types/`.
 | `uint Color { get; set; }` | `uint` |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) |
 | `uint DownColor { get; set; }` | `uint` |
+| `CultureInfo FormatCulture { get; }` | `CultureInfo` |
 | `int Index { get; set; }` | `int` |
 | `TsgcChartLastValueMarker LastValueMarker { get; set; }` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) |
 | `double LineWidth { get; set; }` | `double` |

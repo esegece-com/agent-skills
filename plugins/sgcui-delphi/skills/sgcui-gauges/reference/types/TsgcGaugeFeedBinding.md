@@ -16,6 +16,7 @@ unit: sgcGaugesWS_Source
 | `Gauge: TComponent` | `TComponent` |
 | `PointerIndex: Integer` | `Integer` |
 | `Topic: string` | `string` |
+| `ValueMap: TStrings` | `TStrings` |
 | `ValuePath: string` | `string` |
 
 ## Methods

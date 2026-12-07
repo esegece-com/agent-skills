@@ -13,7 +13,7 @@ unit: sgcDiagram_Model
 ## Methods
 
 ```pascal
-function Add(const aKey: string; const aImage: TsgcUIImage) : TsgcDiagramImage;
+function Add(const aKey: string; const aImage: TsgcUIImage): TsgcDiagramImage;
 function AddPNG(const aKey: string; aStream: TStream): TsgcDiagramImage;
 function Find(const aKey: string): TsgcDiagramImage;
 procedure Delete(const aKey: string);

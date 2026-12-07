@@ -21,6 +21,7 @@ assembly: esegece.sgcGrid
 | `double FontSize { get; set; }` | `double` |
 | `TsgcGridFormatRules FormatRules { get; set; }` | [TsgcGridFormatRules](TsgcGridFormatRules.md) |
 | `int FrozenColumns { get; set; }` | `int` |
+| `int FrozenRows { get; set; }` | `int` |
 | `bool GridLinesH { get; set; }` | `bool` |
 | `bool GridLinesV { get; set; }` | `bool` |
 | `int GroupIndent { get; set; }` | `int` |
@@ -31,6 +32,10 @@ assembly: esegece.sgcGrid
 | `int HeaderLines { get; set; }` | `int` |
 | `int ImageCacheCount { get; set; }` | `int` |
 | `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `string PreviewColumn { get; set; }` | `string` |
+| `bool PreviewExport { get; set; }` | `bool` |
+| `int PreviewIndent { get; set; }` | `int` |
+| `int PreviewLines { get; set; }` | `int` |
 | `TsgcGridRowHeaderOptions RowHeader { get; set; }` | [TsgcGridRowHeaderOptions](TsgcGridRowHeaderOptions.md) |
 | `int RowHeight { get; set; }` | `int` |
 | `int RowLines { get; set; }` | `int` |
@@ -42,6 +47,7 @@ assembly: esegece.sgcGrid
 | `bool ShowFindPanel { get; set; }` | `bool` |
 | `bool ShowFooter { get; set; }` | `bool` |
 | `bool ShowGroupPanel { get; set; }` | `bool` |
+| `bool ShowPreview { get; set; }` | `bool` |
 | `bool ShowSortGlyphs { get; set; }` | `bool` |
 | `TsgcGridSummaryScope SummaryScope { get; set; }` | [TsgcGridSummaryScope](TsgcGridSummaryScope.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |

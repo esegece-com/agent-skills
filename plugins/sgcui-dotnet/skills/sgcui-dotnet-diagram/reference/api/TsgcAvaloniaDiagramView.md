@@ -8,6 +8,16 @@ delphi: TsgcVCLDiagramView, TsgcFMXDiagramView (unit sgcDiagram_VCL)
 Add `using esegece.sgcDiagram;` to the top of your file. Property and
 event types that link below are documented under `reference/types/`.
 
+## Overview
+
+TsgcVCLDiagramView (unit sgcDiagram_VCL) is the VCL control that shows and edits a diagram. It owns a TsgcDiagramDocument, published as Diagram, and a TsgcDiagramController that handles the mouse, the keyboard and drag and drop.
+
+### Notes
+
+- The view has no scroll bars. The wheel scrolls, Shift and the wheel scroll horizontally, Ctrl and the wheel zoom around the pointer, and the middle button, Space or the dgtPan tool pan, see Editing and Keyboard.
+- The text editor is an in place memo: Enter or leaving the memo commits, Esc cancels and Shift+Enter adds a line.
+- A drop of a TsgcVCLDiagramPalette item creates the node, or the fragment, at the drop point.
+
 ## XAML
 
 Declare the namespace on the root element of the `.axaml` file, then the control:
@@ -28,12 +38,17 @@ Avalonia properties, the targets of bindings, styles and animations:
 | Field | Property type | Owner |
 | --- | --- | --- |
 | `LinkFromMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
+| `LinkKeyMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
 | `LinkLabelMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
 | `LinkToMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
 | `LinksSourceProperty` | `IEnumerable` | `TsgcAvaloniaDiagramView` |
+| `NodeHeightMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
 | `NodeKeyMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
 | `NodeLabelMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
 | `NodeParentMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
+| `NodeWidthMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
+| `NodeXMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
+| `NodeYMemberProperty` | `string` | `TsgcAvaloniaDiagramView` |
 | `NodesSourceProperty` | `IEnumerable` | `TsgcAvaloniaDiagramView` |
 
 ## Properties
@@ -47,6 +62,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `string FontFile { get; set; }` | `string` |
 | `uint FrameCount { get; }` | `uint` |
 | `string LinkFromMember { get; set; }` | `string` |
+| `string LinkKeyMember { get; set; }` | `string` |
 | `string LinkLabelMember { get; set; }` | `string` |
 | `string LinkToMember { get; set; }` | `string` |
 | `IEnumerable LinksSource { get; set; }` | `IEnumerable` |
@@ -55,9 +71,13 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `double MinZoom { get; set; }` | `double` |
 | `TsgcDiagramMindMap MindMap { get; }` | [TsgcDiagramMindMap](../types/TsgcDiagramMindMap.md) |
 | `bool MindMapMode { get; set; }` | `bool` |
+| `string NodeHeightMember { get; set; }` | `string` |
 | `string NodeKeyMember { get; set; }` | `string` |
 | `string NodeLabelMember { get; set; }` | `string` |
 | `string NodeParentMember { get; set; }` | `string` |
+| `string NodeWidthMember { get; set; }` | `string` |
+| `string NodeXMember { get; set; }` | `string` |
+| `string NodeYMember { get; set; }` | `string` |
 | `IEnumerable NodesSource { get; set; }` | `IEnumerable` |
 | `TsgcDiagramChangeEvent OnChange { get; set; }` | [TsgcDiagramChangeEvent](../types/TsgcDiagramChangeEvent.md) |
 | `TsgcDiagramItemEvent OnConnected { get; set; }` | [TsgcDiagramItemEvent](../types/TsgcDiagramItemEvent.md) |

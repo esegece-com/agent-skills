@@ -20,6 +20,7 @@ unit: sgcNavigation_Tabs
 | `Modified: Boolean` | `Boolean` |
 | `Visible: Boolean` | `Boolean` |
 | `Enabled: Boolean` | `Boolean` |
+| `Color: TsgcUIColor` | `TsgcUIColor` |
 | `Tag: TsgcNavigationTag` | `TsgcNavigationTag` |
 | `Name: string` | `string` |
 | `Control: TComponent` | `TComponent` |

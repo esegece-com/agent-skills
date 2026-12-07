@@ -36,7 +36,7 @@ procedure PaintItems(aCanvas: TsgcUICanvas; const aViewport: TsgcDiagramViewport
 procedure PaintSelection(aCanvas: TsgcUICanvas; const aViewport: TsgcDiagramViewport; aHandles: Boolean = True);
 procedure PaintAdorner(aCanvas: TsgcUICanvas; const aViewport: TsgcDiagramViewport; aItem: TsgcDiagramItem; aHandles: Boolean = True);
 function WrapText(const aText: string; const aWidth, aHeight, aSize: Double; aBold: Boolean): string;
-function LabelBounds(aConnector: TsgcDiagramConnector; aIndex: Integer) : TsgcDiagramRect;
+function LabelBounds(aConnector: TsgcDiagramConnector; aIndex: Integer): TsgcDiagramRect;
 procedure ClearCaches;
 ```
 

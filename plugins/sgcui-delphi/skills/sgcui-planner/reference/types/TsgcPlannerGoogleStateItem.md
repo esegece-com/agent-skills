@@ -13,5 +13,6 @@ unit: sgcPlannerWS_Google
 | `Extra: TStrings` | `TStrings` |
 | `Fingerprint: string` | `string` |
 | `LocalId: string` | `string` |
+| `ReminderMinutes: Integer` | `Integer` |
 | `Updated: string` | `string` |
 

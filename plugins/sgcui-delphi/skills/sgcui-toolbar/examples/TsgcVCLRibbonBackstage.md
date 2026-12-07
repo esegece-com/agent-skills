@@ -22,7 +22,8 @@ uses
   sgcToolbar_Ribbon_VCL, sgcRichEdit_Types, sgcRichEdit_Formats,
   sgcRichEdit_Commands, sgcRichEdit_Strings, sgcRichEdit_VCL,
   sgcRichEdit_HTML, sgcRichEdit_HTML_Writer, sgcRichEdit_Markdown,
-  sgcRichEdit_RTF_Reader, sgcRichEdit_RTF_Writer, sgcRichEdit_DOCX;
+  sgcRichEdit_RTF_Reader, sgcRichEdit_RTF_Writer, sgcRichEdit_DOCX,
+  sgcUICore_Spell;
 
     FBackstage: TsgcVCLRibbonBackstage;
 

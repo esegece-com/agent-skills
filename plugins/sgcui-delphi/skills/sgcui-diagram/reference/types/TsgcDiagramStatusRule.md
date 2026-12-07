@@ -22,6 +22,8 @@ unit: sgcDiagram_Status
 | `Hide: Boolean` | `Boolean` |
 | `Dash: TsgcDiagramStatusDash` | [TsgcDiagramStatusDash](./TsgcDiagramStatusDash.md) |
 | `Animate: Boolean` | `Boolean` |
+| `State: TsgcDiagramProcessState` | [TsgcDiagramProcessState](./TsgcDiagramProcessState.md) |
+| `Flow: TsgcDiagramProcessFlow` | [TsgcDiagramProcessFlow](./TsgcDiagramProcessFlow.md) |
 
 ## Methods
 

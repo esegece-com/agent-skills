@@ -12,7 +12,7 @@ assembly: esegece.sgcDashboard
 | `bool IgnoreFilter { get; set; }` | `bool` |
 | `TsgcDashboardDataSource Source { get; set; }` | [TsgcDashboardDataSource](TsgcDashboardDataSource.md) |
 | `object Tile { get; set; }` | `object` |
-| `IList<string> ValueColumns { get; }` | `IList<string>` |
+| `TsgcDashboardStrings ValueColumns { get; }` | [TsgcDashboardStrings](TsgcDashboardStrings.md) |
 
 ## Methods
 

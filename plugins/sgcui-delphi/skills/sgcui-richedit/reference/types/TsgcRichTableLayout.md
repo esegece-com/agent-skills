@@ -25,7 +25,7 @@ unit: sgcRichEdit_Layout
 ```pascal
 procedure Layout(aTable: TsgcRichTable; aWidth: Double);
 function IsCurrent(aWidth: Double): Boolean;
-function CellBorder(aCell: TsgcRichCellLayout; aSide: TsgcRichSide) : TsgcRichBorder;
+function CellBorder(aCell: TsgcRichCellLayout; aSide: TsgcRichSide): TsgcRichBorder;
 function CellAt(aRow, aCol: Integer): TsgcRichCellLayout;
 function CellAtPoint(aX, aY: Double): TsgcRichCellLayout;
 ```

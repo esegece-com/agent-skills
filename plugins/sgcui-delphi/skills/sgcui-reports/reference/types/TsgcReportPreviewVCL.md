@@ -7,6 +7,11 @@ unit: sgcReports_Preview_VCL
 
 | Delphi | Type |
 | --- | --- |
+| `SearchResults: Integer (read-only)` | `Integer` |
+| `SearchIndex: Integer (read-only)` | `Integer` |
+| `FindBarVisible: Boolean` | `Boolean` |
+| `Thumbnails: TsgcPDFThumbnailView (read-only)` | [TsgcPDFThumbnailView](./TsgcPDFThumbnailView.md) |
+| `PreparedPages: TsgcReportPreparedPages (read-only)` | [TsgcReportPreparedPages](./TsgcReportPreparedPages.md) |
 | `FontManager: TsgcReportFontManager` | [TsgcReportFontManager](./TsgcReportFontManager.md) |
 | `PageCount: Integer (read-only)` | `Integer` |
 | `CurrentPage: Integer` | `Integer` |
@@ -23,6 +28,10 @@ unit: sgcReports_Preview_VCL
 | `Visible: Boolean` | `Boolean` |
 | `Engine: TsgcReportEngine` | [TsgcReportEngine](./TsgcReportEngine.md) |
 | `ShowToolbar: Boolean` | `Boolean` |
+| `ShowOutline: Boolean` | `Boolean` |
+| `ShowThumbnails: Boolean` | `Boolean` |
+| `ExportFormats: TsgcReportPreviewExportFormats` | `TsgcReportPreviewExportFormats` |
+| `ParameterPrompt: TsgcReportParameterPrompt` | [TsgcReportParameterPrompt](./TsgcReportParameterPrompt.md) |
 
 ## Events
 
@@ -30,12 +39,14 @@ unit: sgcReports_Preview_VCL
 | --- | --- |
 | `OnResize: TNotifyEvent` | `TNotifyEvent` |
 | `OnPageChange: TNotifyEvent` | `TNotifyEvent` |
+| `OnExport: TsgcReportPreviewExportEvent` | [TsgcReportPreviewExportEvent](./TsgcReportPreviewExportEvent.md) |
+| `OnPromptParameters: TsgcReportPromptParametersEvent` | [TsgcReportPromptParametersEvent](./TsgcReportPromptParametersEvent.md) |
 
 ## Methods
 
 ```pascal
 procedure Prepare;
-procedure LoadPrepared(aPages: TsgcReportPreparedPages);
+procedure LoadPrepared(aPages: TsgcReportPreparedPages; aOwnsPages: Boolean = False);
 procedure Clear;
 procedure FirstPage;
 procedure PriorPage;
@@ -47,5 +58,12 @@ procedure FitWidth;
 procedure FitPage;
 procedure Print(const aTitle: string = '');
 procedure SaveToPDF(const aFileName: string);
+function ExportToFile(aFormat: TsgcReportPreviewExportFormat; const aFileName: string): Boolean;
+function ExportWithDialog(aFormat: TsgcReportPreviewExportFormat): Boolean;
+function PromptParameters: Boolean;
+function SearchText(const aText: string; aMatchCase: Boolean = False; aWholeWord: Boolean = False): Boolean;
+function SearchNext: Boolean;
+function SearchPrevious: Boolean;
+procedure ClearSearch;
 ```
 

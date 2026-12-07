@@ -68,6 +68,7 @@ procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 function ShowEditor: Boolean;
 procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
 procedure ContentChanged;
 procedure OverlayChanged;
 function ClientToLogical(const aPoint: TPoint): TPoint;

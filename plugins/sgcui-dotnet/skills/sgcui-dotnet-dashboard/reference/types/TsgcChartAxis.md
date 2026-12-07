@@ -13,6 +13,7 @@ assembly: esegece.sgcCharts
 | `TsgcChartAxes Collection { get; }` | `TsgcChartAxes` |
 | `TsgcChartDateTimeUnit DateTimeUnit { get; }` | `TsgcChartDateTimeUnit` |
 | `string DisplayName { get; }` | `string` |
+| `CultureInfo FormatCulture { get; }` | `CultureInfo` |
 | `uint GridColor { get; set; }` | `uint` |
 | `bool GridVisible { get; set; }` | `bool` |
 | `int Index { get; }` | `int` |

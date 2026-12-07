@@ -8,6 +8,16 @@ delphi: TsgcVCLDiagramView, TsgcFMXDiagramView (unit sgcDiagram_VCL)
 Add `using esegece.sgcDiagram;` to the top of your file. Property and
 event types that link below are documented under `reference/types/`.
 
+## Overview
+
+TsgcVCLDiagramView (unit sgcDiagram_VCL) is the VCL control that shows and edits a diagram. It owns a TsgcDiagramDocument, published as Diagram, and a TsgcDiagramController that handles the mouse, the keyboard and drag and drop.
+
+### Notes
+
+- The view has no scroll bars. The wheel scrolls, Shift and the wheel scroll horizontally, Ctrl and the wheel zoom around the pointer, and the middle button, Space or the dgtPan tool pan, see Editing and Keyboard.
+- The text editor is an in place memo: Enter or leaving the memo commits, Esc cancels and Shift+Enter adds a line.
+- A drop of a TsgcVCLDiagramPalette item creates the node, or the fragment, at the drop point.
+
 ## Properties
 
 | Property | Type |
@@ -19,6 +29,7 @@ event types that link below are documented under `reference/types/`.
 | `string FontFile { get; set; }` | `string` |
 | `uint FrameCount { get; }` | `uint` |
 | `string LinkFromMember { get; set; }` | `string` |
+| `string LinkKeyMember { get; set; }` | `string` |
 | `string LinkLabelMember { get; set; }` | `string` |
 | `string LinkToMember { get; set; }` | `string` |
 | `string LinksDataMember { get; set; }` | `string` |
@@ -28,9 +39,13 @@ event types that link below are documented under `reference/types/`.
 | `double MinZoom { get; set; }` | `double` |
 | `TsgcDiagramMindMap MindMap { get; }` | [TsgcDiagramMindMap](../types/TsgcDiagramMindMap.md) |
 | `bool MindMapMode { get; set; }` | `bool` |
+| `string NodeHeightMember { get; set; }` | `string` |
 | `string NodeKeyMember { get; set; }` | `string` |
 | `string NodeLabelMember { get; set; }` | `string` |
 | `string NodeParentMember { get; set; }` | `string` |
+| `string NodeWidthMember { get; set; }` | `string` |
+| `string NodeXMember { get; set; }` | `string` |
+| `string NodeYMember { get; set; }` | `string` |
 | `string NodesDataMember { get; set; }` | `string` |
 | `object NodesDataSource { get; set; }` | `object` |
 | `uint OverlayFrameCount { get; }` | `uint` |

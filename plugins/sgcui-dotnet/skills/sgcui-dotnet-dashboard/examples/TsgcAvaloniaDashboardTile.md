@@ -61,6 +61,26 @@ using esegece.sgcUICore;
             oAmount.DisplayFormat = "#,##0.00";
             tileOrders = DoAddTile("Order lines", 0, 5, 12, 3, gridOrders);
             DoLoadOrders();
+            // the map tile of the sgcMaps bridge: one marker per server of dsServers
+            dsServers = new TsgcDashboardDataSource();
+            dsServers.Columns.Add("Server");
+            dsServers.Columns.Add("Lat");
+            dsServers.Columns.Add("Lon");
+            dsServers.AppendRow("web-01", 40.42, -3.70);
+            dsServers.AppendRow("web-02", 52.37, 4.90);
+            dsServers.AppendRow("db-01", 50.11, 8.68);
+            dsServers.AppendRow("cache-01", 39.04, -77.49);
+            dsServers.AppendRow("queue-01", 1.35, 103.82);
+            dsServers.AppendRow("backup", -33.87, 151.21);
+            Dashboard.DataSources["Servers"] = dsServers;
+            tileMap = new TsgcAvaloniaDashboardMapTile();
+            tileMap.Title = "Server locations";
+            tileMap.SetCell(sgcDashboard_Layout.sgcDashboardCell(0, 8, 12, 3));
+            Dashboard.Tiles.Add(tileMap);
+            tileMap.LatitudeColumn = "Lat";
+            tileMap.LongitudeColumn = "Lon";
+            tileMap.LabelColumn = "Server";
+            tileMap.DataSource = dsServers;
 
             // the AI query bar: DashboardAI routes the question to a tile, GridAI
             // answers the grid questions; neither has a Provider, so the rule based
@@ -144,21 +164,6 @@ using esegece.sgcUICore;
             DoCheck("the suggestions hold a grid and a KPI question",
                 QueryBar.Suggestions.Contains(CS_GRID_QUESTION) && QueryBar.Suggestions.Contains(CS_KPI_QUESTION));
             DashboardAI.CollectTiles();
-            DoCheck("DashboardAI collects the grid tile and the 4 KPI cards", DashboardAI.Tiles.Count == 5);
-            DoCheck("the orders tile starts out of view", !DoTileInView(tileOrders));
-            DoCheck("nothing to undo before the first question", !DashboardAI.CanUndo);
-
-            // a grid question: routed to the orders tile and answered by GridAI
-            int vExpected = DoCountOrders("Europe", 1000);
-            DoCheck("the grid question is answered", await DoAsk(CS_GRID_QUESTION));
-            DoCheck("the grid question goes to the orders tile", (DashboardAI.LastTile != null) &&
-                (DashboardAI.LastTile.Tile == tileOrders) &&
-                (DashboardAI.LastTile.Kind == TsgcDashboardAITileKind.datkGrid));
-            DoCheck(string.Format("the grid keeps the {0} orders of Europe above 1000", vExpected),
-                (vExpected > 0) && (gridOrders.Data.ViewCount() == vExpected));
-            DoCheck("the orders tile is scrolled into view", DoTileInView(tileOrders));
-            DoCheck("the bar explains the grid answer",
-                (QueryBar.Explanation != "") && (QueryBar.Explanation == GridAI.LastExplanation));
-            DoCheck("U
+            DoCheck("DashboardAI collects the grid tile, the map tile and the 4 KPI cards", DashboardAI.Tiles.Co
 // ... trimmed
 ```

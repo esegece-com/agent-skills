@@ -14,7 +14,7 @@ uses
 {$IFEND}
   // sgc
   sgcUICore_Theme, sgcUICore_Theme_VCL, sgcGauges_Types, sgcGauges_Model,
-  sgcGauges_Annunciator, sgcGauges_VCL;
+  sgcGauges_Annunciator, sgcGauges_Input, sgcGauges_VCL, sgcGauges_Skin;
 
     gClock: TsgcVCLClockGauge;
 

@@ -11,6 +11,7 @@ unit: sgcCharts_Buffer
 | `Y[aIndex: Integer]: Double (read-only)` | `Double` |
 | `Extra[aColumn, aIndex: Integer]: Double (read-only)` | `Double` |
 | `ExtraCount: Integer (read-only)` | `Integer` |
+| `Gaps: Boolean (read-only)` | `Boolean` |
 | `Capacity: Integer` | `Integer` |
 | `Count: Integer (read-only)` | `Integer` |
 | `Mode: TsgcChartBufferMode` | [TsgcChartBufferMode](./TsgcChartBufferMode.md) |

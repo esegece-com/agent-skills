@@ -29,6 +29,7 @@ unit: sgcPDF_Parser
 procedure LoadFromFile(const AFileName: string);
 procedure LoadFromBytes(const AData: TBytes);
 procedure LoadFromStream(AStream: TStream);
+procedure LoadFromStream(AStream: TStream; AOwnsStream: Boolean);
 procedure Parse;
 function ReadSourceBytes(AOffset: Int64; ACount: Integer): TBytes;
 procedure SaveSourceToStream(AStream: TStream);

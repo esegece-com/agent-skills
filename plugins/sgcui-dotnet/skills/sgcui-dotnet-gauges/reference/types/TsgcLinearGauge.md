@@ -23,6 +23,8 @@ assembly: esegece.sgcGauges
 | `TsgcGaugePointers Pointers { get; set; }` | [TsgcGaugePointers](TsgcGaugePointers.md) |
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](TsgcGaugeScales.md) |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](TsgcGaugeSkin.md) |
 | `int StaticStamp { get; }` | `int` |
 | `double Target { get; set; }` | `double` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |

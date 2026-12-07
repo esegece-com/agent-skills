@@ -11,4 +11,5 @@ Enumeration.
 | `dgfDrawio` |
 | `dgfVisio` |
 | `dgfGraphML` |
+| `dgfMermaid` |
 

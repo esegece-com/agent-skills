@@ -11,6 +11,7 @@ assembly: esegece.sgcRichEdit
 | `TsgcRichDocument Document { get; }` | [TsgcRichDocument](TsgcRichDocument.md) |
 | `TsgcRichFindOptions FindOptions { get; set; }` | [TsgcRichFindOptions](TsgcRichFindOptions.md) |
 | `string FindText { get; set; }` | `string` |
+| `TsgcUISpellIgnoreOnce IgnoreOnce { get; }` | [TsgcUISpellIgnoreOnce](TsgcUISpellIgnoreOnce.md) |
 | `double IndentStep { get; set; }` | `double` |
 | `TsgcRichCanPasteEvent OnCanPaste { get; set; }` | [TsgcRichCanPasteEvent](TsgcRichCanPasteEvent.md) |
 | `TsgcRichCheckWordEvent OnCheckWord { get; set; }` | [TsgcRichCheckWordEvent](TsgcRichCheckWordEvent.md) |
@@ -24,6 +25,7 @@ assembly: esegece.sgcRichEdit
 | `TsgcRichCharFormat PendingFormat { get; }` | [TsgcRichCharFormat](TsgcRichCharFormat.md) |
 | `bool ReadOnly { get; set; }` | `bool` |
 | `string ReplaceWith { get; set; }` | `string` |
+| `TsgcUISpellChecker SpellChecker { get; set; }` | [TsgcUISpellChecker](TsgcUISpellChecker.md) |
 
 ## Methods
 
@@ -51,5 +53,6 @@ assembly: esegece.sgcRichEdit
 | `void ReplaceText(TsgcRichSelection aSelection, string aText)` | `void` |
 | `string SelectedText()` | `string` |
 | `bool SpellCheckActive()` | `bool` |
+| `bool SpellRangeAt(TsgcRichPos aPos, out TsgcRichParagraph aParagraph, out TsgcRichSpellRange aRange)` | `bool` |
 | `bool WordRangeAt(TsgcRichPos aPos, out int aStart, out int aLength)` | `bool` |
 

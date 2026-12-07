@@ -8,6 +8,7 @@ unit: sgcReports_Data
 | Delphi | Type |
 | --- | --- |
 | `Active: Boolean` | `Boolean` |
+| `Buffered: Boolean (read-only)` | `Boolean` |
 | `Eof: Boolean (read-only)` | `Boolean` |
 | `RecNo: Integer (read-only)` | `Integer` |
 | `RecordCount: Integer (read-only)` | `Integer` |
@@ -27,5 +28,9 @@ procedure First;
 procedure Next;
 function FieldExists(const aName: string): Boolean;
 function GetFieldValue(const aName: string): Variant;
+function BindParameter(const aName: string; const aValue: Variant): Boolean;
+function BufferRecords: Integer;
+procedure SetBufferOrder(const aOrder: array of Integer);
+procedure ClearBuffer;
 ```
 

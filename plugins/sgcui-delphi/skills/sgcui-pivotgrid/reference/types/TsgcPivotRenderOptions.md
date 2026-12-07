@@ -8,6 +8,8 @@ unit: sgcPivotGrid_Render
 | Delphi | Type |
 | --- | --- |
 | `RowLayout: TsgcPivotRowLayout` | `TsgcPivotRowLayout` |
+| `RepeatItemLabels: Boolean` | `Boolean` |
+| `BlankRowAfterItem: Boolean` | `Boolean` |
 | `RowHeight: Integer` | `Integer` |
 | `HeaderHeight: Integer` | `Integer` |
 | `IndentWidth: Integer` | `Integer` |

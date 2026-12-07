@@ -19,6 +19,10 @@ unit: sgcEditors_Picker
 | `ViewWidth: Double (read-only)` | `Double` |
 | `ViewHeight: Double (read-only)` | `Double` |
 | `Kind: TsgcDatePickerKind` | [TsgcDatePickerKind](./TsgcDatePickerKind.md) |
+| `TwoDigitYearPivot: Integer` | `Integer` |
+| `AllowDayOnly: Boolean` | `Boolean` |
+| `ClampInvalidDay: Boolean` | `Boolean` |
+| `DayStepKeys: Boolean` | `Boolean` |
 | `Value: TDateTime` | `TDateTime` |
 | `DisplayFormat: string` | `string` |
 | `AllowEmpty: Boolean` | `Boolean` |
@@ -43,6 +47,7 @@ unit: sgcEditors_Picker
 | Delphi | Type |
 | --- | --- |
 | `OnParseError: TsgcDatePickerParseErrorEvent` | [TsgcDatePickerParseErrorEvent](./TsgcDatePickerParseErrorEvent.md) |
+| `OnShortcutKey: TsgcDatePickerShortcutKeyEvent` | [TsgcDatePickerShortcutKeyEvent](./TsgcDatePickerShortcutKeyEvent.md) |
 | `OnModelChange: TsgcEditorModelChangeEvent` | [TsgcEditorModelChangeEvent](./TsgcEditorModelChangeEvent.md) |
 | `OnMeasure: TsgcEditorMeasureEvent` | [TsgcEditorMeasureEvent](./TsgcEditorMeasureEvent.md) |
 
@@ -59,6 +64,7 @@ procedure SegmentSelection(aSegment: Integer; out aSelStart, aSelLength: Integer
 function StepSegment(aSegment, aDelta: Integer): Boolean;
 function ParseText(const aText: string; out aValue: TDateTime): Boolean;
 function CommitText(const aText: string): Boolean;
+function ShortcutKey(aKey: Char; const aText: string; out aValue: TDateTime): Boolean;
 procedure Clear;
 function HasCalendar: Boolean;
 function HasTimeList: Boolean;
@@ -86,6 +92,8 @@ function MouseUp(aButton: TsgcEditorMouseButton; aShift: TShiftState; aX, aY: Do
 function MouseWheel(aShift: TShiftState; aWheelDelta: Integer; aX, aY: Double): Boolean;
 function MouseLeave: Boolean;
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 ```
 

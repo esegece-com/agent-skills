@@ -8,8 +8,10 @@ assembly: esegece.sgcGrid
 | Property | Type |
 | --- | --- |
 | `bool AutoInsert { get; set; }` | `bool` |
+| `TsgcCalcGraph CalcGraph { get; }` | `TsgcCalcGraph` |
 | `TsgcGridCellFormats CellFormats { get; }` | `TsgcGridCellFormats` |
 | `TsgcGridColumns Columns { get; }` | [TsgcGridColumns](TsgcGridColumns.md) |
+| `bool DynamicArrays { get; set; }` | `bool` |
 | `IsgcGridEditSink EditSink { get; set; }` | `IsgcGridEditSink` |
 | `string FilterText { get; set; }` | `string` |
 | `string FindFilterText { get; set; }` | `string` |
@@ -39,8 +41,10 @@ assembly: esegece.sgcGrid
 | `int AppendRow(string aKey, object[] aValues)` | `int` |
 | `void BeginServerReads()` | `void` |
 | `void BeginUpdate()` | `void` |
+| `bool CanMoveStoreRows()` | `bool` |
 | `TsgcGridCellChange CellChange(int aRow, int aCol, long aNow)` | `TsgcGridCellChange` |
 | `TsgcGridCellChange CellChange(int aRow, int aCol)` | `TsgcGridCellChange` |
+| `int CellClearedFormatId(int aRow, int aCol)` | `int` |
 | `TsgcGridCellFormat CellFormat(int aRow, int aCol)` | [TsgcGridCellFormat](TsgcGridCellFormat.md) |
 | `int CellFormatId(int aRow, int aCol)` | `int` |
 | `int CellFormatIdByKey(string aKey, string aField)` | `int` |
@@ -48,6 +52,7 @@ assembly: esegece.sgcGrid
 | `object Cells(int aRow, int aCol)` | `object` |
 | `void Clear()` | `void` |
 | `void ClearCellFormats()` | `void` |
+| `void ClearFilterCondition()` | `void` |
 | `bool ColumnFiltersActive()` | `bool` |
 | `bool DeleteRow(string aKey)` | `bool` |
 | `bool EditDeleteRow(string aKey, out string aError)` | `bool` |
@@ -55,18 +60,23 @@ assembly: esegece.sgcGrid
 | `bool EditWriteRow(string aKey, string[] aFields, object[] aValues, out string aError)` | `bool` |
 | `void EndServerReads()` | `void` |
 | `void EndUpdate()` | `void` |
+| `void GetFilterCondition(TsgcUIFilter aFilter)` | `void` |
 | `void GetFilterValues(int aCol, TsgcGridFilterValueList aList, bool aCascade)` | `void` |
 | `long GetTick()` | `long` |
 | `int GetViewKeys(int aFirst, int aLast, string[] aKeys)` | `int` |
 | `bool HasCellFormats()` | `bool` |
+| `bool HasFilterCondition()` | `bool` |
 | `int InsertRow(int aStoreIndex, string aKey, object[] aValues)` | `int` |
 | `void InvalidateView()` | `void` |
 | `bool IsFormula(int aRow, int aCol)` | `bool` |
+| `bool IsSpilled(int aRow, int aCol)` | `bool` |
 | `bool IsUpdating()` | `bool` |
 | `string KeyOf(int aRow)` | `string` |
 | `void Lock()` | `void` |
 | `bool MoveRow(string aKey, int aStoreIndex)` | `bool` |
+| `bool MoveRowByKey(string aKey, int aStoreIndex)` | `bool` |
 | `object RawCells(int aRow, int aCol)` | `object` |
+| `void Recalculate()` | `void` |
 | `int RowCount()` | `int` |
 | `int RowOfKey(string aKey)` | `int` |
 | `bool ServerEnsureRows(int aFirst, int aLast, bool aWait)` | `bool` |
@@ -78,10 +88,13 @@ assembly: esegece.sgcGrid
 | `void SetCellFormat(int aRow, int aCol, TsgcGridCellFormat aFormat)` | `void` |
 | `void SetCellFormatId(int aRow, int aCol, int aId)` | `void` |
 | `bool SetCellFormatIdByKey(string aKey, string aField, int aId)` | `bool` |
+| `bool SetFilterCondition(TsgcUIFilter aFilter)` | `bool` |
 | `void SetLayoutFields(string[] aFields)` | `void` |
 | `void ShareLock(TsgcGridData aOwner)` | `void` |
+| `bool SortActive()` | `bool` |
 | `int StoreCellFormatId(int aStoreRow, int aCol)` | `int` |
 | `object StoreCells(int aStoreRow, int aCol)` | `object` |
+| `int StoreIndexOfKey(string aKey)` | `int` |
 | `string StoreKeyOf(int aStoreRow)` | `string` |
 | `void TableAddListener(TsgcUINotifyEvent aListener)` | `void` |
 | `int TableColCount()` | `int` |

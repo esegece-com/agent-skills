@@ -7,7 +7,10 @@ unit: sgcGrid_Workbook
 
 | Delphi | Type |
 | --- | --- |
+| `Names: TsgcGridNames (read-only)` | `TsgcGridNames` |
+| `DynamicArrays: Boolean` | `Boolean` |
 | `Sheets[aIndex: Integer]: TsgcGridSheet (read-only)` | `TsgcGridSheet` |
+| `XLSXExtension: TObject` | `TObject` |
 
 ## Events
 
@@ -27,5 +30,7 @@ function Delete(aIndex: Integer): Boolean;
 function Move(aFrom, aTo: Integer): Boolean;
 function Rename(aIndex: Integer; const aName: string): Boolean;
 procedure Reset;
+procedure AdjustReferences(aSheet: Integer; aRows: Boolean; aAt, aCount: Integer);
+procedure Recalculate;
 ```
 

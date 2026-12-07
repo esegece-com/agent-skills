@@ -27,6 +27,7 @@ using esegece.sgcUICore;
             TsgcWpfDashboardGaugeTile.Register();
             TsgcWpfDashboardGridTile.Register();
             TsgcWpfDashboardPivotTile.Register();
+            TsgcWpfDashboardMapTile.Register();
 
             DoCreateSales();
             DoCreateTiles();
@@ -131,6 +132,14 @@ using esegece.sgcUICore;
                 oPivot.ColumnField = "Product";
                 oPivot.ValueField = "Revenue";
             }
+            else if (oTile is TsgcWpfDashboardMapTile)
+            {
+                TsgcWpfDashboardMapTile oMap = (TsgcWpfDashboardMapTile)oTile;
+                oTile.Title = "Sales by country";
+                oMap.LatitudeColumn = "Lat";
+                oMap.LongitudeColumn = "Lon";
+                oMap.LabelColumn = "Country";
+            }
             DoUpdateStatus();
         }
 
@@ -150,7 +159,7 @@ using esegece.sgcUICore;
                 }
                 ListBox oPalette = FindChild<ListBox>(DesignPanel, null);
                 DoCheck("palette lists the kinds: " + vKinds.Trim(), vKinds.Contains("chart") && vKinds.Contains("gauge") &&
-                    vKinds.Contains("grid") && vKinds.Contains("pivot") && (oPalette != null) &&
+                    vKinds.Contains("grid") && vKinds.Contains("pivot") && vKinds.Contains("map") && (oPalette != null) &&
                     (oPalette.Items.Count == vKinds.Trim().Split(' ').Length));
 
                 // EditMode through the check box of the panel: a click, as the user does
@@ -170,13 +179,6 @@ using esegece.sgcUICore;
                 {
                     vName = oTile.Name;
                     TsgcWpfDashboardPivotTile oPivot = oTile as TsgcWpfDashboardPivotTile;
-                    DoCheck("TileAdded binds the data source", (oPivot != null) && (oPivot.DataSource == dsSales) &&
-                        (oPivot.View.TableRowCount() == 204));
-                }
-                DoCheck("tile count grows by one", TileCount == vCount + 1);
-                DoCheck("CanUndo after AddTile", Dashboard.CanUndo);
-                Dashboard.Undo();
-                DoEvents();
-                DoCheck("Undo removes the added tile", (TileCount == vCount) && (FindTile(vName) == null
+                    DoCheck("TileAdded binds the data source", (oPivot != null) && (o
 // ... trimmed
 ```

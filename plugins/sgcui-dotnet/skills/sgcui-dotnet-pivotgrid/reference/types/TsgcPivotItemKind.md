@@ -10,4 +10,5 @@ Enumeration.
 | `pvkMember` |
 | `pvkTotal` |
 | `pvkGrandTotal` |
+| `pvkBlank` |
 

@@ -13,7 +13,7 @@ assembly: esegece.sgcReports
 | `int Columns { get; set; }` | `int` |
 | `string DisplayName { get; }` | `string` |
 | `double Height { get; set; }` | `double` |
-| `int Index { get; }` | `int` |
+| `int Index { get; set; }` | `int` |
 | `TsgcReportMargins Margins { get; set; }` | `TsgcReportMargins` |
 | `string Name { get; set; }` | `string` |
 | `TsgcReportOrientation Orientation { get; set; }` | `TsgcReportOrientation` |

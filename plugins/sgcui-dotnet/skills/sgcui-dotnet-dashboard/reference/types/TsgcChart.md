@@ -14,19 +14,24 @@ assembly: esegece.sgcCharts
 | `TsgcUIRect ContentRect { get; }` | [TsgcUIRect](TsgcUIRect.md) |
 | `double ContentScale { get; }` | `double` |
 | `TsgcChartDrawings Drawings { get; set; }` | `TsgcChartDrawings` |
+| `CultureInfo FormatCulture { get; set; }` | `CultureInfo` |
 | `TsgcChartInteraction Interaction { get; set; }` | `TsgcChartInteraction` |
 | `TsgcChartLegend Legend { get; set; }` | `TsgcChartLegend` |
+| `int LegendEntryCount { get; }` | `int` |
+| `int LegendHiddenCount { get; }` | `int` |
 | `TsgcUIRect LegendRect { get; }` | [TsgcUIRect](TsgcUIRect.md) |
 | `TsgcChartMargins Margins { get; set; }` | `TsgcChartMargins` |
 | `int MaxFPS { get; set; }` | `int` |
 | `bool MirrorPlot { get; set; }` | `bool` |
 | `TsgcChartHitEvent OnCrosshairMove { get; set; }` | [TsgcChartHitEvent](TsgcChartHitEvent.md) |
+| `TsgcChartRangeChangeEvent OnRangeChange { get; set; }` | `TsgcChartRangeChangeEvent` |
 | `TsgcChartHitEvent OnSeriesClick { get; set; }` | [TsgcChartHitEvent](TsgcChartHitEvent.md) |
 | `TsgcChartNotifyEvent OnZoom { get; set; }` | `TsgcChartNotifyEvent` |
 | `TsgcChartPalette Palette { get; set; }` | `TsgcChartPalette` |
 | `TsgcChartPanes Panes { get; set; }` | `TsgcChartPanes` |
 | `uint PlotBackgroundColor { get; set; }` | `uint` |
 | `TsgcUIRect PlotRect { get; }` | [TsgcUIRect](TsgcUIRect.md) |
+| `TsgcChartRangeSelector RangeSelector { get; set; }` | `TsgcChartRangeSelector` |
 | `double Scale { get; set; }` | `double` |
 | `int SeriesCount { get; }` | `int` |
 | `TsgcChartTitle Subtitle { get; set; }` | `TsgcChartTitle` |
@@ -55,6 +60,8 @@ assembly: esegece.sgcCharts
 | `void Invalidate()` | `void` |
 | `void InvalidateOverlay()` | `void` |
 | `bool IsSeriesDrawn(TsgcChartSeries aSeries)` | `bool` |
+| `int LegendEntryAt(double X, double Y, out TsgcChartSeries aSeries, out int aItem)` | `int` |
+| `TsgcUIRect LegendEntryRect(int aIndex)` | [TsgcUIRect](TsgcUIRect.md) |
 | `void MoveSplitter(int aIndex, double Y)` | `void` |
 | `TsgcUIRect PaneRect(int aIndex)` | [TsgcUIRect](TsgcUIRect.md) |
 | `double PlotX(double X, double Y, bool aAlways)` | `double` |

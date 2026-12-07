@@ -11,6 +11,7 @@ unit: sgcDiagram_Status
 | `Phase: Boolean (read-only)` | `Boolean` |
 | `AccEvents: Integer (read-only)` | `Integer` |
 | `FlushCount: Integer (read-only)` | `Integer` |
+| `FlowStep: Integer (read-only)` | `Integer` |
 | `ReduceMotion: Boolean` | `Boolean` |
 | `View: TComponent` | `TComponent` |
 | `Table: TComponent` | `TComponent` |
@@ -37,6 +38,7 @@ procedure Flush;
 procedure Clear;
 procedure Refresh;
 procedure Tick;
+procedure FlowTick;
 function EffectsOf(aItem: TsgcDiagramItem; out aEffects: TsgcDiagramStatusEffects): Boolean;
 function ValueOf(const aKey, aField: string): Variant;
 ```

@@ -1,40 +1,25 @@
 # TsgcReportPDFExport - Example
 
-Extracted from `frmMain.pas` in the **Reports/Delphi/MigrateFromQuickReport** demo: the interface `uses` clause, the `TsgcReportPDFExport` instance declarations and the routines that use them.
+Extracted from `uReportExportPrint.pas` in the **Reports/Delphi/00.QuickStart/04.ReportExportPrint** demo: the interface `uses` clause, the `TsgcReportPDFExport` instance declarations and the routines that use them.
 
 API reference: [TsgcReportPDFExport](../reference/api/TsgcReportPDFExport.md)
-Source demo: `Reports/Delphi/MigrateFromQuickReport` (file `frmMain.pas`)
+Source demo: `Reports/Delphi/00.QuickStart/04.ReportExportPrint` (file `uReportExportPrint.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Classes,
-  Graphics, Controls, Forms, Dialogs, StdCtrls,
-  ExtCtrls, DB, DBClient, MidasLib,
+  SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, Dialogs, DB,
+  DBClient, MidasLib,
   // sgc
-  sgcReports_Types, sgcReports_Model, sgcReports_Data, sgcReports_Layout,
-  sgcReports_Engine,
-  sgcReports_Export_PDF, sgcReports_Preview_VCL;
+  sgcReports_Model, sgcReports_Data, sgcReports_Layout, sgcReports_Engine,
+  sgcReports_Export_PDF, sgcReports_Export_XLSX, sgcReports_Export_CSV,
+  sgcReports_Export_Image, sgcReports_Preview_VCL;
 
     pdfExport: TsgcReportPDFExport;
 
-procedure TformMain.SavePDF(aPDFUA: Boolean; const aFileName: string);
-var
-  oPages: TsgcReportPreparedPages;
-  vFileName: string;
+procedure TfrmReportExportPrint.btnPDFClick(Sender: TObject);
 begin
-  // QuickReport: QuickRep1.ExportToFilter(TQRPDFDocumentFilter.Create(...))
-  vFileName := ExtractFilePath(ParamStr(0)) + aFileName;
-  // PDF/UA: a tagged PDF (headings, reading order, alternate texts); Title
-  // and Language are set on pdfExport in the form
-  pdfExport.PDFUA := aPDFUA;
-  oPages := sgcEngine.Prepare;
-  try
-    pdfExport.SaveToFile(oPages, vFileName);
-  finally
-    oPages.Free;
-  end;
-  lblStatus.Caption := Format('Saved %s (%d warnings)',
-    [vFileName, pdfExport.Warnings.Count]);
+  pdfExport.SaveToFile(FPages, GetFileName('products.pdf'));
+  lblStatus.Caption := 'Saved ' + GetFileName('products.pdf');
 end;
 
 ```

@@ -10,6 +10,7 @@ assembly: esegece.sgcPivotGrid.Wpf
 | `uint AccentColor { get; set; }` | `uint` |
 | `bool AlternateRows { get; set; }` | `bool` |
 | `bool AutoColumnWidths { get; set; }` | `bool` |
+| `bool BlankRowAfterItem { get; set; }` | `bool` |
 | `TsgcPivotFields Fields { get; }` | [TsgcPivotFields](TsgcPivotFields.md) |
 | `double FontSize { get; set; }` | `double` |
 | `TsgcPivotFormatRules FormatRules { get; }` | [TsgcPivotFormatRules](TsgcPivotFormatRules.md) |
@@ -32,14 +33,18 @@ assembly: esegece.sgcPivotGrid.Wpf
 | `TsgcUINotifyEvent OnSelectionChange { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
 | `uint OverlayFrameCount { get; }` | `uint` |
 | `TsgcPivotEngine Pivot { get; set; }` | [TsgcPivotEngine](TsgcPivotEngine.md) |
+| `TsgcPivotPrefilterBarPart PrefilterBarHot { get; }` | [TsgcPivotPrefilterBarPart](TsgcPivotPrefilterBarPart.md) |
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](TsgcUIPageSettings.md) |
 | `TsgcPivotGridRenderer Renderer { get; }` | [TsgcPivotGridRenderer](TsgcPivotGridRenderer.md) |
+| `bool RepeatItemLabels { get; set; }` | `bool` |
 | `int RowHeight { get; set; }` | `int` |
 | `TsgcPivotRowLayout RowLayout { get; set; }` | [TsgcPivotRowLayout](TsgcPivotRowLayout.md) |
 | `int ScrollX { get; set; }` | `int` |
 | `int SelectedCol { get; set; }` | `int` |
 | `int SelectedRow { get; set; }` | `int` |
+| `Rect Selection { get; }` | `Rect` |
 | `bool ShowExpandButtons { get; set; }` | `bool` |
+| `bool ShowPrefilterBar { get; set; }` | `bool` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |
 | `int TopRow { get; set; }` | `int` |
 | `bool TotalsBold { get; set; }` | `bool` |
@@ -49,9 +54,13 @@ assembly: esegece.sgcPivotGrid.Wpf
 | Method | Returns |
 | --- | --- |
 | `void BeginInit()` | `void` |
+| `void BuildClipboardData(bool aSelection, out string aText, out string aCSV, out string aHTML)` | `void` |
 | `Point ClientToLogical(Point aPoint)` | `Point` |
 | `void ContentChanged()` | `void` |
+| `void CopySelectionToClipboard()` | `void` |
+| `void CopyToClipboard()` | `void` |
 | `TsgcUIPageSource CreatePrintSource()` | [TsgcUIPageSource](TsgcUIPageSource.md) |
+| `bool EditPrefilter()` | `bool` |
 | `void EndInit()` | `void` |
 | `void ExportToPDF(string aFileName)` | `void` |
 | `void ExportToPDF(Stream aStream)` | `void` |
@@ -61,6 +70,7 @@ assembly: esegece.sgcPivotGrid.Wpf
 | `void LoadLayoutFromString(string aJSON)` | `void` |
 | `Rect LogicalToClient(Rect aRect)` | `Rect` |
 | `void OverlayChanged()` | `void` |
+| `bool PrefilterBarVisible()` | `bool` |
 | `void Print(bool aShowDialog)` | `void` |
 | `void Recalculate()` | `void` |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` |
@@ -77,7 +87,9 @@ assembly: esegece.sgcPivotGrid.Wpf
 | `void SaveToSVG(string aFileName, int aWidth, int aHeight)` | `void` |
 | `void SaveToSVG(Stream aStream, int aWidth, int aHeight)` | `void` |
 | `void SaveToXLSX(Stream aStream, string aSheetName)` | `void` |
+| `void SaveToXLSX(Stream aStream, string aSheetName, bool aPivotTable)` | `void` |
 | `void SaveToXLSX(string aFileName, string aSheetName)` | `void` |
+| `void SaveToXLSX(string aFileName, string aSheetName, bool aPivotTable)` | `void` |
 | `void ScrollToCell(int aRowItem, int aDataCol)` | `void` |
 | `bool ShowPrintPreview()` | `bool` |
 

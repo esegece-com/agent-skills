@@ -7,10 +7,16 @@ Add the listed `unit` to your `uses` clause to use a component.
 
 | Component | unit |
 | --- | --- |
+| [TsgcDashboardActivityModel](api/TsgcDashboardActivityModel.md) | sgcDashboard_Activity |
 | [TsgcVCLKPICard](api/TsgcVCLKPICard.md) | sgcDashboard_KPI_VCL |
+| [TsgcVCLDashboardTileLauncher](api/TsgcVCLDashboardTileLauncher.md) | sgcDashboard_TileLauncher_VCL |
 | [TsgcVCLDashboard](api/TsgcVCLDashboard.md) | sgcDashboard_VCL |
 | [TsgcVCLDashboardTile](api/TsgcVCLDashboardTile.md) | sgcDashboard_VCL |
 | [TsgcVCLDashboardAI](api/TsgcVCLDashboardAI.md) | sgcDashboard_AI_VCL |
+| [TsgcVCLActivityFeed](api/TsgcVCLActivityFeed.md) | sgcDashboard_Activity_VCL |
+| [TsgcVCLAuditTrail](api/TsgcVCLAuditTrail.md) | sgcDashboard_Activity_VCL |
+| [TsgcVCLDashboardActivityTile](api/TsgcVCLDashboardActivityTile.md) | sgcDashboard_ActivityTile_VCL |
+| [TsgcVCLDashboardAuditTile](api/TsgcVCLDashboardAuditTile.md) | sgcDashboard_ActivityTile_VCL |
 | [TsgcVCLDashboardDesignPanel](api/TsgcVCLDashboardDesignPanel.md) | sgcDashboard_Designer_VCL |
 
 ## sgcDashboard_RegFMX
@@ -18,9 +24,14 @@ Add the listed `unit` to your `uses` clause to use a component.
 | Component | unit |
 | --- | --- |
 | [TsgcFMXKPICard](api/TsgcFMXKPICard.md) | sgcDashboard_KPI_FMX |
+| [TsgcFMXDashboardTileLauncher](api/TsgcFMXDashboardTileLauncher.md) | sgcDashboard_TileLauncher_FMX |
 | [TsgcFMXDashboard](api/TsgcFMXDashboard.md) | sgcDashboard_FMX |
 | [TsgcFMXDashboardTile](api/TsgcFMXDashboardTile.md) | sgcDashboard_FMX |
 | [TsgcFMXDashboardAI](api/TsgcFMXDashboardAI.md) | sgcDashboard_AI_FMX |
+| [TsgcFMXActivityFeed](api/TsgcFMXActivityFeed.md) | sgcDashboard_Activity_FMX |
+| [TsgcFMXAuditTrail](api/TsgcFMXAuditTrail.md) | sgcDashboard_Activity_FMX |
+| [TsgcFMXDashboardActivityTile](api/TsgcFMXDashboardActivityTile.md) | sgcDashboard_ActivityTile_FMX |
+| [TsgcFMXDashboardAuditTile](api/TsgcFMXDashboardAuditTile.md) | sgcDashboard_ActivityTile_FMX |
 | [TsgcFMXDashboardDesignPanel](api/TsgcFMXDashboardDesignPanel.md) | sgcDashboard_Designer_FMX |
 
 ## sgcDashboardCharts_Reg

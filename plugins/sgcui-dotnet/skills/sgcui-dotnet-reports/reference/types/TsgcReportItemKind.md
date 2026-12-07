@@ -17,4 +17,6 @@ Enumeration.
 | `rikRichText` |
 | `rikCrosstab` |
 | `rikCustom` |
+| `rikTable` |
+| `rikCheckBox` |
 

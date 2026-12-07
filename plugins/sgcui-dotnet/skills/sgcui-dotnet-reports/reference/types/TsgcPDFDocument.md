@@ -87,6 +87,7 @@ assembly: esegece.sgcPDF
 | `void SetDecryptionCertificate(byte[] APFX, string APassword)` | `void` |
 | `void SetDecryptionCertificateFromStore(string AStoreName)` | `void` |
 | `void SetEncryption(TsgcPDFEncryptionMethod AMethod, string AUserPassword, string AOwnerPassword)` | `void` |
+| `void SetEncryption(TsgcPDFEncryptionMethod AMethod, string AUserPassword, string AOwnerPassword, TsgcPDFPermissions APermissions)` | `void` |
 | `void SetOutputIntent(string AOutputConditionIdentifier, string AInfo, string ARegistryName, Stream AICCProfile, string ASubtype)` | `void` |
 | `void SetPDFALevel(TsgcPDFALevel ALevel)` | `void` |
 | `void SetPassword(string APassword)` | `void` |

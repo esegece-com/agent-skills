@@ -23,7 +23,7 @@ unit: sgcCharts_Buffer
 ```pascal
 procedure Append(const aX, aOpen, aHigh, aLow, aClose: Double; const aVolume: Double = 0);
 procedure AppendBatch(const aX, aOpen, aHigh, aLow, aClose, aVolume: array of Double);
-function First(out aX, aOpen, aHigh, aLow, aClose, aVolume: Double) : Boolean;
+function First(out aX, aOpen, aHigh, aLow, aClose, aVolume: Double): Boolean;
 function Last(out aX, aOpen, aHigh, aLow, aClose, aVolume: Double): Boolean;
 function UpdateLast(const aX, aOpen, aHigh, aLow, aClose, aVolume: Double): Boolean;
 procedure Snapshot(var aSnap: TsgcChartOHLCSnapshot);

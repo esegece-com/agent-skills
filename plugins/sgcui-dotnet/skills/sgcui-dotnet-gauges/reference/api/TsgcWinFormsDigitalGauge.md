@@ -32,6 +32,8 @@ event types that link below are documented under `reference/types/`.
 | `uint SegmentColor { get; set; }` | `uint` |
 | `bool ShowGhost { get; set; }` | `bool` |
 | `double Skew { get; set; }` | `double` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `string Text { get; set; }` | `string` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `TsgcGaugeThresholds Thresholds { get; set; }` | [TsgcGaugeThresholds](../types/TsgcGaugeThresholds.md) |

@@ -1,9 +1,9 @@
 # TsgcPDFBarcodeFMX - Example
 
-Extracted from `frmMainFMX.pas` in the **PDF/Delphi/PDFBarcodeControlsFMX** demo: the interface `uses` clause, the `TsgcPDFBarcodeFMX` instance declarations and the routines that use them.
+Extracted from `frmMainFMX.pas` in the **PDF/FMX/PDFBarcodeControls** demo: the interface `uses` clause, the `TsgcPDFBarcodeFMX` instance declarations and the routines that use them.
 
 API reference: [TsgcPDFBarcodeFMX](../reference/api/TsgcPDFBarcodeFMX.md)
-Source demo: `PDF/Delphi/PDFBarcodeControlsFMX` (file `frmMainFMX.pas`)
+Source demo: `PDF/FMX/PDFBarcodeControls` (file `frmMainFMX.pas`)
 
 ```pascal
 uses

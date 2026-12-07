@@ -28,6 +28,8 @@ event types that link below are documented under `reference/types/`.
 | `TsgcGaugeTileClickEvent OnTileClick { get; set; }` | [TsgcGaugeTileClickEvent](../types/TsgcGaugeTileClickEvent.md) |
 | `uint OverlayFrameCount { get; }` | `uint` |
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `TsgcGaugeAnnunciatorTiles Tiles { get; set; }` | [TsgcGaugeAnnunciatorTiles](../types/TsgcGaugeAnnunciatorTiles.md) |
 | `string Title { get; set; }` | `string` |

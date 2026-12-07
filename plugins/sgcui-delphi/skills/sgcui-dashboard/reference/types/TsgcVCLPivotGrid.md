@@ -7,11 +7,13 @@ unit: sgcPivotGrid_VCL
 
 | Delphi | Type |
 | --- | --- |
+| `PrefilterBarHot: TsgcPivotPrefilterBarPart (read-only)` | [TsgcPivotPrefilterBarPart](./TsgcPivotPrefilterBarPart.md) |
 | `Renderer: TsgcPivotGridRenderer (read-only)` | [TsgcPivotGridRenderer](./TsgcPivotGridRenderer.md) |
 | `TopRow: Integer` | `Integer` |
 | `ScrollX: Integer` | `Integer` |
 | `SelectedRow: Integer` | `Integer` |
 | `SelectedCol: Integer` | `Integer` |
+| `Selection: TRect (read-only)` | `TRect` |
 | `Align` |  |
 | `Anchors: TAnchors` | `TAnchors` |
 | `Constraints: TSizeConstraints` | `TSizeConstraints` |
@@ -25,6 +27,8 @@ unit: sgcPivotGrid_VCL
 | `BorderStyle: TBorderStyle` | `TBorderStyle` |
 | `Pivot: TsgcPivotEngine` | [TsgcPivotEngine](./TsgcPivotEngine.md) |
 | `RowLayout: TsgcPivotRowLayout` | [TsgcPivotRowLayout](./TsgcPivotRowLayout.md) |
+| `RepeatItemLabels: Boolean` | `Boolean` |
+| `BlankRowAfterItem: Boolean` | `Boolean` |
 | `RowHeight: Integer` | `Integer` |
 | `HeaderHeight: Integer` | `Integer` |
 | `IndentWidth: Integer` | `Integer` |
@@ -34,6 +38,7 @@ unit: sgcPivotGrid_VCL
 | `GridLines: Boolean` | `Boolean` |
 | `AlternateRows: Boolean` | `Boolean` |
 | `TotalsBold: Boolean` | `Boolean` |
+| `ShowPrefilterBar: Boolean` | `Boolean` |
 | `ShowExpandButtons: Boolean` | `Boolean` |
 | `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
 | `AccentColor: TsgcUIColor` | `TsgcUIColor` |
@@ -65,18 +70,30 @@ unit: sgcPivotGrid_VCL
 
 ```pascal
 function HitTest(X, Y: Integer): TsgcPivotHitInfo;
+function EditPrefilter: Boolean;
+function PrefilterBarVisible: Boolean;
 procedure ScrollToCell(aRowItem, aDataCol: Integer);
 procedure Recalculate;
 procedure SaveToPNG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure SaveToPNG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0);
 procedure SaveToSVG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure SaveToSVG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure BuildClipboardData(aSelection: Boolean; out aText, aCSV, aHTML: string);
+procedure CopyToClipboard;
+procedure CopySelectionToClipboard;
 procedure SaveToCSV(const aFileName: string);
+procedure SaveToCSV(aStream: TStream);
 procedure SaveToJSON(const aFileName: string);
+procedure SaveToJSON(aStream: TStream);
 procedure SaveToHTML(const aFileName: string);
-procedure SaveToXLSX(aStream: TStream; const aSheetName: string = '');
+procedure SaveToHTML(aStream: TStream);
+procedure SaveToXLSX(aStream: TStream; const aSheetName: string = ''; aPivotTable: Boolean = False);
+procedure SaveToXLSX(const aFileName: string; const aSheetName: string = ''; aPivotTable: Boolean = False);
 function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
 function SaveLayoutToString: string;
 procedure LoadLayoutFromString(const aJSON: string);
 procedure SaveLayoutToFile(const aFileName: string);

@@ -10,7 +10,7 @@ Every demo below ships with the product. The path is relative to the
 - `TsgcPivotGridAIQuery` -> `PivotGrid\AskYourPivot\Program.cs`
 - `TsgcPivotSource_DataSet` -> `Suite\ERP\Modules\ErpModAnalytics.cs`
 - `TsgcPivotSource_Table` -> `PivotGrid\GridToPivotToChart\Program.cs`
-- `TsgcWinFormsPivotFieldList` -> `PivotGrid\AdvancedPivot\Program.cs`
+- `TsgcWinFormsPivotFieldList` -> `PivotGrid\PivotChart\Program.cs`
 - `TsgcWinFormsPivotGrid` -> `PivotGrid\GridToPivotToChart\Program.cs`
 - `TsgcWpfPivotFieldList` -> `Suite\ThemeGallery\Wpf\TGallerySample.cs`
 - `TsgcWpfPivotGrid` -> `Suite\PrintPreview\Wpf\PPWindow.cs`

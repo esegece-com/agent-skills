@@ -27,6 +27,7 @@ using esegece.sgcUICore;
             TsgcWpfDashboardGaugeTile.Register();
             TsgcWpfDashboardGridTile.Register();
             TsgcWpfDashboardPivotTile.Register();
+            TsgcWpfDashboardMapTile.Register();
 
             DoCreateSales();
             DoCreateTiles();
@@ -97,6 +98,14 @@ using esegece.sgcUICore;
                 oPivot.ColumnField = "Product";
                 oPivot.ValueField = "Revenue";
             }
+            else if (oTile is TsgcWpfDashboardMapTile)
+            {
+                TsgcWpfDashboardMapTile oMap = (TsgcWpfDashboardMapTile)oTile;
+                oTile.Title = "Sales by country";
+                oMap.LatitudeColumn = "Lat";
+                oMap.LongitudeColumn = "Lon";
+                oMap.LabelColumn = "Country";
+            }
             DoUpdateStatus();
         }
 
@@ -116,7 +125,7 @@ using esegece.sgcUICore;
                 }
                 ListBox oPalette = FindChild<ListBox>(DesignPanel, null);
                 DoCheck("palette lists the kinds: " + vKinds.Trim(), vKinds.Contains("chart") && vKinds.Contains("gauge") &&
-                    vKinds.Contains("grid") && vKinds.Contains("pivot") && (oPalette != null) &&
+                    vKinds.Contains("grid") && vKinds.Contains("pivot") && vKinds.Contains("map") && (oPalette != null) &&
                     (oPalette.Items.Count == vKinds.Trim().Split(' ').Length));
 
                 // EditMode through the check box of the panel: a click, as the user does
@@ -164,12 +173,6 @@ using esegece.sgcUICore;
                     (oChart.View.TableRowCount() == 12));
                 Dashboard.Undo();
                 DoEvents();
-                oChart = FindTile("tileRegion") as TsgcWpfDashboardChartTile;
-                DoCheck("Undo restores the property", (oChart != null) && (oChart.ArgumentColumn == "Region") &&
-                    (oChart.View.TableRowCount() == 4));
-                Dashboard.Redo();
-                DoEvents();
-                oChart = FindTile("tileRegion") as TsgcWpfDashboardChartTile;
-                DoCheck("Redo applies the pr
+      
 // ... trimmed
 ```

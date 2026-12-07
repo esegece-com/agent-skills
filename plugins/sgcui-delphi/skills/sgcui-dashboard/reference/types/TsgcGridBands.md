@@ -20,6 +20,7 @@ unit: sgcGrid_Bands
 
 ```pascal
 function Add: TsgcGridBand;
+function Add(const aCaption: string; aParentBand: Integer = -1): TsgcGridBand;
 function Level(aBand: Integer): Integer;
 function LevelCount: Integer;
 function IsAncestor(aAncestor, aBand: Integer): Boolean;

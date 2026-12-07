@@ -1,6 +1,6 @@
 # TsgcWinFormsLEDBarGauge - Example
 
-From the shipped demo `Gauges\Gallery\Program.cs`, trimmed to the parts that touch
+From the shipped demo `Gauges\MQTTLive\Program.cs`, trimmed to the parts that touch
 `TsgcWinFormsLEDBarGauge`. Open the demo for the whole program.
 
 ```csharp
@@ -11,48 +11,34 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using esegece.sgcGauges;
 using esegece.sgcUICore;
+using esegece.sgcWebSockets;
 
-        private TsgcWinFormsLEDBarGauge gLEDBar;
+        private TsgcWinFormsLEDBarGauge gCO2;
         private void DoCreateGauges()
         {
-            gRadial = new TsgcWinFormsRadialGauge { Title = "Speed", Units = "km/h", ValueFormat = "0" };
-            DoAddGauge(gRadial, "Radial", "TsgcWinFormsRadialGauge", 16, 72, 200, 200);
-            gRing = new TsgcWinFormsProgressRingGauge { Title = "Upload" };
-            DoAddGauge(gRing, "Ring", "TsgcWinFormsProgressRingGauge", 232, 72, 200, 200);
-#if !SGC_COMMUNITY
-            gCompass = new TsgcWinFormsCompassGauge { Title = "Heading", TargetHeading = 45, ShowTarget = true };
-            DoAddGauge(gCompass, "Compass", "TsgcWinFormsCompassGauge", 448, 72, 200, 200);
-            gClock = new TsgcWinFormsClockGauge { Title = "Madrid" };
-            DoAddGauge(gClock, "Clock", "TsgcWinFormsClockGauge", 664, 72, 200, 200);
-            gVU = new TsgcWinFormsVUMeterGauge { Title = "Left channel", Units = "dB", ValueFormat = "0.0", PeakHold = true };
-            DoAddGauge(gVU, "VU", "TsgcWinFormsVUMeterGauge", 880, 72, 204, 200);
-#endif
-            gLinear = new TsgcWinFormsLinearGauge { Title = "Sales against target", Units = "%",
-                LinearStyle = TsgcGaugeLinearStyle.glsBullet };
-            DoAddGauge(gLinear, "Linear", "TsgcWinFormsLinearGauge, bullet", 16, 308, 416, 110);
-            gDigital = new TsgcWinFormsDigitalGauge { Title = "Mains frequency", Units = "Hz", ValueFormat = "0.00",
-                Digits = 6 };
-            DoAddGauge(gDigital, "Digital", "TsgcWinFormsDigitalGauge", 448, 308, 416, 110);
-            gLED = new TsgcWinFormsLEDGauge { Title = "Overspeed" };
-            DoAddGauge(gLED, "LED", "TsgcWinFormsLEDGauge", 880, 308, 204, 110);
-            gLEDBar = new TsgcWinFormsLEDBarGauge { Title = "Signal", Segments = 20, PeakHold = true };
-            DoAddGauge(gLEDBar, "LEDBar", "TsgcWinFormsLEDBarGauge", 16, 454, 416, 90);
-#if !SGC_COMMUNITY
-            gAlarms = new TsgcWinFormsAnnunciatorGauge { Title = "Alarms", Columns = 4 };
-            string[] vCaptions = { "PUMP 1", "PUMP 2", "HIGH SPEED", "LOW PRESSURE", "FILTER", "DOOR OPEN", "POWER", "COMMS" };
-            foreach (string vCaption in vCaptions)
-                gAlarms.Tiles.Add().Caption = vCaption;
-            gAlarms.Tiles[CS_TILE_PRESSURE].State = TsgcGaugeAnnunciatorState.gasAlarm;
-            gAlarms.Tiles[4].State = TsgcGaugeAnnunciatorState.gasAdvisory;
-            gAlarms.Tiles[5].State = TsgcGaugeAnnunciatorState.gasWarning;
-            DoAddGauge(gAlarms, "Alarms", "TsgcWinFormsAnnunciatorGauge", 448, 454, 636, 150);
-            gAlarms.OnTileClick = DoAlarmsTileClick;
-#endif
-            gRadial.OnThreshold = DoRadialThreshold;
+            gTemperature = DoAdd(0, new TsgcWinFormsLinearGauge { Title = "Temperature", Units = "C", ValueFormat = "0.0",
+                LinearStyle = TsgcGaugeLinearStyle.glsThermometer, Orientation = TsgcGaugeOrientation.gloVertical }, 16, 16, 140, 400);
+            gTemperature.Scales[0].Minimum = -10;
+            gTemperature.Scales[0].Maximum = 50;
+            gHumidity = DoAdd(1, new TsgcWinFormsProgressRingGauge { Title = "Humidity" }, 172, 16, 200, 200);
+            gPressure = DoAdd(2, new TsgcWinFormsRadialGauge { Title = "Pressure", Units = "hPa", ValueFormat = "0.0" },
+                388, 16, 200, 200);
+            gPressure.Scales[0].Minimum = 950;
+            gPressure.Scales[0].Maximum = 1050;
+            gPressure.Scales[0].MajorInterval = 20;
+            gFlow = DoAdd(5, new TsgcWinFormsRadialGauge { Title = "Flow", Units = "l/min", ValueFormat = "0.0",
+                RadialStyle = TsgcGaugeRadialStyle.grsHalf }, 604, 16, 200, 200);
+            gCO2 = DoAdd(3, new TsgcWinFormsLEDBarGauge { Title = "CO2 (ppm)", Segments = 20 }, 172, 232, 416, 90);
+            gCO2.Scales[0].Minimum = 400;
+            gCO2.Scales[0].Maximum = 2000;
+            DoAddRange(gCO2.Scales[0], 400, 1000, CS_GREEN);
+            DoAddRange(gCO2.Scales[0], 1000, 1400, CS_AMBER);
+            DoAddRange(gCO2.Scales[0], 1400, 2000, CS_RED);
+            gPower = DoAdd(4, new TsgcWinFormsDigitalGauge { Title = "Power", Units = "kW", ValueFormat = "0.00", Digits = 6 },
+                172, 334, 416, 90);
         }
 ```

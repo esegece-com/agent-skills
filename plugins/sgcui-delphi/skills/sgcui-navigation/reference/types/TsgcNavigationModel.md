@@ -51,7 +51,8 @@ procedure Layout(aWidth: Integer; aScale: Double = 1; aHeight: Double = 0; aScro
 function ContentHeight: Double;
 function FooterRect: TsgcUIRect;
 function IsFooterItem(aIndex: Integer): Boolean;
-function HitTest(aX, aY: Double; out aPart: TsgcNavigationPart) : Integer;
+function HitTest(aX, aY: Double; out aPart: TsgcNavigationPart): Integer;
+function HitTest(aX, aY: Double): Integer;
 function NextVisible(aIndex: Integer): Integer;
 function PrevVisible(aIndex: Integer): Integer;
 procedure ToggleGroup(aIndex: Integer);

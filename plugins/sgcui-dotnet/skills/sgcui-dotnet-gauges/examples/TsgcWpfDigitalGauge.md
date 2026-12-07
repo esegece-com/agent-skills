@@ -10,6 +10,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -53,5 +54,6 @@ using esegece.sgcUICore;
             gAlarms.OnTileClick = DoAlarmsTileClick;
 #endif
             gRadial.OnThreshold = DoRadialThreshold;
+            DoAddInput();
         }
 ```

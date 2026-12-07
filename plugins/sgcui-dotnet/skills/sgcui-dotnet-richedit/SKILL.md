@@ -317,7 +317,7 @@ namespace RichEditDemo
 
 ## Routing
 
-- **API detail**: `reference/api/<Component>.md` has the properties, events and methods, each with its C# signature.
+- **API detail**: `reference/api/<Component>.md` has the properties, events and methods, each with its C# signature and, where the help documents it, a description. A documented component also has an `## Overview` section and a `## Method details` section with each method's parameters, return value, remarks and C# example.
 - **Option / enum / delegate types**: property and event types link to `reference/types/<TypeName>.md`.
 - **Examples**: `examples/<Component>.md` is a trimmed snippet from the shipped demo; `examples/index.md` maps every component to its demo.
 - **Getting started**: `concepts/overview.md` covers the packages, the namespaces, the host naming rule and XAML.

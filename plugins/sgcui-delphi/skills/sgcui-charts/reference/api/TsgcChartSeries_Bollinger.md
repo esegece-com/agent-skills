@@ -17,6 +17,7 @@ Add `sgcCharts_Series_Financial` to your `uses` clause. Property and event types
 | `Values[aLine, aIndex: Integer]: Double (read-only)` | `Double` | `__property double Values[aLine, aIndex: Integer] /* read-only */;` |
 | `Source: TsgcChartSeries` | [TsgcChartSeries](../types/TsgcChartSeries.md) | `__property TsgcChartSeries * Source;` |
 | `LineWidth: Double` | `Double` | `__property double LineWidth;` |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |
 | `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |
 | `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |
 | `Index: Integer` | `Integer` | `__property int Index;` |
@@ -39,7 +40,7 @@ Delphi
 procedure Draw(aCanvas: TsgcUICanvas; aXAxis, aYAxis: TsgcChartAxis; const aPlot: TsgcUIRect; aScale: Double);
 procedure Sync;
 procedure Recalculate;
-function GetDataRange(var aXMin, aXMax, aYMin, aYMax: Double) : Boolean;
+function GetDataRange(var aXMin, aXMax, aYMin, aYMax: Double): Boolean;
 procedure DrawLegendSymbol(aCanvas: TsgcUICanvas; const aRect: TsgcUIRect; aScale: Double);
 procedure RegisterDataSource(aSource: TComponent);
 procedure UnregisterDataSource(aSource: TComponent);
@@ -58,7 +59,7 @@ procedure AreaClick(const aHit: TsgcChartHitInfo);
 function LegendItemCount: Integer;
 procedure MeasureLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aFont: TsgcUIFontStyle; aScale: Double; out aWidth, aHeight: Double);
 procedure DrawLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aRect: TsgcUIRect; const aFont: TsgcUIFontStyle; aScale: Double);
-function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings) : Boolean;
+function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings): Boolean;
 ```
 
 C++Builder

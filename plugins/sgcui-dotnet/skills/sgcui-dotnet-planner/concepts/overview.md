@@ -34,7 +34,7 @@ code or with the Visual Studio designer.
 
 ## Coverage
 
-429 .NET components cover 249 of the 278 components
-the Delphi library registers; 29 are Delphi only. `concepts/coverage.md` in the
+644 .NET components cover 358 of the 400 components
+the Delphi library registers; 42 are Delphi only. `concepts/coverage.md` in the
 `sgcui-dotnet` skill maps every Delphi name to its .NET classes. Check it before
 promising an API to a .NET caller.

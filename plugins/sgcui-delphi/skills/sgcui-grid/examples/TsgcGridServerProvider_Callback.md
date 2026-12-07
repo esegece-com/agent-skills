@@ -1,9 +1,9 @@
 # TsgcGridServerProvider_Callback - Example
 
-Extracted from `frmMain.pas` in the **Grid/Delphi/ServerModeAndCardsFMX** demo: the interface `uses` clause, the `TsgcGridServerProvider_Callback` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Grid/FMX/ServerModeAndCards** demo: the interface `uses` clause, the `TsgcGridServerProvider_Callback` instance declarations and the routines that use them.
 
 API reference: [TsgcGridServerProvider_Callback](../reference/api/TsgcGridServerProvider_Callback.md)
-Source demo: `Grid/Delphi/ServerModeAndCardsFMX` (file `frmMain.pas`)
+Source demo: `Grid/FMX/ServerModeAndCards` (file `frmMain.pas`)
 
 ```pascal
 uses

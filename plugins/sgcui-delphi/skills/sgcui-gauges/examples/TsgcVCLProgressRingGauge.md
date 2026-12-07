@@ -1,23 +1,17 @@
 # TsgcVCLProgressRingGauge - Example
 
-Extracted from `frmMain.pas` in the **Gauges/Delphi/DashboardGauges** demo: the interface `uses` clause, the `TsgcVCLProgressRingGauge` instance declarations and the routines that use them.
+Extracted from `uGaugeScales.pas` in the **Gauges/Delphi/00.QuickStart/02.GaugeScales** demo: the interface `uses` clause, the `TsgcVCLProgressRingGauge` instance declarations and the routines that use them.
 
 API reference: [TsgcVCLProgressRingGauge](../reference/api/TsgcVCLProgressRingGauge.md)
-Source demo: `Gauges/Delphi/DashboardGauges` (file `frmMain.pas`)
+Source demo: `Gauges/Delphi/00.QuickStart/02.GaugeScales` (file `uGaugeScales.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, StdCtrls,
-  ExtCtrls, Math,
-{$IF CompilerVersion >= 20}
-  pngimage,
-{$IFEND}
+  SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls,
   // sgc
-  sgcUICore_Theme, sgcUICore_Theme_VCL, sgcGauges_Types, sgcGauges_Model,
-  sgcGauges_VCL, sgcDashboard_VCL;
+  sgcGauges_VCL;
 
-    gMemory: TsgcVCLProgressRingGauge;
+    gBattery: TsgcVCLProgressRingGauge;
 
-{ ... truncated, see the full demo at Gauges/Delphi/DashboardGauges/frmMain.pas }
 ```
 

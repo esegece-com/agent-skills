@@ -27,7 +27,7 @@ function ButtonRect(aIndex: Integer): TRectF;
 function ChipSource(aIndex: Integer): TsgcDashboardDataSource;
 function ChipField(aIndex: Integer): string;
 procedure InvokeButton(aIndex: Integer);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

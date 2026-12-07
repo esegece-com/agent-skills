@@ -15,18 +15,18 @@ unit: sgcPDF_Annotations
 ```pascal
 function AddText(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; const AText: TsgcPDFWideString): TsgcPDFTextAnnotation;
 function AddLink(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; ADestPage: Integer): TsgcPDFLinkAnnotation;
-function AddLinkURI(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; const AURI: TsgcPDFAnsiString) : TsgcPDFLinkAnnotation;
-function AddFreeText(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; const AText: TsgcPDFWideString) : TsgcPDFFreeTextAnnotation;
+function AddLinkURI(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; const AURI: TsgcPDFAnsiString): TsgcPDFLinkAnnotation;
+function AddFreeText(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; const AText: TsgcPDFWideString): TsgcPDFFreeTextAnnotation;
 function AddHighlight(APageIndex: Integer; const AQuadPoints: array of Double): TsgcPDFHighlightAnnotation;
 function AddUnderline(APageIndex: Integer; const AQuadPoints: array of Double): TsgcPDFHighlightAnnotation;
 function AddStrikeOut(APageIndex: Integer; const AQuadPoints: array of Double): TsgcPDFHighlightAnnotation;
 function AddStamp(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double; const AStampName: TsgcPDFAnsiString): TsgcPDFStampAnnotation;
-function AddLine(APageIndex: Integer; AX1, AY1, AX2, AY2: Double) : TsgcPDFLineAnnotation;
-function AddInk(APageIndex: Integer; const APoints: array of Double) : TsgcPDFInkAnnotation;
+function AddLine(APageIndex: Integer; AX1, AY1, AX2, AY2: Double): TsgcPDFLineAnnotation;
+function AddInk(APageIndex: Integer; const APoints: array of Double): TsgcPDFInkAnnotation;
 function AddSquare(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double): TsgcPDFShapeAnnotation;
 function AddCircle(APageIndex: Integer; ALeft, ABottom, ARight, ATop: Double): TsgcPDFShapeAnnotation;
 function AddReply(AParent: TsgcPDFAnnotation; const AText: TsgcPDFWideString): TsgcPDFTextAnnotation;
-function AddReviewState(AParent: TsgcPDFAnnotation; const AStateModel, AState: string; const AAuthor: TsgcPDFWideString = '') : TsgcPDFTextAnnotation;
+function AddReviewState(AParent: TsgcPDFAnnotation; const AStateModel, AState: string; const AAuthor: TsgcPDFWideString = ''): TsgcPDFTextAnnotation;
 function GetAnnotationsForPage(APageIndex: Integer): TList;
 function GetReplies(AAnnotation: TsgcPDFAnnotation): TList;
 function GetReviewStates(AAnnotation: TsgcPDFAnnotation): TList;

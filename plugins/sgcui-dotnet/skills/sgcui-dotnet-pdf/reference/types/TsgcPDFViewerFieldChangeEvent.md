@@ -1,7 +1,7 @@
 # TsgcPDFViewerFieldChangeEvent
 
 namespace: esegece.sgcPDF
-assembly: esegece.sgcPDF.WinForms
+assembly: esegece.sgcPDF
 
 Delegate. Assign a method with this signature to the matching event.
 

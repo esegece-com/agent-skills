@@ -9,6 +9,7 @@ Add the listed `unit` to your `uses` clause to use a component.
 | --- | --- |
 | [TsgcVCLRichEdit](api/TsgcVCLRichEdit.md) | sgcRichEdit_VCL |
 | [TsgcVCLDBRichEdit](api/TsgcVCLDBRichEdit.md) | sgcRichEdit_VCL_DB |
+| [TsgcVCLCodeEdit](api/TsgcVCLCodeEdit.md) | sgcRichEdit_Code_VCL |
 
 ## sgcRichEdit_RegFMX
 
@@ -16,4 +17,5 @@ Add the listed `unit` to your `uses` clause to use a component.
 | --- | --- |
 | [TsgcFMXRichEdit](api/TsgcFMXRichEdit.md) | sgcRichEdit_FMX |
 | [TsgcFMXDBRichEdit](api/TsgcFMXDBRichEdit.md) | sgcRichEdit_FMX_DB |
+| [TsgcFMXCodeEdit](api/TsgcFMXCodeEdit.md) | sgcRichEdit_Code_FMX |
 

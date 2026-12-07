@@ -1,23 +1,24 @@
 # TsgcVCLRadialGauge - Example
 
-Extracted from `frmMain.pas` in the **Gauges/Delphi/DashboardGauges** demo: the interface `uses` clause, the `TsgcVCLRadialGauge` instance declarations and the routines that use them.
+Extracted from `uHelloGauge.pas` in the **Gauges/Delphi/00.QuickStart/01.HelloGauge** demo: the interface `uses` clause, the `TsgcVCLRadialGauge` instance declarations and the routines that use them.
 
 API reference: [TsgcVCLRadialGauge](../reference/api/TsgcVCLRadialGauge.md)
-Source demo: `Gauges/Delphi/DashboardGauges` (file `frmMain.pas`)
+Source demo: `Gauges/Delphi/00.QuickStart/01.HelloGauge` (file `uHelloGauge.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, StdCtrls,
-  ExtCtrls, Math,
-{$IF CompilerVersion >= 20}
-  pngimage,
-{$IFEND}
+  SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, ComCtrls,
   // sgc
-  sgcUICore_Theme, sgcUICore_Theme_VCL, sgcGauges_Types, sgcGauges_Model,
-  sgcGauges_VCL, sgcDashboard_VCL;
+  sgcGauges_VCL;
 
-    gCPU: TsgcVCLRadialGauge;
+    Gauge: TsgcVCLRadialGauge;
 
-{ ... truncated, see the full demo at Gauges/Delphi/DashboardGauges/frmMain.pas }
+procedure TfrmHelloGauge.tbSpeedChange(Sender: TObject);
+begin
+  // Value is a Double: the gauge accepts any number inside its scale and
+  // clamps the ones outside it
+  Gauge.Value := tbSpeed.Position;
+end;
+
 ```
 

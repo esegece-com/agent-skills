@@ -13,6 +13,7 @@ assembly: esegece.sgcCharts
 | `TsgcChart Chart { get; set; }` | `TsgcChart` |
 | `uint Color { get; set; }` | `uint` |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](TsgcChartDecimation.md) |
+| `CultureInfo FormatCulture { get; }` | `CultureInfo` |
 | `int Index { get; set; }` | `int` |
 | `TsgcChartLastValueMarker LastValueMarker { get; set; }` | [TsgcChartLastValueMarker](TsgcChartLastValueMarker.md) |
 | `string Name { get; set; }` | `string` |

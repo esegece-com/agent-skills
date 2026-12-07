@@ -21,17 +21,22 @@ assembly: esegece.sgcPivotGrid
 | `double AsFloat(int aCol, int aRow)` | `double` |
 | `void BeginLoad(bool aClear)` | `void` |
 | `void Clear()` | `void` |
+| `string ColumnCaption(int aCol)` | `string` |
 | `string ColumnName(int aCol)` | `string` |
 | `TsgcPivotDataType ColumnType(int aCol)` | [TsgcPivotDataType](TsgcPivotDataType.md) |
 | `int DefineColumn(string aName)` | `int` |
 | `int DefineColumn(string aName, TsgcPivotDataType aType)` | `int` |
+| `int DefineColumn(string aName, TsgcPivotDataType aType, string aCaption)` | `int` |
 | `void EndLoad()` | `void` |
 | `double[] FloatData(int aCol)` | `double[]` |
+| `bool GetPartials(int aCol, out TsgcPivotStorePartials aPartials)` | `bool` |
 | `int IndexOfColumn(string aName)` | `int` |
 | `bool IsNull(int aCol, int aRow)` | `bool` |
+| `void SetColumnCaption(int aCol, string aValue)` | `void` |
 | `void SetDate(int aCol, int aRow, double aValue)` | `void` |
 | `void SetFloat(int aCol, int aRow, double aValue)` | `void` |
 | `void SetNull(int aCol, int aRow)` | `void` |
+| `void SetPartials(int aCol, TsgcPivotStorePartials aPartials)` | `void` |
 | `void SetText(int aCol, int aRow, string aValue)` | `void` |
 | `void SetValue(int aCol, int aRow, object aValue)` | `void` |
 | `int TextCount(int aCol)` | `int` |

@@ -27,7 +27,9 @@ brings the model and rendering packages it depends on.
 | `esegece.sgcDashboard.Grid.Avalonia` | Avalonia | `esegece.sgcDashboard` |
 | `esegece.sgcDashboard.Grid.WinForms` | WinForms | `esegece.sgcDashboard` |
 | `esegece.sgcDashboard.Grid.Wpf` | Wpf | `esegece.sgcDashboard` |
+| `esegece.sgcDashboard.Maps.Avalonia` | Avalonia | `esegece.sgcDashboard` |
 | `esegece.sgcDashboard.Maps.WinForms` | WinForms | `esegece.sgcDashboard` |
+| `esegece.sgcDashboard.Maps.Wpf` | Wpf | `esegece.sgcDashboard` |
 | `esegece.sgcDashboard.PivotGrid.Avalonia` | Avalonia | `esegece.sgcDashboard` |
 | `esegece.sgcDashboard.PivotGrid.WinForms` | WinForms | `esegece.sgcDashboard` |
 | `esegece.sgcDashboard.PivotGrid.Wpf` | Wpf | `esegece.sgcDashboard` |
@@ -92,6 +94,7 @@ brings the model and rendering packages it depends on.
 | `esegece.sgcReports.Avalonia` | Avalonia | `esegece.sgcReports` |
 | `esegece.sgcReports.HTML` | none | `esegece.sgcReports` |
 | `esegece.sgcReports.sgcCharts` | none | `esegece.sgcReports` |
+| `esegece.sgcReports.sgcGauges` | none | `esegece.sgcReports` |
 | `esegece.sgcReports.sgcPivotGrid` | none | `esegece.sgcReports` |
 | `esegece.sgcReports.sgcSign` | none | `esegece.sgcReports` |
 | `esegece.sgcReports.WinForms` | WinForms | `esegece.sgcReports` |
@@ -136,7 +139,7 @@ code or with the Visual Studio designer.
 
 ## Coverage
 
-429 .NET components cover 249 of the 278 components
-the Delphi library registers; 29 are Delphi only. `concepts/coverage.md` in the
+644 .NET components cover 358 of the 400 components
+the Delphi library registers; 42 are Delphi only. `concepts/coverage.md` in the
 `sgcui-dotnet` skill maps every Delphi name to its .NET classes. Check it before
 promising an API to a .NET caller.

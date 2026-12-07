@@ -13,6 +13,13 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcVCLLEDGauge](api/TsgcVCLLEDGauge.md) | sgcGauges_VCL |
 | [TsgcVCLLEDBarGauge](api/TsgcVCLLEDBarGauge.md) | sgcGauges_VCL |
 | [TsgcVCLProgressRingGauge](api/TsgcVCLProgressRingGauge.md) | sgcGauges_VCL |
+| [TsgcVCLTankGauge](api/TsgcVCLTankGauge.md) | sgcGauges_VCL |
+| [TsgcVCLSymbolGauge](api/TsgcVCLSymbolGauge.md) | sgcGauges_VCL |
+| [TsgcVCLKnobGauge](api/TsgcVCLKnobGauge.md) | sgcGauges_VCL |
+| [TsgcVCLSliderGauge](api/TsgcVCLSliderGauge.md) | sgcGauges_VCL |
+| [TsgcVCLToggleSwitchGauge](api/TsgcVCLToggleSwitchGauge.md) | sgcGauges_VCL |
+| [TsgcVCLPushButtonGauge](api/TsgcVCLPushButtonGauge.md) | sgcGauges_VCL |
+| [TsgcGaugeDataLink](api/TsgcGaugeDataLink.md) | sgcGauges_DB |
 | [TsgcVCLVUMeterGauge](api/TsgcVCLVUMeterGauge.md) | sgcGauges_VCL |
 | [TsgcVCLClockGauge](api/TsgcVCLClockGauge.md) | sgcGauges_VCL |
 | [TsgcVCLCompassGauge](api/TsgcVCLCompassGauge.md) | sgcGauges_VCL |
@@ -28,6 +35,12 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcFMXLEDGauge](api/TsgcFMXLEDGauge.md) | sgcGauges_FMX |
 | [TsgcFMXLEDBarGauge](api/TsgcFMXLEDBarGauge.md) | sgcGauges_FMX |
 | [TsgcFMXProgressRingGauge](api/TsgcFMXProgressRingGauge.md) | sgcGauges_FMX |
+| [TsgcFMXTankGauge](api/TsgcFMXTankGauge.md) | sgcGauges_FMX |
+| [TsgcFMXSymbolGauge](api/TsgcFMXSymbolGauge.md) | sgcGauges_FMX |
+| [TsgcFMXKnobGauge](api/TsgcFMXKnobGauge.md) | sgcGauges_FMX |
+| [TsgcFMXSliderGauge](api/TsgcFMXSliderGauge.md) | sgcGauges_FMX |
+| [TsgcFMXToggleSwitchGauge](api/TsgcFMXToggleSwitchGauge.md) | sgcGauges_FMX |
+| [TsgcFMXPushButtonGauge](api/TsgcFMXPushButtonGauge.md) | sgcGauges_FMX |
 | [TsgcFMXVUMeterGauge](api/TsgcFMXVUMeterGauge.md) | sgcGauges_FMX |
 | [TsgcFMXClockGauge](api/TsgcFMXClockGauge.md) | sgcGauges_FMX |
 | [TsgcFMXCompassGauge](api/TsgcFMXCompassGauge.md) | sgcGauges_FMX |

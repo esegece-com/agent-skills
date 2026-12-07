@@ -1,9 +1,9 @@
 # TsgcFMXClockGauge - Example
 
-Extracted from `frmMain.pas` in the **Gauges/Delphi/GalleryFMX** demo: the interface `uses` clause, the `TsgcFMXClockGauge` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Gauges/FMX/Gallery** demo: the interface `uses` clause, the `TsgcFMXClockGauge` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXClockGauge](../reference/api/TsgcFMXClockGauge.md)
-Source demo: `Gauges/Delphi/GalleryFMX` (file `frmMain.pas`)
+Source demo: `Gauges/FMX/Gallery` (file `frmMain.pas`)
 
 ```pascal
 uses
@@ -13,7 +13,7 @@ uses
   FMX.ScrollBox, FMX.Controls.Presentation,
   // sgc
   sgcUICore_Theme, sgcGauges_Types, sgcGauges_Model, sgcGauges_Annunciator,
-  sgcGauges_FMX;
+  sgcGauges_Input, sgcGauges_FMX, sgcGauges_Skin;
 
     gClock: TsgcFMXClockGauge;
 
@@ -29,6 +29,12 @@ begin
   DoSetValue(gLEDBar, 65, False);
   gClock.Live := False;
   gClock.Time := EncodeTime(10, 10, 30, 0);
+  gKnob.Value := 40;
+  gSlider.Value := 60;
+  gSwitch.Checked := False;
+  gButton.Checked := False;
+  FButtonPresses := 0;
+  DoShowInput;
 end;
 
 procedure TFormMain.DoArrange;
@@ -37,10 +43,10 @@ var
   vX, vY, vRow, vWidth, vAvailable: Single;
   oCaption: TLabel;
   oGauge: TsgcFMXCustomGauge;
-  vGauges: array [0 .. 9] of TsgcFMXCustomGauge;
-  vCaptions: array [0 .. 9] of TLabel;
-  vWidths: array [0 .. 9] of Single;
-  vHeights: array [0 .. 9] of Single;
+  vGauges: array [0 .. 13] of TsgcFMXCustomGauge;
+  vCaptions: array [0 .. 13] of TLabel;
+  vWidths: array [0 .. 13] of Single;
+  vHeights: array [0 .. 13] of Single;
 
   procedure DoItem(aIndex: Integer; aCaption: TLabel;
     aGauge: TsgcFMXCustomGauge; aWidth, aHeight: Single);
@@ -64,11 +70,15 @@ begin
   DoItem(7, lblDigital, gDigital, 400, 110);
   DoItem(8, lblLEDBar, gLEDBar, 400, 90);
   DoItem(9, lblAlarms, gAlarms, 400, 150);
+  DoItem(10, lblKnob, gKnob, 200, 200);
+  DoItem(11, lblSlider, gSlider, 400, 110);
+  DoItem(12, lblSwitch, gSwitch, 200, 110);
+  DoItem(13, lblButton, gButton, 200, 110);
   vAvailable := vsbGauges.Width - 20;
   vX := CS_MARGIN;
   vY := CS_MARGIN;
   vRow := 0;
-  for i := 0 to 9 do
+  for i := 0 to 13 do
   begin
     oCaption := vCaptions[i];
     oGauge := vGauges[i];
@@ -100,6 +110,6 @@ begin
   end;
 end;
 
-{ ... truncated, see the full demo at Gauges/Delphi/GalleryFMX/frmMain.pas }
+{ ... truncated, see the full demo at Gauges/FMX/Gallery/frmMain.pas }
 ```
 

@@ -11,6 +11,7 @@ using System.IO;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -68,5 +69,6 @@ using esegece.sgcUICore;
             gAlarms.OnTileClick = DoAlarmsTileClick;
 #endif
             gRadial.OnThreshold = DoRadialThreshold;
+            DoAddInput();
         }
 ```

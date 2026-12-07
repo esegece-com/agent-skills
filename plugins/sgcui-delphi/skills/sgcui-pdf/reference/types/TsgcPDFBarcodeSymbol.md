@@ -41,7 +41,9 @@ function TextBounds(out aCol, aRow, aCols, aRows: Integer): Boolean;
 function FitModuleSize(aWidth, aHeight: Integer): Integer;
 procedure LayoutAxes(aFit: TsgcPDFBarcodeFit; aModuleSize, aLeft, aTop, aWidth, aHeight: Integer; out aX, aY: TsgcPDFBarcodeAxis);
 procedure SaveToSVG(aStream: TStream; aModuleSize: Integer; aFore, aBack: Cardinal; const aFontName: string);
+procedure SaveToSVG(const aFileName: string; aModuleSize: Integer; aFore, aBack: Cardinal; const aFontName: string);
 procedure SaveToPNG(aStream: TStream; aModuleSize: Integer; aFore, aBack: Cardinal; const aFontName: string);
+procedure SaveToPNG(const aFileName: string; aModuleSize: Integer; aFore, aBack: Cardinal; const aFontName: string);
 procedure DrawToPDF(aPage: TObject; aX, aY, aWidth, aHeight: Double; aFore, aBack: Cardinal; aFont: TsgcPDFStandardFont = sfHelvetica);
 ```
 

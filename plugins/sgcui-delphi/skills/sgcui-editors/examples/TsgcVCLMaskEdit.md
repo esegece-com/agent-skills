@@ -1,29 +1,18 @@
 # TsgcVCLMaskEdit - Example
 
-Extracted from `frmMain.pas` in the **Editors/Delphi/BookingForm** demo: the interface `uses` clause, the `TsgcVCLMaskEdit` instance declarations and the routines that use them.
+Extracted from `uEditorValidation.pas` in the **Editors/Delphi/00.QuickStart/04.EditorValidation** demo: the interface `uses` clause, the `TsgcVCLMaskEdit` instance declarations and the routines that use them.
 
 API reference: [TsgcVCLMaskEdit](../reference/api/TsgcVCLMaskEdit.md)
-Source demo: `Editors/Delphi/BookingForm` (file `frmMain.pas`)
+Source demo: `Editors/Delphi/00.QuickStart/04.EditorValidation` (file `uEditorValidation.pas`)
 
 ```pascal
 uses
-{$IF CompilerVersion >= 23}
-  UITypes,
-{$IFEND}
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, StdCtrls,
-  ExtCtrls, ComCtrls, Math,
-{$IF CompilerVersion >= 20}
-  pngimage,
-{$IFEND}
+  SysUtils, Classes, Controls, Forms, StdCtrls, Dialogs,
   // sgc
-  sgcUICore_Canvas, sgcUICore_Theme, sgcEditors_Types, sgcEditors_VCL,
-  sgcEditors_VCL_Date, sgcEditors_VCL_Value, sgcEditors_VCL_Color,
-  sgcEditors_VCL_Token, sgcUICore_AI, sgcUICore_AI_SmartPaste,
-  sgcUICore_SmartPaste_VCL, sgcEditors_VCL_Mask, sgcEditors_VCL_Lookup,
-  sgcEditors_VCL_Memo, sgcUICore_Validation_VCL;
+  sgcUICore_Validation, sgcUICore_Validation_VCL, sgcEditors_VCL,
+  sgcEditors_VCL_Value, sgcEditors_VCL_Mask, sgcEditors_VCL_Lookup;
 
     mskPhone: TsgcVCLMaskEdit;
 
-{ ... truncated, see the full demo at Editors/Delphi/BookingForm/frmMain.pas }
 ```
 

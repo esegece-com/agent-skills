@@ -13,7 +13,7 @@ event types that link below are documented under `reference/types/`.
 Declare the namespace on the root element of the `.axaml` file, then the control:
 
 ```xml
-xmlns:sgc="using:esegece.sgcDashboard"
+xmlns:sgc="https://www.esegece.com/sgcui"
 
 <sgc:TsgcAvaloniaDashboardGaugeTile x:Name="AvaloniaDashboardGaugeTile1" />
 ```

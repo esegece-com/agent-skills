@@ -13,7 +13,7 @@ unit: sgcPivotGrid_AI
 ## Methods
 
 ```pascal
-function Add(const aFieldName: string; aKind: TsgcPivotAIFilterKind) : TsgcPivotAIFilterItem;
+function Add(const aFieldName: string; aKind: TsgcPivotAIFilterKind): TsgcPivotAIFilterItem;
 procedure Clear;
 procedure Delete(aIndex: Integer);
 procedure Assign(aSource: TsgcPivotAIItems);

@@ -15,4 +15,9 @@ Enumeration.
 | `vcuCross` |
 | `vcuZoomIn` |
 | `vcuLink` |
+| `vcuSizeAll` |
+| `vcuSizeNWSE` |
+| `vcuSizeNESW` |
+| `vcuSizeNS` |
+| `vcuSizeWE` |
 

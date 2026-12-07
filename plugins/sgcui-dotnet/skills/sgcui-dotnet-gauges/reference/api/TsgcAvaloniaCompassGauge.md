@@ -28,6 +28,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | Field | Property type | Owner |
 | --- | --- | --- |
 | `HeadingProperty` | `double` | `TsgcAvaloniaCompassGauge` |
+| `SkinProperty` | `string` | `TsgcAvaloniaCustomGauge` |
 | `ValueProperty` | `double` | `TsgcAvaloniaCustomGauge` |
 
 ## Properties
@@ -52,6 +53,8 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `bool ShowDegrees { get; set; }` | `bool` |
 | `bool ShowTarget { get; set; }` | `bool` |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `double TargetHeading { get; set; }` | `double` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `string Title { get; set; }` | `string` |

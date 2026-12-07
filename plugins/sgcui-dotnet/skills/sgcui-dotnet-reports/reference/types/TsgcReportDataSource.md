@@ -8,6 +8,7 @@ assembly: esegece.sgcReports
 | Property | Type |
 | --- | --- |
 | `bool Active { get; set; }` | `bool` |
+| `bool Buffered { get; }` | `bool` |
 | `string DetailFields { get; set; }` | `string` |
 | `bool Eof { get; }` | `bool` |
 | `int FieldCount { get; }` | `int` |
@@ -23,6 +24,9 @@ assembly: esegece.sgcReports
 
 | Method | Returns |
 | --- | --- |
+| `bool BindParameter(string aName, object aValue)` | `bool` |
+| `int BufferRecords()` | `int` |
+| `void ClearBuffer()` | `void` |
 | `void Close()` | `void` |
 | `bool FieldExists(string aName)` | `bool` |
 | `string FieldNames(int Index)` | `string` |
@@ -30,4 +34,5 @@ assembly: esegece.sgcReports
 | `object GetFieldValue(string aName)` | `object` |
 | `void Next()` | `void` |
 | `void Open()` | `void` |
+| `void SetBufferOrder(int[] aOrder)` | `void` |
 

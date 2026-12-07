@@ -13,5 +13,6 @@ unit: sgcEditors_FMX_Memo
 
 ```pascal
 function HideBackground: Integer;
+function SyncBackground: Boolean;
 ```
 

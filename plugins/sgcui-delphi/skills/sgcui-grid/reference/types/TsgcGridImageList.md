@@ -19,6 +19,7 @@ unit: sgcGrid_CellPaint
 
 ```pascal
 function Add(const aImage: TsgcUIImage): Integer;
+procedure AddScale(aIndex: Integer; const aImage: TsgcUIImage);
 procedure Clear;
 function Count: Integer;
 function Image(aIndex: Integer): TsgcUIImage;

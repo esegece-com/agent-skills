@@ -14,6 +14,8 @@ unit: sgcToolbar_Ribbon_Model
 | `AppButtonRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
 | `QATRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
 | `QATCustomizeRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
+| `QATExternal: Boolean` | `Boolean` |
+| `QATExternalRect: TsgcUIRect` | [TsgcUIRect](./TsgcUIRect.md) |
 | `TabRowRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
 | `MinimizeRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
 | `BodyRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
@@ -71,17 +73,21 @@ function FlatIndexOf(aItem: TsgcRibbonItem): Integer;
 function ActiveTabItem: TsgcRibbonTab;
 function PreferredHeight(aScale: Double = 1): Integer;
 procedure Layout(aWidth: Integer; aScale: Double; aMeasure: TsgcToolbarMeasureEvent);
+procedure Layout(aWidth: Integer; aScale: Double; aCanvas: TsgcUICanvas);
 function HitTest(aX, aY: Double): TsgcRibbonHit;
 procedure AssignKeyTips;
 procedure Render(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 function SaveLayout: string;
 procedure LoadLayout(const aJSON: string);
 procedure SaveLayoutToFile(const aFileName: string);
 procedure LoadLayoutFromFile(const aFileName: string);
 procedure SaveLayoutToStream(aStream: TStream);
 procedure LoadLayoutFromStream(aStream: TStream);
+function QATOutside: Boolean;
 procedure SetKeyTipState(aVisible: Boolean; aScope: TsgcRibbonKeyTipScope);
 ```
 

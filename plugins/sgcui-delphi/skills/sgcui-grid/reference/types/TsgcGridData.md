@@ -24,6 +24,8 @@ unit: sgcGrid_Data
 | `Formulas: Boolean` | `Boolean` |
 | `CursorSink: IsgcGridCursorSink` | [IsgcGridCursorSink](./IsgcGridCursorSink.md) |
 | `CellFormats: TsgcGridCellFormats (read-only)` | [TsgcGridCellFormats](./TsgcGridCellFormats.md) |
+| `CalcGraph: TsgcCalcGraph (read-only)` | [TsgcCalcGraph](./TsgcCalcGraph.md) |
+| `DynamicArrays: Boolean` | `Boolean` |
 | `ServerMode: Boolean (read-only)` | `Boolean` |
 | `ServerProvider: TComponent (read-only)` | `TComponent` |
 | `ServerHost: IsgcGridServerHost` | [IsgcGridServerHost](./IsgcGridServerHost.md) |
@@ -59,21 +61,28 @@ function RowCount: Integer;
 function ViewCount: Integer;
 function ViewRow(aRow: Integer): Integer;
 function KeyOf(aRow: Integer): string;
+function FieldValue(aRow: Integer; const aFieldName: string): Variant;
 function GetViewKeys(aFirst, aLast: Integer; var aKeys: array of string): Integer;
 function RowOfKey(const aKey: string): Integer;
 function StoreKeyOf(aStoreRow: Integer): string;
-function CellChange(aRow, aCol: Integer; aNow: Int64) : TsgcGridCellChange;
+function CellChange(aRow, aCol: Integer; aNow: Int64): TsgcGridCellChange;
+function CellChange(aRow, aCol: Integer): TsgcGridCellChange;
 function GetTick: Int64;
 procedure InvalidateView;
 procedure UseInvariantFormat;
 function ColumnFiltersActive: Boolean;
 procedure GetFilterValues(aCol: Integer; aList: TsgcGridFilterValueList; aCascade: Boolean = True);
+function SetFilterCondition(aFilter: TsgcUIFilter): Boolean;
+procedure ClearFilterCondition;
+function HasFilterCondition: Boolean;
+procedure GetFilterCondition(aFilter: TsgcUIFilter);
 procedure SetLayoutFields(const aFields: array of string);
 function IsFormula(aRow, aCol: Integer): Boolean;
 procedure FocusRowChanged(const aKey: string);
 function CellFormatId(aRow, aCol: Integer): Integer;
 procedure SetCellFormatId(aRow, aCol, aId: Integer);
 function CellFormat(aRow, aCol: Integer): TsgcGridCellFormat;
+function CellClearedFormatId(aRow, aCol: Integer): Integer;
 procedure SetCellFormat(aRow, aCol: Integer; const aFormat: TsgcGridCellFormat);
 function StoreCellFormatId(aStoreRow, aCol: Integer): Integer;
 function CellFormatIdByKey(const aKey, aField: string): Integer;
@@ -81,6 +90,8 @@ function SetCellFormatIdByKey(const aKey, aField: string; aId: Integer): Boolean
 function HasCellFormats: Boolean;
 procedure ClearCellFormats;
 procedure ShareLock(aOwner: TsgcGridData);
+function IsSpilled(aRow, aCol: Integer): Boolean;
+procedure Recalculate;
 procedure ServerRefresh;
 procedure ServerProcess;
 function ServerRowLoaded(aRow: Integer): Boolean;
@@ -93,6 +104,10 @@ function EditWriteRow(const aKey: string; const aFields: array of string; const 
 function EditInsertRow(out aKey: string; out aError: string): Boolean;
 function EditDeleteRow(const aKey: string; out aError: string): Boolean;
 procedure EditFocusRow(const aKey: string);
+function MoveRowByKey(const aKey: string; aStoreIndex: Integer): Boolean;
+function StoreIndexOfKey(const aKey: string): Integer;
+function SortActive: Boolean;
+function CanMoveStoreRows: Boolean;
 function TableRowCount: Integer;
 function TableColCount: Integer;
 function TableColName(aCol: Integer): string;

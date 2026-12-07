@@ -25,9 +25,10 @@ unit: sgcPDF_Writer
 
 ```pascal
 function AddObject(AObj: TsgcPDFObject): Integer;
-function AddObjectWithNumber(AObj: TsgcPDFObject; AObjNum: Integer) : Integer;
+function AddObjectWithNumber(AObj: TsgcPDFObject; AObjNum: Integer): Integer;
 procedure SaveToStream(AStream: TStream; ATrailerDict: TsgcPDFDictionary);
 procedure SaveToFile(const AFileName: string; ATrailerDict: TsgcPDFDictionary);
 procedure SaveIncrementalToStream(AStream: TStream; const AOriginal: TBytes; ATrailerDict: TsgcPDFDictionary; APrevXRef: Int64; APrevSize: Integer; AXRefStream: Boolean);
+procedure SaveIncrementalToStream(AStream: TStream; AOriginalStart: Int64; AEndsWithEOL: Boolean; ATrailerDict: TsgcPDFDictionary; APrevXRef: Int64; APrevSize: Integer; AXRefStream: Boolean);
 ```
 

@@ -13,5 +13,6 @@ unit: sgcDiagram_Model
 
 ```pascal
 function Add: TsgcDiagramDocumentGuide;
+function Add(aVertical: Boolean; const aPosition: Double): TsgcDiagramDocumentGuide;
 ```
 

@@ -108,6 +108,7 @@ using esegece.sgcWizard;
 
             // planner: scheduler, Gantt and Kanban as sub tabs
             TabControl oPlanner = new TabControl();
+            AutomationProperties.SetName(oPlanner, "Planner views");
             FPages[5].Content = oPlanner;
             TsgcWpfScheduler oScheduler = DoNamed(new TsgcWpfScheduler(), "Appointments");
             oScheduler.Options.DayStartHour = 8;
@@ -170,7 +171,6 @@ using esegece.sgcWizard;
             string[] vButtons = { "New", "Open", "", "Export" };
             for (int i = 0; i < vButtons.Length; i++)
             {
-                TsgcToolbarItem oItem = oToolbar.Items.Add();
-               
+        
 // ... trimmed
 ```

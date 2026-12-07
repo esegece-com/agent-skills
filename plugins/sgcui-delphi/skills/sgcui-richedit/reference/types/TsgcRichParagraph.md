@@ -33,7 +33,7 @@ function Clone: TsgcRichBlock;
 procedure InsertText(aOffset: Integer; const aText: TsgcRichString; aCharFormat: Integer; aLink: Integer = 0);
 procedure AppendText(const aText: TsgcRichString; aCharFormat: Integer = 0; aLink: Integer = 0);
 procedure InsertInline(aOffset: Integer; aInline: TsgcRichInline; aCharFormat: Integer = 0; aLink: Integer = 0);
-function AppendImage(aImageId: Integer; aWidth, aHeight: Double; const aAlt: TsgcRichString = ''; aCharFormat: Integer = 0) : TsgcRichInline;
+function AppendImage(aImageId: Integer; aWidth, aHeight: Double; const aAlt: TsgcRichString = ''; aCharFormat: Integer = 0): TsgcRichInline;
 procedure DeleteText(aOffset, aLength: Integer);
 procedure SetCharFormat(aStart, aLength, aCharFormat: Integer);
 procedure SetLink(aStart, aLength, aLink: Integer);

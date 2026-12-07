@@ -1,0 +1,62 @@
+# TsgcWinFormsCheckListBox
+
+namespace: esegece.sgcEditors
+assembly: esegece.sgcEditors.WinForms
+host: WinForms
+delphi: TsgcVCLCheckListBox, TsgcFMXCheckListBox (unit sgcEditors_VCL_CheckList)
+
+Add `using esegece.sgcEditors;` to the top of your file. Property and
+event types that link below are documented under `reference/types/`.
+
+## Properties
+
+| Property | Type |
+| --- | --- |
+| `uint AccentColor { get; set; }` | `uint` |
+| `bool AllowGrayed { get; set; }` | `bool` |
+| `IList<int> CheckedIndices { get; }` | `IList<int>` |
+| `IList<string> CheckedItems { get; }` | `IList<string>` |
+| `string Filter { get; set; }` | `string` |
+| `uint FrameCount { get; }` | `uint` |
+| `int ItemIndex { get; set; }` | `int` |
+| `IList<string> Items { get; set; }` | `IList<string>` |
+| `int MaxFPS { get; set; }` | `int` |
+| `TsgcEditorsCheckList Model { get; }` | [TsgcEditorsCheckList](../types/TsgcEditorsCheckList.md) |
+| `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](../types/TsgcUINotifyEvent.md) |
+| `TsgcCheckListItemCheckEvent OnItemCheck { get; set; }` | [TsgcCheckListItemCheckEvent](../types/TsgcCheckListItemCheckEvent.md) |
+| `uint OverlayFrameCount { get; }` | `uint` |
+| `bool ReadOnly { get; set; }` | `bool` |
+| `bool ShowCheckAll { get; set; }` | `bool` |
+| `bool ShowFilter { get; set; }` | `bool` |
+| `bool TabStop { get; set; }` | `bool` |
+| `TsgcUITextStyle TextStyle { get; set; }` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) |
+| `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
+
+## Events
+
+| Event | Handler |
+| --- | --- |
+| `Change` | `EventHandler` |
+| `ItemCheck` | `EventHandler<TsgcCheckListItemCheckEventArgs>` |
+
+## Methods
+
+| Method | Returns |
+| --- | --- |
+| `void CheckAll()` | `void` |
+| `int CheckedCount()` | `int` |
+| `Point ClientToLogical(Point aPoint)` | `Point` |
+| `void ContentChanged()` | `void` |
+| `TsgcUIAccElement GetAccRoot()` | [TsgcUIAccElement](../types/TsgcUIAccElement.md) |
+| `bool GetChecked(int aIndex)` | `bool` |
+| `bool GetItemEnabled(int aIndex)` | `bool` |
+| `double GetScale()` | `double` |
+| `TsgcCheckListState GetState(int aIndex)` | [TsgcCheckListState](../types/TsgcCheckListState.md) |
+| `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` |
+| `void OverlayChanged()` | `void` |
+| `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` |
+| `void SetChecked(int aIndex, bool aValue)` | `void` |
+| `void SetItemEnabled(int aIndex, bool aValue)` | `void` |
+| `void SetState(int aIndex, TsgcCheckListState aValue)` | `void` |
+| `void UncheckAll()` | `void` |
+

@@ -1,38 +1,36 @@
 # TsgcChartSeries_Bar - Example
 
-Extracted from `frmMain.pas` in the **Charts/Delphi/BusinessCharts** demo: the interface `uses` clause, the `TsgcChartSeries_Bar` instance declarations and the routines that use them.
+Extracted from `uChartSetup.pas` in the **Charts/Delphi/00.QuickStart/02.ChartSetup** demo: the interface `uses` clause, the `TsgcChartSeries_Bar` instance declarations and the routines that use them.
 
 API reference: [TsgcChartSeries_Bar](../reference/api/TsgcChartSeries_Bar.md)
-Source demo: `Charts/Delphi/BusinessCharts` (file `frmMain.pas`)
+Source demo: `Charts/Delphi/00.QuickStart/02.ChartSetup` (file `uChartSetup.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls, ExtCtrls, ComCtrls, Grids, DBGrids, DB, DBClient, MidasLib,
+  Classes, Controls, Forms,
   // sgc
-  sgcUICore_Theme, sgcCharts_Types, sgcCharts_Chart, sgcCharts_Series,
-  sgcCharts_Series_Business, sgcCharts_Annotation, sgcCharts_DataSource,
-  sgcCharts_DataSource_DataSet, sgcCharts_VCL;
+  sgcCharts_Chart, sgcCharts_Series, sgcCharts_VCL;
 
-    serUnits: TsgcChartSeries_Bar;
+    serLastYear: TsgcChartSeries_Bar;
+    serThisYear: TsgcChartSeries_Bar;
 
-procedure TFormMain.FormCreate(Sender: TObject);
+procedure TfrmChartSetup.FormCreate(Sender: TObject);
+var
+  i: Integer;
 begin
-  // hidden switch used by the build verification: /snapshot <file.png>
-  if (ParamCount >= 2) and SameText(ParamStr(1), '/snapshot') then
-  begin
-    FSnapshotFile := ParamStr(2);
-    tmrSnapshot.Enabled := True;
+  { BeginUpdate and EndUpdate bracket many changes, so the chart is painted
+    once at the end and not after every point. }
+  Chart.BeginUpdate;
+  try
+    for i := 0 to 11 do
+    begin
+      serLastYear.AddY(CS_LAST_YEAR[i]);
+      serThisYear.AddY(CS_THIS_YEAR[i]);
+      serTarget.AddY(CS_TARGET[i]);
+    end;
+  finally
+    Chart.EndUpdate;
   end;
-  FSeed := 2026;
-  // translucent bars keep the range and the line readable
-  serUnits.Color := sgcUIARGB(110, 42, 120, 214);
-  DoAddAnnotations;
-  // the Live sources read the dataset when it opens and on every change
-  DoFillDataSet;
-  DoFillBusinessCharts;
-  if FSnapshotFile <> '' then
-    DoAppendRow;
 end;
 
 ```

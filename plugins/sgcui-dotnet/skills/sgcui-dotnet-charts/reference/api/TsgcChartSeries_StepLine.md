@@ -23,6 +23,7 @@ event types that link below are documented under `reference/types/`.
 | `TsgcChartDashStyle Dash { get; set; }` | [TsgcChartDashStyle](../types/TsgcChartDashStyle.md) |
 | `TsgcChartDecimation Decimation { get; set; }` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) |
 | `TsgcChartErrorBars ErrorBars { get; set; }` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) |
+| `CultureInfo FormatCulture { get; }` | `CultureInfo` |
 | `int Index { get; set; }` | `int` |
 | `TsgcChartLastValueMarker LastValueMarker { get; set; }` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) |
 | `double LineWidth { get; set; }` | `double` |

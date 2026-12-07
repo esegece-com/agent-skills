@@ -9,7 +9,7 @@ assembly: esegece.sgcReports
 | --- | --- |
 | `TCollection Collection { get; set; }` | [TCollection](TCollection.md) |
 | `string DisplayName { get; }` | `string` |
-| `int Index { get; }` | `int` |
+| `int Index { get; set; }` | `int` |
 
 ## Methods
 

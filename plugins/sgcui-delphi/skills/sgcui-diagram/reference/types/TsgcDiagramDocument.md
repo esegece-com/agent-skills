@@ -44,10 +44,12 @@ unit: sgcDiagram_Model
 
 ```pascal
 procedure Assign(Source: TPersistent);
-function AddNode(aShape: TsgcDiagramShape; const aX, aY, aWidth, aHeight: Double; const aText: string = '') : TsgcDiagramNode;
-function AddConnector(aSource, aTarget: TsgcDiagramNode; const aSourcePort: string = ''; const aTargetPort: string = '') : TsgcDiagramConnector;
+function AddNode(aShape: TsgcDiagramShape; const aX, aY, aWidth, aHeight: Double; const aText: string = ''): TsgcDiagramNode;
+function AddConnector(aSource, aTarget: TsgcDiagramNode; const aSourcePort: string = ''; const aTargetPort: string = ''): TsgcDiagramConnector;
 function FindNode(const aId: string): TsgcDiagramNode;
 function FindConnector(const aId: string): TsgcDiagramConnector;
+procedure AddChangeListener(const aListener: TsgcDiagramChangeEvent);
+procedure RemoveChangeListener(const aListener: TsgcDiagramChangeEvent);
 procedure ConnectorsOf(aNode: TsgcDiagramNode; aList: TList);
 procedure ChildrenOf(aContainer: TsgcDiagramNode; aList: TList);
 procedure DeleteSelection;
@@ -87,7 +89,7 @@ procedure LoadFromStream(aStream: TStream);
 function CopySelection: string;
 procedure Paste(const aJSON: string = '');
 function ResolveNodeStyle(aNode: TsgcDiagramNode): TsgcDiagramResolvedStyle;
-function ResolveConnectorStyle(aConnector: TsgcDiagramConnector) : TsgcDiagramResolvedStyle;
+function ResolveConnectorStyle(aConnector: TsgcDiagramConnector): TsgcDiagramResolvedStyle;
 function LayerVisible(const aName: string): Boolean;
 function LayerLocked(const aName: string): Boolean;
 ```

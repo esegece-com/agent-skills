@@ -21,6 +21,14 @@ xmlns:sgc="https://www.esegece.com/sgcui"
 Properties listed below can be set as XAML attributes when their type has a
 text form (numbers, strings, booleans, enums); the others are set in code.
 
+## Bindable properties
+
+Dependency properties, the targets of bindings, styles and animations:
+
+| Field | Property type | Owner |
+| --- | --- | --- |
+| `SkinProperty` | `string` | `TsgcWpfCustomGauge` |
+
 ## Properties
 
 | Property | Type |
@@ -40,6 +48,8 @@ text form (numbers, strings, booleans, enums); the others are set in code.
 | `TsgcGaugeTileClickEvent OnTileClick { get; set; }` | [TsgcGaugeTileClickEvent](../types/TsgcGaugeTileClickEvent.md) |
 | `uint OverlayFrameCount { get; }` | `uint` |
 | `TsgcUIPageSettings PrintSettings { get; set; }` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `TsgcGaugeAnnunciatorTiles Tiles { get; set; }` | [TsgcGaugeAnnunciatorTiles](../types/TsgcGaugeAnnunciatorTiles.md) |
 | `string Title { get; set; }` | `string` |

@@ -15,6 +15,6 @@ unit: sgcDiagram_Palette
 ```pascal
 function Add: TsgcDiagramPaletteItem;
 function AddShape(const aCategory, aCaption: string; aShape: TsgcDiagramShape; const aWidth, aHeight: Double; const aText: string = ''): TsgcDiagramPaletteItem;
-function AddFragment(const aCategory, aCaption, aFragment: string) : TsgcDiagramPaletteItem;
+function AddFragment(const aCategory, aCaption, aFragment: string): TsgcDiagramPaletteItem;
 ```
 

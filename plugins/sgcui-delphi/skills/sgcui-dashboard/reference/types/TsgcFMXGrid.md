@@ -35,10 +35,16 @@ unit: sgcGrid_FMX
 | `RowHeight: Integer` | `Integer` |
 | `HeaderLines: Integer` | `Integer` |
 | `RowLines: Integer` | `Integer` |
+| `ShowPreview: Boolean` | `Boolean` |
+| `PreviewColumn: string` | `string` |
+| `PreviewLines: Integer` | `Integer` |
+| `PreviewIndent: Integer` | `Integer` |
+| `PreviewExport: Boolean` | `Boolean` |
 | `GridLinesH: Boolean` | `Boolean` |
 | `GridLinesV: Boolean` | `Boolean` |
 | `AlternateRows: Boolean` | `Boolean` |
 | `SelectionMode: TsgcGridSelectionMode` | [TsgcGridSelectionMode](./TsgcGridSelectionMode.md) |
+| `RowCellNavigation: Boolean` | `Boolean` |
 | `RowHeader: TsgcGridRowHeaderOptions` | `TsgcGridRowHeaderOptions` |
 | `RowDragMode: TsgcGridRowDragMode` | [TsgcGridRowDragMode](./TsgcGridRowDragMode.md) |
 | `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
@@ -53,7 +59,10 @@ unit: sgcGrid_FMX
 | `ShowSheetTabs: Boolean` | `Boolean` |
 | `ViewStyle: TsgcGridViewStyle` | [TsgcGridViewStyle](./TsgcGridViewStyle.md) |
 | `CardOptions: TsgcGridCardOptions` | [TsgcGridCardOptions](./TsgcGridCardOptions.md) |
+| `SwipeActions: TsgcGridCardSwipeActions` | [TsgcGridCardSwipeActions](./TsgcGridCardSwipeActions.md) |
 | `TailMode: Boolean` | `Boolean` |
+| `KineticScrolling: Boolean` | `Boolean` |
+| `ScrollBarStyle: TsgcGridScrollBarStyle` | [TsgcGridScrollBarStyle](./TsgcGridScrollBarStyle.md) |
 | `MaxFPS: Integer` | `Integer` |
 | `Align` |  |
 | `Anchors: TAnchors` | `TAnchors` |
@@ -80,6 +89,7 @@ unit: sgcGrid_FMX
 | `ShowHint: Boolean` | `Boolean` |
 | `ShowTruncatedHints: Boolean` | `Boolean` |
 | `ImagePreviewSize: Integer` | `Integer` |
+| `AllowRowMove: Boolean` | `Boolean` |
 | `ShowFilterButtons: Boolean` | `Boolean` |
 | `ShowFilterRow: Boolean` | `Boolean` |
 | `FirstDayOfWeek: Integer` | `Integer` |
@@ -95,6 +105,7 @@ unit: sgcGrid_FMX
 | `LayoutStorageKey: string` | `string` |
 | `Bands: TsgcGridBands` | [TsgcGridBands](./TsgcGridBands.md) |
 | `Images: TCustomImageList` | `TCustomImageList` |
+| `SpellChecker: TsgcUISpellChecker` | [TsgcUISpellChecker](./TsgcUISpellChecker.md) |
 | `FlashChanges: Boolean` | `Boolean` |
 | `FlashDuration: Integer` | `Integer` |
 | `FlashUpColor: TsgcUIColor` | `TsgcUIColor` |
@@ -104,6 +115,7 @@ unit: sgcGrid_FMX
 | `FormatRules: TsgcGridFormatRules` | [TsgcGridFormatRules](./TsgcGridFormatRules.md) |
 | `ImageCacheCount: Integer` | `Integer` |
 | `FrozenColumns: Integer` | `Integer` |
+| `FrozenRows: Integer` | `Integer` |
 | `ShowFooter: Boolean` | `Boolean` |
 | `SummaryScope: TsgcGridSummaryScope` | [TsgcGridSummaryScope](./TsgcGridSummaryScope.md) |
 | `ShowGroupPanel: Boolean` | `Boolean` |
@@ -113,6 +125,7 @@ unit: sgcGrid_FMX
 | `GroupSummaries: Boolean` | `Boolean` |
 | `Tree: TsgcGridTreeOptions` | [TsgcGridTreeOptions](./TsgcGridTreeOptions.md) |
 | `Detail: TsgcGridDetailOptions` | [TsgcGridDetailOptions](./TsgcGridDetailOptions.md) |
+| `ShowValidationErrors: Boolean` | `Boolean` |
 | `UndoLimit: Integer` | `Integer` |
 | `AllowInsert: Boolean` | `Boolean` |
 | `AllowDelete: Boolean` | `Boolean` |
@@ -140,6 +153,9 @@ unit: sgcGrid_FMX
 | `OnHeaderClick: TsgcGridHeaderClickEvent` | [TsgcGridHeaderClickEvent](./TsgcGridHeaderClickEvent.md) |
 | `OnHeaderButtonClick: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) |
 | `OnStartRowDrag: TsgcGridStartRowDragEvent` | [TsgcGridStartRowDragEvent](./TsgcGridStartRowDragEvent.md) |
+| `OnRowMoving: TsgcGridRowMovingEvent` | [TsgcGridRowMovingEvent](./TsgcGridRowMovingEvent.md) |
+| `OnRowMoved: TsgcGridRowMovedEvent` | [TsgcGridRowMovedEvent](./TsgcGridRowMovedEvent.md) |
+| `OnRowPinned: TsgcGridRowPinnedEvent` | [TsgcGridRowPinnedEvent](./TsgcGridRowPinnedEvent.md) |
 | `OnColumnResized: TsgcFMXGridColumnEvent` | [TsgcFMXGridColumnEvent](./TsgcFMXGridColumnEvent.md) |
 | `OnViewChange: TNotifyEvent` | `TNotifyEvent` |
 | `OnRenderError: TsgcGridRenderErrorEvent` | [TsgcGridRenderErrorEvent](./TsgcGridRenderErrorEvent.md) |
@@ -148,6 +164,11 @@ unit: sgcGrid_FMX
 | `OnLoadLayout: TsgcGridLoadLayoutEvent` | [TsgcGridLoadLayoutEvent](./TsgcGridLoadLayoutEvent.md) |
 | `OnColumnMoved: TsgcGridColumnMovedEvent` | [TsgcGridColumnMovedEvent](./TsgcGridColumnMovedEvent.md) |
 | `OnGetCellStyle: TsgcGridCellStyleEvent` | [TsgcGridCellStyleEvent](./TsgcGridCellStyleEvent.md) |
+| `OnGetCardStyle: TsgcGridCardStyleEvent` | [TsgcGridCardStyleEvent](./TsgcGridCardStyleEvent.md) |
+| `OnGetCardItem: TsgcGridGetCardItemEvent` | [TsgcGridGetCardItemEvent](./TsgcGridGetCardItemEvent.md) |
+| `OnCardItemClick: TsgcGridCardItemEvent` | [TsgcGridCardItemEvent](./TsgcGridCardItemEvent.md) |
+| `OnCardSwipe: TsgcGridCardSwipeEvent` | [TsgcGridCardSwipeEvent](./TsgcGridCardSwipeEvent.md) |
+| `OnSwipeAction: TsgcGridCardSwipeActionEvent` | [TsgcGridCardSwipeActionEvent](./TsgcGridCardSwipeActionEvent.md) |
 | `OnGetRowIndicator: TsgcGridGetRowIndicatorEvent` | [TsgcGridGetRowIndicatorEvent](./TsgcGridGetRowIndicatorEvent.md) |
 | `OnGetCellImage: TsgcGridGetCellImageEvent` | [TsgcGridGetCellImageEvent](./TsgcGridGetCellImageEvent.md) |
 | `OnGetCellFont: TsgcGridCellFontEvent` | [TsgcGridCellFontEvent](./TsgcGridCellFontEvent.md) |
@@ -165,6 +186,7 @@ unit: sgcGrid_FMX
 | `OnBeforeEdit: TsgcGridBeforeEditEvent` | [TsgcGridBeforeEditEvent](./TsgcGridBeforeEditEvent.md) |
 | `OnValidate: TsgcGridValidateEvent` | [TsgcGridValidateEvent](./TsgcGridValidateEvent.md) |
 | `OnEdited: TsgcGridEditedEvent` | [TsgcGridEditedEvent](./TsgcGridEditedEvent.md) |
+| `OnEditorChange: TNotifyEvent` | `TNotifyEvent` |
 | `OnEditError: TsgcGridEditErrorEvent` | [TsgcGridEditErrorEvent](./TsgcGridEditErrorEvent.md) |
 | `OnBeforePaste: TsgcGridBeforePasteEvent` | [TsgcGridBeforePasteEvent](./TsgcGridBeforePasteEvent.md) |
 | `OnAfterPaste: TsgcGridRangeEvent` | [TsgcGridRangeEvent](./TsgcGridRangeEvent.md) |
@@ -201,6 +223,11 @@ unit: sgcGrid_FMX
 
 ```pascal
 procedure ScrollToRow(aRow: Integer);
+procedure PinRow(const aKey: string; aPosition: TsgcGridPinPosition = gppTop);
+procedure UnpinRow(const aKey: string);
+procedure ClearPinnedRows;
+function RowPinPosition(aRow: Integer): TsgcGridPinPosition;
+procedure GetPinnedRows(aPosition: TsgcGridPinPosition; aKeys: TStrings);
 function RowAt(X, Y: Single): Integer;
 function ColAt(X, Y: Single): Integer;
 procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer);
@@ -227,7 +254,17 @@ procedure CollapseDetail(aRow: Integer);
 function DetailExpanded(aRow: Integer): Boolean;
 function DetailData(aRow: Integer): TsgcGridData;
 procedure SaveToXLSX(aStream: TStream; const aSheetName: string = 'Sheet1');
+procedure SaveToXLSX(const aFileName: string; const aSheetName: string = 'Sheet1');
+procedure SaveToDOCX(aStream: TStream; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
+procedure SaveToDOCX(const aFileName: string; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
 procedure LoadFromXLSX(aStream: TStream; const aSheetName: string = '');
+procedure LoadFromXLSX(const aFileName: string; const aSheetName: string = '');
+procedure SaveToHTML(aStream: TStream; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
+procedure SaveToHTML(const aFileName: string; const aTitle: string = ''; aOptions: TsgcGridExportOptions = [geoColors, geoSummaries]);
+procedure SaveToCSV(aStream: TStream; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN; aDelimiter: Char = ','; aInvariant: Boolean = True);
+procedure SaveToCSV(const aFileName: string; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN; aDelimiter: Char = ','; aInvariant: Boolean = True);
+procedure SaveToJSON(aStream: TStream; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN);
+procedure SaveToJSON(const aFileName: string; aOptions: TsgcGridIOExportOptions = CS_SGC_GRID_IO_AS_SHOWN);
 procedure ShowFilterPopup(aCol: Integer);
 procedure ClearColumnFilter(aCol: Integer);
 procedure ClearColumnFilters;
@@ -267,17 +304,23 @@ function Redo: Boolean;
 function CanUndo: Boolean;
 function CanRedo: Boolean;
 procedure ClearUndo;
+function CanMoveRows: Boolean;
+function MoveRow(aFromRow, aToRow: Integer): Boolean;
+function MoveRows(aKeys: TStrings; aBefore: Integer): Boolean;
 function InsertRow: Boolean;
 function DeleteSelectedRows: Integer;
 procedure GridLocateKey(const aKey: string);
 function StartEdit(aRow, aCol: Integer): Boolean;
 function CommitEdit: Boolean;
 procedure CancelEdit;
+function ValidationError(aRow, aCol: Integer): string;
+procedure ClearValidationErrors;
 function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+procedure ExportToPDF(aStream: TStream);
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

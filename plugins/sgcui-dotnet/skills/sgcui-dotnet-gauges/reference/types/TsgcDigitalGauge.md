@@ -27,6 +27,8 @@ assembly: esegece.sgcGauges
 | `bool ShowGhost { get; set; }` | `bool` |
 | `bool ShowValue { get; set; }` | `bool` |
 | `double Skew { get; set; }` | `double` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](TsgcGaugeSkin.md) |
 | `int StaticStamp { get; }` | `int` |
 | `string Text { get; set; }` | `string` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |

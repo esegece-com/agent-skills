@@ -8,6 +8,6 @@ unit: sgcGrid_Workbook
 | Delphi | Type |
 | --- | --- |
 | `Name: string (read-only)` | `string` |
-| `Data: TsgcGridData (read-only)` | `TsgcGridData` |
-| `Columns: TsgcGridColumns (read-only)` | `TsgcGridColumns` |
+| `Data: TsgcGridData (read-only)` | [TsgcGridData](./TsgcGridData.md) |
+| `Columns: TsgcGridColumns (read-only)` | [TsgcGridColumns](./TsgcGridColumns.md) |
 

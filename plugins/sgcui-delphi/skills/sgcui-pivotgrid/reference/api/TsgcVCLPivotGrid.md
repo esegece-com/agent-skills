@@ -4,63 +4,122 @@ unit: sgcPivotGrid_VCL
 
 Add `sgcPivotGrid_VCL` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+**Unit:** sgcPivotGrid_VCL
+
+**TsgcVCLPivotGrid** is the VCL pivot grid, Windows only. It owns a TsgcPivotEngine, published as Pivot, and draws its result with virtual rows and columns: a frozen corner, multi level column headers with spans, row headers, `+` and `-` buttons, totals and grand totals. It scrolls with native scroll bars and the mouse wheel (Shift scrolls horizontally), resizes a column by the edge of its header, and has a keyboard interface: the arrows, PgUp, PgDn, Home and End move the selection, Right and Left (or + and -) expand and collapse a member when the row header has the focus, and Enter drills down. It inherits from TsgcUIVCLControl and publishes Align, Anchors, Constraints, Enabled, PopupMenu, ShowHint, ParentShowHint, TabOrder, TabStop and Visible.
+
+### Example
+
+```pascal
+uses
+  SysUtils, Dialogs,
+  sgcPivotGrid_Engine, sgcPivotGrid_VCL;
+
+type
+  TPivotEvents = class
+  public
+    procedure DrillDown(Sender: TObject; aRowItem, aDataCol: Integer;
+      var aHandled: Boolean);
+    procedure GetCellText(Sender: TObject; aRowItem, aDataCol: Integer;
+      var aText: string);
+  end;
+
+procedure TPivotEvents.DrillDown(Sender: TObject; aRowItem, aDataCol: Integer;
+  var aHandled: Boolean);
+var
+  oView: TsgcPivotSourceView;
+begin
+  // the source rows behind the cell, the caller frees the view
+  oView := TsgcVCLPivotGrid(Sender).Pivot.DrillDown(aRowItem, aDataCol);
+  try
+    ShowMessage(Format('%d source rows', [oView.TableRowCount]));
+  finally
+    oView.Free;
+  end;
+  aHandled := True;
+end;
+
+procedure TPivotEvents.GetCellText(Sender: TObject; aRowItem, aDataCol: Integer;
+  var aText: string);
+begin
+  // negative values in parentheses; an empty cell arrives as EmptyText
+  if (Length(aText) > 1) and (aText[1] = '-') then
+    aText := '(' + Copy(aText, 2, MaxInt) + ')';
+end;
+
+procedure HookEvents(aGrid: TsgcVCLPivotGrid; aEvents: TPivotEvents);
+begin
+  // empty cells show a dash
+  aGrid.Pivot.EmptyText := '-';
+  aGrid.OnDrillDown := aEvents.DrillDown;
+  aGrid.OnGetCellText := aEvents.GetCellText;
+end;
+```
+
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Renderer: TsgcPivotGridRenderer (read-only)` | [TsgcPivotGridRenderer](../types/TsgcPivotGridRenderer.md) | `__property TsgcPivotGridRenderer * Renderer /* read-only */;` |
-| `TopRow: Integer` | `Integer` | `__property int TopRow;` |
-| `ScrollX: Integer` | `Integer` | `__property int ScrollX;` |
-| `SelectedRow: Integer` | `Integer` | `__property int SelectedRow;` |
-| `SelectedCol: Integer` | `Integer` | `__property int SelectedCol;` |
-| `Align` |  | `__property Align;` |
-| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |
-| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |
-| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |
-| `PopupMenu` |  | `__property PopupMenu;` |
-| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |
-| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |
-| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |
-| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `BorderStyle: TBorderStyle` | `TBorderStyle` | `__property TBorderStyle BorderStyle;` |
-| `Pivot: TsgcPivotEngine` | [TsgcPivotEngine](../types/TsgcPivotEngine.md) | `__property TsgcPivotEngine * Pivot;` |
-| `RowLayout: TsgcPivotRowLayout` | [TsgcPivotRowLayout](../types/TsgcPivotRowLayout.md) | `__property TsgcPivotRowLayout RowLayout;` |
-| `RowHeight: Integer` | `Integer` | `__property int RowHeight;` |
-| `HeaderHeight: Integer` | `Integer` | `__property int HeaderHeight;` |
-| `IndentWidth: Integer` | `Integer` | `__property int IndentWidth;` |
-| `MinColumnWidth: Integer` | `Integer` | `__property int MinColumnWidth;` |
-| `MaxColumnWidth: Integer` | `Integer` | `__property int MaxColumnWidth;` |
-| `AutoColumnWidths: Boolean` | `Boolean` | `__property bool AutoColumnWidths;` |
-| `GridLines: Boolean` | `Boolean` | `__property bool GridLines;` |
-| `AlternateRows: Boolean` | `Boolean` | `__property bool AlternateRows;` |
-| `TotalsBold: Boolean` | `Boolean` | `__property bool TotalsBold;` |
-| `ShowExpandButtons: Boolean` | `Boolean` | `__property bool ShowExpandButtons;` |
-| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` |
-| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` |
-| `FontSize: Double` | `Double` | `__property double FontSize;` |
-| `FormatRules: TsgcPivotFormatRules` | [TsgcPivotFormatRules](../types/TsgcPivotFormatRules.md) | `__property TsgcPivotFormatRules * FormatRules;` |
-| `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) | `__property TsgcUIPageSettings * PrintSettings;` |
-| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` |
-| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |
-| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |
-| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |
-| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |
-| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |
-| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `PrefilterBarHot: TsgcPivotPrefilterBarPart (read-only)` | [TsgcPivotPrefilterBarPart](../types/TsgcPivotPrefilterBarPart.md) | `__property TsgcPivotPrefilterBarPart PrefilterBarHot /* read-only */;` | Public, read only. The part of the bar under the mouse: pbpNone, pbpCheck, pbpText or pbpClear. |
+| `Renderer: TsgcPivotGridRenderer (read-only)` | [TsgcPivotGridRenderer](../types/TsgcPivotGridRenderer.md) | `__property TsgcPivotGridRenderer * Renderer /* read-only */;` | Public, read only. The renderer that draws the grid. |
+| `TopRow: Integer` | `Integer` | `__property int TopRow;` | Public. The first row item shown under the column headers. |
+| `ScrollX: Integer` | `Integer` | `__property int ScrollX;` | Public. The horizontal scroll offset of the data columns. |
+| `SelectedRow: Integer` | `Integer` | `__property int SelectedRow;` | Public. The selected row item, -1 for none. |
+| `SelectedCol: Integer` | `Integer` | `__property int SelectedCol;` | Public. The selected data column, -1 when the row header has the focus or nothing is selected. |
+| `Selection: TRect (read-only)` | `TRect` | `__property TRect Selection /* read-only */;` | Public, read only. The selected range: Left to Right are the data columns (-1 is the row header) and Top to Bottom the row items, inclusive. It is the selected cell without a range, and all -1 when nothing is selected. Shift+arrows and Shift+click extend it. See Export. |
+| `Align` |  | `__property Align;` |  |
+| `Anchors: TAnchors` | `TAnchors` | `__property TAnchors Anchors;` |  |
+| `Constraints: TSizeConstraints` | `TSizeConstraints` | `__property TSizeConstraints * Constraints;` |  |
+| `Enabled: Boolean` | `Boolean` | `__property bool Enabled;` |  |
+| `PopupMenu` |  | `__property PopupMenu;` |  |
+| `ShowHint: Boolean` | `Boolean` | `__property bool ShowHint;` |  |
+| `ParentShowHint: Boolean` | `Boolean` | `__property bool ParentShowHint;` |  |
+| `TabOrder: TTabOrder` | `TTabOrder` | `__property TTabOrder TabOrder;` |  |
+| `TabStop: Boolean` | `Boolean` | `__property bool TabStop;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `BorderStyle: TBorderStyle` | `TBorderStyle` | `__property TBorderStyle BorderStyle;` | bsSingle (default) or bsNone. |
+| `Pivot: TsgcPivotEngine` | [TsgcPivotEngine](../types/TsgcPivotEngine.md) | `__property TsgcPivotEngine * Pivot;` | The engine the grid owns: its fields, data, totals and captions, streamed with the form. The grid implements IsgcUITable by delegating to it. |
+| `RowLayout: TsgcPivotRowLayout` | [TsgcPivotRowLayout](../types/TsgcPivotRowLayout.md) | `__property TsgcPivotRowLayout RowLayout;` | pvlCompact (default) draws the row levels in one indented header column, pvlTabular gives each level its own column, pvlOutline gives each level its own column with the label of an outer item on a row of its own. See Report layouts. |
+| `RepeatItemLabels: Boolean` | `Boolean` | `__property bool RepeatItemLabels;` | False (default). True repeats the label of an outer item on every row of its group in the tabular and outline layouts. |
+| `BlankRowAfterItem: Boolean` | `Boolean` | `__property bool BlankRowAfterItem;` | False (default). True adds an empty row after every group of an outer row level. A blank row cannot be selected and the keyboard skips it. |
+| `RowHeight: Integer` | `Integer` | `__property int RowHeight;` | The height of a row in DIPs. Default 24. |
+| `HeaderHeight: Integer` | `Integer` | `__property int HeaderHeight;` | The height of a column header row in DIPs. Default 26. |
+| `IndentWidth: Integer` | `Integer` | `__property int IndentWidth;` | The indent of each row level in the compact layout, in DIPs. Default 16. |
+| `MinColumnWidth: Integer` | `Integer` | `__property int MinColumnWidth;` |  |
+| `MaxColumnWidth: Integer` | `Integer` | `__property int MaxColumnWidth;` |  |
+| `AutoColumnWidths: Boolean` | `Boolean` | `__property bool AutoColumnWidths;` | Fits the data columns to their content. When False they are 96 DIPs wide. The row header columns always fit. Default True. |
+| `GridLines: Boolean` | `Boolean` | `__property bool GridLines;` | Draws the cell lines. Default True. |
+| `AlternateRows: Boolean` | `Boolean` | `__property bool AlternateRows;` | Shades every other row. Default False. |
+| `TotalsBold: Boolean` | `Boolean` | `__property bool TotalsBold;` | Draws the totals in bold. Default True. |
+| `ShowPrefilterBar: Boolean` | `Boolean` | `__property bool ShowPrefilterBar;` | Published. Default False. True shows the prefilter bar at the bottom of the grid while the engine has a Prefilter: a check box for PrefilterEnabled, the prefilter text (a click opens the editor) and an X that clears the prefilter. The bar takes its own height, so the rows and the scroll bars use only the area above it. See Prefilter. |
+| `ShowExpandButtons: Boolean` | `Boolean` | `__property bool ShowExpandButtons;` | Shows the `+` and `-` buttons of the members that have children. Default True. |
+| `Theme: TsgcUITheme` | [TsgcUITheme](../types/TsgcUITheme.md) | `__property TsgcUITheme Theme;` | utDefault (default, follows the application theme), utLight, utDark or utCustom. |
+| `AccentColor: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor AccentColor;` | A $AARRGGBB accent colour. 0 (default) uses the accent of the theme. |
+| `FontSize: Double` | `Double` | `__property double FontSize;` | The font size of the cells in points. Default 12. |
+| `FormatRules: TsgcPivotFormatRules` | [TsgcPivotFormatRules](../types/TsgcPivotFormatRules.md) | `__property TsgcPivotFormatRules * FormatRules;` | The conditional format rules of the cells. |
+| `PrintSettings: TsgcUIPageSettings` | [TsgcUIPageSettings](../types/TsgcUIPageSettings.md) | `__property TsgcUIPageSettings * PrintSettings;` | The page settings of Print, ShowPrintPreview and ExportToPDF: the paper, the orientation, the margins, the scaling, the header, the footer and the title. Published, so it is set in the Object Inspector. See Printing. |
+| `MaxFPS: Integer` | `Integer` | `__property int MaxFPS;` | The highest number of frames per second the control draws. |
+| `FrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int FrameCount /* read-only */;` |  |
+| `OverlayFrameCount: Cardinal (read-only)` | `Cardinal` | `__property unsigned int OverlayFrameCount /* read-only */;` |  |
+| `BiDiMode: TBiDiMode` | `TBiDiMode` | `__property TBiDiMode BiDiMode;` |  |
+| `ParentBiDiMode: Boolean` | `Boolean` | `__property bool ParentBiDiMode;` |  |
+| `AccessibleName: string` | `string` | `__property UnicodeString AccessibleName;` |  |
+| `AccessibleDescription: string` | `string` | `__property UnicodeString AccessibleDescription;` |  |
 
 ## Events
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `OnCellClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellClick;` |
-| `OnCellDblClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellDblClick;` |
-| `OnDrillDown: TsgcVCLPivotDrillDownEvent` | [TsgcVCLPivotDrillDownEvent](../types/TsgcVCLPivotDrillDownEvent.md) | `__property TsgcVCLPivotDrillDownEvent OnDrillDown;` |
-| `OnExpandChange: TsgcVCLPivotExpandEvent` | [TsgcVCLPivotExpandEvent](../types/TsgcVCLPivotExpandEvent.md) | `__property TsgcVCLPivotExpandEvent OnExpandChange;` |
-| `OnGetCellStyle: TsgcPivotCellStyleEvent` | [TsgcPivotCellStyleEvent](../types/TsgcPivotCellStyleEvent.md) | `__property TsgcPivotCellStyleEvent OnGetCellStyle;` |
-| `OnGetCellText: TsgcPivotCellTextEvent` | [TsgcPivotCellTextEvent](../types/TsgcPivotCellTextEvent.md) | `__property TsgcPivotCellTextEvent OnGetCellText;` |
-| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSelectionChange;` |
-| `OnColumnResized: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnColumnResized;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `OnCellClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellClick;` |  |
+| `OnCellDblClick: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnCellDblClick;` |  |
+| `OnDrillDown: TsgcVCLPivotDrillDownEvent` | [TsgcVCLPivotDrillDownEvent](../types/TsgcVCLPivotDrillDownEvent.md) | `__property TsgcVCLPivotDrillDownEvent OnDrillDown;` | Enter or a double click on a cell: aRowItem, aDataCol and var aHandled. Call Pivot.DrillDown or Pivot.GetSourceRows to read the source rows, or ShowDrillDownWindow to show them. When no handler is assigned and DrillDownWindow is True, the grid opens the drill-through window itself. |
+| `OnExpandChange: TsgcVCLPivotExpandEvent` | [TsgcVCLPivotExpandEvent](../types/TsgcVCLPivotExpandEvent.md) | `__property TsgcVCLPivotExpandEvent OnExpandChange;` | After a member was expanded or collapsed by the user: aAxis and aItem. |
+| `OnGetCellStyle: TsgcPivotCellStyleEvent` | [TsgcPivotCellStyleEvent](../types/TsgcPivotCellStyleEvent.md) | `__property TsgcPivotCellStyleEvent OnGetCellStyle;` | Before a data cell is drawn: aRowItem, aDataCol and var aBack, aFore and aBold, after the format rules. |
+| `OnGetCellText: TsgcPivotCellTextEvent` | [TsgcPivotCellTextEvent](../types/TsgcPivotCellTextEvent.md) | `__property TsgcPivotCellTextEvent OnGetCellText;` | Before a data cell is drawn: aRowItem, aDataCol and var aText, the formatted value, or Pivot.EmptyText when the cell is empty. |
+| `OnSelectionChange: TNotifyEvent` | `TNotifyEvent` | `__property TNotifyEvent OnSelectionChange;` | SelectedRow or SelectedCol changed. |
+| `OnColumnResized: TsgcVCLPivotHitEvent` | [TsgcVCLPivotHitEvent](../types/TsgcVCLPivotHitEvent.md) | `__property TsgcVCLPivotHitEvent OnColumnResized;` | The user resized a column by dragging the edge of its header. |
 
 ## Methods
 
@@ -68,18 +127,30 @@ Delphi
 
 ```pascal
 function HitTest(X, Y: Integer): TsgcPivotHitInfo;
+function EditPrefilter: Boolean;
+function PrefilterBarVisible: Boolean;
 procedure ScrollToCell(aRowItem, aDataCol: Integer);
 procedure Recalculate;
 procedure SaveToPNG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure SaveToPNG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0);
 procedure SaveToSVG(const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure SaveToSVG(aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0);
+procedure BuildClipboardData(aSelection: Boolean; out aText, aCSV, aHTML: string);
+procedure CopyToClipboard;
+procedure CopySelectionToClipboard;
 procedure SaveToCSV(const aFileName: string);
+procedure SaveToCSV(aStream: TStream);
 procedure SaveToJSON(const aFileName: string);
+procedure SaveToJSON(aStream: TStream);
 procedure SaveToHTML(const aFileName: string);
-procedure SaveToXLSX(aStream: TStream; const aSheetName: string = '');
+procedure SaveToHTML(aStream: TStream);
+procedure SaveToXLSX(aStream: TStream; const aSheetName: string = ''; aPivotTable: Boolean = False);
+procedure SaveToXLSX(const aFileName: string; const aSheetName: string = ''; aPivotTable: Boolean = False);
 function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
 function SaveLayoutToString: string;
 procedure LoadLayoutFromString(const aJSON: string);
 procedure SaveLayoutToFile(const aFileName: string);
@@ -95,18 +166,30 @@ C++Builder
 
 ```cpp
 TsgcPivotHitInfo __fastcall HitTest(int X, int Y);
+bool __fastcall EditPrefilter();
+bool __fastcall PrefilterBarVisible();
 void __fastcall ScrollToCell(int aRowItem, int aDataCol);
 void __fastcall Recalculate();
 void __fastcall SaveToPNG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0);
+void __fastcall SaveToPNG(TStream * aStream, int aWidth = 0, int aHeight = 0);
 void __fastcall SaveToSVG(const UnicodeString aFileName, int aWidth = 0, int aHeight = 0);
+void __fastcall SaveToSVG(TStream * aStream, int aWidth = 0, int aHeight = 0);
+void __fastcall BuildClipboardData(bool aSelection, UnicodeString &aText, UnicodeString &aCSV, UnicodeString &aHTML);
+void __fastcall CopyToClipboard();
+void __fastcall CopySelectionToClipboard();
 void __fastcall SaveToCSV(const UnicodeString aFileName);
+void __fastcall SaveToCSV(TStream * aStream);
 void __fastcall SaveToJSON(const UnicodeString aFileName);
+void __fastcall SaveToJSON(TStream * aStream);
 void __fastcall SaveToHTML(const UnicodeString aFileName);
-void __fastcall SaveToXLSX(TStream * aStream, const UnicodeString aSheetName = '');
+void __fastcall SaveToHTML(TStream * aStream);
+void __fastcall SaveToXLSX(TStream * aStream, const UnicodeString aSheetName = '', bool aPivotTable = False);
+void __fastcall SaveToXLSX(const UnicodeString aFileName, const UnicodeString aSheetName = '', bool aPivotTable = False);
 TsgcUIPageSource * __fastcall CreatePrintSource();
 void __fastcall Print(bool aShowDialog = True);
 bool __fastcall ShowPrintPreview();
 void __fastcall ExportToPDF(const UnicodeString aFileName);
+void __fastcall ExportToPDF(TStream * aStream);
 UnicodeString __fastcall SaveLayoutToString();
 void __fastcall LoadLayoutFromString(const UnicodeString aJSON);
 void __fastcall SaveLayoutToFile(const UnicodeString aFileName);
@@ -116,5 +199,193 @@ void __fastcall OverlayChanged();
 TPoint __fastcall ClientToLogical(const TPoint &aPoint);
 TRect __fastcall LogicalToClient(const TRect &aRect);
 TsgcUIAccElement * __fastcall GetAccRoot();
+```
+
+| Methods | Description |
+| --- | --- |
+| `HitTest` | The part under a point in device pixels: Part (pvhNone, pvhCorner, pvhColumnHeader, pvhRowHeader, pvhCell, pvhExpandButton, pvhColumnResize), RowItem, DataCol and Level. |
+| `EditPrefilter` | Opens the modal dialog of the Prefilter of the engine and returns True when the user applied a change. An invalid tree is not applied and the dialog shows the error. See Prefilter. |
+| `PrefilterBarVisible` | True when the prefilter bar is shown now: ShowPrefilterBar is True and the engine has a Prefilter, enabled or not. |
+| `ScrollToCell` | Scrolls until the cell is visible. -1 leaves that axis alone. |
+| `Recalculate` | Recalculates the engine now. |
+| `BuildClipboardData` | Returns the text, the CSV and the HTML fragment that the copy methods put on the clipboard, for the selection (True) or the whole pivot (False), without touching the clipboard. |
+| `CopyToClipboard` | Copies the whole pivot to the clipboard. Text separated by tabs, HTML Format and Csv. See Export. |
+| `CopySelectionToClipboard` | Copies the selected cells, or the whole pivot when nothing is selected. Ctrl+C and Ctrl+Insert call it. |
+| `SaveToXLSX` | The current view as an Excel workbook, with the row layout and the column widths of the grid. With aPivotTable True it writes a live Excel PivotTable with the source rows instead. Advanced edition. See Export to XLSX. |
+| `CreatePrintSource` | Returns a new page source (TsgcPivotGridPrintSource) with the current content of the pivot table, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it. |
+| `Print` | Prints the pivot table. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing. |
+| `ShowPrintPreview` | Shows the modal print preview of the pivot table and returns True when the user printed or exported a PDF from it. Page setup changes made in it are kept in PrintSettings. See Print Preview. |
+| `ExportToPDF` | Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export. |
+
+## Method details
+
+### HitTest
+
+The part under a point in device pixels: Part (pvhNone, pvhCorner, pvhColumnHeader, pvhRowHeader, pvhCell, pvhExpandButton, pvhColumnResize), RowItem, DataCol and Level.
+
+```pascal
+function HitTest(X, Y: Integer): TsgcPivotHitInfo;
+```
+
+```cpp
+TsgcPivotHitInfo __fastcall HitTest(int X, int Y);
+```
+
+**Returns:** TsgcPivotHitInfo
+
+### EditPrefilter
+
+Opens the modal dialog of the Prefilter of the engine and returns True when the user applied a change. An invalid tree is not applied and the dialog shows the error. See Prefilter.
+
+```pascal
+function EditPrefilter: Boolean;
+```
+
+```cpp
+bool __fastcall EditPrefilter();
+```
+
+**Returns:** Boolean
+
+### PrefilterBarVisible
+
+True when the prefilter bar is shown now: ShowPrefilterBar is True and the engine has a Prefilter, enabled or not.
+
+```pascal
+function PrefilterBarVisible: Boolean;
+```
+
+```cpp
+bool __fastcall PrefilterBarVisible();
+```
+
+**Returns:** Boolean
+
+### ScrollToCell
+
+Scrolls until the cell is visible. -1 leaves that axis alone.
+
+```pascal
+procedure ScrollToCell(aRowItem, aDataCol: Integer);
+```
+
+```cpp
+void __fastcall ScrollToCell(int aRowItem, int aDataCol);
+```
+
+### Recalculate
+
+Recalculates the engine now.
+
+```pascal
+procedure Recalculate;
+```
+
+```cpp
+void __fastcall Recalculate();
+```
+
+### BuildClipboardData
+
+Returns the text, the CSV and the HTML fragment that the copy methods put on the clipboard, for the selection (True) or the whole pivot (False), without touching the clipboard.
+
+```pascal
+procedure BuildClipboardData(aSelection: Boolean; out aText, aCSV, aHTML: string);
+```
+
+```cpp
+void __fastcall BuildClipboardData(bool aSelection, UnicodeString &aText, UnicodeString &aCSV, UnicodeString &aHTML);
+```
+
+### CopyToClipboard
+
+Copies the whole pivot to the clipboard. Text separated by tabs, HTML Format and Csv. See Export.
+
+```pascal
+procedure CopyToClipboard;
+```
+
+```cpp
+void __fastcall CopyToClipboard();
+```
+
+### CopySelectionToClipboard
+
+Copies the selected cells, or the whole pivot when nothing is selected. Ctrl+C and Ctrl+Insert call it.
+
+```pascal
+procedure CopySelectionToClipboard;
+```
+
+```cpp
+void __fastcall CopySelectionToClipboard();
+```
+
+### SaveToXLSX
+
+The current view as an Excel workbook, with the row layout and the column widths of the grid. With aPivotTable True it writes a live Excel PivotTable with the source rows instead. Advanced edition. See Export to XLSX.
+
+```pascal
+procedure SaveToXLSX(aStream: TStream; const aSheetName: string = ''; aPivotTable: Boolean = False);
+procedure SaveToXLSX(const aFileName: string; const aSheetName: string = ''; aPivotTable: Boolean = False);
+```
+
+```cpp
+void __fastcall SaveToXLSX(TStream * aStream, const UnicodeString aSheetName = '', bool aPivotTable = False);
+void __fastcall SaveToXLSX(const UnicodeString aFileName, const UnicodeString aSheetName = '', bool aPivotTable = False);
+```
+
+### CreatePrintSource
+
+Returns a new page source (TsgcPivotGridPrintSource) with the current content of the pivot table, for sgcUIPrint, sgcUIShowPrintPreview, sgcUIExportPDF or a preview placed on a form. The caller frees it.
+
+```pascal
+function CreatePrintSource: TsgcUIPageSource;
+```
+
+```cpp
+TsgcUIPageSource * __fastcall CreatePrintSource();
+```
+
+**Returns:** TsgcUIPageSource
+
+### Print
+
+Prints the pivot table. True shows the print dialog (printer, copies, page range) first, False prints every page on the default printer. See Printing.
+
+```pascal
+procedure Print(aShowDialog: Boolean = True);
+```
+
+```cpp
+void __fastcall Print(bool aShowDialog = True);
+```
+
+### ShowPrintPreview
+
+Shows the modal print preview of the pivot table and returns True when the user printed or exported a PDF from it. Page setup changes made in it are kept in PrintSettings. See Print Preview.
+
+```pascal
+function ShowPrintPreview: Boolean;
+```
+
+```cpp
+bool __fastcall ShowPrintPreview();
+```
+
+**Returns:** Boolean
+
+### ExportToPDF
+
+Exports the pages to a PDF file or stream, a tagged PDF/UA document by default. Needs the sgcUIPDF bridge (sgcUIPDF_Export in the uses clause) and sgcPDF, else it raises EsgcUIPDFExportUnavailable. See PDF Export.
+
+```pascal
+procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
+```
+
+```cpp
+void __fastcall ExportToPDF(const UnicodeString aFileName);
+void __fastcall ExportToPDF(TStream * aStream);
 ```
 

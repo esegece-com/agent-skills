@@ -16,6 +16,8 @@ unit: sgcRichEdit_Commands
 | `FindText: TsgcRichString` | `TsgcRichString` |
 | `ReplaceWith: TsgcRichString` | `TsgcRichString` |
 | `FindOptions: TsgcRichFindOptions` | `TsgcRichFindOptions` |
+| `SpellChecker: TsgcUISpellChecker` | [TsgcUISpellChecker](./TsgcUISpellChecker.md) |
+| `IgnoreOnce: TsgcUISpellIgnoreOnce (read-only)` | [TsgcUISpellIgnoreOnce](./TsgcUISpellIgnoreOnce.md) |
 
 ## Events
 
@@ -34,10 +36,11 @@ unit: sgcRichEdit_Commands
 
 ```pascal
 function Execute(aCommand: TsgcRichEditCommand): Boolean;
+function Execute(aCommand: TsgcRichEditCommand; const aParam: TsgcRichCommandParam): Boolean;
 function GetState(aCommand: TsgcRichEditCommand): TsgcRichCommandState;
 function Enabled(aCommand: TsgcRichEditCommand): Boolean;
 function Checked(aCommand: TsgcRichEditCommand): Boolean;
-function CharFormatState(out aMixed: TsgcRichCharFields) : TsgcRichCharFormat;
+function CharFormatState(out aMixed: TsgcRichCharFields): TsgcRichCharFormat;
 function SelectedText: TsgcRichString;
 function WordRangeAt(const aPos: TsgcRichPos; out aStart, aLength: Integer): Boolean;
 function LinkAt(const aPos: TsgcRichPos; out aRange: TsgcRichSelection): Integer;
@@ -52,5 +55,6 @@ function SpellCheckActive: Boolean;
 procedure CheckSpelling(aParagraph: TsgcRichParagraph; var aRanges: TsgcRichSpellRanges);
 function LanguageAt(aParagraph: TsgcRichParagraph; aOffset: Integer): string;
 procedure GetSuggestions(const aWord: TsgcRichString; const aLanguage: string; aList: TStrings);
+function SpellRangeAt(const aPos: TsgcRichPos; out aRange: TsgcRichSpellRange): Boolean;
 ```
 

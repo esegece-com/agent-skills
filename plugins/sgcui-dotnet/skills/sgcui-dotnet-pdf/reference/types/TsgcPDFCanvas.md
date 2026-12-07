@@ -7,17 +7,17 @@ assembly: esegece.sgcPDF
 
 | Property | Type |
 | --- | --- |
-| `TsgcPDFArcDirection ArcDirection { get; set; }` | `TsgcPDFArcDirection` |
-| `TsgcPDFCanvasBrush Brush { get; }` | `TsgcPDFCanvasBrush` |
-| `TsgcPDFCanvasUnit CanvasUnit { get; }` | `TsgcPDFCanvasUnit` |
+| `TsgcPDFArcDirection ArcDirection { get; set; }` | [TsgcPDFArcDirection](TsgcPDFArcDirection.md) |
+| `TsgcPDFCanvasBrush Brush { get; }` | [TsgcPDFCanvasBrush](TsgcPDFCanvasBrush.md) |
+| `TsgcPDFCanvasUnit CanvasUnit { get; }` | [TsgcPDFCanvasUnit](TsgcPDFCanvasUnit.md) |
 | `double DPI { get; }` | `double` |
-| `TsgcPDFFillMode FillMode { get; set; }` | `TsgcPDFFillMode` |
-| `TsgcPDFCanvasFont Font { get; }` | `TsgcPDFCanvasFont` |
+| `TsgcPDFFillMode FillMode { get; set; }` | [TsgcPDFFillMode](TsgcPDFFillMode.md) |
+| `TsgcPDFCanvasFont Font { get; }` | [TsgcPDFCanvasFont](TsgcPDFCanvasFont.md) |
 | `bool InPath { get; }` | `bool` |
 | `double Opacity { get; set; }` | `double` |
 | `TsgcPDFPage Page { get; set; }` | [TsgcPDFPage](TsgcPDFPage.md) |
-| `TsgcPDFCanvasPen Pen { get; }` | `TsgcPDFCanvasPen` |
-| `TsgcPDFCanvasPoint PenPos { get; }` | `TsgcPDFCanvasPoint` |
+| `TsgcPDFCanvasPen Pen { get; }` | [TsgcPDFCanvasPen](TsgcPDFCanvasPen.md) |
+| `TsgcPDFCanvasPoint PenPos { get; }` | [TsgcPDFCanvasPoint](TsgcPDFCanvasPoint.md) |
 | `double PointsPerUnit { get; }` | `double` |
 | `TsgcPDFTextDirection TextDirection { get; set; }` | [TsgcPDFTextDirection](TsgcPDFTextDirection.md) |
 | `bool TrueTypeFonts { get; set; }` | `bool` |

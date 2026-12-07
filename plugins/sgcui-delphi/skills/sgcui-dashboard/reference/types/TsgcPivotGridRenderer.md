@@ -40,7 +40,13 @@ procedure Render(aResult: TsgcPivotResult; const aState: TsgcPivotRenderState; a
 procedure MeasurePrintLayout(aResult: TsgcPivotResult; const aState: TsgcPivotRenderState; aScale: Double; out aContentWidth, aContentHeight, aRowHeaderWidth, aColumnHeaderHeight: Double);
 procedure RenderPrintPage(aResult: TsgcPivotResult; const aState: TsgcPivotRenderState; aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale, aScrollX, aScrollY: Double);
 procedure SaveToPNG(aResult: TsgcPivotResult; const aState: TsgcPivotRenderState; aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
+procedure SaveToPNG(aResult: TsgcPivotResult; const aState: TsgcPivotRenderState; const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
 procedure SaveToSVG(aResult: TsgcPivotResult; const aState: TsgcPivotRenderState; aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
+procedure SaveToSVG(aResult: TsgcPivotResult; const aState: TsgcPivotRenderState; const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
+procedure SaveToPNG(aEngine: TsgcPivotEngine; const aState: TsgcPivotRenderState; aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
+procedure SaveToPNG(aEngine: TsgcPivotEngine; const aState: TsgcPivotRenderState; const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
+procedure SaveToSVG(aEngine: TsgcPivotEngine; const aState: TsgcPivotRenderState; aStream: TStream; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
+procedure SaveToSVG(aEngine: TsgcPivotEngine; const aState: TsgcPivotRenderState; const aFileName: string; aWidth: Integer = 0; aHeight: Integer = 0; aScale: Double = 1);
 function GetGrandTotalCaption: string;
 function GetTotalCaption: string;
 ```

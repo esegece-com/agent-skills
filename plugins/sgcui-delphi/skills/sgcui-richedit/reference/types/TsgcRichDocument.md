@@ -25,7 +25,7 @@ unit: sgcRichEdit_Model
 procedure Clear;
 procedure Changed;
 procedure StructureChanged;
-function EffectiveParaFormat(aParagraph: TsgcRichParagraph) : TsgcRichParaFormat;
+function EffectiveParaFormat(aParagraph: TsgcRichParagraph): TsgcRichParaFormat;
 function EffectiveCharFormat(aParagraph: TsgcRichParagraph; aCharFormat: Integer): TsgcRichCharFormat;
 function EffectiveTableBorders(aTable: TsgcRichTable): TsgcRichTableBorders;
 function FirstLeaf: TsgcRichBlock;
@@ -43,7 +43,7 @@ function StartPos: TsgcRichPos;
 function EndPos: TsgcRichPos;
 function IsCaretStop(aParagraph: TsgcRichParagraph; aOffset: Integer): Boolean;
 function NormalizePos(const aPos: TsgcRichPos): TsgcRichPos;
-function NormalizeSelection(const aSelection: TsgcRichSelection) : TsgcRichSelection;
+function NormalizeSelection(const aSelection: TsgcRichSelection): TsgcRichSelection;
 procedure UpdateNumbering;
 ```
 

@@ -71,6 +71,9 @@ event types that link below are documented under `reference/types/`.
 | `int LogicalHeight()` | `int` |
 | `Rectangle LogicalToClient(Rectangle aRect)` | `Rectangle` |
 | `int LogicalWidth()` | `int` |
+| `bool NumericGetRange(out string aMinValue, out string aMaxValue, out int aDecimals)` | `bool` |
+| `bool NumericGetValue(out double aValue)` | `bool` |
+| `bool NumericSetValue(double aValue)` | `bool` |
 | `void OverlayChanged()` | `void` |
 | `bool RenderPrint(TsgcUICanvas aCanvas, int aWidth, int aHeight, double aScale)` | `bool` |
 | `void SaveToPNG(Stream aStream, double aScale)` | `void` |

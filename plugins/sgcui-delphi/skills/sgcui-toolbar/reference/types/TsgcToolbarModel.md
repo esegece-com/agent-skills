@@ -41,9 +41,12 @@ function GetAccent: TsgcUIColor;
 function ShowsCaption(aItem: TsgcToolbarItem): Boolean;
 function HasIcon(aItem: TsgcToolbarItem): Boolean;
 procedure Layout(aWidth, aHeight: Integer; aScale: Double; aMeasure: TsgcToolbarMeasureEvent);
+procedure Layout(aWidth, aHeight: Integer; aScale: Double; aCanvas: TsgcUICanvas);
 function HitTest(aX, aY: Double): Integer;
 procedure Render(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToPNG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aWidth, aHeight: Integer; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aWidth, aHeight: Integer; aScale: Double = 1);
 ```
 

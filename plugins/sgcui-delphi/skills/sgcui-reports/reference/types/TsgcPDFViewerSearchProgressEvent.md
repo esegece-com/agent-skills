@@ -1,7 +1,7 @@
 # TsgcPDFViewerSearchProgressEvent
 
 kind: event handler type
-unit: sgcPDF_ViewerVCL
+unit: sgcPDF_ViewerFMX
 
 A handler assigned to this event must match this signature:
 

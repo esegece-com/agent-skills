@@ -1,9 +1,9 @@
 # TsgcFMXActionListCommandSource - Example
 
-Extracted from `frmMain.pas` in the **Navigation/Delphi/DockingShellFMX** demo: the interface `uses` clause, the `TsgcFMXActionListCommandSource` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Navigation/FMX/DockingShell** demo: the interface `uses` clause, the `TsgcFMXActionListCommandSource` instance declarations and the routines that use them.
 
 API reference: [TsgcFMXActionListCommandSource](../reference/api/TsgcFMXActionListCommandSource.md)
-Source demo: `Navigation/Delphi/DockingShellFMX` (file `frmMain.pas`)
+Source demo: `Navigation/FMX/DockingShell` (file `frmMain.pas`)
 
 ```pascal
 uses

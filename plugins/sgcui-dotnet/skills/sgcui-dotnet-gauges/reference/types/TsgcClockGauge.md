@@ -26,6 +26,8 @@ assembly: esegece.sgcGauges
 | `uint SecondHandColor { get; set; }` | `uint` |
 | `bool ShowSeconds { get; set; }` | `bool` |
 | `bool ShowValue { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](TsgcGaugeSkin.md) |
 | `bool SmoothSeconds { get; set; }` | `bool` |
 | `int StaticStamp { get; }` | `int` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |

@@ -53,6 +53,9 @@ unit: sgcGrid_Columns
 | `ShowInChooser: Boolean` | `Boolean` |
 | `AutoFit: Boolean` | `Boolean` |
 | `Formula: string` | `string` |
+| `SpellCheck: Boolean` | `Boolean` |
+| `Validation: TsgcGridColumnValidation` | [TsgcGridColumnValidation](./TsgcGridColumnValidation.md) |
+| `CellMerging: Boolean` | `Boolean` |
 
 ## Methods
 

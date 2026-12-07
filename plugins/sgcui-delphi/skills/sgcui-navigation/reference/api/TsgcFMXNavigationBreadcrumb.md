@@ -4,6 +4,43 @@ unit: sgcNavigation_Tabs_FMX
 
 Add `sgcNavigation_Tabs_FMX` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+**Unit:** sgcNavigation_Tabs_FMX
+
+**TsgcFMXNavigationBreadcrumb** is the FireMonkey breadcrumb bar, from Delphi XE6 on (SGC_NAVIGATION_FMX), for Windows, macOS, iOS, Android and Linux with FMXLinux. It has the properties and events of TsgcVCLNavigationBreadcrumb on the same TsgcNavigationBreadcrumbModel.
+
+### Differences from the VCL bar
+
+- **NavigationBar** is a TsgcFMXNavigationBar. The segments follow its selected item and refresh on every change of the bar, and the link is cleared when the bar is freed.
+- The chevron and overflow lists are FireMonkey popup menus below the button.
+- The edit mode (Registered edition) shows an in-place TEdit: Enter commits, Esc or a focus loss cancels. With **EditReadOnly** True the text can be selected and copied but not edited, and Enter or Esc close it without firing OnPathEdit.
+- **Images** is a TCustomImageList of FMX.ImgList, Delphi XE8 or later.
+- The usual FMX control members are published, with **Align** Top by default.
+
+### Example
+
+```pascal
+uses
+  System.Classes, FMX.Types,
+  sgcNavigation_Model, sgcNavigation_FMX, sgcNavigation_Tabs_FMX;
+
+procedure TfrmMain.CreateBreadcrumb;
+begin
+  FCrumb := TsgcFMXNavigationBreadcrumb.Create(Self);
+  FCrumb.Parent := Self;
+  // the segments follow the selected item of the tree and its ancestors
+  FCrumb.NavigationBar := FNav;
+  FCrumb.OnSegmentClick := OnCrumbSegmentClick;
+end;
+
+procedure TfrmMain.OnCrumbSegmentClick(Sender: TObject; aIndex: Integer);
+begin
+  // the bar already selected the item of the segment
+  lblTitle.Text := FNav.Model.ItemPath(FNav.SelectedIndex);
+end;
+```
+
 ## Properties
 
 | Delphi | Type | C++Builder |
@@ -79,7 +116,7 @@ Add `sgcNavigation_Tabs_FMX` to your `uses` clause. Property and event types tha
 Delphi
 
 ```pascal
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

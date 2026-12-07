@@ -69,6 +69,7 @@ unit: sgcNavigation_VCL
 ```pascal
 procedure InitiateAction;
 function ItemAtPos(X, Y: Integer): Integer;
+function ItemAtPos(X, Y: Integer; out aPart: TsgcNavigationPart): Integer;
 function ItemRect(aIndex: Integer): TRect;
 procedure ScrollIntoView(aIndex: Integer);
 function CommandCount: Integer;

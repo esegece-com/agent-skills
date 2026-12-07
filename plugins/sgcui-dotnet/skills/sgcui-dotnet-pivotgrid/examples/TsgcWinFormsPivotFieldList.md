@@ -1,74 +1,130 @@
 # TsgcWinFormsPivotFieldList - Example
 
-From the shipped demo `PivotGrid\AdvancedPivot\Program.cs`, trimmed to the parts that touch
+From the shipped demo `PivotGrid\PivotChart\Program.cs`, trimmed to the parts that touch
 `TsgcWinFormsPivotFieldList`. Open the demo for the whole program.
 
 ```csharp
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
-using System.Globalization;
 using System.IO;
+using System.Text;
+using System.Threading;
 using System.Windows.Forms;
+using esegece.sgcCharts;
 using esegece.sgcPivotGrid;
+using esegece.sgcUICore;
 
         private readonly TsgcWinFormsPivotFieldList FieldList;
-        public TFRMAdvancedPivot(string aTestFile)
+        public TFRMPivotChart(string aTestFile)
         {
             FTestFile = aTestFile;
-            Text = "sgcPivotGrid - AdvancedPivot: calculated fields and items, show values as, Top N, layout, XLSX";
-            ClientSize = new Size(1100, 680);
+            Text = "sgcPivotGrid - PivotChart: field buttons, chart designer and chart layout";
+            ClientSize = new Size(1240, 760);
             StartPosition = FormStartPosition.CenterScreen;
 
-            pnlTop = new Panel { Dock = DockStyle.Top, Height = 64 };
-            lblShowAs = new Label { Text = "Show values as", Left = 12, Top = 12, Width = 90 };
-            cboShowAs = new ComboBox { Left = 104, Top = 9, Width = 170, DropDownStyle = ComboBoxStyle.DropDownList };
-            lblTopN = new Label { Text = "Products", Left = 286, Top = 12, Width = 56 };
-            cboTopN = new ComboBox { Left = 344, Top = 9, Width = 80, DropDownStyle = ComboBoxStyle.DropDownList };
-            chkOthers = new CheckBox { Text = "Others", Left = 432, Top = 10, Width = 64 };
-            btnSave = new Button { Text = "Save layout", Left = 504, Top = 8, Width = 90 };
-            btnLoad = new Button { Text = "Load layout", Left = 598, Top = 8, Width = 90 };
-            btnClear = new Button { Text = "Clear layout", Left = 692, Top = 8, Width = 90 };
-            btnExportXLSX = new Button { Text = "Export XLSX", Left = 786, Top = 8, Width = 90 };
-            lblInfo = new Label { Left = 12, Top = 40, Width = 1076, AutoSize = false };
-            pnlTop.Controls.AddRange(new Control[] { lblShowAs, cboShowAs, lblTopN, cboTopN, chkOthers, btnSave,
-                btnLoad, btnClear, btnExportXLSX, lblInfo });
-            Grid = new TsgcWinFormsPivotGrid { Dock = DockStyle.Fill };
-            FieldList = new TsgcWinFormsPivotFieldList { Dock = DockStyle.Left, Width = 240 };
-            FieldList.PivotGrid = Grid;
-            Controls.Add(Grid);
+            pnlTop = new Panel { Dock = DockStyle.Top, Height = 41 };
+            lblKind = new Label { Text = "Chart type", Left = 12, Top = 12, Width = 62 };
+            cboKind = new ComboBox { Left = 76, Top = 9, Width = 152, DropDownStyle = ComboBoxStyle.DropDownList };
+            btnDesigner = new Button { Text = "Chart designer...", Left = 236, Top = 8, Width = 120 };
+            btnSave = new Button { Text = "Save layout", Left = 362, Top = 8, Width = 90 };
+            btnLoad = new Button { Text = "Load layout", Left = 456, Top = 8, Width = 90 };
+            btnPNG = new Button { Text = "Export PNG", Left = 550, Top = 8, Width = 90 };
+            btnPDF = new Button { Text = "Export PDF", Left = 644, Top = 8, Width = 90 };
+            lblInfo = new Label { Left = 744, Top = 12, Width = 490, AutoSize = false, AutoEllipsis = true };
+            pnlTop.Controls.AddRange(new Control[] { lblKind, cboKind, btnDesigner, btnSave, btnLoad, btnPNG, btnPDF,
+                lblInfo });
+
+            PivotGrid = new TsgcWinFormsPivotGrid { Dock = DockStyle.Top, Height = 250 };
+            FieldList = new TsgcWinFormsPivotFieldList { Dock = DockStyle.Left, Width = 230 };
+            FieldList.PivotGrid = PivotGrid;
+
+            // the chart: the table link builds and owns the series
+            Chart = new TsgcChart();
+            Chart.Title.Text = "Sales and units by region and channel";
+            Chart.MaxFPS = 30;
+            if (Chart.Axes.Count == 0)
+            {
+                TsgcChartAxis oAxis = Chart.Axes.Add();
+                oAxis.Name = "X";
+                oAxis.Position = TsgcChartAxisPosition.capBottom;
+                oAxis = Chart.Axes.Add();
+                oAxis.Name = "Y";
+            }
+            Chart.Axes[0].AxisType = TsgcChartAxisType.catCategory;
+            Chart.Axes[0].Title = "Region";
+            if (Chart.Axes.Count > 1)
+                Chart.Axes[1].Title = "Sales";
+            WinFormsChart = new TsgcWinFormsChart { Dock = DockStyle.Fill };
+            WinFormsChart.Chart = Chart;
+
+            Panel pnlRight = new Panel { Dock = DockStyle.Fill };
+            pnlRight.Controls.Add(WinFormsChart);
+#if !SGC_COMMUNITY
+            // the field buttons: the bar layout of a field list on the same pivot grid
+            FieldBar = new TFieldBar { Dock = DockStyle.Top, Height = 64 };
+            FieldBar.Layout = TsgcPivotFieldListLayout.pvlBar;
+            FieldBar.PivotGrid = PivotGrid;
+            pnlRight.Controls.Add(FieldBar);
+#endif
+            pnlRight.Controls.Add(new Splitter { Dock = DockStyle.Top });
+            pnlRight.Controls.Add(PivotGrid);
+            Controls.Add(pnlRight);
             Controls.Add(new Splitter { Dock = DockStyle.Left });
             Controls.Add(FieldList);
             Controls.Add(pnlTop);
 
-            cboShowAs.Items.AddRange(new object[] { "Value", "% of row", "% of column", "% of grand total",
-                "Running total by year", "Difference from last year", "Rank among products" });
-            cboTopN.Items.AddRange(new object[] { "All", "Top 5", "Top 10" });
+            for (int i = 0; i < Enum.GetValues(typeof(TsgcChartTableLinkKind)).Length; i++)
+                cboKind.Items.Add(CS_KINDS[i]);
 
-#if !SGC_COMMUNITY
-            // the layout first, as a user would define it: the calculated field
-            // waits for its columns and is computed when the data is loaded
-            DoCreateLayout();
             DoLoadData();
-            DoSyncControls();
-            cboShowAs.SelectedIndexChanged += (s, e) => { if (!FSyncing) DoApplyShowAs(); };
-            cboTopN.SelectedIndexChanged += (s, e) => { if (!FSyncing) DoApplyTopN(); };
-            chkOthers.CheckedChanged += (s, e) => { if (!FSyncing) DoApplyTopN(); };
+            DoCreateLayout();
+
+            TableLink = new TsgcChartTableLink();
+            TableLink.Chart = Chart;
+            TableLink.AxisX = "X";
+#if !SGC_COMMUNITY
+            // the chart view of the pivot result, named for the "charts" member of the layout
+            ChartTable = new TsgcPivotChartTable();
+            ChartTable.Name = "ChartTable";
+            ChartTable.PivotGrid = PivotGrid;
+            // a combo chart: Sales as columns, Units as lines on a secondary axis at the right
+            TableLink.SeriesKind = TsgcChartTableLinkKind.tlkCombo;
+            TableLink.Groups.Add().Name = "Sales";
+            TsgcChartTableLinkGroup oGroup = TableLink.Groups.Add();
+            oGroup.Name = "Units";
+            oGroup.Kind = TsgcChartTableLinkKind.tlkLine;
+            oGroup.SecondaryAxis = true;
+            TableLink.Table = ChartTable;
+            // Export PDF needs the sgcUIPDF bridge (sgcPDF)
+            btnPDF.Enabled = TsgcUIPrint.PDFExportAvailable;
+            lblInfo.Text = "Drag the field buttons above the chart, click a funnel to filter, open a field menu " +
+                "to expand or collapse a field.";
+            btnDesigner.Click += (s, e) => DoDesigner();
             btnSave.Click += (s, e) => DoSave();
             btnLoad.Click += (s, e) => DoLoad();
-            btnClear.Click += (s, e) => DoClear();
-            btnExportXLSX.Click += (s, e) => DoExportXLSX();
+            btnPDF.Click += (s, e) => DoExportPDF();
 #else
-            // the Community edition: the plain pivot, the advanced controls are
-            // disabled and the label explains the limit
-            DoCreateCommunityLayout();
-            DoLoadData();
-            foreach (Control vControl in new Control[] { cboShowAs, cboTopN, chkOthers, btnSave, btnLoad, btnClear,
-                btnExportXLSX })
+            // the Community edition: the link plots the plain pivot result, the
+            // pivot chart controls are disabled and the label explains the limit
+            TableLink.Table = PivotGrid;
+            foreach (Control vControl in new Control[] { btnDesigner, btnSave, btnLoad, btnPDF })
                 vControl.Enabled = false;
-            lblInfo.Text = "Community edition: calculated fields and items, show values as, Top N with Others, " +
-                "layout persistence and XLSX export need the Registered edition";
+            lblInfo.Text = "Community edition: the field buttons, the chart designer, the pivot chart types and " +
+                "the chart layout need the Registered edition";
 #endif
+            DoSyncControls();
+            cboKind.SelectedIndexChanged += (s, e) => { if (!FSyncing) DoApplyKind(); };
+            btnPNG.Click += (s, e) => DoExportPNG();
+            FormClosed += (s, e) =>
+            {
+                // the link first: it unregisters itself as the chart settings provider
+                TableLink.Dispose();
+#if !SGC_COMMUNITY
+                ChartTable.Dispose();
+#endif
+            };
 
             if (FTestFile != null)
             {

@@ -22,6 +22,7 @@ unit: sgcGrid_Columns
 
 ```pascal
 function Add: TsgcGridColumn;
+function Add(const aFieldName, aCaption: string; aDataType: TsgcGridDataType = gdtText): TsgcGridColumn;
 function FindByField(const aFieldName: string): TsgcGridColumn;
 function IndexOfField(const aFieldName: string): Integer;
 function VisibleCount: Integer;

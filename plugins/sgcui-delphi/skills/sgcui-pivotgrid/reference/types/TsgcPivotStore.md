@@ -9,6 +9,7 @@ unit: sgcPivotGrid_Store
 | --- | --- |
 | `ColumnCount: Integer (read-only)` | `Integer` |
 | `ColumnName[aCol: Integer]: string (read-only)` | `string` |
+| `ColumnCaption[aCol: Integer]: string` | `string` |
 | `Loading: Boolean (read-only)` | `Boolean` |
 | `RowCount: Integer (read-only)` | `Integer` |
 | `Version: Integer (read-only)` | `Integer` |
@@ -20,6 +21,8 @@ procedure BeginLoad(aClear: Boolean = True);
 procedure EndLoad;
 procedure Clear;
 function DefineColumn(const aName: string): Integer;
+function DefineColumn(const aName: string; aType: TsgcPivotDataType): Integer;
+function DefineColumn(const aName: string; aType: TsgcPivotDataType; const aCaption: string): Integer;
 function IndexOfColumn(const aName: string): Integer;
 function AppendRow(const aValues: array of Variant): Integer;
 function AddRow: Integer;
@@ -37,5 +40,7 @@ function TextCount(aCol: Integer): Integer;
 function ValueAsVariant(aCol, aRow: Integer): Variant;
 function TextIdData(aCol: Integer): TsgcPivotIntegers;
 function FloatData(aCol: Integer): TsgcPivotDoubles;
+procedure SetPartials(aCol: Integer; const aPartials: TsgcPivotStorePartials);
+function GetPartials(aCol: Integer; out aPartials: TsgcPivotStorePartials): Boolean;
 ```
 

@@ -15,6 +15,7 @@ assembly: esegece.sgcDashboard
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](TsgcUITheme.md) |
 | `string Title { get; set; }` | `string` |
 | `TsgcDashboardKPITrend Trend { get; set; }` | [TsgcDashboardKPITrend](TsgcDashboardKPITrend.md) |
+| `TsgcDashboardKPITrendPolarity TrendPolarity { get; set; }` | [TsgcDashboardKPITrendPolarity](TsgcDashboardKPITrendPolarity.md) |
 | `string TrendValue { get; set; }` | `string` |
 | `string Value { get; set; }` | `string` |
 | `int ValueCount { get; }` | `int` |

@@ -27,7 +27,7 @@ using esegece.sgcDiagram;
             pnlTop = new WrapPanel { Margin = new Thickness(8, 8, 8, 4) };
             DoButton("Import...", (s, e) =>
             {
-                string vFile = DoAskFile(false, "Diagrams (*.drawio;*.xml;*.graphml;*.vsdx)|*.drawio;*.xml;*.graphml;*.vsdx", null);
+                string vFile = DoAskFile(false, "Diagrams (*.drawio;*.xml;*.graphml;*.vsdx;*.mmd;*.mermaid)|*.drawio;*.xml;*.graphml;*.vsdx;*.mmd;*.mermaid", null);
                 if (vFile != null)
                     ImportFile(vFile);
             });

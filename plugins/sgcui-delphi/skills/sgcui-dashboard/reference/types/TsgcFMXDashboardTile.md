@@ -68,8 +68,8 @@ unit: sgcDashboard_FMX
 ```pascal
 function GetCell: TsgcDashboardCell;
 procedure SetCell(const aCell: TsgcDashboardCell);
-function GetBreakpointCell(aBreakpoint: TsgcDashboardBreakpoint) : TsgcDashboardTileCell;
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+function GetBreakpointCell(aBreakpoint: TsgcDashboardBreakpoint): TsgcDashboardTileCell;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

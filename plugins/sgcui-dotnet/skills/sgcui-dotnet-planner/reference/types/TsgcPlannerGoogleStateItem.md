@@ -13,5 +13,6 @@ assembly: esegece.sgcPlanner.sgcWebSockets
 | `List<string> Extra { get; }` | `List<string>` |
 | `string Fingerprint { get; set; }` | `string` |
 | `string LocalId { get; set; }` | `string` |
+| `int ReminderMinutes { get; set; }` | `int` |
 | `string Updated { get; set; }` | `string` |
 

@@ -21,6 +21,14 @@ xmlns:sgc="https://www.esegece.com/sgcui"
 Properties listed below can be set as XAML attributes when their type has a
 text form (numbers, strings, booleans, enums); the others are set in code.
 
+## Bindable properties
+
+Dependency properties, the targets of bindings, styles and animations:
+
+| Field | Property type | Owner |
+| --- | --- | --- |
+| `SkinProperty` | `string` | `TsgcWpfCustomGauge` |
+
 ## Properties
 
 | Property | Type |
@@ -40,6 +48,8 @@ text form (numbers, strings, booleans, enums); the others are set in code.
 | `TsgcGaugeScales Scales { get; set; }` | [TsgcGaugeScales](../types/TsgcGaugeScales.md) |
 | `uint SecondHandColor { get; set; }` | `uint` |
 | `bool ShowSeconds { get; set; }` | `bool` |
+| `string Skin { get; set; }` | `string` |
+| `TsgcGaugeSkin SkinData { get; set; }` | [TsgcGaugeSkin](../types/TsgcGaugeSkin.md) |
 | `bool SmoothSeconds { get; set; }` | `bool` |
 | `TsgcUITheme Theme { get; set; }` | [TsgcUITheme](../types/TsgcUITheme.md) |
 | `DateTime Time { get; set; }` | `DateTime` |

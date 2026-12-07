@@ -26,6 +26,7 @@ unit: sgcPivotGrid_FieldList
 | `FontSize: Double` | `Double` |
 | `ShowFilterArea: Boolean` | `Boolean` |
 | `DeferUpdate: Boolean` | `Boolean` |
+| `DefaultDateGrouping: TsgcPivotDateGrouping` | [TsgcPivotDateGrouping](./TsgcPivotDateGrouping.md) |
 | `Layout: TsgcPivotFieldListLayout` | [TsgcPivotFieldListLayout](./TsgcPivotFieldListLayout.md) |
 
 ## Events
@@ -43,6 +44,7 @@ procedure SetSize(aWidth, aHeight: Double);
 function Colors: TsgcUIThemeColors;
 function ListCount: Integer;
 function ListItemName(aIndex: Integer): string;
+function ListItemCaption(aIndex: Integer): string;
 function ListRect: TsgcUIRect;
 function ListItemRect(aIndex: Integer): TsgcUIRect;
 function ListContentHeight: Double;
@@ -61,6 +63,15 @@ procedure MouseLeave;
 procedure CancelDrag;
 procedure SetFieldAggregation(aField: TsgcPivotField; aAggregation: TsgcPivotAggregation);
 procedure SetFieldFilter(aField: TsgcPivotField; aValues: TStrings; aExclude: Boolean);
+procedure SetFieldDateGrouping(aField: TsgcPivotField; aGrouping: TsgcPivotDateGrouping);
+function IsDateField(aField: TsgcPivotField): Boolean;
+procedure SetFieldNumericGrouping(aField: TsgcPivotField; aInterval, aStart, aEnd: Double; aAutoStart, aAutoEnd: Boolean);
+function IsNumberField(aField: TsgcPivotField): Boolean;
+function GetNumberRange(aField: TsgcPivotField; out aMin, aMax: Double): Boolean;
+function GroupMembers(aField: TsgcPivotField; const aCaption: string; aMembers: TStrings): Boolean;
+function RenameGroup(aField: TsgcPivotField; const aCaption, aNewCaption: string): Boolean;
+function UngroupMember(aField: TsgcPivotField; const aCaption: string): Boolean;
+function NextGroupCaption(aField: TsgcPivotField): string;
 procedure ApplyChanges;
 procedure Render(aCanvas: TsgcUICanvas; aWidth, aHeight: Integer; aScale: Double = 1);
 function ContentHeight(aWidth: Double): Double;

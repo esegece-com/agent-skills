@@ -87,7 +87,7 @@ using esegece.sgcUICore;
             {
                 using (OpenFileDialog oDialog = new OpenFileDialog
                 {
-                    Filter = "Diagrams (*.drawio;*.xml;*.graphml;*.vsdx)|*.drawio;*.xml;*.graphml;*.vsdx|All files (*.*)|*.*"
+                    Filter = "Diagrams (*.drawio;*.xml;*.graphml;*.vsdx;*.mmd;*.mermaid)|*.drawio;*.xml;*.graphml;*.vsdx;*.mmd;*.mermaid|All files (*.*)|*.*"
                 })
                     if (oDialog.ShowDialog(this) == DialogResult.OK)
                         ImportFile(oDialog.FileName);

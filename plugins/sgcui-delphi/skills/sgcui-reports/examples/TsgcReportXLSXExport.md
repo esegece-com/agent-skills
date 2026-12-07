@@ -1,32 +1,26 @@
 # TsgcReportXLSXExport - Example
 
-Extracted from `frmMain.pas` in the **Reports/Delphi/ReportDatabaseSQL** demo: the interface `uses` clause, the `TsgcReportXLSXExport` instance declarations and the routines that use them.
+Extracted from `uReportExportPrint.pas` in the **Reports/Delphi/00.QuickStart/04.ReportExportPrint** demo: the interface `uses` clause, the `TsgcReportXLSXExport` instance declarations and the routines that use them.
 
 API reference: [TsgcReportXLSXExport](../reference/api/TsgcReportXLSXExport.md)
-Source demo: `Reports/Delphi/ReportDatabaseSQL` (file `frmMain.pas`)
+Source demo: `Reports/Delphi/00.QuickStart/04.ReportExportPrint` (file `uReportExportPrint.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Classes, Variants,
-  Graphics, Controls, Forms, Dialogs, StdCtrls, ExtCtrls, ComCtrls, DB,
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error,
-  FireDAC.Stan.Param, FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async,
-  FireDAC.Stan.ExprFuncs, FireDAC.UI.Intf, FireDAC.VCLUI.Wait,
-  FireDAC.Phys.Intf, FireDAC.Phys, FireDAC.Phys.SQLite, FireDAC.Phys.SQLiteDef,
-  FireDAC.Phys.SQLiteWrapper.Stat, FireDAC.DatS, FireDAC.DApt.Intf,
-  FireDAC.DApt, FireDAC.Comp.Client, FireDAC.Comp.DataSet,
+  SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, Dialogs, DB,
+  DBClient, MidasLib,
   // sgc
-  sgcReports_Types, sgcReports_Model, sgcReports_Data, sgcReports_Layout,
-  sgcReports_Engine, sgcReports_JSON, sgcReports_Definition,
-  sgcReports_Export_PDF, sgcReports_Export_XLSX, sgcReports_Preview_VCL;
+  sgcReports_Model, sgcReports_Data, sgcReports_Layout, sgcReports_Engine,
+  sgcReports_Export_PDF, sgcReports_Export_XLSX, sgcReports_Export_CSV,
+  sgcReports_Export_Image, sgcReports_Preview_VCL;
 
     xlsxExport: TsgcReportXLSXExport;
 
-procedure TformMain.ExportXLSX(const aFileName: string);
+procedure TfrmReportExportPrint.btnXLSXClick(Sender: TObject);
 begin
-  if not Assigned(FPages) then
-    RunReport;
-  xlsxExport.SaveToFile(FPages, aFileName);
+  // page header and page footer bands are left out of the sheet
+  xlsxExport.SaveToFile(FPages, GetFileName('products.xlsx'));
+  lblStatus.Caption := 'Saved ' + GetFileName('products.xlsx');
 end;
 
 ```

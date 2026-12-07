@@ -1,7 +1,7 @@
 # TsgcPDFViewerWidget
 
 namespace: esegece.sgcPDF
-assembly: esegece.sgcPDF.WinForms
+assembly: esegece.sgcPDF
 
 This type carries no public instance members of its own.
 

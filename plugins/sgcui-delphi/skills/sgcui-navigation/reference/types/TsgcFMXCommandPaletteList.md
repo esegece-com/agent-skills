@@ -20,8 +20,9 @@ unit: sgcNavigation_Palette_FMX
 
 ```pascal
 function DeviceScale: Single;
+function LayoutScale: Single;
 procedure NotifyAcc(aChange: TsgcCommandPaletteAccChange; aIndex: Integer);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

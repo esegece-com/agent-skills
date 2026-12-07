@@ -6,6 +6,6 @@ unit: sgcDiagram_Import
 ## Values
 
 ```pascal
-(dgfAuto, dgfDrawio, dgfVisio, dgfGraphML)
+(dgfAuto, dgfDrawio, dgfVisio, dgfGraphML, dgfMermaid)
 ```
 

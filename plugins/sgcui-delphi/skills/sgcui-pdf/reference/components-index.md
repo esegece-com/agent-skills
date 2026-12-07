@@ -24,6 +24,8 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcPDFOutlineView](api/TsgcPDFOutlineView.md) | sgcPDF_ViewerVCL |
 | [TsgcPDFCommentsView](api/TsgcPDFCommentsView.md) | sgcPDF_ViewerVCL |
 | [TsgcPDFBarcodeControl](api/TsgcPDFBarcodeControl.md) | sgcPDF_Barcode_VCL |
+| [TsgcPDFSignaturePad](api/TsgcPDFSignaturePad.md) | sgcPDF_SignaturePad_VCL |
+| [TsgcPDFImageEditor](api/TsgcPDFImageEditor.md) | sgcPDF_ImageEditor_VCL |
 
 ## sgcPDF_RegFMX
 
@@ -32,4 +34,8 @@ Add the listed `unit` to your `uses` clause to use a component.
 | [TsgcPDFViewerFMX](api/TsgcPDFViewerFMX.md) | sgcPDF_ViewerFMX |
 | [TsgcPDFBarcodeFMX](api/TsgcPDFBarcodeFMX.md) | sgcPDF_Barcode_FMX |
 | [TsgcPDFCommentsViewFMX](api/TsgcPDFCommentsViewFMX.md) | sgcPDF_ViewerFMX |
+| [TsgcPDFSignaturePadFMX](api/TsgcPDFSignaturePadFMX.md) | sgcPDF_SignaturePad_FMX |
+| [TsgcPDFImageEditorFMX](api/TsgcPDFImageEditorFMX.md) | sgcPDF_ImageEditor_FMX |
+| [TsgcPDFThumbnailViewFMX](api/TsgcPDFThumbnailViewFMX.md) | sgcPDF_ViewerFMX |
+| [TsgcPDFOutlineViewFMX](api/TsgcPDFOutlineViewFMX.md) | sgcPDF_ViewerFMX |
 

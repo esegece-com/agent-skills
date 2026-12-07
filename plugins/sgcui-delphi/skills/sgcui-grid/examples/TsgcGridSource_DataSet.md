@@ -1,26 +1,26 @@
 # TsgcGridSource_DataSet - Example
 
-Extracted from `frmMain.pas` in the **Grid/Delphi/DataSetEditing** demo: the interface `uses` clause, the `TsgcGridSource_DataSet` instance declarations and the routines that use them.
+Extracted from `uGridDataSet.pas` in the **Grid/Delphi/00.QuickStart/04.DataSet** demo: the interface `uses` clause, the `TsgcGridSource_DataSet` instance declarations and the routines that use them.
 
 API reference: [TsgcGridSource_DataSet](../reference/api/TsgcGridSource_DataSet.md)
-Source demo: `Grid/Delphi/DataSetEditing` (file `frmMain.pas`)
+Source demo: `Grid/Delphi/00.QuickStart/04.DataSet` (file `uGridDataSet.pas`)
 
 ```pascal
 uses
-  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, ExtCtrls, ComCtrls, Mask, DBCtrls, DB, DBClient,
-  MidasLib,
-{$IF CompilerVersion >= 20}
-  pngimage,
-{$IFEND}
-{$IF CompilerVersion >= 23}
-  UITypes,
-{$IFEND}
+  Classes, Controls, Forms, StdCtrls, ExtCtrls, SysUtils, DB, DBClient,
+  DBCtrls, MidasLib,
   // sgc
-  sgcGrid_Columns, sgcGrid_Data, sgcGrid_VCL, sgcGrid_Source_DataSet;
+  sgcGrid_VCL, sgcGrid_Source_DataSet;
 
     GridSource: TsgcGridSource_DataSet;
 
-{ ... truncated, see the full demo at Grid/Delphi/DataSetEditing/frmMain.pas }
+procedure TfrmGridDataSet.FormCreate(Sender: TObject);
+begin
+  CreateCustomers;
+  { Loads every record into the grid. From now on the grid and the dataset
+    stay in step on their own, no more code is needed. }
+  GridSource.Active := True;
+end;
+
 ```
 

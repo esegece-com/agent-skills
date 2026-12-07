@@ -13,7 +13,7 @@ unit: sgcNavigation_Breadcrumb
 
 ```pascal
 function Add: TsgcNavigationBreadcrumbSegment;
-function AddSegment(const aCaption: string; aHasChildren: Boolean = False) : TsgcNavigationBreadcrumbSegment;
+function AddSegment(const aCaption: string; aHasChildren: Boolean = False): TsgcNavigationBreadcrumbSegment;
 function IndexOfName(const aName: string): Integer;
 ```
 

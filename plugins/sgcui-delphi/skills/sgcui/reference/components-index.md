@@ -12,6 +12,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcChart` | sgcCharts_Chart | `sgcui-charts` |
 | `TsgcChartRenderer` | sgcCharts_Renderer | `sgcui-charts` |
 | `TsgcVCLChart` | sgcCharts_VCL | `sgcui-charts` |
+| `TsgcVCLSparkline` | sgcCharts_Sparkline_VCL | `sgcui-charts` |
 | `TsgcChartSeries_Line` | sgcCharts_Series | `sgcui-charts` |
 | `TsgcChartSeries_FastLine` | sgcCharts_Series | `sgcui-charts` |
 | `TsgcChartSeries_Area` | sgcCharts_Series | `sgcui-charts` |
@@ -24,11 +25,15 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcChartSeries_Radar` | sgcCharts_Series_Radar | `sgcui-charts` |
 | `TsgcChartSeries_Heatmap` | sgcCharts_Series_Heatmap | `sgcui-charts` |
 | `TsgcChartSeries_Treemap` | sgcCharts_Series_Treemap | `sgcui-charts` |
+| `TsgcChartSeries_Sunburst` | sgcCharts_Series_Sunburst | `sgcui-charts` |
 | `TsgcChartSeries_Funnel` | sgcCharts_Series_Funnel | `sgcui-charts` |
+| `TsgcChartSeries_Bullet` | sgcCharts_Series_Bullet | `sgcui-charts` |
+| `TsgcChartSeries_Sankey` | sgcCharts_Series_Sankey | `sgcui-charts` |
 | `TsgcChartSeries_Bubble` | sgcCharts_Series_Business | `sgcui-charts` |
 | `TsgcChartSeries_BoxPlot` | sgcCharts_Series_Business | `sgcui-charts` |
 | `TsgcChartSeries_Waterfall` | sgcCharts_Series_Business | `sgcui-charts` |
 | `TsgcChartSeries_RangeArea` | sgcCharts_Series_Business | `sgcui-charts` |
+| `TsgcChartSeries_Tornado` | sgcCharts_Series_Tornado | `sgcui-charts` |
 | `TsgcChartDataSource_Manual` | sgcCharts_DataSource | `sgcui-charts` |
 | `TsgcChartDataSource_DataSet` | sgcCharts_DataSource_DataSet | `sgcui-charts` |
 | `TsgcChartDataSource_JSON` | sgcCharts_DataSource_JSON | `sgcui-charts` |
@@ -52,6 +57,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | Component | unit | skill |
 | --- | --- | --- |
 | `TsgcFMXChart` | sgcCharts_FMX | `sgcui-charts` |
+| `TsgcFMXSparkline` | sgcCharts_Sparkline_FMX | `sgcui-charts` |
 
 ## sgcChartsWS_Reg
 
@@ -62,14 +68,51 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcChartDataSource_SSE` | sgcChartsWS_DataSource_SSE | `sgcui-charts` |
 | `TsgcChartDataSource_Binance` | sgcChartsWS_DataSource_Binance | `sgcui-charts` |
 
+## sgcChat_Reg
+
+| Component | unit | skill |
+| --- | --- | --- |
+| `TsgcVCLMarkdownViewer` | sgcChat_VCL | `` |
+| `TsgcVCLChatView` | sgcChat_VCL | `` |
+| `TsgcVCLChatInput` | sgcChat_VCL | `` |
+| `TsgcVCLChatPanel` | sgcChat_VCL | `` |
+| `TsgcChatConversation` | sgcChat_Model | `` |
+| `TsgcChatAI` | sgcChat_AI | `` |
+| `TsgcChatAIEventProvider` | sgcChat_AI | `` |
+| `TsgcChatAIProvider_UICore` | sgcChat_AI | `` |
+| `TsgcChatEventTransport` | sgcChat_Transport | `` |
+
+## sgcChat_RegFMX
+
+| Component | unit | skill |
+| --- | --- | --- |
+| `TsgcFMXMarkdownViewer` | sgcChat_FMX | `` |
+| `TsgcFMXChatView` | sgcChat_FMX | `` |
+| `TsgcFMXChatInput` | sgcChat_FMX | `` |
+| `TsgcFMXChatPanel` | sgcChat_FMX | `` |
+
+## sgcChatWS_Reg
+
+| Component | unit | skill |
+| --- | --- | --- |
+| `TsgcChatTransport_WebSocket` | sgcChatWS_Transport | `` |
+| `TsgcChatServer_WebSocket` | sgcChatWS_Transport | `` |
+| `TsgcChatAIProvider_AIChat` | sgcChatWS_AI | `` |
+
 ## sgcDashboard_Reg
 
 | Component | unit | skill |
 | --- | --- | --- |
+| `TsgcDashboardActivityModel` | sgcDashboard_Activity | `sgcui-dashboard` |
 | `TsgcVCLKPICard` | sgcDashboard_KPI_VCL | `sgcui-dashboard` |
+| `TsgcVCLDashboardTileLauncher` | sgcDashboard_TileLauncher_VCL | `sgcui-dashboard` |
 | `TsgcVCLDashboard` | sgcDashboard_VCL | `sgcui-dashboard` |
 | `TsgcVCLDashboardTile` | sgcDashboard_VCL | `sgcui-dashboard` |
 | `TsgcVCLDashboardAI` | sgcDashboard_AI_VCL | `sgcui-dashboard` |
+| `TsgcVCLActivityFeed` | sgcDashboard_Activity_VCL | `sgcui-dashboard` |
+| `TsgcVCLAuditTrail` | sgcDashboard_Activity_VCL | `sgcui-dashboard` |
+| `TsgcVCLDashboardActivityTile` | sgcDashboard_ActivityTile_VCL | `sgcui-dashboard` |
+| `TsgcVCLDashboardAuditTile` | sgcDashboard_ActivityTile_VCL | `sgcui-dashboard` |
 | `TsgcVCLDashboardDesignPanel` | sgcDashboard_Designer_VCL | `sgcui-dashboard` |
 
 ## sgcDashboard_RegFMX
@@ -77,9 +120,14 @@ The `skill` column names the skill that documents that component (its API page, 
 | Component | unit | skill |
 | --- | --- | --- |
 | `TsgcFMXKPICard` | sgcDashboard_KPI_FMX | `sgcui-dashboard` |
+| `TsgcFMXDashboardTileLauncher` | sgcDashboard_TileLauncher_FMX | `sgcui-dashboard` |
 | `TsgcFMXDashboard` | sgcDashboard_FMX | `sgcui-dashboard` |
 | `TsgcFMXDashboardTile` | sgcDashboard_FMX | `sgcui-dashboard` |
 | `TsgcFMXDashboardAI` | sgcDashboard_AI_FMX | `sgcui-dashboard` |
+| `TsgcFMXActivityFeed` | sgcDashboard_Activity_FMX | `sgcui-dashboard` |
+| `TsgcFMXAuditTrail` | sgcDashboard_Activity_FMX | `sgcui-dashboard` |
+| `TsgcFMXDashboardActivityTile` | sgcDashboard_ActivityTile_FMX | `sgcui-dashboard` |
+| `TsgcFMXDashboardAuditTile` | sgcDashboard_ActivityTile_FMX | `sgcui-dashboard` |
 | `TsgcFMXDashboardDesignPanel` | sgcDashboard_Designer_FMX | `sgcui-dashboard` |
 
 ## sgcDashboardCharts_Reg
@@ -195,6 +243,21 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcVCLCurrencyEdit` | sgcEditors_VCL_Mask | `sgcui-editors` |
 | `TsgcVCLLookupEdit` | sgcEditors_VCL_Lookup | `sgcui-editors` |
 | `TsgcVCLMemo` | sgcEditors_VCL_Memo | `sgcui-editors` |
+| `TsgcVCLNumPad` | sgcEditors_VCL_NumPad | `sgcui-editors` |
+| `TsgcVCLNumPadPopup` | sgcEditors_VCL_NumPad | `sgcui-editors` |
+| `TsgcVCLKeyboard` | sgcEditors_VCL_Keyboard | `sgcui-editors` |
+| `TsgcVCLKeyboardPopup` | sgcEditors_VCL_Keyboard | `sgcui-editors` |
+| `TsgcVCLToggleSwitch` | sgcEditors_VCL_ToggleSwitch | `sgcui-editors` |
+| `TsgcVCLCheckBox` | sgcEditors_VCL_CheckBox | `sgcui-editors` |
+| `TsgcVCLIPAddressEdit` | sgcEditors_VCL_IPAddress | `sgcui-editors` |
+| `TsgcVCLTimeSpanEdit` | sgcEditors_VCL_TimeSpan | `sgcui-editors` |
+| `TsgcVCLFontPicker` | sgcEditors_VCL_FontPicker | `sgcui-editors` |
+| `TsgcVCLCheckListBox` | sgcEditors_VCL_CheckList | `sgcui-editors` |
+| `TsgcVCLDualListBox` | sgcEditors_VCL_DualList | `sgcui-editors` |
+| `TsgcVCLDateRangePicker` | sgcEditors_VCL_DateRange | `sgcui-editors` |
+| `TsgcVCLLayoutControl` | sgcEditors_VCL_Layout | `sgcui-editors` |
+| `TsgcVCLPropertyGrid` | sgcEditors_VCL_PropertyGrid | `sgcui-editors` |
+| `TsgcVCLCard` | sgcEditors_VCL_Card | `sgcui-editors` |
 | `TsgcVCLDBDatePicker` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBTimePicker` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBSpinEdit` | sgcEditors_VCL_DB | `sgcui-editors` |
@@ -202,11 +265,15 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcVCLDBCheckGroup` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBRadioGroup` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBRangeSlider` | sgcEditors_VCL_DB | `sgcui-editors` |
+| `TsgcVCLDBDateRangePicker` | sgcEditors_VCL_DB | `sgcui-editors` |
+| `TsgcVCLDBToggleSwitch` | sgcEditors_VCL_DB | `sgcui-editors` |
+| `TsgcVCLDBCheckBox` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBButtonEdit` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBMaskEdit` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBCurrencyEdit` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBMemo` | sgcEditors_VCL_DB | `sgcui-editors` |
 | `TsgcVCLDBLookupEdit` | sgcEditors_VCL_DB | `sgcui-editors` |
+| `TsgcVCLDataForm` | sgcEditors_VCL_DataForm | `sgcui-editors` |
 
 ## sgcEditors_RegFMX
 
@@ -229,6 +296,20 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcFMXCurrencyEdit` | sgcEditors_FMX_Mask | `sgcui-editors` |
 | `TsgcFMXLookupEdit` | sgcEditors_FMX_Lookup | `sgcui-editors` |
 | `TsgcFMXMemo` | sgcEditors_FMX_Memo | `sgcui-editors` |
+| `TsgcFMXNumPad` | sgcEditors_FMX_NumPad | `sgcui-editors` |
+| `TsgcFMXNumPadPopup` | sgcEditors_FMX_NumPad | `sgcui-editors` |
+| `TsgcFMXKeyboard` | sgcEditors_FMX_Keyboard | `sgcui-editors` |
+| `TsgcFMXKeyboardPopup` | sgcEditors_FMX_Keyboard | `sgcui-editors` |
+| `TsgcFMXToggleSwitch` | sgcEditors_FMX_ToggleSwitch | `sgcui-editors` |
+| `TsgcFMXCheckBox` | sgcEditors_FMX_CheckBox | `sgcui-editors` |
+| `TsgcFMXIPAddressEdit` | sgcEditors_FMX_IPAddress | `sgcui-editors` |
+| `TsgcFMXTimeSpanEdit` | sgcEditors_FMX_TimeSpan | `sgcui-editors` |
+| `TsgcFMXFontPicker` | sgcEditors_FMX_FontPicker | `sgcui-editors` |
+| `TsgcFMXCheckListBox` | sgcEditors_FMX_CheckList | `sgcui-editors` |
+| `TsgcFMXDualListBox` | sgcEditors_FMX_DualList | `sgcui-editors` |
+| `TsgcFMXDateRangePicker` | sgcEditors_FMX_DateRange | `sgcui-editors` |
+| `TsgcFMXLayoutControl` | sgcEditors_FMX_Layout | `sgcui-editors` |
+| `TsgcFMXPropertyGrid` | sgcEditors_FMX_PropertyGrid | `sgcui-editors` |
 | `TsgcFMXDBDatePicker` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBTimePicker` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBSpinEdit` | sgcEditors_FMX_DB | `sgcui-editors` |
@@ -236,11 +317,15 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcFMXDBCheckGroup` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBRadioGroup` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBRangeSlider` | sgcEditors_FMX_DB | `sgcui-editors` |
+| `TsgcFMXDBDateRangePicker` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBButtonEdit` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBMaskEdit` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBCurrencyEdit` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBMemo` | sgcEditors_FMX_DB | `sgcui-editors` |
 | `TsgcFMXDBLookupEdit` | sgcEditors_FMX_DB | `sgcui-editors` |
+| `TsgcFMXDBToggleSwitch` | sgcEditors_FMX_DB | `sgcui-editors` |
+| `TsgcFMXDBCheckBox` | sgcEditors_FMX_DB | `sgcui-editors` |
+| `TsgcFMXDataForm` | sgcEditors_FMX_DataForm | `sgcui-editors` |
 
 ## sgcGauges_Reg
 
@@ -252,6 +337,13 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcVCLLEDGauge` | sgcGauges_VCL | `sgcui-gauges` |
 | `TsgcVCLLEDBarGauge` | sgcGauges_VCL | `sgcui-gauges` |
 | `TsgcVCLProgressRingGauge` | sgcGauges_VCL | `sgcui-gauges` |
+| `TsgcVCLTankGauge` | sgcGauges_VCL | `sgcui-gauges` |
+| `TsgcVCLSymbolGauge` | sgcGauges_VCL | `sgcui-gauges` |
+| `TsgcVCLKnobGauge` | sgcGauges_VCL | `sgcui-gauges` |
+| `TsgcVCLSliderGauge` | sgcGauges_VCL | `sgcui-gauges` |
+| `TsgcVCLToggleSwitchGauge` | sgcGauges_VCL | `sgcui-gauges` |
+| `TsgcVCLPushButtonGauge` | sgcGauges_VCL | `sgcui-gauges` |
+| `TsgcGaugeDataLink` | sgcGauges_DB | `sgcui-gauges` |
 | `TsgcVCLVUMeterGauge` | sgcGauges_VCL | `sgcui-gauges` |
 | `TsgcVCLClockGauge` | sgcGauges_VCL | `sgcui-gauges` |
 | `TsgcVCLCompassGauge` | sgcGauges_VCL | `sgcui-gauges` |
@@ -267,6 +359,12 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcFMXLEDGauge` | sgcGauges_FMX | `sgcui-gauges` |
 | `TsgcFMXLEDBarGauge` | sgcGauges_FMX | `sgcui-gauges` |
 | `TsgcFMXProgressRingGauge` | sgcGauges_FMX | `sgcui-gauges` |
+| `TsgcFMXTankGauge` | sgcGauges_FMX | `sgcui-gauges` |
+| `TsgcFMXSymbolGauge` | sgcGauges_FMX | `sgcui-gauges` |
+| `TsgcFMXKnobGauge` | sgcGauges_FMX | `sgcui-gauges` |
+| `TsgcFMXSliderGauge` | sgcGauges_FMX | `sgcui-gauges` |
+| `TsgcFMXToggleSwitchGauge` | sgcGauges_FMX | `sgcui-gauges` |
+| `TsgcFMXPushButtonGauge` | sgcGauges_FMX | `sgcui-gauges` |
 | `TsgcFMXVUMeterGauge` | sgcGauges_FMX | `sgcui-gauges` |
 | `TsgcFMXClockGauge` | sgcGauges_FMX | `sgcui-gauges` |
 | `TsgcFMXCompassGauge` | sgcGauges_FMX | `sgcui-gauges` |
@@ -286,16 +384,24 @@ The `skill` column names the skill that documents that component (its API page, 
 | --- | --- | --- |
 | `TsgcGridSource_DataSet` | sgcGrid_Source_DataSet | `sgcui-grid` |
 | `TsgcGridAI` | sgcGrid_AI | `sgcui-grid` |
+| `TsgcGridAlarmModel` | sgcGrid_Alarm | `sgcui-grid` |
+| `TsgcGridAlarmLink` | sgcGrid_AlarmLink | `sgcui-grid` |
+| `TsgcGridLogModel` | sgcGrid_Log | `sgcui-grid` |
+| `TsgcGridLogLink` | sgcGrid_LogLink | `sgcui-grid` |
 | `TsgcGridDataStore` | sgcGrid_Detail | `sgcui-grid` |
 | `TsgcGridServerProvider_Callback` | sgcGrid_Server | `sgcui-grid` |
 | `TsgcGridServerProvider_DataSet` | sgcGrid_Server_SQL | `sgcui-grid` |
 | `TsgcVCLGrid` | sgcGrid_VCL | `sgcui-grid` |
+| `TsgcVCLGridAlarmMenu` | sgcGrid_AlarmMenu_VCL | `sgcui-grid` |
+| `TsgcVCLFilterBuilder` | sgcGrid_FilterBuilder_VCL | `sgcui-grid` |
 
 ## sgcGrid_RegFMX
 
 | Component | unit | skill |
 | --- | --- | --- |
 | `TsgcFMXGrid` | sgcGrid_FMX | `sgcui-grid` |
+| `TsgcFMXGridAlarmMenu` | sgcGrid_AlarmMenu_FMX | `sgcui-grid` |
+| `TsgcFMXFilterBuilder` | sgcGrid_FilterBuilder_FMX | `sgcui-grid` |
 
 ## sgcGridWS_Reg
 
@@ -305,6 +411,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcGridFeedSource_MQTT` | sgcGridWS_Source_MQTT | `sgcui-grid` |
 | `TsgcGridFeedSource_SSE` | sgcGridWS_Source_SSE | `sgcui-grid` |
 | `TsgcGridAIQuery` | sgcGridWS_AI | `sgcui-grid` |
+| `TsgcGridHTML` | sgcGridWS_HTML | `sgcui-grid` |
 
 ## sgcMaps_Reg
 
@@ -332,9 +439,19 @@ The `skill` column names the skill that documents that component (its API page, 
 
 | Component | unit | skill |
 | --- | --- | --- |
+| `TsgcNotificationModel` | sgcNavigation_Notification | `sgcui-navigation` |
+| `TsgcNotificationPreferences` | sgcNavigation_NotifyPrefs | `sgcui-navigation` |
+| `TsgcVCLToastManager` | sgcNavigation_Toast_VCL | `sgcui-navigation` |
+| `TsgcVCLNotificationInbox` | sgcNavigation_Inbox_VCL | `sgcui-navigation` |
+| `TsgcVCLNotificationPrefsEditor` | sgcNavigation_NotifyPrefs_VCL | `sgcui-navigation` |
+| `TsgcVCLTaskDialog` | sgcNavigation_Dialog_VCL | `sgcui-navigation` |
+| `TsgcVCLBusyOverlay` | sgcNavigation_Busy_VCL | `sgcui-navigation` |
+| `TsgcVCLSplashScreen` | sgcNavigation_Busy_VCL | `sgcui-navigation` |
 | `TsgcVCLNavigationBar` | sgcNavigation_VCL | `sgcui-navigation` |
 | `TsgcVCLNavigationTabs` | sgcNavigation_Tabs_VCL | `sgcui-navigation` |
 | `TsgcVCLNavigationBreadcrumb` | sgcNavigation_Tabs_VCL | `sgcui-navigation` |
+| `TsgcVCLNavigationTabbedForm` | sgcNavigation_TabbedForm_VCL | `sgcui-navigation` |
+| `TsgcVCLNavigationNotebook` | sgcNavigation_Tabs_VCL | `sgcui-navigation` |
 | `TsgcVCLCommandPalette` | sgcNavigation_Palette_VCL | `sgcui-navigation` |
 | `TsgcVCLActionListCommandSource` | sgcNavigation_Palette_VCL | `sgcui-navigation` |
 | `TsgcVCLDockManager` | sgcNavigation_Dock_VCL | `sgcui-navigation` |
@@ -343,9 +460,17 @@ The `skill` column names the skill that documents that component (its API page, 
 
 | Component | unit | skill |
 | --- | --- | --- |
+| `TsgcFMXToastManager` | sgcNavigation_Toast_FMX | `sgcui-navigation` |
+| `TsgcFMXNotificationInbox` | sgcNavigation_Inbox_FMX | `sgcui-navigation` |
+| `TsgcFMXNotificationPrefsEditor` | sgcNavigation_NotifyPrefs_FMX | `sgcui-navigation` |
+| `TsgcFMXTaskDialog` | sgcNavigation_Dialog_FMX | `sgcui-navigation` |
+| `TsgcFMXBusyOverlay` | sgcNavigation_Busy_FMX | `sgcui-navigation` |
+| `TsgcFMXSplashScreen` | sgcNavigation_Busy_FMX | `sgcui-navigation` |
 | `TsgcFMXNavigationBar` | sgcNavigation_FMX | `sgcui-navigation` |
 | `TsgcFMXNavigationTabs` | sgcNavigation_Tabs_FMX | `sgcui-navigation` |
 | `TsgcFMXNavigationBreadcrumb` | sgcNavigation_Tabs_FMX | `sgcui-navigation` |
+| `TsgcFMXNavigationTabbedForm` | sgcNavigation_TabbedForm_FMX | `sgcui-navigation` |
+| `TsgcFMXNavigationNotebook` | sgcNavigation_Tabs_FMX | `sgcui-navigation` |
 | `TsgcFMXCommandPalette` | sgcNavigation_Palette_FMX | `sgcui-navigation` |
 | `TsgcFMXActionListCommandSource` | sgcNavigation_Palette_FMX | `sgcui-navigation` |
 | `TsgcFMXDockManager` | sgcNavigation_Dock_FMX | `sgcui-navigation` |
@@ -371,6 +496,8 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcPDFOutlineView` | sgcPDF_ViewerVCL | `sgcui-pdf` |
 | `TsgcPDFCommentsView` | sgcPDF_ViewerVCL | `sgcui-pdf` |
 | `TsgcPDFBarcodeControl` | sgcPDF_Barcode_VCL | `sgcui-pdf` |
+| `TsgcPDFSignaturePad` | sgcPDF_SignaturePad_VCL | `sgcui-pdf` |
+| `TsgcPDFImageEditor` | sgcPDF_ImageEditor_VCL | `sgcui-pdf` |
 
 ## sgcPDF_RegFMX
 
@@ -379,6 +506,10 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcPDFViewerFMX` | sgcPDF_ViewerFMX | `sgcui-pdf` |
 | `TsgcPDFBarcodeFMX` | sgcPDF_Barcode_FMX | `sgcui-pdf` |
 | `TsgcPDFCommentsViewFMX` | sgcPDF_ViewerFMX | `sgcui-pdf` |
+| `TsgcPDFSignaturePadFMX` | sgcPDF_SignaturePad_FMX | `sgcui-pdf` |
+| `TsgcPDFImageEditorFMX` | sgcPDF_ImageEditor_FMX | `sgcui-pdf` |
+| `TsgcPDFThumbnailViewFMX` | sgcPDF_ViewerFMX | `sgcui-pdf` |
+| `TsgcPDFOutlineViewFMX` | sgcPDF_ViewerFMX | `sgcui-pdf` |
 
 ## sgcPivotGrid_Reg
 
@@ -388,6 +519,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcPivotSource_Table` | sgcPivotGrid_Source_Table | `sgcui-pivotgrid` |
 | `TsgcPivotGridAI` | sgcPivotGrid_AI | `sgcui-pivotgrid` |
 | `TsgcPivotChartTable` | sgcPivotGrid_ChartTable | `sgcui-pivotgrid` |
+| `TsgcPivotSource_SQL` | sgcPivotGrid_Source_SQL | `sgcui-pivotgrid` |
 | `TsgcVCLPivotGrid` | sgcPivotGrid_VCL | `sgcui-pivotgrid` |
 | `TsgcVCLPivotFieldList` | sgcPivotGrid_FieldList_VCL | `sgcui-pivotgrid` |
 
@@ -447,6 +579,11 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcReportCSVExport` | sgcReports_Export_CSV | `sgcui-reports` |
 | `TsgcReportXLSXExport` | sgcReports_Export_XLSX | `sgcui-reports` |
 | `TsgcReportImageExport` | sgcReports_Export_Image | `sgcui-reports` |
+| `TsgcReportODSExport` | sgcReports_Export_ODS | `sgcui-reports` |
+| `TsgcReportSVGExport` | sgcReports_Export_SVG | `sgcui-reports` |
+| `TsgcReportTextExport` | sgcReports_Export_Text | `sgcui-reports` |
+| `TsgcReportODTExport` | sgcReports_Export_ODT | `sgcui-reports` |
+| `TsgcReportRTFExport` | sgcReports_Export_RTF | `sgcui-reports` |
 | `TsgcReportPreviewVCL` | sgcReports_Preview_VCL | `sgcui-reports` |
 | `TsgcVCLReportDesigner` | sgcReports_Designer_VCL | `sgcui-reports` |
 
@@ -471,6 +608,7 @@ The `skill` column names the skill that documents that component (its API page, 
 | --- | --- | --- |
 | `TsgcVCLRichEdit` | sgcRichEdit_VCL | `sgcui-richedit` |
 | `TsgcVCLDBRichEdit` | sgcRichEdit_VCL_DB | `sgcui-richedit` |
+| `TsgcVCLCodeEdit` | sgcRichEdit_Code_VCL | `sgcui-richedit` |
 
 ## sgcRichEdit_RegFMX
 
@@ -478,15 +616,30 @@ The `skill` column names the skill that documents that component (its API page, 
 | --- | --- | --- |
 | `TsgcFMXRichEdit` | sgcRichEdit_FMX | `sgcui-richedit` |
 | `TsgcFMXDBRichEdit` | sgcRichEdit_FMX_DB | `sgcui-richedit` |
+| `TsgcFMXCodeEdit` | sgcRichEdit_Code_FMX | `sgcui-richedit` |
+
+## sgcSpreadsheet_Reg
+
+| Component | unit | skill |
+| --- | --- | --- |
+| `TsgcVCLSpreadsheet` | sgcSpreadsheet_VCL | `` |
+
+## sgcSpreadsheet_RegFMX
+
+| Component | unit | skill |
+| --- | --- | --- |
+| `TsgcFMXSpreadsheet` | sgcSpreadsheet_FMX | `` |
 
 ## sgcToolbar_Reg
 
 | Component | unit | skill |
 | --- | --- | --- |
+| `TsgcToolbarBadgeLink` | sgcToolbar_BadgeLink | `sgcui-toolbar` |
 | `TsgcVCLToolbar` | sgcToolbar_VCL | `sgcui-toolbar` |
 | `TsgcVCLStatusBar` | sgcToolbar_VCL | `sgcui-toolbar` |
 | `TsgcVCLRibbon` | sgcToolbar_Ribbon_VCL | `sgcui-toolbar` |
 | `TsgcVCLRibbonBackstage` | sgcToolbar_Ribbon_VCL | `sgcui-toolbar` |
+| `TsgcVCLRibbonForm` | sgcToolbar_RibbonForm_VCL | `sgcui-toolbar` |
 
 ## sgcToolbar_RegFMX
 
@@ -496,17 +649,23 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcFMXStatusBar` | sgcToolbar_FMX | `sgcui-toolbar` |
 | `TsgcFMXRibbon` | sgcToolbar_Ribbon_FMX | `sgcui-toolbar` |
 | `TsgcFMXRibbonBackstage` | sgcToolbar_Ribbon_FMX | `sgcui-toolbar` |
+| `TsgcFMXRibbonForm` | sgcToolbar_RibbonForm_FMX | `sgcui-toolbar` |
 
 ## sgcUICore_Reg
 
 | Component | unit | skill |
 | --- | --- | --- |
 | `TsgcUIAIEventProvider` | sgcUICore_AI | `sgcui-core` |
+| `TsgcUIPresenceModel` | sgcUICore_Presence | `sgcui-core` |
+| `TsgcUISpellChecker` | sgcUICore_Spell | `sgcui-core` |
 | `TsgcVCLAIQueryBar` | sgcUICore_AI_VCL | `sgcui-core` |
 | `TsgcVCLSmartPaste` | sgcUICore_SmartPaste_VCL | `sgcui-core` |
 | `TsgcVCLSmartPasteButton` | sgcUICore_SmartPaste_VCL | `sgcui-core` |
 | `TsgcVCLValidator` | sgcUICore_Validation_VCL | `sgcui-core` |
 | `TsgcVCLValidationSummary` | sgcUICore_Validation_VCL | `sgcui-core` |
+| `TsgcVCLAvatar` | sgcUICore_Presence_VCL | `sgcui-core` |
+| `TsgcVCLAvatarGroup` | sgcUICore_Presence_VCL | `sgcui-core` |
+| `TsgcVCLPresenceIndicator` | sgcUICore_Presence_VCL | `sgcui-core` |
 
 ## sgcUICore_RegFMX
 
@@ -517,12 +676,18 @@ The `skill` column names the skill that documents that component (its API page, 
 | `TsgcFMXSmartPasteButton` | sgcUICore_SmartPaste_FMX | `sgcui-core` |
 | `TsgcFMXValidator` | sgcUICore_Validation_FMX | `sgcui-core` |
 | `TsgcFMXValidationSummary` | sgcUICore_Validation_FMX | `sgcui-core` |
+| `TsgcFMXAvatar` | sgcUICore_Presence_FMX | `sgcui-core` |
+| `TsgcFMXAvatarGroup` | sgcUICore_Presence_FMX | `sgcui-core` |
+| `TsgcFMXPresenceIndicator` | sgcUICore_Presence_FMX | `sgcui-core` |
 
 ## sgcUICoreWS_Reg
 
 | Component | unit | skill |
 | --- | --- | --- |
 | `TsgcUIAIChatProvider` | sgcUICoreWS_AI | `sgcui-core` |
+| `TsgcUILiveSource_WebSocket` | sgcUICoreWS_Live_WebSocket | `sgcui-core` |
+| `TsgcUILiveSource_MQTT` | sgcUICoreWS_Live_MQTT | `sgcui-core` |
+| `TsgcUILiveSource_SSE` | sgcUICoreWS_Live_SSE | `sgcui-core` |
 
 ## sgcWizard_Reg
 

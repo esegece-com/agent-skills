@@ -22,8 +22,15 @@ unit: sgcReports_Model
 | `ChildBandName: string` | `string` |
 | `VisibleExpression: string` | `string` |
 | `StyleName: string` | `string` |
+| `Bookmark: string` | `string` |
+| `Anchor: string` | `string` |
+| `DrillDown: Boolean` | `Boolean` |
+| `DrillExpanded: Boolean` | `Boolean` |
 | `Items: TsgcReportItems` | [TsgcReportItems](./TsgcReportItems.md) |
 | `BiDiMode: TsgcReportBiDiMode` | [TsgcReportBiDiMode](./TsgcReportBiDiMode.md) |
+| `BeforePrintScript: string` | `string` |
+| `AfterPrintScript: string` | `string` |
+| `AfterDataScript: string` | `string` |
 
 ## Methods
 

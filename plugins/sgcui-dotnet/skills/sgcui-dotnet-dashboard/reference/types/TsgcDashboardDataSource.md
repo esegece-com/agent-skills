@@ -7,9 +7,12 @@ assembly: esegece.sgcDashboard
 
 | Property | Type |
 | --- | --- |
-| `IList<string> Columns { get; }` | `IList<string>` |
+| `TsgcDashboardStrings Columns { get; }` | [TsgcDashboardStrings](TsgcDashboardStrings.md) |
+| `DataTable DataSet { get; set; }` | `DataTable` |
 | `TsgcDashboardFilter Filter { get; }` | [TsgcDashboardFilter](TsgcDashboardFilter.md) |
+| `bool Live { get; set; }` | `bool` |
 | `IsgcUITable Table { get; set; }` | [IsgcUITable](IsgcUITable.md) |
+| `int Throttle { get; set; }` | `int` |
 
 ## Methods
 

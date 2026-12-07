@@ -28,6 +28,7 @@ unit: sgcPDF_Document
 
 ```pascal
 function GetPageBox(ABox: TsgcPDFPageBox): TsgcPDFRect;
+function GetPageBox(ABox: TsgcPDFPageBox; AClip: Boolean): TsgcPDFRect;
 function HasPageBox(ABox: TsgcPDFPageBox): Boolean;
 function BeginMarks(ALineWidth: Double): TsgcPDFContentBuilder;
 procedure DoDrawCornerMarks(const ARect: TsgcPDFRect; AOffset, ALength, ALineWidth: Double);
@@ -36,9 +37,18 @@ procedure DrawTextColor(const AText: TsgcPDFAnsiString; X, Y: Double; AFont: Tsg
 procedure SaveState;
 procedure RestoreState;
 procedure SetFillColor(AGray: Double);
+procedure SetFillColor(R, G, B: Double);
+procedure SetFillColor(C, M, Y, K: Double);
+procedure SetFillColor(const AColorSpace: TsgcPDFAnsiString; const AValues: array of Double);
 procedure SetStrokeColor(AGray: Double);
+procedure SetStrokeColor(R, G, B: Double);
+procedure SetStrokeColor(C, M, Y, K: Double);
+procedure SetStrokeColor(const AColorSpace: TsgcPDFAnsiString; const AValues: array of Double);
 procedure SetLineWidth(AWidth: Double);
 procedure SetFont(AFont: TsgcPDFStandardFont; ASize: Double);
+procedure SetFont(AFontIndex: Integer; ASize: Double);
+procedure DrawText(const AText: TsgcPDFWideString; X, Y: Double);
+procedure DrawText(const AText: TsgcPDFWideString; X, Y: Double; ADirection: TsgcPDFTextDirection; const ADx: array of Double);
 function TextWidth(const AText: TsgcPDFWideString): Double;
 function TextHeight: Double;
 function AddSeparationColorSpace(const AName: TsgcPDFAnsiString; AC, AM, AY, AK: Double): TsgcPDFAnsiString;
@@ -62,11 +72,15 @@ procedure DrawImage(const AImageName: TsgcPDFAnsiString; X, Y, W, H: Double);
 procedure DrawImageFile(const AFileName: string; X, Y, W, H: Double);
 procedure DrawImageFromIndex(AImageIndex: Integer; X, Y, W, H: Double);
 procedure DrawForm(AFormIndex: Integer; X, Y: Double; AScaleX: Double = 1; AScaleY: Double = 1; ARotation: Double = 0);
+procedure DrawForm(AFormIndex: Integer; X, Y, AScaleX, AScaleY, ARotation: Double; const AClip: TsgcPDFRect);
 procedure DrawFormInRect(AFormIndex: Integer; const ATarget: TsgcPDFRect; AKeepAspect: Boolean = False; ARotation: Double = 0);
 procedure DrawFormMatrix(AFormIndex: Integer; A, B, C, D, E, F: Double);
+procedure DrawFormMatrix(AFormIndex: Integer; A, B, C, D, E, F: Double; const AClip: TsgcPDFRect);
 function UseForm(AFormIndex: Integer): string;
 procedure DrawTextTT(const AText: TsgcPDFWideString; X, Y: Double; AFontIndex: Integer; AFontSize: Double);
 procedure DrawTextTTColor(const AText: TsgcPDFWideString; X, Y: Double; AFontIndex: Integer; AFontSize: Double; R, G, B: Double);
+procedure DrawTextTT(const AText: TsgcPDFWideString; X, Y: Double; AFontIndex: Integer; AFontSize: Double; ADirection: TsgcPDFTextDirection);
+procedure DrawTextTTColor(const AText: TsgcPDFWideString; X, Y: Double; AFontIndex: Integer; AFontSize: Double; R, G, B: Double; ADirection: TsgcPDFTextDirection; const ADx: array of Double);
 procedure SetOpacity(AOpacity: Double);
 procedure DrawRectangleTransparent(X, Y, W, H: Double; R, G, B, AOpacity: Double);
 procedure DrawLinearGradient(X, Y, W, H: Double; R0, G0, B0, R1, G1, B1: Double);

@@ -1,7 +1,7 @@
 # TsgcPDFThumbnailSelectionStyle
 
 kind: enum
-unit: sgcPDF_ViewerVCL
+unit: sgcPDF_ViewerFMX
 
 ## Values
 

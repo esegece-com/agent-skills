@@ -102,7 +102,7 @@ function AddCircle(aLat, aLon, aRadiusMeters: Double): TsgcMapCircle;
 procedure RefreshTiles;
 function MarkerAtScreen(aX, aY: Single): TsgcMapMarker;
 function AddLabel(aLat, aLon: Double; const aText: string): TsgcMapLabel;
-function AddRectangle(aNorthLat, aWestLon, aSouthLat, aEastLon: Double) : TsgcMapRectangle;
+function AddRectangle(aNorthLat, aWestLon, aSouthLat, aEastLon: Double): TsgcMapRectangle;
 procedure SetLayerVisible(aIndex: Integer; aVisible: Boolean);
 function AttributionText: string;
 function ClusterAtScreen(aX, aY: Single; out aCount: Integer; out aLat, aLon: Double): Boolean;
@@ -115,9 +115,11 @@ procedure RenderToBitmap(aBitmap: TBitmap; aIncludeControls: Boolean = False);
 procedure SaveToPNG(const aFileName: string; aWidth, aHeight: Integer; aIncludeControls: Boolean = False);
 procedure SaveToBMP(const aFileName: string; aWidth, aHeight: Integer; aIncludeControls: Boolean = False);
 function CreatePrintSource: TsgcUIPageSource;
+procedure DrawTo(aCanvas: TsgcUICanvas; aLeft, aTop, aWidth, aHeight: Double);
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
+procedure ExportToPDF(aStream: TStream);
 function GetAccRoot: TsgcUIAccElement;
 ```
 

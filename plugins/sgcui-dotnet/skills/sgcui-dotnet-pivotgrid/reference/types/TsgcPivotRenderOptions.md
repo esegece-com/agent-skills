@@ -10,6 +10,7 @@ assembly: esegece.sgcPivotGrid
 | `uint AccentColor { get; set; }` | `uint` |
 | `bool AlternateRows { get; set; }` | `bool` |
 | `bool AutoColumnWidths { get; set; }` | `bool` |
+| `bool BlankRowAfterItem { get; set; }` | `bool` |
 | `double FontSize { get; set; }` | `double` |
 | `bool GridLines { get; set; }` | `bool` |
 | `int HeaderHeight { get; set; }` | `int` |
@@ -17,6 +18,7 @@ assembly: esegece.sgcPivotGrid
 | `int MaxColumnWidth { get; set; }` | `int` |
 | `int MinColumnWidth { get; set; }` | `int` |
 | `TsgcUINotifyEvent OnChange { get; set; }` | [TsgcUINotifyEvent](TsgcUINotifyEvent.md) |
+| `bool RepeatItemLabels { get; set; }` | `bool` |
 | `int RowHeight { get; set; }` | `int` |
 | `TsgcPivotRowLayout RowLayout { get; set; }` | [TsgcPivotRowLayout](TsgcPivotRowLayout.md) |
 | `bool ShowExpandButtons { get; set; }` | `bool` |

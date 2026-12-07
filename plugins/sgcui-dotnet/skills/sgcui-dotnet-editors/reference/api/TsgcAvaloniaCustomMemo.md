@@ -26,6 +26,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 
 | Field | Property type | Owner |
 | --- | --- | --- |
+| `SpellCheckerProperty` | `TsgcUISpellChecker` | `TsgcAvaloniaCustomMemo` |
 | `TextProperty` | `string` | `TsgcAvaloniaCustomMemo` |
 
 ## Properties
@@ -52,6 +53,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | `bool ReadOnly { get; set; }` | `bool` |
 | `TsgcEditorMemoScrollBars ScrollBars { get; set; }` | [TsgcEditorMemoScrollBars](../types/TsgcEditorMemoScrollBars.md) |
 | `bool ShowCounter { get; set; }` | `bool` |
+| `TsgcUISpellChecker SpellChecker { get; set; }` | [TsgcUISpellChecker](../types/TsgcUISpellChecker.md) |
 | `string Text { get; set; }` | `string` |
 | `string TextHint { get; set; }` | `string` |
 | `TsgcUITextStyle TextStyle { get; set; }` | [TsgcUITextStyle](../types/TsgcUITextStyle.md) |

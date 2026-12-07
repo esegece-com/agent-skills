@@ -25,7 +25,7 @@ unit: sgcRichEdit_Layout
 ## Methods
 
 ```pascal
-function ItemAt(aOffset: Integer; aUpstream: Boolean = False) : TsgcRichLayoutItem;
+function ItemAt(aOffset: Integer; aUpstream: Boolean = False): TsgcRichLayoutItem;
 function CaretX(aOffset: Integer; aUpstream: Boolean = False): Double;
 function OffsetAtX(aX: Double): Integer;
 ```

@@ -10,6 +10,8 @@ unit: sgcPivotGrid_AI
 | `Count: Integer` | `Integer` |
 | `Measure: Integer` | `Integer` |
 | `Others: Boolean` | `Boolean` |
+| `Mode: TsgcPivotTopNMode` | [TsgcPivotTopNMode](./TsgcPivotTopNMode.md) |
+| `Bottom: Boolean` | `Boolean` |
 | `FieldName: string` | `string` |
 
 ## Methods

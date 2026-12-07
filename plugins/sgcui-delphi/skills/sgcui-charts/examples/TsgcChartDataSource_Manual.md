@@ -1,19 +1,18 @@
 # TsgcChartDataSource_Manual - Example
 
-Extracted from `frmMain.pas` in the **Charts/Delphi/FMXMobile** demo: the interface `uses` clause, the `TsgcChartDataSource_Manual` instance declarations and the routines that use them.
+Extracted from `frmMain.pas` in the **Charts/Delphi/LiveLine** demo: the interface `uses` clause, the `TsgcChartDataSource_Manual` instance declarations and the routines that use them.
 
 API reference: [TsgcChartDataSource_Manual](../reference/api/TsgcChartDataSource_Manual.md)
-Source demo: `Charts/Delphi/FMXMobile` (file `frmMain.pas`)
+Source demo: `Charts/Delphi/LiveLine` (file `frmMain.pas`)
 
 ```pascal
 uses
-  System.SysUtils, System.Types, System.UITypes, System.Classes,
-  System.SyncObjs, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
-  FMX.StdCtrls, FMX.TabControl, FMX.Controls.Presentation,
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, ExtCtrls, Spin,
   // sgc
   sgcUICore_Theme, sgcCharts_Types, sgcCharts_Chart, sgcCharts_Series,
   sgcCharts_DataSource,
-  sgcCharts_FMX;
+  sgcCharts_VCL;
 
     FSource: TsgcChartDataSource_Manual;
     dsLive: TsgcChartDataSource_Manual;
@@ -23,7 +22,6 @@ constructor TFeedThread.Create(aSource: TsgcChartDataSource_Manual;
 begin
   FSource := aSource;
   FRate := aRate;
-  FActive := True;
   FSeed := 12345;
   inherited Create(False);
 end;
@@ -32,31 +30,27 @@ procedure TFeedThread.Execute;
 var
   vLast, vNow: Cardinal;
   vDue, vStep: Double;
-  vCount, i: Integer;
+  vRate, vCount, i: Integer;
 begin
   vLast := sgcChartTicks;
   vDue := 0;
-  vStep := 1 / FRate;
   while not Terminated do
   begin
     Sleep(5);
+    vRate := FRate;
+    if vRate < 1 then
+      vRate := 1;
     vNow := sgcChartTicks;
-    if not FActive then
-    begin
-      // paused: the feed time stands still
-      vLast := vNow;
-      vDue := 0;
-      Continue;
-    end;
-    vDue := vDue + Integer(vNow - vLast) / 1000 * FRate;
+    vDue := vDue + Integer(vNow - vLast) / 1000 * vRate;
     vLast := vNow;
     vCount := Trunc(vDue);
     vDue := vDue - vCount;
     // never catch up more than a quarter of a second at once
-    if vCount > FRate div 4 then
-      vCount := FRate div 4;
+    if vCount > vRate div 4 then
+      vCount := vRate div 4;
     if vCount > 0 then
     begin
+      vStep := 1 / vRate;
       // one throttled repaint notification per batch
       FSource.BeginUpdate;
       try
@@ -69,21 +63,20 @@ begin
       finally
         FSource.EndUpdate;
       end;
-      TInterlocked.Add(FSent, vCount);
+      InterlockedExchangeAdd(FSent, vCount);
     end;
   end;
 end;
 
 procedure TFormMain.FormCreate(Sender: TObject);
 begin
-  DoLoadCandles;
   // hidden switch used by the build verification: /snapshot <file.png>
   if (ParamCount >= 2) and SameText(ParamStr(1), '/snapshot') then
   begin
     FSnapshotFile := ParamStr(2);
     tmrSnapshot.Enabled := True;
   end;
-  FFeed := TFeedThread.Create(dsLive, CS_FEED_RATE);
+  FFeed := TFeedThread.Create(dsLive, seRate.Value);
 end;
 
 ```

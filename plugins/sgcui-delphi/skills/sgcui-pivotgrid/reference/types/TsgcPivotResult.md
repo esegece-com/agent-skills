@@ -40,13 +40,14 @@ function CellRowNode(aCell: Integer): Integer;
 function CellColNode(aCell: Integer): Integer;
 function ValueOf(aCell, aMeasure: Integer): Double;
 function RawValue(aRowItem, aDataCol: Integer; out aValue: Double): Boolean;
-function CellValue(aRowItem, aDataCol: Integer; out aValue: Double) : Boolean;
+function CellValue(aRowItem, aDataCol: Integer; out aValue: Double): Boolean;
 function CellText(aRowItem, aDataCol: Integer): string;
 function DisplayFormat(aMeasure: Integer): string;
-function RunStart(aAxis: TsgcPivotAxisKind; aLevel, aItem: Integer) : Integer;
+function RunStart(aAxis: TsgcPivotAxisKind; aLevel, aItem: Integer): Integer;
 function RunEnd(aAxis: TsgcPivotAxisKind; aLevel, aItem: Integer): Integer;
 function AncestorAt(aAxis: TsgcPivotAxisKind; aItem, aLevel: Integer): Integer;
 function MeasureRange(aMeasure: Integer; out aMin, aMax: Double): Boolean;
+function MeasureValues(aMeasure: Integer): TsgcPivotDoubles;
 procedure SetDisplayLayer(aMeasure: Integer; const aValues: TsgcPivotDoubles; const aFormat: string = '');
 function Clone: TsgcPivotResult;
 ```

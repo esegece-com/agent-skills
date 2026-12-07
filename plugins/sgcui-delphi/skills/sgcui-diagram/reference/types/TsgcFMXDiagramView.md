@@ -82,9 +82,11 @@ unit: sgcDiagram_FMX
 
 ```pascal
 function AnnounceCommand(aCommand: TsgcDiagramAccCommand; aCount: Integer): Boolean;
-function ImportFromFile(const aFileName: string; aFormat: TsgcDiagramImportFormat = dgfAuto) : TsgcDiagramImportResult;
-function ImportFromStream(aStream: TStream; aFormat: TsgcDiagramImportFormat = dgfAuto) : TsgcDiagramImportResult;
-function AddPool(const aX, aY: Double; aLanes: Integer; aVertical: Boolean) : TsgcDiagramNode;
+function ImportFromFile(const aFileName: string; aFormat: TsgcDiagramImportFormat = dgfAuto): TsgcDiagramImportResult;
+function ImportFromStream(aStream: TStream; aFormat: TsgcDiagramImportFormat = dgfAuto): TsgcDiagramImportResult;
+function ImportFromFile(const aFileName: string; aFormat: TsgcDiagramImportFormat; const aOptions: TsgcDiagramImportOptions): TsgcDiagramImportResult;
+function ImportFromStream(aStream: TStream; aFormat: TsgcDiagramImportFormat; const aOptions: TsgcDiagramImportOptions): TsgcDiagramImportResult;
+function AddPool(const aX, aY: Double; aLanes: Integer; aVertical: Boolean): TsgcDiagramNode;
 procedure DragEnter(const Data: TDragObject; const Point: TPointF);
 procedure DragOver(const Data: TDragObject; const Point: TPointF; var Operation: TDragOperation);
 procedure DragDrop(const Data: TDragObject; const Point: TPointF);
@@ -102,12 +104,15 @@ procedure PasteFromClipboard;
 procedure DeleteSelection;
 function EditText(aNode: TsgcDiagramNode): Boolean;
 procedure SaveToPNG(const aFileName: string; const aScale: Double = 1);
+procedure SaveToPNG(aStream: TStream; const aScale: Double = 1);
 procedure SaveToSVG(const aFileName: string; const aScale: Double = 1);
+procedure SaveToSVG(aStream: TStream; const aScale: Double = 1);
 function CreatePrintSource: TsgcUIPageSource;
 procedure Print(aShowDialog: Boolean = True);
 function ShowPrintPreview: Boolean;
 procedure ExportToPDF(const aFileName: string);
-class function DetectPixelOrder(var aData: TBitmapData) : TsgcUIFMXPixelOrder;
+procedure ExportToPDF(aStream: TStream);
+class function DetectPixelOrder(var aData: TBitmapData): TsgcUIFMXPixelOrder;
 class procedure CopyToBitmapData(aRasterizer: TsgcUIRasterizer; var aData: TBitmapData);
 procedure ContentChanged;
 procedure OverlayChanged;

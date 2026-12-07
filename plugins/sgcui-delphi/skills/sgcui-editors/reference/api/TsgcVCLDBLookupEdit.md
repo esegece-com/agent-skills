@@ -18,11 +18,16 @@ Add `sgcEditors_VCL_DB` to your `uses` clause. Property and event types that lin
 | `ListField: string` | `string` | `__property UnicodeString ListField;` |
 | `ListFieldIndex: Integer` | `Integer` | `__property int ListFieldIndex;` |
 | `Columns: TsgcLookupColumns` | [TsgcLookupColumns](../types/TsgcLookupColumns.md) | `__property TsgcLookupColumns * Columns;` |
+| `Items: TStrings` | `TStrings` | `__property TStrings * Items;` |
+| `ColumnDelimiter: Char` | `Char` | `__property wchar_t ColumnDelimiter;` |
+| `KeyColumn: Integer` | `Integer` | `__property int KeyColumn;` |
+| `DisplayColumn: Integer` | `Integer` | `__property int DisplayColumn;` |
 | `MatchMode: TsgcEditorMatchMode` | [TsgcEditorMatchMode](../types/TsgcEditorMatchMode.md) | `__property TsgcEditorMatchMode MatchMode;` |
 | `CaseSensitive: Boolean` | `Boolean` | `__property bool CaseSensitive;` |
 | `DropDownRows: Integer` | `Integer` | `__property int DropDownRows;` |
 | `DropDownWidth: Integer` | `Integer` | `__property int DropDownWidth;` |
 | `ShowHeader: Boolean` | `Boolean` | `__property bool ShowHeader;` |
+| `PickOnly: Boolean` | `Boolean` | `__property bool PickOnly;` |
 | `TextHint: string` | `string` | `__property UnicodeString TextHint;` |
 | `Buttons: TsgcEditorButtons` | [TsgcEditorButtons](../types/TsgcEditorButtons.md) | `__property TsgcEditorButtons * Buttons;` |
 | `Text: string (read-only)` | `string` | `__property UnicodeString Text /* read-only */;` |
@@ -91,7 +96,9 @@ function ValidationCheck(out aMessage: string): Boolean;
 procedure ValidationSetState(const aMessage: string; aRequired: Boolean);
 function ValidationGetValue: string;
 procedure SaveToPNG(aStream: TStream; aScale: Double = 1);
+procedure SaveToPNG(const aFileName: string; aScale: Double = 1);
 procedure SaveToSVG(aStream: TStream; aScale: Double = 1);
+procedure SaveToSVG(const aFileName: string; aScale: Double = 1);
 procedure ContentChanged;
 procedure OverlayChanged;
 function ClientToLogical(const aPoint: TPoint): TPoint;
@@ -111,7 +118,9 @@ bool __fastcall ValidationCheck(UnicodeString &aMessage);
 void __fastcall ValidationSetState(const UnicodeString aMessage, bool aRequired);
 UnicodeString __fastcall ValidationGetValue();
 void __fastcall SaveToPNG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToPNG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall SaveToSVG(TStream * aStream, double aScale = 1);
+void __fastcall SaveToSVG(const UnicodeString aFileName, double aScale = 1);
 void __fastcall ContentChanged();
 void __fastcall OverlayChanged();
 TPoint __fastcall ClientToLogical(const TPoint &aPoint);

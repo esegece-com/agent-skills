@@ -10,6 +10,7 @@ unit: sgcReports_Export_CSV
 | `Text: string` | `string` |
 | `Col: Integer` | `Integer` |
 | `ColSpan: Integer` | `Integer` |
+| `RowSpan: Integer` | `Integer` |
 | `Top: Double` | `Double` |
 | `IsNumber: Boolean` | `Boolean` |
 | `Number: Double` | `Double` |

@@ -9,4 +9,5 @@ Enumeration.
 | --- |
 | `pvlCompact` |
 | `pvlTabular` |
+| `pvlOutline` |
 

@@ -11,6 +11,7 @@ unit: sgcPlanner_Source_DataSet
 | `NameField: string` | `string` |
 | `ColorField: string` | `string` |
 | `InitialsField: string` | `string` |
+| `CapacityField: string` | `string` |
 | `Names[aIndex: Integer]: string` | `string` |
 
 ## Methods

@@ -7,12 +7,19 @@ assembly: esegece.sgcPDF.Wpf
 
 | Property | Type |
 | --- | --- |
+| `string AnnotationAuthor { get; set; }` | `string` |
+| `Color AnnotationColor { get; set; }` | `Color` |
+| `bool AnnotationEditing { get; set; }` | `bool` |
+| `string AnnotationStampName { get; set; }` | `string` |
+| `TsgcPDFViewerAnnotationTool AnnotationTool { get; set; }` | [TsgcPDFViewerAnnotationTool](TsgcPDFViewerAnnotationTool.md) |
 | `Color ArtBoxColor { get; set; }` | `Color` |
 | `Color BleedBoxColor { get; set; }` | `Color` |
 | `int CacheSize { get; set; }` | `int` |
 | `TsgcPDFViewCore Core { get; }` | [TsgcPDFViewCore](TsgcPDFViewCore.md) |
 | `Color CropBoxColor { get; set; }` | `Color` |
 | `TsgcPDFDocument Document { get; set; }` | [TsgcPDFDocument](TsgcPDFDocument.md) |
+| `FrameworkElement Editor { get; }` | `FrameworkElement` |
+| `bool FormFilling { get; set; }` | `bool` |
 | `bool HasSelection { get; }` | `bool` |
 | `bool MeasureMode { get; set; }` | `bool` |
 | `TsgcPDFMeasureUnit MeasureUnit { get; set; }` | [TsgcPDFMeasureUnit](TsgcPDFMeasureUnit.md) |
@@ -29,9 +36,11 @@ assembly: esegece.sgcPDF.Wpf
 | `Color SearchCurrentColor { get; set; }` | `Color` |
 | `int SearchIndex { get; }` | `int` |
 | `int SearchResults { get; }` | `int` |
+| `TsgcPDFAnnotation SelectedAnnotation { get; }` | [TsgcPDFAnnotation](TsgcPDFAnnotation.md) |
 | `string SelectedText { get; }` | `string` |
 | `Color SelectionColor { get; set; }` | `Color` |
 | `TsgcPDFViewerSelectionMode SelectionMode { get; set; }` | [TsgcPDFViewerSelectionMode](TsgcPDFViewerSelectionMode.md) |
+| `bool ShowAnnotationPopups { get; set; }` | `bool` |
 | `bool ShowPageBoxHints { get; set; }` | `bool` |
 | `TsgcPDFPageBoxes ShowPageBoxes { get; set; }` | [TsgcPDFPageBoxes](TsgcPDFPageBoxes.md) |
 | `bool ShowPageShadow { get; set; }` | `bool` |
@@ -47,7 +56,13 @@ assembly: esegece.sgcPDF.Wpf
 
 | Event | Handler |
 | --- | --- |
+| `OnAnnotationAdd` | [TsgcPDFViewerAnnotationEvent](TsgcPDFViewerAnnotationEvent.md) |
+| `OnAnnotationChange` | [TsgcPDFViewerAnnotationEvent](TsgcPDFViewerAnnotationEvent.md) |
+| `OnAnnotationClick` | [TsgcPDFViewerAnnotationClickEvent](TsgcPDFViewerAnnotationClickEvent.md) |
+| `OnAnnotationDelete` | [TsgcPDFViewerAnnotationDeleteEvent](TsgcPDFViewerAnnotationDeleteEvent.md) |
+| `OnAnnotationSelect` | [TsgcPDFViewerAnnotationEvent](TsgcPDFViewerAnnotationEvent.md) |
 | `OnDocumentChange` | [TNotifyEvent](TNotifyEvent.md) |
+| `OnFieldChange` | [TsgcPDFViewerFieldChangeEvent](TsgcPDFViewerFieldChangeEvent.md) |
 | `OnLayerChange` | [TNotifyEvent](TNotifyEvent.md) |
 | `OnLinkClick` | [TsgcPDFViewerLinkClickEvent](TsgcPDFViewerLinkClickEvent.md) |
 | `OnLoadProgress` | [TsgcPDFLoadProgressEvent](TsgcPDFLoadProgressEvent.md) |
@@ -66,13 +81,18 @@ assembly: esegece.sgcPDF.Wpf
 
 | Method | Returns |
 | --- | --- |
+| `TsgcPDFAnnotation AnnotationAt(int X, int Y)` | [TsgcPDFAnnotation](TsgcPDFAnnotation.md) |
+| `void AnnotationsChanged()` | `void` |
 | `int CachedPageCount()` | `int` |
 | `void ClearCache()` | `void` |
 | `void ClearSearch()` | `void` |
 | `void ClearSelection()` | `void` |
 | `void Close()` | `void` |
+| `void CloseAnnotationPopup()` | `void` |
 | `void CopyToClipboard()` | `void` |
+| `bool DeleteSelectedAnnotation()` | `bool` |
 | `bool DeviceToPage(int X, int Y, out int APageIndex, out double APDFX, out double APDFY)` | `bool` |
+| `void EditWidget(TsgcPDFViewerWidget AWidget)` | `void` |
 | `bool FindNext()` | `bool` |
 | `bool FindPrevious()` | `bool` |
 | `bool FindText(string AText, bool ACaseSensitive, bool AWholeWord, bool ABackward)` | `bool` |
@@ -80,6 +100,8 @@ assembly: esegece.sgcPDF.Wpf
 | `void GetLayers(TsgcStringList AList)` | `void` |
 | `TsgcPDFViewRect GetPageRect(int APageIndex)` | [TsgcPDFViewRect](TsgcPDFViewRect.md) |
 | `TsgcPDFViewerSearchMatch GetSearchMatch(int AIndex)` | [TsgcPDFViewerSearchMatch](TsgcPDFViewerSearchMatch.md) |
+| `TsgcPDFViewerWidget GetWidget(int AIndex)` | [TsgcPDFViewerWidget](TsgcPDFViewerWidget.md) |
+| `void GotoAnnotation(TsgcPDFAnnotation AAnnotation)` | `void` |
 | `void GotoDestination(int APageIndex, double ATop, bool AHasTop)` | `void` |
 | `void GotoPage(int APageIndex)` | `void` |
 | `void LastPage()` | `void` |
@@ -98,10 +120,13 @@ assembly: esegece.sgcPDF.Wpf
 | `void RotateLeft()` | `void` |
 | `void RotateRight()` | `void` |
 | `void SelectAll()` | `void` |
+| `void SelectAnnotation(TsgcPDFAnnotation AAnnotation)` | `void` |
 | `void SelectPage(int APageIndex)` | `void` |
 | `void SelectText(int APageIndex, int AFirstChar, int ACharCount)` | `void` |
 | `void SetLayerVisible(string AName, bool AVisible)` | `void` |
 | `void SetLayerVisible(int AObjectNumber, bool AVisible)` | `void` |
+| `void ShowAnnotationPopup(TsgcPDFAnnotation AAnnotation)` | `void` |
+| `int WidgetCount()` | `int` |
 | `void ZoomIn()` | `void` |
 | `void ZoomOut()` | `void` |
 | `void ZoomToRect(int APageIndex, TsgcPDFRect ARect)` | `void` |

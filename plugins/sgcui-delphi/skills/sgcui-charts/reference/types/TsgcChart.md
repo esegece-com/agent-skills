@@ -13,6 +13,9 @@ unit: sgcCharts_Chart
 | `AreaCount: Integer (read-only)` | `Integer` |
 | `LegendRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
 | `TitleRect: TsgcUIRect (read-only)` | [TsgcUIRect](./TsgcUIRect.md) |
+| `LegendEntryCount: Integer (read-only)` | `Integer` |
+| `LegendHiddenCount: Integer (read-only)` | `Integer` |
+| `FormatSettings: TFormatSettings` | `TFormatSettings` |
 | `Scale: Double` | `Double` |
 | `SeriesCount: Integer (read-only)` | `Integer` |
 | `Series[Index: Integer]: TsgcChartSeries (read-only)` | [TsgcChartSeries](./TsgcChartSeries.md) |
@@ -21,6 +24,7 @@ unit: sgcCharts_Chart
 | `Panes: TsgcChartPanes` | [TsgcChartPanes](./TsgcChartPanes.md) |
 | `Drawings: TsgcChartDrawings` | [TsgcChartDrawings](./TsgcChartDrawings.md) |
 | `Annotations: TsgcChartAnnotations` | [TsgcChartAnnotations](./TsgcChartAnnotations.md) |
+| `RangeSelector: TsgcChartRangeSelector` | [TsgcChartRangeSelector](./TsgcChartRangeSelector.md) |
 | `Title: TsgcChartTitle` | [TsgcChartTitle](./TsgcChartTitle.md) |
 | `Subtitle: TsgcChartTitle` | [TsgcChartTitle](./TsgcChartTitle.md) |
 | `Legend: TsgcChartLegend` | [TsgcChartLegend](./TsgcChartLegend.md) |
@@ -40,6 +44,7 @@ unit: sgcCharts_Chart
 | `OnCrosshairMove: TsgcChartHitEvent` | [TsgcChartHitEvent](./TsgcChartHitEvent.md) |
 | `OnSeriesClick: TsgcChartHitEvent` | [TsgcChartHitEvent](./TsgcChartHitEvent.md) |
 | `OnZoom: TNotifyEvent` | `TNotifyEvent` |
+| `OnRangeChange: TsgcChartRangeChangeEvent` | [TsgcChartRangeChangeEvent](./TsgcChartRangeChangeEvent.md) |
 
 ## Methods
 
@@ -70,5 +75,7 @@ function IsSeriesDrawn(aSeries: TsgcChartSeries): Boolean;
 function PaneRect(aIndex: Integer): TsgcUIRect;
 function SplitterAt(X, Y: Double): Integer;
 procedure MoveSplitter(aIndex: Integer; Y: Double);
+function LegendEntryRect(aIndex: Integer): TsgcUIRect;
+function LegendEntryAt(X, Y: Double; out aSeries: TsgcChartSeries; out aItem: Integer): Integer;
 ```
 

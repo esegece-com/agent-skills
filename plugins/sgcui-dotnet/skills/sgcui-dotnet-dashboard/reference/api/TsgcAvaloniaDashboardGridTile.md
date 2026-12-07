@@ -13,7 +13,7 @@ event types that link below are documented under `reference/types/`.
 Declare the namespace on the root element of the `.axaml` file, then the control:
 
 ```xml
-xmlns:sgc="using:esegece.sgcDashboard"
+xmlns:sgc="https://www.esegece.com/sgcui"
 
 <sgc:TsgcAvaloniaDashboardGridTile x:Name="AvaloniaDashboardGridTile1" />
 ```
@@ -46,7 +46,7 @@ Avalonia properties, the targets of bindings, styles and animations:
 | --- | --- |
 | `int Col { get; set; }` | `int` |
 | `int ColSpan { get; set; }` | `int` |
-| `IList<string> Columns { get; }` | `IList<string>` |
+| `TsgcDashboardStrings Columns { get; }` | [TsgcDashboardStrings](../types/TsgcDashboardStrings.md) |
 | `TsgcDashboardTileCell CompactCell { get; set; }` | [TsgcDashboardTileCell](../types/TsgcDashboardTileCell.md) |
 | `Control Content { get; set; }` | `Control` |
 | `bool ContentBlocked { get; }` | `bool` |

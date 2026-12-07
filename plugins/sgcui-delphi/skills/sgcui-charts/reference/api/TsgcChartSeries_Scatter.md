@@ -4,28 +4,86 @@ unit: sgcCharts_Series
 
 Add `sgcCharts_Series` to your `uses` clause. Property and event types that link below are documented under `reference/types/`.
 
+## Overview
+
+**Unit:** sgcCharts_Series
+
+**TsgcChartSeries_Scatter** descends from **TsgcChartSeries_XY** (see TsgcChartSeries_XY for **Buffer**, **AddXY**, **AddY**, **Clear**, **Capacity** and **BufferMode**) and draws its points as markers only, with no connecting line.
+
+### Example: A scatter series with triangular markers
+
+```pascal
+uses
+  SysUtils, Math,
+  sgcCharts_Chart, sgcCharts_Series, sgcCharts_Axis, sgcCharts_Types,
+  sgcUICore_Canvas, sgcUICore_Canvas_Raster;
+
+var
+  vChart: TsgcChart;
+  vScatter: TsgcChartSeries_Scatter;
+  vRaster: TsgcUICanvas_Raster;
+  i: Integer;
+begin
+  vChart := TsgcChart.Create(nil);
+  try
+    vChart.Axes.Add.Name := 'x';
+    vChart.Axes[0].Position := capBottom;
+    vChart.Axes.Add.Name := 'y';
+    vChart.Axes[1].Position := capLeft;
+
+    vScatter := TsgcChartSeries_Scatter.Create(nil);
+    try
+      vScatter.Chart := vChart;
+      vScatter.AxisX := 'x';
+      vScatter.AxisY := 'y';
+      vScatter.Markers.Shape := cmsTriangle;
+      vScatter.Markers.Size := 8;
+
+      for i := 0 to 49 do
+        vScatter.AddXY(i, Sin(i / 3) * 30 + (i mod 7));
+
+      Writeln('decimation: ', Ord(vScatter.Decimation));
+      Writeln('markers visible: ', vScatter.Markers.Visible);
+
+      vRaster := TsgcUICanvas_Raster.Create(600, 300);
+      try
+        vChart.Render(vRaster, sgcUIRect(0, 0, 600, 300));
+        vRaster.SaveToPNGFile('scatter.png');
+      finally
+        vRaster.Free;
+      end;
+    finally
+      vScatter.Free;
+    end;
+  finally
+    vChart.Free;
+  end;
+end.
+```
+
 ## Properties
 
-| Delphi | Type | C++Builder |
-| --- | --- | --- |
-| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` |
-| `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` |
-| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` |
-| `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |
-| `Capacity: Integer` | `Integer` | `__property int Capacity;` |
-| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |
-| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |
-| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |
-| `Index: Integer` | `Integer` | `__property int Index;` |
-| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |
-| `Title: string` | `string` | `__property UnicodeString Title;` |
-| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |
-| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |
-| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |
-| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |
-| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |
-| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |
-| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |
+| Delphi | Type | C++Builder | Description |
+| --- | --- | --- | --- |
+| `Decimation: TsgcChartDecimation` | [TsgcChartDecimation](../types/TsgcChartDecimation.md) | `__property TsgcChartDecimation Decimation;` | Default `dmNone` for a scatter series, unlike the `dmMinMax` default on the base TsgcChartSeries: a scatter plot has no line to keep visually exact, so every point is kept. See Decimation. |
+| `Markers: TsgcChartSeriesMarkers` | [TsgcChartSeriesMarkers](../types/TsgcChartSeriesMarkers.md) | `__property TsgcChartSeriesMarkers * Markers;` | Visible by default (unlike the line series' Markers). See TsgcChartSeriesMarkers for **Shape** and **Size**; setting **Visible** to False hides the points. |
+| `ErrorBars: TsgcChartErrorBars` | [TsgcChartErrorBars](../types/TsgcChartErrorBars.md) | `__property TsgcChartErrorBars * ErrorBars;` | Hidden by default. A vertical error bar with end caps on every point: fixed, percent, standard deviation or custom values. See Error Bars. |
+| `Buffer: TsgcChartBuffer (read-only)` | [TsgcChartBuffer](../types/TsgcChartBuffer.md) | `__property TsgcChartBuffer * Buffer /* read-only */;` |  |
+| `Capacity: Integer` | `Integer` | `__property int Capacity;` |  |
+| `BufferMode: TsgcChartBufferMode` | [TsgcChartBufferMode](../types/TsgcChartBufferMode.md) | `__property TsgcChartBufferMode BufferMode;` |  |
+| `FormatSettings: TFormatSettings (read-only)` | `TFormatSettings` | `__property TFormatSettings FormatSettings /* read-only */;` |  |
+| `DataSourceCount: Integer (read-only)` | `Integer` | `__property int DataSourceCount /* read-only */;` |  |
+| `DataSources[Index: Integer]: TComponent (read-only)` | `TComponent` | `__property TComponent * DataSources[Index: Integer] /* read-only */;` |  |
+| `Index: Integer` | `Integer` | `__property int Index;` |  |
+| `Chart: TsgcChart` | [TsgcChart](../types/TsgcChart.md) | `__property TsgcChart * Chart;` |  |
+| `Title: string` | `string` | `__property UnicodeString Title;` |  |
+| `Color: TsgcUIColor` | `TsgcUIColor` | `__property TsgcUIColor Color;` |  |
+| `Visible: Boolean` | `Boolean` | `__property bool Visible;` |  |
+| `ShowInLegend: Boolean` | `Boolean` | `__property bool ShowInLegend;` |  |
+| `AxisX: string` | `string` | `__property UnicodeString AxisX;` |  |
+| `AxisY: string` | `string` | `__property UnicodeString AxisY;` |  |
+| `LastValueMarker: TsgcChartLastValueMarker` | [TsgcChartLastValueMarker](../types/TsgcChartLastValueMarker.md) | `__property TsgcChartLastValueMarker * LastValueMarker;` |  |
+| `BidAskBand: TsgcChartBidAskBand` | [TsgcChartBidAskBand](../types/TsgcChartBidAskBand.md) | `__property TsgcChartBidAskBand * BidAskBand;` |  |
 
 ## Methods
 
@@ -34,7 +92,7 @@ Delphi
 ```pascal
 procedure Draw(aCanvas: TsgcUICanvas; aXAxis, aYAxis: TsgcChartAxis; const aPlot: TsgcUIRect; aScale: Double);
 procedure DrawLegendSymbol(aCanvas: TsgcUICanvas; const aRect: TsgcUIRect; aScale: Double);
-function GetDataRange(var aXMin, aXMax, aYMin, aYMax: Double) : Boolean;
+function GetDataRange(var aXMin, aXMax, aYMin, aYMax: Double): Boolean;
 procedure AddXY(const aX, aY: Double);
 procedure AddY(const aY: Double);
 procedure Clear;
@@ -55,7 +113,7 @@ procedure AreaClick(const aHit: TsgcChartHitInfo);
 function LegendItemCount: Integer;
 procedure MeasureLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aFont: TsgcUIFontStyle; aScale: Double; out aWidth, aHeight: Double);
 procedure DrawLegendItem(aCanvas: TsgcUICanvas; aItem: Integer; const aRect: TsgcUIRect; const aFont: TsgcUIFontStyle; aScale: Double);
-function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings) : Boolean;
+function GetDataCategories(aAxis: TsgcChartAxis; aList: TStrings): Boolean;
 ```
 
 C++Builder

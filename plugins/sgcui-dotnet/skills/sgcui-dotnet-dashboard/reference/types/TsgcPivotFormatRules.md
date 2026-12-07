@@ -24,5 +24,7 @@ assembly: esegece.sgcPivotGrid
 | `void Delete(int Index)` | `void` |
 | `void EndUpdate()` | `void` |
 | `bool Evaluate(int aMeasure, double aValue, TsgcPivotItemKind aKind, double aMin, double aMax, ref uint aBack, ref uint aFore, ref bool aBold)` | `bool` |
+| `bool Evaluate(int aMeasure, double aValue, TsgcPivotItemKind aKind, double aMin, double aMax, ref uint aBack, ref uint aFore, ref bool aBold, ref TsgcPivotFormatRule aBar, ref TsgcPivotFormatRule aIcon)` | `bool` |
+| `bool HasGraphics()` | `bool` |
 | `int IndexOf(TsgcPivotFormatRule aItem)` | `int` |
 

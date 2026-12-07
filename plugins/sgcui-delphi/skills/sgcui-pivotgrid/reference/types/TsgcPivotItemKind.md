@@ -6,6 +6,6 @@ unit: sgcPivotGrid_Types
 ## Values
 
 ```pascal
-(pvkMember, pvkTotal, pvkGrandTotal)
+(pvkMember, pvkTotal, pvkGrandTotal, pvkBlank)
 ```
 

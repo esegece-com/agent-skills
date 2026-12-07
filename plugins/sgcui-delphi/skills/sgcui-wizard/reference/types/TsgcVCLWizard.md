@@ -7,6 +7,9 @@ unit: sgcWizard_VCL
 
 | Delphi | Type |
 | --- | --- |
+| `Transitioning: Boolean (read-only)` | `Boolean` |
+| `SummaryPage: TsgcVCLWizardSummaryPage (read-only)` | [TsgcVCLWizardSummaryPage](./TsgcVCLWizardSummaryPage.md) |
+| `ReturnToSummary: Boolean (read-only)` | `Boolean` |
 | `PageCount: Integer (read-only)` | `Integer` |
 | `Pages[Index: Integer]: TsgcVCLWizardPage (read-only)` | [TsgcVCLWizardPage](./TsgcVCLWizardPage.md) |
 | `ActivePage: TsgcVCLWizardPage` | [TsgcVCLWizardPage](./TsgcVCLWizardPage.md) |
@@ -19,10 +22,17 @@ unit: sgcWizard_VCL
 | `FinishCaption: string` | `string` |
 | `CancelCaption: string` | `string` |
 | `ShowCancel: Boolean` | `Boolean` |
+| `HelpCaption: string` | `string` |
+| `ShowHelp: Boolean` | `Boolean` |
+| `Watermark: TPicture` | `TPicture` |
+| `ShowPageHeader: Boolean` | `Boolean` |
 | `Theme: TsgcUITheme` | [TsgcUITheme](./TsgcUITheme.md) |
 | `AccentColor: TsgcUIColor` | `TsgcUIColor` |
 | `AccessibleName: string` | `string` |
 | `AccessibleDescription: string` | `string` |
+| `Transition: TsgcWizardTransition` | [TsgcWizardTransition](./TsgcWizardTransition.md) |
+| `TransitionDuration: Integer` | `Integer` |
+| `ReduceMotion: TsgcWizardReduceMotion` | [TsgcWizardReduceMotion](./TsgcWizardReduceMotion.md) |
 | `Align` |  |
 | `Anchors: TAnchors` | `TAnchors` |
 | `BiDiMode: TBiDiMode` | `TBiDiMode` |
@@ -36,6 +46,9 @@ unit: sgcWizard_VCL
 | `TabOrder: TTabOrder` | `TTabOrder` |
 | `TabStop: Boolean` | `Boolean` |
 | `Visible: Boolean` | `Boolean` |
+| `ShowSummary: Boolean` | `Boolean` |
+| `SummaryTitle: string` | `string` |
+| `SummaryCaption: string` | `string` |
 
 ## Events
 
@@ -45,11 +58,18 @@ unit: sgcWizard_VCL
 | `OnPageChanged: TNotifyEvent` | `TNotifyEvent` |
 | `OnFinish: TNotifyEvent` | `TNotifyEvent` |
 | `OnCancel: TNotifyEvent` | `TNotifyEvent` |
+| `OnHelp: TNotifyEvent` | `TNotifyEvent` |
+| `OnTransitionStart: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) |
+| `OnTransitionEnd: TsgcWizardTransitionEvent` | [TsgcWizardTransitionEvent](./TsgcWizardTransitionEvent.md) |
+| `OnGetSummaryItems: TsgcWizardSummaryItemsEvent` | [TsgcWizardSummaryItemsEvent](./TsgcWizardSummaryItemsEvent.md) |
+| `OnSummaryEdit: TsgcWizardSummaryEditEvent` | [TsgcWizardSummaryEditEvent](./TsgcWizardSummaryEditEvent.md) |
 
 ## Methods
 
 ```pascal
 procedure SetChildOrder(Child: TComponent; Order: Integer);
+procedure FinishTransition;
+function SummaryEdit(aPage: TsgcVCLWizardPage): Boolean;
 function Next: Boolean;
 function Back: Boolean;
 function GoToPage(aIndex: Integer): Boolean;
@@ -59,7 +79,7 @@ function NextPageIndex(aIndex: Integer): Integer;
 function PrevPageIndex(aIndex: Integer): Integer;
 function IsLastPage: Boolean;
 function IndexOfPage(aPage: TsgcVCLWizardPage): Integer;
-function AddPage(const aCaption: string; aOwner: TComponent = nil) : TsgcVCLWizardPage;
+function AddPage(const aCaption: string; aOwner: TComponent = nil): TsgcVCLWizardPage;
 function GetAccRoot: TsgcUIAccElement;
 ```
 

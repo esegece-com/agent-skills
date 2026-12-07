@@ -14,6 +14,7 @@ unit: sgcGrid_Summary
 ```pascal
 procedure Invalidate;
 function Update(aData: TsgcGridData): Boolean;
+function Update(aData: TsgcGridData; aScope: TsgcGridSummaryScope; aSelection: TsgcGridSelection): Boolean;
 function Value(aCol: Integer): Variant;
 function Text(aCol: Integer): string;
 ```
